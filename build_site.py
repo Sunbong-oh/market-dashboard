@@ -1568,6 +1568,8 @@ def kr_until(it):
 def strong_gone(it):
     """홈에서 내리는 시각: 한국시장 종목은 kr_until(전날 장 뒤 올린 것은 다음 날 09:00), 아시아(일본·중국·홍콩)는 등록일 09:00, 미국은 등록일 22:30 KST
     (그날 밤 미국장이 열리기 전에 '전일' 리포트를 내린다. 그 뒤 새 리포트가 없으면 칸이 빈다)."""
+    if it.get("until"):  # 사용자가 따로 정한 내릴 시각(예: 주말 내내 보이게, 2026-11-29 앤스로픽 → 월 09:00)
+        return it["until"]
     if "한국" in (it.get("region") or ""):
         return kr_until(it)
     if it.get("region"):  # 일본·중국·홍콩 등 아시아: 등록일 09:00(아시아 장 시작)에 내린다
@@ -1589,7 +1591,7 @@ def strong_home(items):
     span = lambda its: (f'<span data-gone="{max(strong_gone(it) for it in its)}">{strong_market(its)}</span>' if its and strong_market(its) else "")
     mk = span(rest) + span(kr)
     # 미국 종목은 등록일 17:00(KST)까지 홈 맨 위, 그 뒤 해외주식 리포트 아래(#strong-low)로. 한국 종목이 남아 있으면 그때까지 맨 위에.
-    until = max([f"{day}T17:00:00+09:00"] + [kr_until(it) for it in kr])
+    until = max([f"{day}T17:00:00+09:00"] + [kr_until(it) for it in kr] + [it["until"] for it in today if it.get("until")])
     return (f'<section class="sec" id="strong" data-until="{until}"'
             + (f' data-title-us="{_strong_title(rest)}" data-title-kr="{_strong_title(kr)}"' if kr and rest else "") + f'><style>{STRONG_CSS}</style>'
             f'<div class="sec-h st-h"><h2>{_strong_title(today)}</h2>{mk}'
