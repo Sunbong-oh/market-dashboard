@@ -1496,8 +1496,25 @@ html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
  .page .foot span,.page td,.page p{overflow-wrap:anywhere;min-width:0}
  body:has(section.page){padding-left:6px;padding-right:6px}
  .page .inner{padding:14px 10px 6px}.page .band{padding:7px 10px}.page .foot{margin:12px 10px 0}
- .page table th,.page table td{padding:5px 3px;white-space:normal;word-break:keep-all;font-size:12px}.page .fw table td,.page .fw table th{font-size:12.5px}}
-</style><a class="st-close st-top" href="./" onclick="event.preventDefault();if(history.length>1){history.back()}else{window.close();setTimeout(function(){location.href='./'},200)}">✕ 닫기</a><a class="st-close" href="./" onclick="event.preventDefault();if(history.length>1){history.back()}else{window.close();setTimeout(function(){location.href='./'},200)}">✕ 닫기</a><script>(function(){var t=document.querySelector('.st-close.st-top'),b=document.querySelector('.st-close-bar');
+ .page table th,.page table td{padding:5px 3px;white-space:normal;word-break:keep-all;font-size:12px}.page .fw table td,.page .fw table th{font-size:12.5px}
+ /* 미국 리포트 표(2026-11-29): 숫자 표(.num)는 칸을 줄이지 않고 가로로 밀어 보고, 글 표(.t)는 행마다 카드로 쌓는다(칸이 28px까지 좁아져 글자가 세로로 쪼개지던 문제) */
+ .page .tw{overflow-x:auto;-webkit-overflow-scrolling:touch}
+ .page table.num{width:max-content;min-width:100%}
+ .page table.num th,.page table.num td{white-space:nowrap;word-break:normal;overflow-wrap:normal;padding:6px 8px}
+ .page table.num tbody th,.page table.num tbody td:first-child{position:sticky;left:0;z-index:1;background:#F3EEE3}
+ .page table.st-card,.page table.st-card tbody,.page table.st-card tr,.page table.st-card td,.page table.st-card tbody th{display:block;width:auto!important}
+ .page table.st-card thead{display:none}
+ .page table.st-card tr{padding:8px 4px;border-bottom:1px solid #E4DED2}
+ .page table.st-card tbody th,.page table.st-card td{border:0!important;padding:2px 2px!important;text-align:left!important;white-space:normal!important;overflow-wrap:anywhere;background:none!important;font-size:13px}
+ .page table.st-card tbody th,.page table.st-card td.st-first{font-weight:700;font-size:13.5px;color:#3D3A35}
+ .page table.st-card td[data-label]:not(.st-first)::before{content:attr(data-label) " · ";color:#6B665D;font-weight:500}
+ .page .tw:has(table.st-card){overflow:visible}}
+</style><script>(function(){function card(){if(!matchMedia('(max-width:720px)').matches)return;
+document.querySelectorAll('.page table.t:not(.num)').forEach(function(t){var h=t.querySelector('thead tr');if(!h||t.querySelector('td.l'))return;
+var lab=[].map.call(h.children,function(c){return c.textContent.trim()});
+t.querySelectorAll('tbody tr').forEach(function(r){var i=0;[].forEach.call(r.children,function(c){if(lab[i])c.setAttribute('data-label',lab[i]);if(i===0&&c.tagName==='TD')c.classList.add('st-first');i+=(c.colSpan||1)})});
+t.classList.add('st-card')})}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',card);else card()})()</script><a class="st-close st-top" href="./" onclick="event.preventDefault();if(history.length>1){history.back()}else{window.close();setTimeout(function(){location.href='./'},200)}">✕ 닫기</a><a class="st-close" href="./" onclick="event.preventDefault();if(history.length>1){history.back()}else{window.close();setTimeout(function(){location.href='./'},200)}">✕ 닫기</a><script>(function(){var t=document.querySelector('.st-close.st-top'),b=document.querySelector('.st-close-bar');
 var n=document.querySelector('nav');
 function f(){var nb=n?Math.max(0,n.getBoundingClientRect().bottom):0,r=b?b.getBoundingClientRect().bottom:0;t.style.top=(nb+10)+'px';t.classList.toggle('on',r<nb)}addEventListener('scroll',f,{passive:true});f()})()</script>"""
 
