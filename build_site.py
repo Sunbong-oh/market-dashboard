@@ -693,7 +693,7 @@ function futChart(el,d,live){
  var bars=(S==='fut'?fbars.map(function(b){return [tm(b.t),b.c]}):IX[S].pts.map(function(p){return [tm(p[0]),p[1]]})).filter(function(p){return ok(p[0])});
  var NM=S==='fut'?'KOSPI200 선물':S,FK=S==='fut'?'외국인':'외국인·'+S,FN=S==='fut'?'외국인 선물':'외국인 '+S+' 현물';
  var fl=(d.flows||[]).filter(function(r){return r[FK]!=null}).map(function(r){return [tm(r.t),r[FK]]}).filter(function(p){return ok(p[0])});
- /* 마감 동시호가(15:35~15:45)에는 KB 가 수급을 갱신하지 않고 15:45 에 확정값으로 한꺼번에 바뀐다. 평평하게 이어 붙은 15:36~15:44 점은 빼서 빈 구간(점선)으로 보이게 한다 */
+ /* 마감 동시호가(15:35~15:45)에는 KB 가 수급을 갱신하지 않고 15:45 에 확정값으로 한꺼번에 바뀐다. 평평하게 이어 붙은 15:36~15:44 점은 빼고, 15:35 값에서 15:45 확정값까지는 점선이 아니라 실선으로 바로 잇는다(사용자 지시 2026-11-30 '왜 점선이냐') */
  var fin0=fl.length>0&&fl[fl.length-1][0]>=420,v35=null;fl.forEach(function(p){if(p[0]===410)v35=p[1]});
  if(fin0&&v35!==null)fl=fl.filter(function(p){return !(p[0]>410&&p[0]<420&&p[1]===v35)});
  if(bars.length<2)return false;
@@ -711,9 +711,10 @@ function futChart(el,d,live){
   var mk=function(lo,hi){return {lo:lo,hi:hi,y:function(a){return B-(B-T)*(a-lo)/(hi-lo)}}};
   /* 한쪽이 높이의 절반도 못 채우면(외국인 누적이 아주 큰 날 지수가 납작해짐) 비율 고정을 풀고 각자 꽉 차게 */
   if(Math.min(sf.hi-sf.lo,(sg.hi-sg.lo)/RATIO)>=span*.5){sf=mk(fm-span/2,fm+span/2);sg=mk(gm-span*RATIO/2,gm+span*RATIO/2)}}
- var path=function(ps,y){var o="",q=null;ps.forEach(function(p){o+=(q===null||p[0]-q>5?" M":" L")+x(p[0]).toFixed(1)+","+y(p[1]).toFixed(1);q=p[0]});return o.trim()};
+ var cl=function(q,p){return fin0&&p===420&&q>=410};  /* 마감 동시호가 구간(15:35~15:45) 연결 */
+ var path=function(ps,y){var o="",q=null;ps.forEach(function(p){o+=(q===null||(p[0]-q>5&&!cl(q,p[0]))?" M":" L")+x(p[0]).toFixed(1)+","+y(p[1]).toFixed(1);q=p[0]});return o.trim()};
  /* 기록이 5분 넘게 빈 구간은 실선 대신 옅은 점선으로 이어 준다(끊어 버리면 듬성듬성 기록된 날 점들만 흩어져 보인다) */
- var link=function(ps,y){var o="",q=null;ps.forEach(function(p){if(q&&p[0]-q[0]>5)o+=" M"+x(q[0]).toFixed(1)+","+y(q[1]).toFixed(1)+" L"+x(p[0]).toFixed(1)+","+y(p[1]).toFixed(1);q=p});return o.trim()};
+ var link=function(ps,y){var o="",q=null;ps.forEach(function(p){if(q&&p[0]-q[0]>5&&!cl(q[0],p[0]))o+=" M"+x(q[0]).toFixed(1)+","+y(q[1]).toFixed(1)+" L"+x(p[0]).toFixed(1)+","+y(p[1]).toFixed(1);q=p});return o.trim()};
  var n0=function(v){return Math.round(v).toLocaleString('ko-KR')},sg0=function(v){return (v>0?'+':v<0?'-':'')+n0(Math.abs(v))};
  var f2=function(v){return v.toLocaleString('ko-KR',{minimumFractionDigits:2,maximumFractionDigits:2})};
  var step=[15,30,60,90].filter(function(s){return END/s<=6})[0]||90,tk=[];
