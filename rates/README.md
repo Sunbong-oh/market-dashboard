@@ -4,6 +4,14 @@
 - 주소: https://sunbong-oh.github.io/market-dashboard/rates/ (메뉴 '금리·유가 시나리오').
 - `rates/index.html` 은 단일 HTML. build_site.py `build_rates()` 가 메뉴만 붙여 그대로 올린다.
 
+## 자동 갱신 (2026-12-02 시작)
+- `.github/workflows/rates-update.yml` 이 평일 07:40·16:10(KST)에 `rates/work/update.py` 를 돌린다. API 키는 필요 없다(FRED 는 키 없는 CSV 주소).
+- 바뀌는 것: 헤드라인 '최신 시장값'(미 10년물·WTI·원/달러·코스피), 2탭 작은 차트 15개(3개월), 국가 지수 비교 차트(주간),
+  주간 회귀 계수(지수·업종·종목 민감도, 2024.11~오늘로 표본이 늘어남), 맨 위 '데이터 날짜'.
+- 그대로인 것(사람이 고침): 해설 글·체크리스트 판정·CME FedWatch 확률·한은 기준금리·예시 질문 답 → 맨 위에 '해설 2026.11.13'으로 표시.
+- 결과는 `rates-data` 브랜치(index.html, state.json)에 저장하고 site.yml 이 그것을 /rates/ 로 올린다. 받기 실패는 state.json 의 log 에 남고 예전 값을 쓴다.
+- CPI 전년비는 FRED 에 2025-10 값이 없어(셧다운) 그 달을 앞뒤 달 평균으로 메워 계산한다(가정).
+
 ## 화면을 고칠 때
 1. `rates/work/b/tpl.html` 을 고친다(CSS·JS·문구 모두 여기).
 2. `cd rates/work/b && python3 build2.py && python3 mkstandalone.py` → `rates/index.html` 갱신.

@@ -2718,7 +2718,10 @@ fetch(R+'/episodes.json?t='+Date.now()).then(function(r){return r.json()}).then(
 # 금리·유가 시나리오 대시보드 (/rates/). 다른 계정 Vercel(my-practice-brian.vercel.app)에서 2026-12-02 이어받음.
 # rates/index.html(단일 HTML)을 메뉴만 붙여 그대로 올린다. 화면 수정·데이터 갱신 방법은 rates/README.md.
 def build_rates():
-    src = ROOT / "rates" / "index.html"
+    # rates-update.yml 이 평일 아침·장 마감 뒤 자동 갱신한 페이지(site.yml 이 rates-data 브랜치를 _rates/ 에 받음)를 먼저 쓴다.
+    src = ROOT / "_rates" / "index.html"
+    if not src.exists():
+        src = ROOT / "rates" / "index.html"
     if not src.exists():
         return
     out = OUT / "rates"

@@ -1,0 +1,213 @@
+# 금리·유가 시나리오 대시보드 자동 갱신 (rates-update.yml 이 평일 아침 실행, 작업 폴더 rates/work)
+#  1) 자료 받기 → d/   FRED(키 없는 fredgraph.csv), 네이버(지수·종목·미 국채·WTI·원/달러)
+#  2) b/mini.json(3개월 작은 차트) · LV(주간 지수 수준) 다시 만들기
+#  3) b/reg6.py 로 주간 회귀 재추정 → b/reg4.json, tpl.html 의 R·IX·MC·LV 값 교체
+#  4) b/build2.py → b/mkstandalone.py → ../index.html, KEY DATA·기준일 문구를 최신 값으로
+# 받기에 실패한 자료는 예전 값을 그대로 둔다. 해설 글(헤드라인·FOMC 확률·체크리스트)은 사람이 쓴 2026-11-13 기준 그대로다.
+import csv, io, json, os, re, subprocess, sys, datetime as dt, ast
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+os.chdir(HERE)
+START = dt.date(2024, 11, 1)          # 회귀·비교 차트 시작(고정, 끝은 오늘까지 늘어남)
+TODAY = dt.date.today()
+UA = 'Mozilla/5.0'
+log = []
+
+
+def get(url, tries=3, ua=True):
+    for _ in range(tries):
+        r = subprocess.run(['curl', '-s', '-m', '40'] + (['-A', UA] if ua else []) + [url], capture_output=True, text=True)
+        if r.returncode == 0 and r.stdout.strip():
+            return r.stdout
+    return ''
+
+
+# ---------------- 1) 자료 받기
+FRED = ['DGS10', 'DFII10', 'T10YIE', 'DCOILWTICO', 'DEXKOUS', 'DTWEXBGS', 'SP500', 'DEXTAUS',
+        'DFEDTARU', 'VIXCLS', 'BAMLH0A0HYM2', 'PCEPILFE', 'CPIAUCSL']
+
+
+def fred(s):
+    t = get(f'https://fred.stlouisfed.org/graph/fredgraph.csv?id={s}&cosd=2015-01-01', ua=False)  # FRED 는 브라우저 이름을 붙이면 빈 답을 준다
+    rows = list(csv.reader(io.StringIO(t)))
+    if len(rows) < 30 or len(rows[0]) != 2:
+        log.append(f'FRED {s} 실패(예전 값 사용)'); return
+    obs = [{'date': d, 'value': v if v not in ('', '.') else '.'} for d, v in rows[1:]]
+    json.dump({'observations': obs}, open(f'd/{s}.json', 'w'))
+
+
+def naver_kr(sym, out):
+    t = get(f'https://api.finance.naver.com/siseJson.naver?symbol={sym}&requestType=1'
+            f'&startTime={START:%Y%m%d}&endTime={TODAY:%Y%m%d}&timeframe=day')
+    if t.count('[') < 30:
+        log.append(f'네이버 {sym} 실패'); return
+    open(out, 'w').write(t)
+
+
+def naver_world(c):
+    t = get(f'https://api.stock.naver.com/chart/foreign/index/{c}/day?startDateTime={START:%Y%m%d}&endDateTime={TODAY:%Y%m%d}')
+    try:
+        if len(json.loads(t)) > 30:
+            open(f'd/W{c}.json', 'w').write(t); return
+    except ValueError:
+        pass
+    log.append(f'네이버 {c} 실패')
+
+
+def naver_idx(cat, code, pages=2):
+    """미 국채·WTI·원/달러 일별 종가 [(날짜, 값)] (오래된 것부터)."""
+    o = {}
+    for p in range(1, pages + 1):
+        try:
+            r = json.loads(get(f'https://m.stock.naver.com/front-api/marketIndex/prices?category={cat}&reutersCode={code}&pageSize=60&page={p}'))['result']
+        except (ValueError, KeyError, TypeError):
+            break
+        for x in r:
+            o[x['localTradedAt'][:10]] = float(str(x['closePrice']).replace(',', ''))
+    return sorted(o.items())
+
+
+for s in FRED:
+    fred(s)
+for c in ['KOSPI', 'KOSDAQ']:
+    naver_kr(c, f'd/{c}.txt')
+for c in ['.IXIC', '.N225', '.SSEC', '.TWII', '.HSI']:
+    naver_world(c)
+
+
+def L(s):
+    return {x['date']: float(x['value']) for x in json.load(open(f'd/{s}.json'))['observations'] if x['value'] != '.'}
+
+
+def kidx(s):
+    r = ast.literal_eval(open(f'd/{s}.txt').read().strip().replace('\n', ''))[1:]
+    return {f"{x[0][:4]}-{x[0][4:6]}-{x[0][6:]}": float(x[4]) for x in r}
+
+
+def widx(c):
+    return {f"{x['localDate'][:4]}-{x['localDate'][4:6]}-{x['localDate'][6:]}": float(x['closePrice']) for x in json.load(open(f'd/W{c}.json'))}
+
+
+# ---------------- 2) 작은 차트(3개월) · 주간 수준
+MINI = json.load(open('b/mini.json'))
+cut3 = (TODAY - dt.timedelta(days=92)).isoformat()
+nv = {'us10': naver_idx('bond', 'US10YT%3DRR'), 'us2': naver_idx('bond', 'US2YT%3DRR'),
+      'wti': naver_idx('energy', 'CLcv1'), 'krw': naver_idx('exchange', 'FX_USDKRW')}
+
+
+def yoy(m):
+    # 1년 전 같은 달. FRED 에 빠진 달(2025-10 셧다운 등)은 앞뒤 달 평균으로 메운다.
+    def lv(k):
+        if k in m:
+            return m[k]
+        y, mo = int(k[:4]), int(k[5:7])
+        a = f'{y - (mo == 1)}-{(mo - 2) % 12 + 1:02d}-01'
+        b = f'{y + (mo == 12)}-{mo % 12 + 1:02d}-01'
+        return (m[a] + m[b]) / 2 if a in m and b in m else None
+    prev = lambda k: f'{int(k[:4]) - 1}{k[4:]}'
+    return [(k, round((m[k] / lv(prev(k)) - 1) * 100, 2)) for k in sorted(m) if lv(prev(k))][-12:]
+
+
+src = {}
+for k, n in nv.items():
+    src[k] = [(d, v) for d, v in n if d >= cut3]
+a, b = dict(src['us10']), dict(src['us2'])
+src['spr'] = [(d, round((a[d] - b[d]) * 100, 1)) for d in sorted(a) if d in b]
+for k, s in [('ff', 'DFEDTARU'), ('usd', 'DTWEXBGS'), ('real', 'DFII10'), ('be', 'T10YIE'), ('vix', 'VIXCLS'),
+             ('hy', 'BAMLH0A0HYM2'), ('spx', 'SP500')]:
+    src[k] = [(d, v) for d, v in sorted(L(s).items()) if d >= cut3]
+src['kospi'] = [(d, v) for d, v in sorted(kidx('KOSPI').items()) if d >= cut3]
+src['cpce'] = yoy(L('PCEPILFE'))
+src['cpi'] = yoy(L('CPIAUCSL'))
+for c in MINI:
+    new = src.get(c['k']) or []
+    if len(new) >= (6 if c.get('monthly') else 20) and new[-1][0] >= c['d'][-1][0]:
+        c['d'] = [[d, v] for d, v in new]
+    else:
+        log.append(f"작은 차트 {c['k']} 예전 값 사용")
+json.dump(MINI, open('b/mini.json', 'w'), ensure_ascii=False)
+
+
+def weekly_levels():
+    ser = dict(kospi=kidx('KOSPI'), kosdaq=kidx('KOSDAQ'), spx=L('SP500'), ixic=widx('.IXIC'), n225=widx('.N225'),
+               ssec=widx('.SSEC'), twii=widx('.TWII'), hsi=widx('.HSI'), usd=L('DTWEXBGS'), krw=L('DEXKOUS'), twd=L('DEXTAUS'))
+    # 원/달러는 네이버(당일)로 FRED 공백을 메운다
+    for d, v in nv['krw']:
+        ser['krw'].setdefault(d, v)
+    wk = lambda d: dt.date.fromisoformat(d).isocalendar()[:2]
+    days = sorted(d for d in ser['kospi'] if d >= START.isoformat())
+    label = {}
+    for d in days:
+        label[wk(d)] = d
+    alld = sorted(set().union(*[set(m) for m in ser.values()]))
+    out = {'d': [label[w] for w in sorted(label)]}
+    for k, m in ser.items():
+        last, vals, it = None, {}, 0
+        for d in alld:
+            if d in m:
+                last = m[d]
+            w = wk(d)
+            if w in label and last is not None:
+                vals[w] = last
+        out[k] = [round(vals.get(w, float('nan')), 2) for w in sorted(label)]
+    out['kospiusd'] = [round(a / b * 1000, 4) for a, b in zip(out['kospi'], out['krw'])]
+    order = ['d', 'kospi', 'kosdaq', 'spx', 'ixic', 'n225', 'ssec', 'twii', 'hsi', 'usd', 'krw', 'kospiusd', 'twd']
+    return {k: out[k] for k in order}
+
+
+LV = weekly_levels()
+
+# ---------------- 3) 주간 회귀 재추정
+env = dict(os.environ, RATES_START=f'{START:%Y%m%d}', RATES_END=f'{TODAY:%Y%m%d}')
+r = subprocess.run([sys.executable, 'b/reg6.py'], env=env, capture_output=True, text=True)
+if r.returncode != 0:
+    log.append('회귀 실패(예전 계수 사용): ' + r.stderr.strip().splitlines()[-1][:200])
+R4 = json.load(open('b/reg4.json'))
+nweeks = R4['idx']['kospi']['n']
+
+tpl = open('b/tpl.html').read()
+
+
+def put(name, obj):
+    global tpl
+    s = f'const {name}=' + json.dumps(obj, ensure_ascii=False) + ';'
+    tpl, n = re.subn(r'^const ' + name + r'=\{.*\};$', lambda _: s, tpl, count=1, flags=re.M)
+    if n != 1:
+        log.append(f'tpl {name} 자리 못 찾음')
+
+
+put('R', R4['st'])
+put('IX', {k: {kk: v[kk] for kk in ('b', 'se', 't', 'r2', 'name')} for k, v in R4['idx'].items()})
+put('MC', {k: {kk: v[kk] for kk in ('b', 'se', 't', 'r2')} for k, v in R4['mac'].items()})
+put('LV', LV)
+open('b/tpl.html', 'w').write(tpl)
+
+# ---------------- 4) 빌드 + 최신 값 문구
+for s in ['build2.py', 'mkstandalone.py']:
+    subprocess.run([sys.executable, s], cwd='b', check=True, capture_output=True)
+html = open('../index.html').read()
+M = {c['k']: c['d'][-1] for c in MINI}
+md = lambda d: f'{int(d[5:7])}/{int(d[8:10])}'
+ym = lambda d: f'{int(d[5:7])}월'
+asof = max(v[0] for k, v in M.items() if k not in ('cpce', 'cpi'))
+ADS = f'{asof[:4]}.{int(asof[5:7])}.{int(asof[8:10])}'
+hl = (f'미 10년물 <b>{M["us10"][1]:.2f}%</b> · WTI <b>{M["wti"][1]:.2f}달러</b> · '
+      f'원/달러 <b>{M["krw"][1]:,.1f}</b> · 코스피 <b>{M["kospi"][1]:,.2f}</b> <small>({md(asof)} 기준 자동 갱신)</small>')
+html, n = re.subn(r'(<span class="hdl">)오늘의 헤드라인(</span><p>).*?(</p>)', lambda m: m.group(1) + '최신 시장값' + m.group(2) + hl + m.group(3), html, count=1)
+if n != 1:
+    log.append('헤드라인 자리 못 찾음')
+rep = [
+    ('<small>2026.11.13 기준</small>', f'<small>데이터 {ADS} · 해설 2026.11.13</small>'),
+    ('<div class="hk">금리·유가 시나리오 · 2026.11.13</div>', f'<div class="hk">금리·유가 시나리오 · 데이터 {ADS} · 해설 2026.11.13</div>'),
+    ('2024.11~2026.11', f'2024.11~{asof[:4]}.{asof[5:7]}'),
+    ('105주', f'{nweeks}주'),
+]
+for a, b in rep:
+    if a not in html:
+        log.append(f'문구 못 찾음: {a[:30]}')
+    html = html.replace(a, b)
+open('../index.html', 'w').write(html)
+json.dump({'updated': dt.datetime.now(dt.timezone.utc).strftime('%Y-%m-%d %H:%M UTC'), 'asof': asof, 'weeks': nweeks, 'log': log},
+          open('../state.json', 'w'), ensure_ascii=False, indent=1)
+print('asof', asof, 'weeks', nweeks)
+print('\n'.join(log) or '문제 없음')

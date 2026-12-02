@@ -67,6 +67,13 @@ jobs:
           else
             python us_reports.py --days 10
           fi
+      - name: 금리·유가 시나리오 최신 페이지 (rates-data 브랜치)
+        # rates-update.yml 이 평일 07:40·16:10 에 만든 페이지. 없으면 main 의 rates/index.html 을 쓴다.
+        continue-on-error: true
+        run: |
+          if git fetch -q --depth 1 origin rates-data; then
+            mkdir -p _rates && git --work-tree=_rates checkout FETCH_HEAD -- . && cat _rates/state.json
+          fi
       - name: 사이트 생성
         env:
           PYTHONIOENCODING: utf-8

@@ -1,4 +1,5 @@
-import json,ast,subprocess,datetime as dt
+import json,ast,subprocess,os,datetime as dt
+S0,S1=os.environ.get('RATES_START','20241101'),os.environ.get('RATES_END','20261113')  # update.py 가 오늘까지로 넘긴다
 import numpy as np
 def L(s): return {x['date']:float(x['value']) for x in json.load(open('d/'+s+'.json'))['observations'] if x['value']!='.'}
 def idx(s):
@@ -45,13 +46,14 @@ codes=open('b/codes.txt').read().split()+['0039P0']
 old=json.load(open('b/reg3.json'))['st']
 ST={};PS={}
 for c in codes:
-    t=subprocess.run(['curl','-s','-m','30',f'https://api.finance.naver.com/siseJson.naver?symbol={c}&requestType=1&startTime=20241101&endTime=20261113&timeframe=day'],capture_output=True,text=True).stdout.strip()
+    t=subprocess.run(['curl','-s','-m','30',f'https://api.finance.naver.com/siseJson.naver?symbol={c}&requestType=1&startTime={S0}&endTime={S1}&timeframe=day'],capture_output=True,text=True).stdout.strip()
     r=ast.literal_eval(t.replace('\n',''))[1:]
     S=weekly({f"{x[0][:4]}-{x[0][4:6]}-{x[0][6:]}":float(x[4]) for x in r})
     PS[c]=pc(S)
     m=fit(pc(S),[YM,YG,WTI,KRW,KOS],30);m['name']=old.get(c,{}).get('name','매드업')
     if m['n']>=8: ST[c]=m
-for c in ['003490','089590','009150','005930']: print(c,ST[c]['name'],ST[c]['b'],ST[c]['t'])
+for c in ['003490','089590','009150','005930']:
+    if c in ST: print(c,ST[c]['name'],ST[c]['b'],ST[c]['t'])
 SEC={'반도체':['005930','000660','042700','058470','007660','222800','009150'],'2차전지':['373220','086520','247540','006400'],'자동차':['005380','000270','012330'],
 '은행·보험':['105560','055550','086790','032830'],'조선·방산':['329180','009540','042660','012450'],'전력기기·발전설비':['034020','010120','267260','119850'],
 '바이오':['207940','068270','028300','196170','214450'],'인터넷·게임·광고':['035420','035720','259960','0039P0'],'정유·화학':['010950','096770','011170','011780','051910','009830'],
