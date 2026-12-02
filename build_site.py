@@ -104,7 +104,7 @@ NAV_STYLE = ("position:sticky;top:0;z-index:9999;display:flex;gap:4px;align-item
 NAV_LINK = "color:#e6e9ef;text-decoration:none;padding:6px 10px;border-radius:8px"
 NAV_ON = NAV_LINK + ";background:#f08c00;color:#fff"
 MENU = (("", "홈"), ("daily/", "오전 데일리"), ("target/", "목표주가 변동"), ("reports/", "실적발표 종목"),
-        ("us/", "해외주식"), ("strong/", "전일 강세종목"), ("memo/", "Brian's memo"), ("close/", "장마감 리포트"), ("bottom/", "저점신호기"), ("study/", "재무제표 공부"), ("play/", "놀이터"),
+        ("us/", "해외주식"), ("strong/", "전일 강세종목"), ("memo/", "Brian's memo"), ("close/", "장마감 리포트"), ("bottom/", "저점신호기"), ("rates/", "금리·유가 시나리오"), ("study/", "재무제표 공부"), ("play/", "놀이터"),
         # 아티팩트로 만든 계산기 (새 탭으로 열린다). 주소를 바꾸면 메뉴와 홈 카드가 함께 바뀐다.
         ("https://claude.ai/artifact/DQyDxi1Tj5ZZn4xHiwW3dX", "연금 계산기"),
         ("https://claude.ai/artifact/WSirn5BiFzgjdjQyeM2Evt", "라이프 플랜"))
@@ -2715,6 +2715,17 @@ fetch(R+'/episodes.json?t='+Date.now()).then(function(r){return r.json()}).then(
   d.insertBefore(b,d.firstChild)})}).catch(function(){})})()</script>"""
 
 
+# 금리·유가 시나리오 대시보드 (/rates/). 다른 계정 Vercel(my-practice-brian.vercel.app)에서 2026-12-02 이어받음.
+# rates/index.html(단일 HTML)을 메뉴만 붙여 그대로 올린다. 화면 수정·데이터 갱신 방법은 rates/README.md.
+def build_rates():
+    src = ROOT / "rates" / "index.html"
+    if not src.exists():
+        return
+    out = OUT / "rates"
+    out.mkdir(parents=True, exist_ok=True)
+    (out / "index.html").write_text(with_nav(src.read_text(encoding="utf-8"), "../", "rates/"), encoding="utf-8")
+
+
 def build_memo():
     out = OUT / "memo"
     out.mkdir(parents=True, exist_ok=True)
@@ -2757,6 +2768,7 @@ def main():
     us = build_us()
     strong = build_strong()
     build_memo()
+    build_rates()
     live = build_live(now)
     build_visits(now)
     build_map()
