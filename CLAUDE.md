@@ -55,6 +55,11 @@ GitHub Pages 주식 홈페이지(https://sunbong-oh.github.io/market-dashboard/)
 - 업체를 바꿀 때: 위 값들 + 이미지 교체, 방문자 현황 PAGES 의 광고 칸(`k:'ad-<키>'`, 클릭 수 c-ad-<키>)도 같은 키로. 옛 이미지는 지운다.
 - 광고 일만 할 때는 이 세션 말고 새 세션에서 하면 토큰이 적게 든다.
 
+## 금리·유가 시나리오 (/rates/) — 2026-12-02 다른 계정 Vercel 에서 이어받음
+- 옛 주소 my-practice-brian.vercel.app(다른 계정). 이제 이 저장소 `rates/` 에서 관리, 메뉴 '금리·유가 시나리오'.
+- `rates/index.html`(단일 HTML) ← `rates/work/b/tpl.html` → `build2.py` → `mkstandalone.py`. 데이터 갱신·회귀는 `rates/README.md`. FRED 키는 환경변수 `fred_api_key` 로만.
+- 코드 build_site.py `build_rates()`(메뉴만 붙여 복사).
+
 ## 저점신호 (/bottom/) — 폭락장 지수 저점 점검 (2026-11-22 시작)
 - 홈 칸 '📉 저점신호기'(풋콜 5일 평균 0.9 이상일 때만 보임, `HOME_PC_MIN`) + `/bottom/` 페이지, 메뉴 '저점신호기'. 자세한 내용·지금 상태는 `docs/sessions/08_저점신호.md`.
 - 코드 `bottom_page.py`(페이지·홈 줄) + `bottom_signals.py`(계산, `.claude/skills/market-bottom-signals/scripts/` 와 같은 파일, 고치면 함께). 사이트 만들 때마다 다시 계산.
