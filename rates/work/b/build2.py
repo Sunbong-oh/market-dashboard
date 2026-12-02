@@ -68,12 +68,12 @@ function minis(){
 // ---- FedWatch 입력
 let fwRedraw=null;
 function fw(){
- const DEF={fwd:'11/12 01:42 CT',fwc:'0',fw0:'0',fw1:'85.5',fw2:'14.5'},ids=Object.keys(DEF);
- let F=DEF;try{const x=JSON.parse(localStorage.getItem('fw.v2')||'null');if(x)F=x}catch(e){}
+ const DEF={fwd:'12/1 07:02 CT',fwc:'0',fw0:'0',fw1:'88.4',fw2:'11.6'},ids=Object.keys(DEF);
+ let F=DEF;try{const x=JSON.parse(localStorage.getItem('fw.v3')||'null');if(x)F=x}catch(e){}
  ids.forEach(i=>document.getElementById(i).value=F[i]??'');
  const seg=[['fwc','인하','3.50~3.75%','var(--k-spx)'],['fw0','동결','3.75~4.00%','var(--muted)'],['fw1','+25bp 인상','4.00~4.25%','var(--accent)'],['fw2','+50bp 인상','4.25~4.50%','var(--on)']];
  const draw=keep=>{const g=i=>parseFloat(document.getElementById(i).value)||0,tot=seg.reduce((a,x)=>a+g(x[0]),0),out=document.getElementById('fwout'),big=document.getElementById('fwbig');
-  if(keep){const o={};ids.forEach(i=>o[i]=document.getElementById(i).value);try{localStorage.setItem('fw.v2',JSON.stringify(o))}catch(e){}}
+  if(keep){const o={};ids.forEach(i=>o[i]=document.getElementById(i).value);try{localStorage.setItem('fw.v3',JSON.stringify(o))}catch(e){}}
   const when=document.getElementById('fwd').value;
   if(!tot){big.innerHTML='';out.innerHTML='<p class="lim">확률을 입력하면 여기에 그려집니다.</p>';return}
   const top=seg.map(x=>({k:x,v:g(x[0])})).filter(x=>x.v>0).sort((a,b)=>b.v-a.v).slice(0,2);
@@ -91,7 +91,7 @@ function fw(){
   const hike=g('fw1')+g('fw2');
   out.innerHTML=`<p class="fwsum">인상 확률 합계 <b class="red">${hike.toFixed(1)}%</b> · 동결 ${g('fw0').toFixed(1)}% · 인하 ${g('fwc').toFixed(1)}%${when?' · '+when+' 기준':''}${Math.abs(tot-100)>0.6?` · <span class="neg">합계 ${tot.toFixed(1)}%, 100%가 아님</span>`:''}</p>`};
  ids.forEach(i=>document.getElementById(i).addEventListener('input',()=>draw(true)));
- document.getElementById('fwclr').onclick=()=>{ids.forEach(i=>document.getElementById(i).value=DEF[i]);try{localStorage.setItem('fw.v2','null')}catch(e){}draw(false)};
+ document.getElementById('fwclr').onclick=()=>{ids.forEach(i=>document.getElementById(i).value=DEF[i]);try{localStorage.setItem('fw.v3','null')}catch(e){}draw(false)};
  draw(false);fwRedraw=()=>draw(false);
  const dd=Math.ceil((new Date('2026-12-09T14:00:00-05:00')-new Date())/864e5);document.getElementById('dday').textContent=dd>0?`D-${dd}`:dd===0?'D-day':'종료';
 }
@@ -112,10 +112,10 @@ q1:`<p><b>근거</b> 광의 달러지수(연준 DTWEXBGS) 현재 121.88(11/6). �
 q2:`<p><b>근거</b> 광의 달러지수 121.88(11/6): 3개월 <b>+2.3%</b>, 1월 저점 117.44 대비 +3.8%. 다만 2025년 1월 고점 130.04보다는 6.3% 낮아 "강세 전환 초기"에 가깝습니다.</p>
 <p><b>이유(데이터로 확인되는 것)</b><br>① <b>미 금리 급등</b>: 2년물 3개월 4.15→4.86%(+71bp). 9월 인상에 이어 12월 인상 확률 100%(CME) → 금리차 확대.<br>② <b>유가</b>: WTI 3개월 81→88.7달러, 10월 말 104달러. 모형상 유가 상승은 달러 강세와 함께 움직임.<br>③ <b>위험회피</b>: 하이일드 스프레드 3개월 +59bp, VIX 11/5 28.2까지 급등.<br>④ <b>유로 약세</b>: EUR/USD 3개월 −3.5%.</p>
 <p><b>해석</b> 달러 강세는 "미국만 금리를 더 올린다"는 기대가 중심입니다. 반면 원화는 3개월 −6.1%(원/달러 하락)로 오히려 강해, 한국은 수출 호조가 달러 강세를 상쇄하고 있습니다.</p>
-<p class="cfoot">한계: 지정학(중동 전쟁 관련 보도)·정책 뉴스의 직접 효과는 정량화하지 못함. 출처: FRED, 네이버, CME FedWatch(11/12).</p>`};
+<p class="cfoot">한계: 지정학(중동 전쟁 관련 보도)·정책 뉴스의 직접 효과는 정량화하지 못함. 출처: FRED, 네이버, CME FedWatch(12/1).</p>`};
 const CTX=`오늘 2026-11-13. 대시보드 데이터(출처·시점 포함):
 - 미 10년물 5.103%, 2년물 4.864% (네이버, 11/12). 연방기금 목표 3.75~4.00% (9/16 +25bp, 10/28 동결 10-2).
-- CME FedWatch(11/12 01:42 CT): 12/9 회의 4.00~4.25% 85.5%, 4.25~4.50% 14.5%, 동결 0%. 1주 전 동결 33.1%.
+- CME FedWatch(12/1 07:02 CT): 12/9 회의 4.00~4.25% 88.4%, 4.25~4.50% 11.6%, 동결 0%. 1개월 전(10/30) 동결 29.3%.
 - WTI 근월물 88.74달러(네이버 11/12 종가, 10/30 104.12). 광의 달러지수 121.88(FRED 11/6, 3개월 +2.3%). 원/달러 1,331.70(11/13, 3개월 -6.1%). EUR/USD 1.1154(3개월 -3.5%).
 - 코스피 5,448.22(11/13, 6/22 고점 대비 -40.2%), S&P 500 7,619(11/11). VIX 17.49, 하이일드 스프레드 3.30%.
 - 근원 PCE 3.12%(9월), CPI 4.08%(10월), 10년 BEI 2.24%, 실업률 4.1%. 한국은행 기준금리 3.00%(보도), 11/26 금통위.
@@ -318,7 +318,7 @@ COVER='''<section class="page">
   <h1>가설이 현실이 됐다: 미 10년물 <em>5.10%</em>, WTI <em>88.74달러</em></h1>
   <ul>
    <li>미 10년물 5.103%(11/12), WTI 근월물 88.74달러로 가설과 같은 수준.</li>
-   <li>12/9 FOMC: CME 인상 확률 <b class="red">100%</b>, 가장 유력 <b class="red">+25bp</b>(85.5%).</li>
+   <li>12/9 FOMC: CME 인상 확률 <b class="red">100%</b>, 가장 유력 <b class="red">+25bp</b>(88.4%).</li>
    <li>인상 쪽 신호 8개 중 3개 충족·2개 부분. 기대인플레(2.24%)는 아직 안정.</li>
    <li>유가 상승은 미국보다 한국·일본 지수에 더 크게 불리. 업종은 한전·항공이 가장 민감.</li>
   </ul>
@@ -359,11 +359,11 @@ FOMC='''<section class="page">
    <div class="fwchart" id="fwbig"></div>
    <div id="fwout"></div>
    <div class="tw"><table style="min-width:0">
-    <thead><tr><th>목표금리</th><th class="n">현재<br>11/12</th><th class="n">1일 전<br>11/11</th><th class="n">1주 전<br>11/5</th><th class="n">1개월 전<br>10/12</th></tr></thead>
-    <tbody><tr><td>3.75~4.00% (현재, 동결)</td><td class="n">0.0%</td><td class="n">0.0%</td><td class="n">33.1%</td><td class="n">12.3%</td></tr>
-    <tr><td>4.00~4.25% <b class="red">+25bp</b></td><td class="n"><b class="red">85.5%</b></td><td class="n">87.3%</td><td class="n">66.9%</td><td class="n">69.9%</td></tr>
-    <tr><td>4.25~4.50% <b class="red">+50bp</b></td><td class="n"><b class="red">14.5%</b></td><td class="n">12.7%</td><td class="n">0.0%</td><td class="n">17.7%</td></tr></tbody></table></div>
-   <span class="sub">출처: CME FedWatch, 2026-11-12 01:42:43 CT(한국 11/12 16:42) 기준 값. 12월물 연방기금 선물(ZQZ6) 중간가 95.9175 → 12월 평균 내재금리 약 4.08%. 1주 사이 동결 확률이 33.1%에서 0%로 사라졌다.</span>
+    <thead><tr><th>목표금리</th><th class="n">현재<br>12/1</th><th class="n">1일 전<br>11/30</th><th class="n">1주 전<br>11/24</th><th class="n">1개월 전<br>10/30</th></tr></thead>
+    <tbody><tr><td>3.75~4.00% (현재, 동결)</td><td class="n">0.0%</td><td class="n">0.0%</td><td class="n">0.0%</td><td class="n">29.3%</td></tr>
+    <tr><td>4.00~4.25% <b class="red">+25bp</b></td><td class="n"><b class="red">88.4%</b></td><td class="n">95.3%</td><td class="n">97.6%</td><td class="n">70.7%</td></tr>
+    <tr><td>4.25~4.50% <b class="red">+50bp</b></td><td class="n"><b class="red">11.6%</b></td><td class="n">4.7%</td><td class="n">2.4%</td><td class="n">0.0%</td></tr></tbody></table></div>
+   <span class="sub">출처: CME FedWatch 화면, 2026-12-01 07:02:07 CT(한국 12/1 22:02) 기준 값을 옮겨 적음. 1개월 전(10/30) 동결 29.3%가 0%로 사라졌고, +50bp 확률은 1주 전 2.4%에서 11.6%로 올랐다.</span>
    <details class="cap"><summary>새 값으로 갱신 (CME에서 옮겨 적기)</summary>
    <div class="fwin">
     <label>기준 시각<input id="fwd" type="text" placeholder="예: 11/13 09:00"></label>
@@ -371,7 +371,7 @@ FOMC='''<section class="page">
     <label>동결 3.75~4.00%<input id="fw0" type="number" step="0.1" min="0" max="100" inputmode="decimal"></label>
     <label>+25bp 4.00~4.25%<input id="fw1" type="number" step="0.1" min="0" max="100" inputmode="decimal"></label>
     <label>+50bp 4.25~4.50%<input id="fw2" type="number" step="0.1" min="0" max="100" inputmode="decimal"></label>
-    <label>&nbsp;<button class="btn" id="fwclr" type="button">11/12 값으로 되돌리기</button></label>
+    <label>&nbsp;<button class="btn" id="fwclr" type="button">12/1 값으로 되돌리기</button></label>
    </div></details>
   </div>
  </div>
@@ -385,7 +385,7 @@ FOMC='''<section class="page">
   </tbody></table></div>
  <p class="lim">해석: 만기가 짧은 금리부터 정책금리보다 높아 시장은 향후 3~6개월 안의 추가 인상을 반영하고 있다. 2년물은 11/6 4.52%에서 11/12 4.86%로 일주일 새 34bp 올랐다. T-bill은 국채 공급·만기 프리미엄 영향을 받으므로 이 차이를 확률로 바꾸지 않았다. CME FedWatch의 12월 인상 확률 100%와 방향이 같다.</p>
 </div>
-'''+pf('출처: CME FedWatch(2026-11-12 01:42 CT 기준), FRED DFF·DGS3MO·DGS6MO·DGS1, 네이버 증권 US2YT, 연준 보도자료.','1-2')+'</section>'
+'''+pf('출처: CME FedWatch(2026-12-01 07:02 CT 기준), FRED DFF·DGS3MO·DGS6MO·DGS1, 네이버 증권 US2YT, 연준 보도자료.','1-2')+'</section>'
 MINIS='''<section class="page">
 <div class="ph"><h2>1-3. 주요 지표 — 값과 최근 3개월</h2><span class="tag">2026.8.13 ~ 최신 · 월간 지표는 12개월</span></div>
 <div class="pb">
@@ -403,7 +403,7 @@ CHECK='''<section class="page">
    <tr><td>근원 물가 확산</td><td><span class="pill part">◐ 부분</span></td><td>근원 PCE 3.12%(9월), 근원 CPI 2.87%(10월)</td><td>목표 상회. 3개월 연율이 계속 6개월 평균 위면 충족</td></tr>
    <tr><td>기대인플레이션 이탈</td><td><span class="pill off">○ 미충족</span></td><td>10년 BEI 2.24%(11/12), 3개월 변화 0bp</td><td>인상을 정당화하는 가장 강한 조건이 아직 없음</td></tr>
    <tr><td>고용·성장</td><td><span class="pill part">◐ 부분</span></td><td>실업률 4.1%(10월), 5~10월 월평균 +82천</td><td>과열은 아니나 정책 부담을 흡수할 여력은 있음</td></tr>
-   <tr><td>시장의 인상 반영</td><td><span class="pill on">● 충족</span></td><td>CME 12월 인상 확률 100%(+25bp 85.5%, +50bp 14.5%, 11/12), 2년물 4.864%</td><td>시장은 12월 인상을 사실상 확정으로 본다. 연준이 동결하면 큰 충격(해석)</td></tr>
+   <tr><td>시장의 인상 반영</td><td><span class="pill on">● 충족</span></td><td>CME 12월 인상 확률 100%(+25bp 88.4%, +50bp 11.6%, 12/1), 2년물 4.864%</td><td>시장은 12월 인상을 사실상 확정으로 본다. 연준이 동결하면 큰 충격(해석)</td></tr>
    <tr><td>장기금리의 긴축 대행</td><td><span class="pill off">○ 인상 필요 감소</span></td><td>10년물 5.103%, 실질 10년 2.78%(11/10)</td><td>장기금리가 이미 금융여건을 조인다. 일부는 기간프리미엄(0.87%p, 11/6)</td></tr>
    <tr><td>연준 위원 성향</td><td><span class="pill on">● 충족</span></td><td>10/28 10–2 인상 소수의견, 9월 SEP 연말 4.1%</td><td>12/9 점도표에서 확인 필요</td></tr>
    <tr><td>금융안정</td><td><span class="pill off">○ 제동 신호 없음</span></td><td>VIX 17.49(11/11), 하이일드 스프레드 3.30%(3개월 +59bp)</td><td>제동 요인은 아직 약함. 스프레드 오름세는 주시</td></tr>
@@ -432,7 +432,7 @@ HERO="""<section class="hero" aria-label="대시보드 소개">
  <div class="hz">
   <div class="hk">금리·유가 시나리오 · 2026.11.13</div>
   <h1><span class="nw">고유가·고금리가</span> <span class="nw">계속된다면,</span><br><span class="nw">증시는 어떻게 움직일까</span></h1>
-  <div class="headline"><span class="hdl">오늘의 헤드라인</span><p>미 10년물 <b>5.10%</b> 돌파 · WTI <b>88.74달러</b> · 12/9 FOMC <b class="red">+25bp 인상 유력(85.5%)</b></p></div>
+  <div class="headline"><span class="hdl">오늘의 헤드라인</span><p>미 10년물 <b>5.10%</b> 돌파 · WTI <b>88.74달러</b> · 12/9 FOMC <b class="red">+25bp 인상 유력(88.4%)</b></p></div>
   <div class="chat" id="chat">
    <div class="chq">무엇이 궁금하세요?</div>
    <div class="chips2" role="group" aria-label="예시 질문">

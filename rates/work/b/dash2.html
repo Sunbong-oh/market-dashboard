@@ -1,0 +1,845 @@
+<title>금리·유가 시나리오 대시보드</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap">
+<style>
+/* Layout: 스크롤형 리서치 노트. 장(page)마다 제목 띠 + 본문 + 하단 출처/쪽번호. 표지는 좌 결론, 우 KEY DATA 패널. */
+:root{--bg:#FAF8F3;--surface:#FFFFFF;--ink:#3D3A35;--muted:#6E6A62;--line:#E4DFD3;--accent:#F2A900;--accent-ink:#3D3A35;
+--s1:#3D3A35;--s2:#C98A00;--s3:#3F6C9A;--s4:#8A5CA8;--s5:#2E7D6B;--s6:#B5534A;--s7:#7A6A3A;--k-kospi:#3D3A35;--k-kospiusd:#8A857C;--k-kosdaq:#8D5A2B;--k-spx:#1C6FD1;--k-ixic:#0FA3B8;--k-n225:#7048E8;--k-ssec:#B03AC9;--k-twii:#2B8A3E;--k-hsi:#7FA000;--k-usd:#F03E3E;--k-krw:#FF8A00;--k-twd:#D6336C;--grid:#E9E4D8;
+--on:#B3261E;--part:#B26B00;--off:#2E7D4F;--panel:#3D3A35;--panel-ink:#FAF8F3;--panel-muted:#CFC9BB;
+--font:'Noto Sans KR',system-ui,-apple-system,'Malgun Gothic',sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1F1D1A;--surface:#2A2723;--ink:#EDE8DC;--muted:#A8A294;--line:#3B372F;--accent:#F2A900;--accent-ink:#1F1D1A;--s1:#EDE8DC;--s2:#F2A900;--s3:#7FA9D6;--s4:#C39BE0;--s5:#6FC7B2;--s6:#F08A7E;--s7:#D8C27A;--k-kospi:#EDE8DC;--k-kospiusd:#A8A294;--k-kosdaq:#A88B6E;--k-spx:#4DABF7;--k-ixic:#66D9E8;--k-n225:#9775FA;--k-ssec:#DA77F2;--k-twii:#51CF66;--k-hsi:#C0EB75;--k-usd:#FF6B6B;--k-krw:#FFA94D;--k-twd:#F783AC;--grid:#34302A;--on:#FF8A80;--part:#F2B04A;--off:#7FD0A0;--panel:#2A2723;--panel-ink:#EDE8DC;--panel-muted:#A8A294;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1F1D1A;--surface:#2A2723;--ink:#EDE8DC;--muted:#A8A294;--line:#3B372F;--accent:#F2A900;--accent-ink:#1F1D1A;--s1:#EDE8DC;--s2:#F2A900;--s3:#7FA9D6;--s4:#C39BE0;--s5:#6FC7B2;--s6:#F08A7E;--s7:#D8C27A;--k-kospi:#EDE8DC;--k-kospiusd:#A8A294;--k-kosdaq:#A88B6E;--k-spx:#4DABF7;--k-ixic:#66D9E8;--k-n225:#9775FA;--k-ssec:#DA77F2;--k-twii:#51CF66;--k-hsi:#C0EB75;--k-usd:#FF6B6B;--k-krw:#FFA94D;--k-twd:#F783AC;--grid:#34302A;--on:#FF8A80;--part:#F2B04A;--off:#7FD0A0;--panel:#2A2723;--panel-ink:#EDE8DC;--panel-muted:#A8A294;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--font);font-size:14px;line-height:1.65;padding-block:16px 40px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1040px;margin:0 auto;display:flex;flex-direction:column;gap:20px}
+.page{overflow:hidden;background:var(--surface);border:1px solid var(--line);display:flex;flex-direction:column;min-width:0}
+.ph{border-top:4px solid var(--accent);padding:14px 20px 10px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;align-items:baseline;flex-wrap:wrap}
+.ph h2{margin:0;font-size:18px;font-weight:700;text-wrap:balance}
+.ph .tag{font-size:11px;letter-spacing:.08em;color:var(--muted);text-transform:uppercase}
+.pb{padding:16px 20px;display:flex;flex-direction:column;gap:16px;min-width:0}
+.pf{display:flex;justify-content:space-between;gap:12px;padding:8px 20px;border-top:1px solid var(--line);font-size:11px;color:var(--muted);line-height:1.5}
+.pf span:first-child{min-width:0}
+.pf b{color:var(--ink);white-space:nowrap}
+.cover{display:grid;grid-template-columns:minmax(0,1fr) 300px}
+.cl{padding:24px 24px 20px;display:flex;flex-direction:column;gap:14px;min-width:0}
+.cl .kick{font-size:12px;letter-spacing:.1em;color:var(--muted);text-transform:uppercase}
+.cl h1{margin:0;font-size:28px;line-height:1.3;font-weight:900;text-wrap:balance}
+.cl h1 em{font-style:normal;background:linear-gradient(transparent 62%,var(--accent) 62%)}
+.cl ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px}
+.kd{background:var(--panel);color:var(--panel-ink);padding:18px 18px 14px;display:flex;flex-direction:column;gap:2px}
+.kd h3{margin:0 0 6px;font-size:12px;letter-spacing:.14em;color:var(--accent)}
+.kd .r{display:flex;justify-content:space-between;gap:8px;padding:7px 0;border-bottom:1px solid rgba(255,255,255,.14);align-items:baseline}
+.kd .r small{display:block;color:var(--panel-muted);font-size:10.5px;line-height:1.3}
+.kd .r b{font-size:17px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.kd .note{font-size:10.5px;color:var(--panel-muted);padding-top:8px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.card{border:1px solid var(--line);padding:12px;min-width:0;display:flex;flex-direction:column;gap:6px}
+.card h4{margin:0;font-size:13px;font-weight:700}
+.card .sub{font-size:11px;color:var(--muted)}
+.leg{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:11.5px}
+.leg i{display:inline-block;width:14px;height:3px;vertical-align:middle;margin-right:5px}
+svg{width:100%;height:auto;display:block;overflow:visible}
+svg text{fill:var(--muted);font-family:var(--font);font-size:10.5px}
+.tt{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);font-size:11px;padding:5px 8px;line-height:1.45;white-space:nowrap;z-index:3}
+.cw{position:relative}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:640px;font-size:12.5px}
+th{text-align:left;font-size:11px;letter-spacing:.04em;color:var(--muted);border-bottom:2px solid var(--ink);padding:6px 8px;white-space:nowrap}
+td{padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.pos{color:var(--off)}.neg{color:var(--on)}
+.pill{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:700;padding:2px 8px;border:1px solid currentColor;white-space:nowrap}
+.pill.on{color:var(--on)}.pill.part{color:var(--part)}.pill.off{color:var(--off)}
+.est{font-size:10.5px;color:var(--muted);border:1px dashed var(--muted);padding:0 4px;margin-left:4px;white-space:nowrap}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.box{border-left:4px solid var(--accent);background:var(--bg);padding:10px 14px;min-width:0}
+.box h4{margin:0 0 4px;font-size:13px}
+.box ul{margin:0;padding-left:18px}
+.lim{color:var(--muted);font-size:12px}
+.dist{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.dist .card b{font-size:20px;font-variant-numeric:tabular-nums}
+.btn{font:inherit;font-size:11.5px;background:none;border:1px solid var(--line);color:var(--ink);padding:3px 10px;cursor:pointer}
+.btn:focus-visible,.btn[aria-pressed=true]{outline:2px solid var(--accent)}
+.top{display:flex;justify-content:flex-end;gap:8px}
+.inputs{display:flex;flex-wrap:wrap;gap:12px 16px;align-items:flex-end}
+.inputs label{display:flex;flex-direction:column;gap:3px;font-size:11.5px;color:var(--muted)}
+.inputs input{font:inherit;font-size:15px;width:130px;padding:6px 8px;background:var(--bg);color:var(--ink);border:1px solid var(--line)}
+.inputs input:focus-visible{outline:2px solid var(--accent)}
+.presets{display:flex;flex-wrap:wrap;gap:6px}
+.chk{flex-direction:row!important;align-items:center;gap:6px!important;font-size:12.5px!important;color:var(--ink)!important}.chk input{width:auto!important}
+.chips{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px}.chips label{min-width:0;white-space:nowrap}.chips .ax{margin-left:auto!important}@media(max-width:640px){.chips{grid-template-columns:1fr 1fr}.chips label{font-size:11.5px;padding:3px 6px}}
+.chips label{display:inline-flex;align-items:center;gap:5px;font-size:12px;border:1px solid var(--line);padding:3px 9px;cursor:pointer;background:var(--bg)}
+.chips label:has(input:checked){border-color:var(--ink);font-weight:700}
+.chips input{accent-color:var(--ink)}
+.addrow{display:flex;flex-wrap:wrap;gap:8px}
+.addrow input{font:inherit;font-size:14px;padding:6px 8px;background:var(--bg);color:var(--ink);border:1px solid var(--line);flex:1 1 220px;min-width:0}
+.rtype{border:1px solid var(--line);padding:6px 12px 8px;display:flex;flex-wrap:wrap;gap:6px 18px;margin:0}
+.rtype legend{font-size:11.5px;color:var(--muted);padding:0 4px}
+.rtype label{display:flex;align-items:baseline;gap:5px;font-size:13px;cursor:pointer}
+.rtype input{accent-color:var(--ink)}
+.del{font:inherit;font-size:11.5px;border:1px solid var(--line);background:none;color:var(--on);cursor:pointer;padding:2px 8px;white-space:nowrap}
+.del:focus-visible{outline:2px solid var(--accent)}
+.cmpctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:12px;color:var(--muted)}
+.cmpctl select{font:inherit;font-size:13px;padding:4px 6px;background:var(--bg);color:var(--ink);border:1px solid var(--line)}
+.chips .ax{font-size:10px;color:var(--muted);border:1px solid var(--line);padding:0 3px;margin-left:2px}
+.chips i{display:inline-block;width:16px;height:0;border-top:3px solid;vertical-align:middle}
+.chips i.d{border-top-style:dashed}
+.leg[hidden]{display:none}
+.stepper{display:flex;align-items:stretch;gap:0}
+.stepper input{flex:1;min-width:0;width:auto!important;text-align:center}
+.stp{font:inherit;font-size:20px;font-weight:700;width:44px;min-height:40px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;touch-action:manipulation}
+.stp:active{background:var(--accent);color:var(--accent-ink)}
+.stp:focus-visible{outline:2px solid var(--accent)}
+.stepper.ro .stp{opacity:.35;cursor:default}
+.rng{width:100%;margin:6px 0 0;accent-color:var(--accent)}
+.stepper input{padding:6px 2px!important;font-variant-numeric:tabular-nums}
+@media (max-width:560px){.stp{width:34px;font-size:18px}.stepper input{font-size:15px!important}}
+.cust{font-size:12px}.cust summary{cursor:pointer;color:var(--muted)}
+.cust input[type=number]{width:96px}
+.rm{font:inherit;border:0;background:none;color:var(--muted);cursor:pointer;font-size:15px;padding:0 4px}
+tr.off td{opacity:.45}
+svg .val{fill:var(--ink);font-weight:700}
+td.sig{font-weight:700}td.ns{color:var(--muted)}
+@media (max-width:760px){.cover{grid-template-columns:1fr}.grid2,.two,.dist{grid-template-columns:1fr}.cl h1{font-size:23px}}
+
+[hidden]{display:none!important}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+.topbar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:2px solid var(--ink);display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;justify-content:space-between;padding-block:8px}
+.brand{font-weight:900;font-size:15px}.brand small{font-weight:400;color:var(--muted);margin-left:6px;font-size:11.5px}
+.tabs{display:flex;gap:4px;flex-wrap:wrap}
+.tabs a{font-size:13px;text-decoration:none;color:var(--ink);padding:6px 12px;border:1px solid var(--line);background:var(--surface)}
+.tabs a[aria-current=page]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);font-weight:700}
+.tabs a:focus-visible{outline:2px solid var(--ink)}
+.tab{display:flex;flex-direction:column;gap:20px}
+.minis{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+.mini{border:1px solid var(--line);padding:9px 10px 7px;display:flex;flex-direction:column;gap:2px;min-width:0;background:var(--surface)}
+.mh{display:flex;justify-content:space-between;gap:6px;font-size:12px;color:var(--muted)}.hv{font-variant-numeric:tabular-nums;color:var(--ink)}
+.mv{display:flex;justify-content:space-between;align-items:baseline;gap:6px}.mv b{font-size:19px;font-variant-numeric:tabular-nums}.mv small{font-size:11px;font-weight:400;margin-left:2px;color:var(--muted)}
+.mc{font-size:12px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.ms{position:relative;height:74px;touch-action:none}.ms svg{width:100%;height:74px}
+.ms .mx,.ms .mn{position:absolute;right:0;font-size:9.5px;color:var(--muted);background:var(--surface);padding:0 2px;line-height:1.2}.ms .mx{top:0}.ms .mn{bottom:0}
+.ms .dot{position:absolute;width:8px;height:8px;border-radius:50%;background:var(--ink);transform:translateY(-50%);border:2px solid var(--surface)}
+.mf{font-size:10px;color:var(--muted)}
+.fomc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:16px}
+.dd{display:flex;align-items:baseline;gap:10px}.dd b{font-size:30px;font-weight:900}
+.fwin{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px}
+.fwin label{display:flex;flex-direction:column;gap:2px;font-size:11.5px;color:var(--muted)}
+.fwin input{font:inherit;font-size:14px;padding:5px 7px;background:var(--bg);color:var(--ink);border:1px solid var(--line);width:100%}
+.stk{display:flex;height:26px;border:1px solid var(--line);margin-top:4px}.stk span{display:block;height:100%}
+.stkl{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12px;margin-top:6px}.stkl i{display:inline-block;width:10px;height:10px;margin-right:5px;vertical-align:-1px}
+.fwsum{margin:6px 0 0;font-size:12.5px}
+.imf{display:flex;flex-direction:column;gap:7px}
+.imf .row{display:grid;grid-template-columns:70px minmax(0,1fr) 120px;gap:8px;align-items:center;font-size:12.5px}
+.imf .bw{display:flex;flex-direction:column;gap:2px}.imf .bw span{display:block;height:9px}
+.imf .b26{background:var(--ink)}.imf .b27{background:var(--accent)}
+.imf .nums{font-variant-numeric:tabular-nums;color:var(--muted);text-align:right;font-size:12px}
+.scen{border:1px solid var(--line);background:var(--surface);padding:12px 14px;display:flex;flex-direction:column;gap:10px}
+.scen h3{margin:0;font-size:14px}
+a.ext{color:var(--ink);font-weight:700}
+.chat{border:1px solid var(--line);background:var(--bg);padding:14px;display:flex;flex-direction:column;gap:10px;max-width:46em}
+.chq{font-size:18px;font-weight:900}
+.chips2{display:flex;flex-direction:column;gap:6px}
+.qchip{font:inherit;font-size:13.5px;text-align:left;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-left:4px solid var(--accent);padding:8px 12px;cursor:pointer;line-height:1.45}
+.qchip:hover{border-color:var(--ink)}.qchip:focus-visible{outline:2px solid var(--accent)}
+.clog{display:flex;flex-direction:column;gap:8px}
+.clog:empty{display:none}
+.bb{padding:10px 12px;font-size:13.5px;line-height:1.6;white-space:pre-wrap;max-width:100%;min-width:0;overflow-wrap:anywhere}
+.bb.me{align-self:flex-end;background:var(--accent);color:var(--accent-ink);font-weight:700;max-width:85%}
+.bb.bot{align-self:flex-start;background:var(--surface);border:1px solid var(--line);white-space:normal}
+.bb.bot p{margin:0 0 6px}.bb.bot p:last-child{margin:0}.bb.bot .cfoot{font-size:11px;color:var(--muted)}
+.bb.wait{color:var(--muted)}
+.cform{display:flex;gap:6px}
+.cform input{flex:1;min-width:0;font:inherit;font-size:14px;padding:8px 10px;background:var(--surface);color:var(--ink);border:1px solid var(--line)}
+.cform input:focus-visible{outline:2px solid var(--accent)}
+.btn.send{background:var(--ink);color:var(--surface);border-color:var(--ink);font-weight:700;padding:6px 14px}
+.vh2{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.cnote{margin:0;font-size:11px;color:var(--muted)}
+
+.hero{display:grid;grid-template-columns:minmax(0,1fr);gap:0;background:var(--surface);border:1px solid var(--line);position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;left:0;top:0;bottom:0;width:10px;background:var(--accent)}
+.hz{padding:30px 28px 24px 38px;display:flex;flex-direction:column;gap:14px;min-width:0}
+.hk{font-size:12px;letter-spacing:.14em;color:var(--muted);font-weight:700}
+.hero h1{margin:0;font-size:38px;line-height:1.22;font-weight:900;letter-spacing:-.02em;text-wrap:balance}
+.hero h1 .hl{background:linear-gradient(transparent 70%,var(--accent) 70%)}.hero h1 .nw{white-space:nowrap}
+.hlead{margin:0;font-size:15.5px;line-height:1.65;max-width:40em}
+.headline{display:flex;align-items:stretch;border:2px solid var(--ink);width:fit-content;max-width:100%}
+.headline .hdl{background:var(--accent);color:var(--accent-ink);font-weight:900;font-size:13px;padding:8px 12px;display:flex;align-items:center;white-space:nowrap}
+.headline p{margin:0;padding:8px 14px;font-size:16px;font-weight:700;line-height:1.5}
+.headline p b{font-weight:900}
+.hcta{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+a.btn.go{text-decoration:none;background:var(--ink);color:var(--surface);border-color:var(--ink);font-weight:700;font-size:14px;padding:9px 16px}
+a.btn.go:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.hgauge{padding:26px 26px 20px;border-left:1px solid var(--line);display:flex;flex-direction:column;gap:14px;background:var(--bg);min-width:0}
+.gtitle{font-size:12px;letter-spacing:.1em;color:var(--muted);font-weight:700}
+.gg{display:flex;flex-direction:column;gap:5px}
+.gl{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:13px}.gl b{font-size:24px;font-weight:900;font-variant-numeric:tabular-nums}
+.gbar{position:relative;height:10px;background:var(--line)}.gbar i{display:block;height:100%;background:var(--accent)}.gbar i.r{background:var(--on)}
+.gbar em{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--ink)}
+.gs{font-size:11.5px;color:var(--muted)}.gs b{color:var(--ink)}
+.hkpi{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line)}
+.kp{padding:12px 14px 10px 18px;display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;column-gap:10px;align-items:end;border-left:1px solid var(--line);min-width:0}
+.kp:first-child{border-left:0;padding-left:38px}
+.kp .kn{grid-column:1/-1;font-size:11.5px;color:var(--muted)}
+.kp b{font-size:20px;font-weight:900;font-variant-numeric:tabular-nums;white-space:nowrap}
+.kp .kc{grid-column:1;font-size:11px;color:var(--muted);white-space:nowrap}
+.kp svg{grid-column:2;grid-row:2/4;width:100%;height:34px;align-self:center}
+@media (max-width:820px){.hero{grid-template-columns:1fr}.hgauge{border-left:0;border-top:1px solid var(--line)}.hkpi{grid-template-columns:repeat(2,minmax(0,1fr))}.kp:nth-child(3){border-left:0;padding-left:18px}.kp:nth-child(n+3){border-top:1px solid var(--line)}}
+@media (max-width:560px){.headline{flex-direction:column}.headline .hdl{padding:5px 10px}.headline p{font-size:14.5px;padding:8px 10px}.inputs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 10px}.inputs label input{width:100%}.inputs .chk{grid-column:1/-1}.inputs .btn{grid-column:1/-1}.rtype label{flex-wrap:wrap}.rtype label .sub{flex-basis:100%;padding-left:22px}.presets{gap:5px}.hz{padding:20px 16px 18px 24px}.hero h1{font-size:25px}.hlead{font-size:14px}.hgauge{padding:16px 16px 14px 24px}.kp,.kp:first-child{padding:10px 10px 8px 14px}.kp:first-child{padding-left:24px}.kp b{font-size:17px}}
+
+.lim{font-size:11.5px;line-height:1.55}
+.box{font-size:12.5px}.box h4{font-size:12.5px}
+.cl ul{font-size:13px}
+.page.disc .ph{padding-block:8px 6px}.page.disc .ph h2{font-size:12.5px}.page.disc .ph .tag{display:none}
+.page.disc .pb{padding-block:8px 10px}.page.disc .pb p{font-size:10.5px;line-height:1.6;color:var(--muted)}
+.page.disc .pf{font-size:10px}
+details.more{font-size:12px;border-top:1px dashed var(--line);padding-top:6px}
+details.more>summary{cursor:pointer;color:var(--muted);font-weight:700;font-size:12px;list-style-position:inside}
+details.more[open]>summary{margin-bottom:8px}
+details.more table{font-size:11.5px}
+.cap1{margin:0;font-size:12.5px;font-weight:700}
+.vh{margin:4px 0 0;font-size:13px}
+.sumbar{display:flex;height:30px;font-size:12.5px;font-weight:700;color:#fff;gap:2px}
+.sumbar span{display:flex;align-items:center;justify-content:center;white-space:nowrap;overflow:hidden}
+.sumbar .on{background:var(--on)}.sumbar .part{background:var(--part)}.sumbar .off{background:var(--off)}
+.sgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.sg{border:1px solid var(--line);border-top:5px solid var(--c);padding:8px 10px;display:flex;flex-direction:column;gap:2px;background:var(--surface);min-width:0}
+.sg.on{--c:var(--on)}.sg.part{--c:var(--part)}.sg.off{--c:var(--off)}
+.sg .t{font-size:11.5px;color:var(--muted)}.sg b{font-size:17px;font-variant-numeric:tabular-nums;line-height:1.25}.sg .st{font-size:11.5px;font-weight:700;color:var(--c)}
+.hb{display:flex;flex-direction:column;gap:8px}
+.hr{display:grid;grid-template-columns:120px minmax(0,1fr) 64px;gap:8px;align-items:center;font-size:12.5px}
+.hl small{display:block;color:var(--muted);font-size:10.5px}
+.hbw{height:16px;background:var(--bg);border:1px solid var(--line)}.hbw i{display:block;height:100%;background:var(--accent)}
+.hr b{font-variant-numeric:tabular-nums;text-align:right;color:var(--on)}
+td.hm{font-variant-numeric:tabular-nums}
+.sub{font-size:11px}
+@media (max-width:560px){.sgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.hr{grid-template-columns:96px minmax(0,1fr) 56px}.sg b{font-size:15px}}
+
+.fwhead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px}
+a.btn.lnk{text-decoration:none;background:var(--accent);color:var(--accent-ink);border-color:var(--accent);font-weight:700;font-size:13px;padding:6px 12px}
+a.btn.lnk:focus-visible{outline:2px solid var(--ink)}
+.fwbig{display:grid;grid-template-columns:1.4fr 1fr;gap:10px}
+.bt{position:relative;border:1px solid var(--line);background:var(--bg);padding:10px 12px 12px 18px;display:flex;flex-direction:column;min-width:0;overflow:hidden}
+.bt i{position:absolute;left:0;top:0;bottom:0;width:6px}
+.bt .br{font-size:17px;font-weight:700;font-variant-numeric:tabular-nums}
+.bt .bl{font-size:12px;color:var(--muted)}
+.bt b{font-size:54px;line-height:1.05;font-weight:900;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.bt b small{font-size:24px;font-weight:700;margin-left:2px}
+.bt.b2 b{font-size:40px}.bt.b2 .br{font-size:15px}
+.cap summary{cursor:pointer;font-size:12.5px;color:var(--ink);font-weight:700}
+.cap img{display:block;max-width:100%;height:auto;margin-top:8px;border:1px solid var(--line);background:#fff}
+.fwchart svg{width:100%;height:auto;display:block}
+.verdict{font-size:15px;font-weight:700;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.vd{font-size:30px;font-weight:900}
+.verdict .ml{font-size:13px;color:var(--muted);font-weight:400}
+.bpx{font-size:30px;font-weight:900;padding:0 10px;border:2px solid currentColor;line-height:1.25}
+.bpx.up{color:var(--on)}.bpx.hold{color:var(--ink)}.bpx.dn{color:var(--k-spx)}.vd.up{color:var(--on)}.vd.hold{color:var(--ink)}.vd.dn{color:var(--k-spx)}
+b.red{color:var(--on);font-weight:900}
+.capfig{margin:0;display:flex;flex-direction:column;gap:6px}.capfig figcaption{font-size:12px;color:var(--muted)}
+.capfig img{display:block;width:100%;max-width:100%;height:auto;border:1px solid var(--line);background:#fff}
+@media (max-width:480px){.fwbig{grid-template-columns:1fr}.bt b{font-size:46px}.bt.b2 b{font-size:36px}}
+@media (max-width:760px){.fomc{grid-template-columns:1fr}}
+table.kv{min-width:0}table.kv td:first-child{white-space:nowrap;color:var(--muted);padding-right:14px;width:1%}table.kv td.n{white-space:normal;text-align:right}
+@media (max-width:560px){table.stack{min-width:0}table.stack thead{display:none}table.stack tr{display:block;border-bottom:1px solid var(--line);padding:8px 0}table.stack td{display:block;border:0;padding:2px 0;text-align:left;white-space:normal}table.stack td:nth-child(-n+2){display:inline-block;margin-right:8px;vertical-align:middle}table.stack td:first-child{font-weight:700}table.stack td:nth-child(n+3)::before{content:attr(data-l);display:block;font-size:10.5px;color:var(--muted);margin-top:2px}.minis{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.mini{padding:7px 8px 5px}.mv{flex-direction:column;align-items:flex-start;gap:0}.mv b{font-size:17px}.ms,.ms svg{height:54px}.mh{font-size:11.5px}.hv{display:none}.pb{padding:12px}.ph{padding:12px 12px 8px}.pf{padding:8px 12px}.cl{padding:16px 14px}.card{padding:10px}.kd{padding:14px}table.kv td{padding:6px 4px}.topbar{gap:6px 8px}.brand{flex:1;font-size:14px}.brand small{display:none}.topbar #tv{padding:3px 8px}.tabs{order:3;width:100%;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.tabs a{white-space:nowrap;padding:5px 10px;font-size:12.5px}}
+</style>
+<div class="wrap">
+<div class="topbar"><div class="brand">금리·유가 시나리오 대시보드<small>2026.11.13 기준</small></div>
+<nav class="tabs" aria-label="섹션"><a href="#country">1 국가 민감도·자금흐름</a><a href="#overview">2 금리</a><a href="#sector">3 업종 민감도</a></nav>
+<button class="btn" id="tv" aria-pressed="false">차트 ↔ 표</button></div>
+<section class="hero" aria-label="대시보드 소개">
+ <div class="hz">
+  <div class="hk">금리·유가 시나리오 · 2026.11.13</div>
+  <h1><span class="nw">고유가·고금리가</span> <span class="nw">계속된다면,</span><br><span class="nw">증시는 어떻게 움직일까</span></h1>
+  <div class="headline"><span class="hdl">오늘의 헤드라인</span><p>미 10년물 <b>5.10%</b> 돌파 · WTI <b>88.74달러</b> · 12/9 FOMC <b class="red">+25bp 인상 유력(88.4%)</b></p></div>
+  <div class="chat" id="chat">
+   <div class="chq">무엇이 궁금하세요?</div>
+   <div class="chips2" role="group" aria-label="예시 질문">
+    <button type="button" class="qchip" data-q="q1">유가가 100달러가 유지되고 미국채 10년물 금리가 5%에 고정되면 달러 인덱스는 얼마까지 올라갈까?</button>
+    <button type="button" class="qchip" data-q="q2">요즘 달러 인덱스가 강한 이유가 뭐야?</button>
+   </div>
+   <div class="clog" id="clog" aria-live="polite"></div>
+   <form class="cform" id="cform"><label class="vh2" for="cin">질문 입력</label><input id="cin" type="text" autocomplete="off" placeholder="예: 12월에 25bp 올리면 코스피와 항공주는?"><button class="btn send" type="submit" id="csend">보내기</button><button class="btn" type="button" id="cstop" hidden>중지</button></form>
+   <p class="cnote" id="cnote">예시 질문을 누르면 이 대시보드 데이터로 계산한 답을 바로 보여 줍니다.</p>
+  </div>
+  <p class="hlead">고유가·고금리 상황이 지속된다는 가정 하에, 금리·유가·환율 각각의 값이 변할 때 증시에 미치는 영향력을 시뮬레이션해 봅니다.</p>
+  <div class="hcta"><a class="btn go" href="#country" data-jump="scen">시뮬레이션 시작 ↓</a><span class="sub">값을 바꾸면 국가·업종·내 종목 막대가 바로 움직입니다</span></div>
+ </div>
+</section>
+<div class="tab" id="t-country" hidden>
+<section class="page">
+<div class="ph"><h2>1-1. 시나리오별 국가 민감도</h2><span class="tag">연준 인상기 · 2022형 · 평시 비교</span></div>
+<div class="pb">
+<div class="card">
+  <h4>국가(지수)별 예상 영향 (%)</h4>
+  <div class="scslot"></div>
+  <div class="cw" id="cidx"></div>
+  <div class="chips" id="ichips" role="group" aria-label="표시할 지수 선택"></div>
+  <span class="sub">막대는 점추정(추정치), 가는 선은 95% 범위(근사). 연한 막대는 범위가 0을 가로질러 통계적으로 구분되지 않는다는 뜻입니다. 연준 인상기: 분기(13주) 수익률을 10년물 변화에 회귀(인상 분기 약 13개), 2022형: 단일 사례라 범위 없음. 두 기준 모두 유가 항은 주간 회귀 계수를 더합니다. 평시 주간 회귀는 금리(실질금리·기대인플레 분리)·유가·달러지수를 넣습니다. 아시아 지수는 미국 종가와 시차가 있어 주간 수익률로 맞췄습니다.</span>
+ </div>
+</div>
+<div class="pf"><span>출처: 네이버 증권(해외지수 .N225·.SSEC·.TWII·.HSI·.IXIC, 코스피·코스닥), FRED SP500·DGS10·DCOILWTICO·DTWEXBGS, 조회 2026-11-13.</span><b>1-1</b></div></section><!-- 6c 달러·유출 -->
+<section class="page" id="flow">
+<div class="ph"><h2>1-2. 시장 자금 유출 가능성과 달러 강세 지속 여부</h2><span class="tag">신호등 = 달러 강세·유출 쪽 신호 강도</span></div>
+<div class="pb">
+ <div class="grid2">
+  <div class="card" style="grid-column:1/-1"><h4>지수화 비교 <span class="sub" id="c7base"></span></h4>
+   <div class="cmpctl"><label for="c7sel">기준일</label><select id="c7sel">
+    <option value="2024-11-01">2024.11.1 (2년 전)</option><option value="2026-01-02">2026.1.2 (연초)</option><option value="2026-06-22">2026.6.22 (코스피 고점)</option><option value="2026-08-13" selected>2026.8.13 (3개월 전)</option></select>
+    <button class="btn" id="c7all">전체 선택</button><button class="btn" id="c7none">전체 해제</button></div>
+   <div class="chips" id="c7chips" role="group" aria-label="비교할 지수 선택"></div>
+   <div class="leg" id="l7" hidden></div><div class="cw" id="c7"></div>
+   <h4 style="margin-top:6px">기준일 대비 변화율 <span class="sub" id="c7bsub"></span></h4><div class="cw" id="c7b" data-auto="1"></div>
+   <span class="sub">왼쪽 축은 주가지수, 오른쪽 축은 광의 달러지수·원/달러·대만달러/달러(오르면 대만달러 약세)이며 두 축 모두 기준일 = 100이고 범위는 각각 따로 잡습니다. 두 축의 눈금 크기가 달라 선의 기울기를 직접 비교하지 말고 숫자로 비교하세요. 마우스를 올리면 실제 값이 보입니다. 코스피는 2026.6.22 고점 9,114.55에서 5,448.22(11/13)로 −40.2%, 달러 환산 −32.5%. 원/달러는 오르면 원화 약세입니다. 해외지수는 현지 종가, 주 단위(5영업일) 표본.</span></div>
+  <div class="card"><h4>달러·원화 위치</h4>
+   <table style="min-width:0"><thead><tr><th>지표</th><th class="n">최신</th><th class="n">1개월</th><th class="n">3개월</th><th class="n">6개월</th></tr></thead><tbody>
+   <tr><td>광의 달러지수</td><td class="n">121.88</td><td class="n">+0.4%</td><td class="n">+2.3%</td><td class="n">+3.3%</td></tr>
+   <tr><td>원/달러</td><td class="n">1,331.70</td><td class="n">−0.8%</td><td class="n">−6.1%</td><td class="n">−11.1%</td></tr>
+   <tr><td>EUR/USD</td><td class="n">1.1154</td><td class="n">−0.3%</td><td class="n">−3.5%</td><td class="n">−5.3%</td></tr>
+   <tr><td>대만달러/달러</td><td class="n">32.85</td><td class="n">+3.0%</td><td class="n">+1.9%</td><td class="n">+4.6%</td></tr><tr><td>엔/달러</td><td class="n">158.23</td><td class="n">−0.1%</td><td class="n">−0.4%</td><td class="n">+1.0%</td></tr>
+   <tr><td>HY 스프레드(%p)</td><td class="n">3.30</td><td class="n">+4.4%</td><td class="n">+23.6%</td><td class="n">+17.9%</td></tr>
+   </tbody></table>
+   <span class="sub">FRED DTWEXBGS·DEXUSEU·DEXJPUS·DEXTAUS 11/6, 원/달러는 네이버 11/13, BAMLH0A0HYM2 11/11. 변화율은 영업일 21·63·126일 기준. 원/달러는 2026.6.5 고점 1,559.5(네이버) 대비 −14.6%, 달러지수는 2025.1.13 고점 130.04 대비 −6.3%, 2026.1.29 저점 117.44 대비 +3.8%.</span></div>
+ </div>
+ <h4 class="vh">자금 유출·달러 강세 신호 6개</h4><div class="sumbar"><span class="on" style="flex:2">충족 2</span><span class="part" style="flex:3">부분 3</span><span class="off" style="flex:1">미충족 1</span></div><div class="sgrid"><div class="sg part"><span class="t">달러 추세</span><b>+2.3% (3개월)</b><span class="st">◐ 부분</span></div><div class="sg on"><span class="t">한미 금리차</span><b>2년 4.86 vs 3.00%</b><span class="st">● 충족</span></div><div class="sg on"><span class="t">한국 주식 상대 부진</span><b>코스피 −17.2%</b><span class="st">● 충족</span></div><div class="sg off"><span class="t">원화</span><b>−0.8% (1개월)</b><span class="st">○ 미충족</span></div><div class="sg part"><span class="t">위험회피</span><b>VIX 17.5</b><span class="st">◐ 부분</span></div><div class="sg part"><span class="t">유로·엔</span><b>EUR −3.5%</b><span class="st">◐ 부분</span></div></div>
+ <details class="more"><summary>신호 근거·회귀 결과·조건</summary><div class="tw"><table class="stack">
+  <thead><tr><th>신호</th><th>상태</th><th>근거</th><th>해석 · 한계</th></tr></thead>
+  <tbody>
+   <tr><td>달러 추세</td><td><span class="pill part">◐ 부분</span></td><td>광의 달러지수 3개월 +2.3%, 1월 저점 대비 +3.8%</td><td>반등이지만 2025년 고점에는 못 미침. 2022년식 급등과는 거리가 있음</td></tr>
+   <tr><td>한미 금리차</td><td><span class="pill on">● 충족</span></td><td>연방기금 3.75~4.00%, 미 2년물 4.864%(11/12) vs 한은 3.00%</td><td>미국 쪽이 높아 원화 자산 보유의 상대 매력이 낮음. 11/26 한은 결정이 변수</td></tr>
+   <tr><td>한국 주식 상대 부진</td><td><span class="pill on">● 충족</span></td><td>코스피 3개월 −17.2%(달러환산 −13.9%) vs S&amp;P 500 −1.7%. 6/22 고점 대비 −40.2%</td><td>외국인 5일 10조원대 순매도 보도(서울신문 2026.11.9)는 제목만 확인, 본문·거래소 수치 미확인</td></tr>
+   <tr><td>원화</td><td><span class="pill off">○ 미충족</span></td><td>6월 고점 대비 −14.6%, 최근 1개월 −0.8%(네이버 11/13 1,331.70)</td><td>원화는 강세 흐름. 주가 급락에도 환율로 본 자금 이탈 신호는 약함</td></tr>
+   <tr><td>위험회피</td><td><span class="pill part">◐ 부분</span></td><td>VIX 17.49(11/5 28.18에서 하락), HY 스프레드 3.30%(2025.4 고점 4.61%)</td><td>3개월 +24% 오름세지만 절대 수준은 낮음</td></tr>
+   <tr><td>유로·엔</td><td><span class="pill part">◐ 부분</span></td><td>유로 3개월 −3.5%(달러 강세), 엔은 7/29 163.86에서 소폭 반락</td><td>미국 외 선진국 통화 전반의 약세 신호는 유로에서만 뚜렷</td></tr>
+  </tbody></table></div>
+ <div class="tw"><table>
+  <thead><tr><th>회귀 결과(주간 105주)</th><th class="n">10년물 +10bp</th><th class="n">WTI +10%</th><th class="n">기타 요인</th><th class="n">R²</th></tr></thead>
+  <tbody>
+   <tr><td>광의 달러지수 변화</td><td class="n ns">+0.02% (t 0.3)</td><td class="n sig">+0.25% (t 2.8)</td><td class="n">VIX +1p → +0.03% (t 2.0)</td><td class="n">13%</td></tr>
+   <tr><td>원/달러 변화</td><td class="n ns">−0.08% (t −0.6)</td><td class="n sig">+0.46% (t 2.4)</td><td class="n">S&amp;P +1% → −0.12% (t −1.9)</td><td class="n">10%</td></tr>
+   <tr><td>코스피 변화</td><td class="n ns">+0.33% (t 0.7)</td><td class="n sig">−1.48% (t −2.1)</td><td class="n">S&amp;P +1% → +0.70% (t 3.3, 별도 모형)</td><td class="n">5%</td></tr>
+  </tbody></table></div>
+ <div class="two">
+  <div class="box"><h4>달러 강세가 이어질 조건 <span class="est">분석</span></h4><ul>
+   <li>유가가 다시 100달러대로 반등해 달러(+0.25%/유가 10%)와 원화 약세(+0.46%)가 누적된다.</li>
+   <li>연준이 추가 인상해 한미 금리차가 더 벌어지고, 한은이 따라가지 못한다.</li>
+   <li>VIX·신용 스프레드가 다시 오르며 안전자산 선호가 커진다.</li>
+   <li>미국 증시가 버티고 한국 증시가 부진해 상대 수익률 격차가 이어진다.</li>
+  </ul></div>
+  <div class="box"><h4>약해질 조건 <span class="est">분석</span></h4><ul>
+   <li>연준의 인상 기대가 후퇴한다. 11월 초 BBH 코멘트는 Warsh의 인내하는 톤과 AI 투자 둔화 우려로 달러와 단기금리가 내렸다고 전한다.</li>
+   <li>한은이 11/26 인상하거나 매파적 신호를 내 금리차가 줄어든다.</li>
+   <li>장기금리 상승이 재정·국채 수급 우려에서 나오면 금리와 달러가 같이 오르지 않을 수 있다(ABN AMRO·FXStreet 지적).</li>
+   <li>원화가 6월 고점 이후의 강세 흐름을 회복한다.</li>
+  </ul></div>
+ </div>
+ <p class="lim">판단: 이 2년 표본에서는 "미 10년물 상승 → 달러 강세 → 코스피 하락"이라는 직접 경로가 통계적으로 확인되지 않았습니다. 확인된 경로는 유가 → 달러·원화 약세·코스피 하락과 미국 증시와의 동조입니다. 한국 시장에서 자금이 빠지는 흐름은 가격 지표(코스피 −40%, 상대 부진, 금리차)로는 뚜렷하지만, 실제 외국인 순매수 금액과 일본·유럽·신흥국 전체의 자금 흐름 자료는 확인하지 못했습니다. 달러 강세 지속 확률은 단정하지 않습니다. 필요한 데이터: KRX 외국인 순매수, 한국 채권·주식 투자자금(ECOS), EPFR 등 신흥국 펀드 흐름, 11/26 금통위, 12/9 FOMC.</p></details>
+</div>
+<div class="pf"><span>출처: FRED, 네이버 금융(코스피 일봉), 서울신문 2026.11.9 보도(제목), BBH 2026.11.3 코멘트(mitrade 재게시), ABN AMRO FX Weekly, FXStreet. 회귀는 작성자 계산.</span><b>1-2</b></div>
+</section>
+
+<section class="page">
+<div class="ph"><h2>1-3. 한국경제 전달 경로</h2><span class="tag">경로별 방향 · 근거 · 한계</span></div>
+<div class="pb">
+<div class="sumbar" hidden><span class="on" style="flex:3">충족 3</span><span class="part" style="flex:1">부분 1</span><span class="off" style="flex:1">미충족 1</span></div><div class="sgrid"><div class="sg part"><span class="t">① 원/달러·외국인 수급</span><b>1,331.7원</b><span class="st">◐ 부담</span></div><div class="sg on"><span class="t">② 한은 정책 여지</span><b>금리차 −0.75~−1.00%p</b><span class="st">● 제약</span></div><div class="sg on"><span class="t">③ 교역조건</span><b>WTI $88.74</b><span class="st">● 부담</span></div><div class="sg off"><span class="t">④ 수출</span><b>10월 +93.7%</b><span class="st">○ 방어</span></div><div class="sg on"><span class="t">⑤ 가계·기업 이자</span><b>미 10년 5.10%</b><span class="st">● 부담</span></div></div>
+ <details class="more"><summary>경로별 근거·한계</summary><div class="tw"><table class="stack">
+  <thead><tr><th>경로</th><th>방향</th><th>근거</th><th>한계</th></tr></thead>
+  <tbody>
+   <tr><td>① 원/달러·외국인 수급</td><td><span class="pill part">◐ 부담</span></td><td>원/달러 1,331.70(네이버 11/13), 광의 달러지수 121.88(11/6). 미 금리 상승기에는 위험자산에서 자금 유출 압력이 커지는 것이 일반적 경로</td><td>외국인 순매수 자료는 이번에 조회하지 못함</td></tr>
+   <tr><td>② 한은 정책 여지</td><td><span class="pill on">● 제약</span></td><td>한은 3.00%(7·8월 인상, 10/22 동결, 보도), 연방기금 3.75~4.00%. 금리차는 미국이 0.75~1.00%p 높음. 11/26 금통위는 연말 마지막 회의, 시장은 추가 인상 전망이 우세하다고 보도</td><td>한은 원문·가계부채 최신치 미확인(ECOS 키 없음)</td></tr>
+   <tr><td>③ 교역조건</td><td><span class="pill on">● 부담</span></td><td>원유 전량 수입. WTI 근월물은 10/30 104.12달러에서 11/12 88.74달러(네이버)로 내려왔으나 가설 수준(90달러)에서도 에너지 수입액·물가 부담은 큼. 한국 CPI 9월 2.9%(근원 2.8%), IMF 2026 물가 2.7%</td><td>10월 CPI·경상수지 최신치 미확인. 수출 호조가 상쇄하는 규모는 추정 불가</td></tr>
+   <tr><td>④ 수출</td><td><span class="pill off">○ 방어</span></td><td>10월 수출 1,152.8억달러(+93.7%), 반도체 564.4억달러(+259.4%). 조업일수 +2일 효과 포함(보도)</td><td>AI 투자 사이클이 주도. 미국 소비·금리 부담이 커지면 둔화 가능(추정)</td></tr>
+   <tr><td>⑤ 가계·기업 이자부담</td><td><span class="pill on">● 부담</span></td><td>한은의 연속 인상과 미 장기금리 5% 부근. 변동금리·부채 높은 기업이 취약(일반 경로)</td><td>가계대출 잔액·부채비율 수치는 이번에 조회하지 못함</td></tr>
+  </tbody></table></div></details>
+</div>
+<div class="pf"><span>출처: FRED, 네이버 증권, IMF DataMapper, 산업통상부 10월 수출입 동향(보도), 한국은행 금통위 관련 보도.</span><b>1-3</b></div></section>
+<!-- 8 고지 -->
+<section class="page disc">
+<div class="ph"><h2>고지사항</h2><span class="tag">Disclaimer</span></div>
+<div class="pb"><p style="margin:0">이 자료는 개인 분석 목적의 시안이며 특정 금융투자회사가 발간한 자료가 아닙니다. 특정 종목의 매수·매도를 권유하지 않으며, 투자 판단과 결과의 책임은 투자자 본인에게 있습니다. 수치는 FRED, IMF DataMapper, 네이버 금융, 연준 보도자료와 언론 보도에서 2026-11-13에 조회했고, 각 수치의 기준일은 해당 항목에 표시했습니다. 해석·추정으로 표시한 내용은 분석자의 판단이며 사실 확인을 거치지 않았습니다. 공시(DART)·한국은행(ECOS) 원자료는 이번 시안에서 직접 조회하지 못했습니다.</p></div>
+<div class="pf"><span>작성: Claude 분석 보조 · 2026-11-13</span><b>1-4</b></div>
+</section>
+</div><div class="tab" id="t-overview" hidden>
+<section class="page">
+<div class="ph"><h2>2-1. 다음 FOMC와 금리 인상 가능성</h2><span class="tag">CME FedWatch · 시장 대리지표</span></div>
+<div class="pb">
+ <div class="fomc">
+  <div class="card"><h4>다음 FOMC</h4>
+   <div class="dd"><b>12월 8~9일</b><span class="pill part" id="dday"></span></div>
+   <span class="sub">결정 발표 12/9(수) 14:00 ET, 한국 시간 12/10(목) 04:00. 경제전망(SEP)·점도표 포함.</span>
+   <table class="kv"><tbody>
+    <tr><td>현재 목표</td><td class="n"><b>3.75~4.00%</b></td></tr>
+    <tr><td>9/16</td><td class="n">+25bp 인상 (12–0)</td></tr>
+    <tr><td>10/28</td><td class="n">동결 (10–2, Cook·Hammack 인상 주장)</td></tr>
+    <tr><td>SEP 연말 금리</td><td class="n">4.1% (9월 전망, 6월 3.8%)</td></tr>
+    <tr><td>한은 금통위</td><td class="n">11/26 (보도 기준)</td></tr>
+   </tbody></table>
+   <span class="sub">출처: 연준 보도자료 2026.10.28, 9/16 결정 관련 AP 계열 보도, 일정은 일정 사이트 다수 일치(연준 원문 대조 미실시).</span>
+  </div>
+  <div class="card"><div class="fwhead"><h4>다음 FOMC(12월 9일) 금리 확률 — CME FedWatch</h4><a class="btn lnk" href="https://www.cmegroup.com/markets/interest-rates/cme-fedwatch-tool.html" target="_blank" rel="noopener">CME FedWatch 열기 ↗</a></div>
+   <div class="fwchart" id="fwbig"></div>
+   <div id="fwout"></div>
+   <div class="tw"><table style="min-width:0">
+    <thead><tr><th>목표금리</th><th class="n">현재<br>12/1</th><th class="n">1일 전<br>11/30</th><th class="n">1주 전<br>11/24</th><th class="n">1개월 전<br>10/30</th></tr></thead>
+    <tbody><tr><td>3.75~4.00% (현재, 동결)</td><td class="n">0.0%</td><td class="n">0.0%</td><td class="n">0.0%</td><td class="n">29.3%</td></tr>
+    <tr><td>4.00~4.25% <b class="red">+25bp</b></td><td class="n"><b class="red">88.4%</b></td><td class="n">95.3%</td><td class="n">97.6%</td><td class="n">70.7%</td></tr>
+    <tr><td>4.25~4.50% <b class="red">+50bp</b></td><td class="n"><b class="red">11.6%</b></td><td class="n">4.7%</td><td class="n">2.4%</td><td class="n">0.0%</td></tr></tbody></table></div>
+   <span class="sub">출처: CME FedWatch 화면, 2026-12-01 07:02:07 CT(한국 12/1 22:02) 기준 값을 옮겨 적음. 1개월 전(10/30) 동결 29.3%가 0%로 사라졌고, +50bp 확률은 1주 전 2.4%에서 11.6%로 올랐다.</span>
+   <details class="cap"><summary>새 값으로 갱신 (CME에서 옮겨 적기)</summary>
+   <div class="fwin">
+    <label>기준 시각<input id="fwd" type="text" placeholder="예: 11/13 09:00"></label>
+    <label>인하 3.50~3.75%<input id="fwc" type="number" step="0.1" min="0" max="100" inputmode="decimal"></label>
+    <label>동결 3.75~4.00%<input id="fw0" type="number" step="0.1" min="0" max="100" inputmode="decimal"></label>
+    <label>+25bp 4.00~4.25%<input id="fw1" type="number" step="0.1" min="0" max="100" inputmode="decimal"></label>
+    <label>+50bp 4.25~4.50%<input id="fw2" type="number" step="0.1" min="0" max="100" inputmode="decimal"></label>
+    <label>&nbsp;<button class="btn" id="fwclr" type="button">12/1 값으로 되돌리기</button></label>
+   </div></details>
+  </div>
+ </div>
+ <div class="card"><h4>시장 금리 − 실효 연방기금금리(3.88%) <span class="sub">bp, 클수록 인상 기대가 큼</span></h4><div class="hb"><div class="hr"><span class="hl">3개월 T-bill<small>4.3%</small></span><span class="hbw"><i style="width:42%"></i></span><b>+42bp</b></div><div class="hr"><span class="hl">6개월 T-bill<small>4.38%</small></span><span class="hbw"><i style="width:50%"></i></span><b>+50bp</b></div><div class="hr"><span class="hl">1년 국채<small>4.56%</small></span><span class="hbw"><i style="width:68%"></i></span><b>+68bp</b></div><div class="hr"><span class="hl">2년 국채<small>4.864%</small></span><span class="hbw"><i style="width:98%"></i></span><b>+98bp</b></div></div></div>
+ <details class="more"><summary>대리지표 표·해석</summary><div class="tw"><table class="stack">
+  <thead><tr><th>시장 대리지표</th><th class="n">값</th><th class="n">실효 연방기금금리 3.88% 대비</th><th>출처·시점</th></tr></thead>
+  <tbody>
+   <tr><td>3개월 T-bill</td><td class="n">4.30%</td><td class="n">+42bp</td><td>FRED DGS3MO · 11/10</td></tr>
+   <tr><td>6개월 T-bill</td><td class="n">4.38%</td><td class="n">+50bp</td><td>FRED DGS6MO · 11/10</td></tr>
+   <tr><td>1년 국채</td><td class="n">4.56%</td><td class="n">+68bp</td><td>FRED DGS1 · 11/10</td></tr>
+   <tr><td>2년 국채</td><td class="n">4.864%</td><td class="n">+98bp</td><td>네이버 · 11/12</td></tr>
+  </tbody></table></div>
+ <p class="lim">해석: 만기가 짧은 금리부터 정책금리보다 높아 시장은 향후 3~6개월 안의 추가 인상을 반영하고 있다. 2년물은 11/6 4.52%에서 11/12 4.86%로 일주일 새 34bp 올랐다. T-bill은 국채 공급·만기 프리미엄 영향을 받으므로 이 차이를 확률로 바꾸지 않았다. CME FedWatch의 12월 인상 확률 100%와 방향이 같다.</p></details>
+</div>
+<div class="pf"><span>출처: CME FedWatch(2026-12-01 07:02 CT 기준), FRED DFF·DGS3MO·DGS6MO·DGS1, 네이버 증권 US2YT, 연준 보도자료.</span><b>2-1</b></div></section><section class="page">
+<div class="ph"><h2>2-2. 주요 지표 — 값과 최근 3개월</h2><span class="tag">2026.8.13 ~ 최신 · 월간 지표는 12개월</span></div>
+<div class="pb">
+ <div class="minis" id="minis"></div>
+ <p class="lim">카드 위에 마우스를 올리면 날짜별 값이 보입니다. 점선은 기간 시작값, 위·아래 숫자는 기간 최고·최저입니다. WTI는 네이버의 NYMEX 근월물 선물이고, FRED 현물(DCOILWTICO)과는 같은 날에도 값이 다릅니다(11/3 현물 99.64달러, 선물 96.09달러).</p>
+</div>
+<div class="pf"><span>출처: 네이버 증권(미 10년·2년물, WTI 근월물, 원/달러, 코스피), FRED(DFEDTARU·DTWEXBGS·DFII10·T10YIE·VIXCLS·BAMLH0A0HYM2·SP500·PCEPILFE·CPIAUCSL), 조회 2026-11-13.</span><b>2-2</b></div></section><section class="page">
+<div class="ph"><h2>2-3. 추가 금리 인상 여건 체크</h2><span class="tag">신호등 = 인상 쪽 신호의 강도</span></div>
+<div class="pb">
+ <p class="cap1">인상 쪽 신호 8개 중</p><div class="sumbar"><span class="on" style="flex:3">충족 3</span><span class="part" style="flex:2">부분 2</span><span class="off" style="flex:3">미충족 3</span></div><div class="sgrid"><div class="sg on"><span class="t">헤드라인 물가</span><b>CPI 4.08%</b><span class="st">● 충족</span></div><div class="sg part"><span class="t">근원 물가 확산</span><b>근원 PCE 3.12%</b><span class="st">◐ 부분</span></div><div class="sg off"><span class="t">기대인플레 이탈</span><b>BEI 2.24%</b><span class="st">○ 미충족</span></div><div class="sg part"><span class="t">고용·성장</span><b>실업률 4.1%</b><span class="st">◐ 부분</span></div><div class="sg on"><span class="t">시장의 인상 반영</span><b>CME 인상 100%</b><span class="st">● 충족</span></div><div class="sg off"><span class="t">장기금리 긴축 대행</span><b>10년 5.10%</b><span class="st">○ 인상 필요 감소</span></div><div class="sg on"><span class="t">연준 위원 성향</span><b>10–2 소수의견</b><span class="st">● 충족</span></div><div class="sg off"><span class="t">금융안정</span><b>VIX 17.5</b><span class="st">○ 제동 신호 없음</span></div></div>
+ <details class="more"><summary>신호별 근거·읽는 법</summary><div class="tw"><table class="stack">
+  <thead><tr><th>신호</th><th>상태</th><th>근거 수치</th><th>읽는 법</th></tr></thead>
+  <tbody>
+   <tr><td>헤드라인 물가</td><td><span class="pill on">● 충족</span></td><td>CPI 4.08%(10월), 3개월 연율 5.7%</td><td>유가발 상승이 뚜렷. 다만 WTI가 10월 말 104달러에서 88.74달러로 내려와 다음 달부터 압력은 줄 수 있음(해석)</td></tr>
+   <tr><td>근원 물가 확산</td><td><span class="pill part">◐ 부분</span></td><td>근원 PCE 3.12%(9월), 근원 CPI 2.87%(10월)</td><td>목표 상회. 3개월 연율이 계속 6개월 평균 위면 충족</td></tr>
+   <tr><td>기대인플레이션 이탈</td><td><span class="pill off">○ 미충족</span></td><td>10년 BEI 2.24%(11/12), 3개월 변화 0bp</td><td>인상을 정당화하는 가장 강한 조건이 아직 없음</td></tr>
+   <tr><td>고용·성장</td><td><span class="pill part">◐ 부분</span></td><td>실업률 4.1%(10월), 5~10월 월평균 +82천</td><td>과열은 아니나 정책 부담을 흡수할 여력은 있음</td></tr>
+   <tr><td>시장의 인상 반영</td><td><span class="pill on">● 충족</span></td><td>CME 12월 인상 확률 100%(+25bp 88.4%, +50bp 11.6%, 12/1), 2년물 4.864%</td><td>시장은 12월 인상을 사실상 확정으로 본다. 연준이 동결하면 큰 충격(해석)</td></tr>
+   <tr><td>장기금리의 긴축 대행</td><td><span class="pill off">○ 인상 필요 감소</span></td><td>10년물 5.103%, 실질 10년 2.78%(11/10)</td><td>장기금리가 이미 금융여건을 조인다. 일부는 기간프리미엄(0.87%p, 11/6)</td></tr>
+   <tr><td>연준 위원 성향</td><td><span class="pill on">● 충족</span></td><td>10/28 10–2 인상 소수의견, 9월 SEP 연말 4.1%</td><td>12/9 점도표에서 확인 필요</td></tr>
+   <tr><td>금융안정</td><td><span class="pill off">○ 제동 신호 없음</span></td><td>VIX 17.49(11/11), 하이일드 스프레드 3.30%(3개월 +59bp)</td><td>제동 요인은 아직 약함. 스프레드 오름세는 주시</td></tr>
+  </tbody></table></div>
+ <div class="two">
+  <div class="box"><h4>인상이 가능한 조건</h4><ul><li>근원 PCE 3개월 연율이 3%를 넘어선다.</li><li>BEI가 뚜렷이 오른다.</li><li>실업률이 4%대 초반에서 유지된다.</li><li>2년물이 정책금리 상단 위에 머문다.</li></ul></div>
+  <div class="box"><h4>인상이 어려운 조건</h4><ul><li>유가 하락으로 헤드라인이 빠르게 내려온다.</li><li>고용이 마이너스로 돌아선다.</li><li>10년물 5%대가 주택·은행·국채 수요에 부담을 준다.</li><li>연준이 "확산 시에만 대응" 틀을 유지한다(Warsh 9/16 발언 취지).</li></ul></div>
+ </div>
+ <p class="lim">과거 비교(일반 역사 지식, 이 세션에서 재검증 안 함): 1990 걸프전·2008 유가 급등 때 연준은 인상하지 않았고, 2022~23에는 근원·임금 확산이 있어 대폭 인상했다. 확률은 단정하지 않는다.</p></details>
+</div>
+<div class="pf"><span>출처: FRED, 네이버 증권, 연준 FOMC 성명(2026.10.28). 판단은 분석자 해석.</span><b>2-3</b></div></section><section class="page">
+<div class="ph"><h2>2-4. IMF 경제성장률 전망</h2><span class="tag">실질 GDP 성장률, %</span></div>
+<div class="pb">
+ <div class="leg"><span><i style="background:var(--ink)"></i>2026</span><span><i style="background:var(--accent)"></i>2027</span></div>
+ <div class="imf"><div class="row" style="color:var(--muted);font-size:11px"><span></span><span></span><span class="nums">2025 · 2026 · 2027</span></div><div class="row"><span>세계</span><div class="bw"><span class="b26" style="width:28.2%"></span><span class="b27" style="width:30.9%"></span></div><span class="nums">3.5 · <b style="color:var(--ink)">3.1</b> · 3.4</span></div><div class="row"><span>미국</span><div class="bw"><span class="b26" style="width:20.9%"></span><span class="b27" style="width:20.9%"></span></div><span class="nums">2.3 · <b style="color:var(--ink)">2.3</b> · 2.3</span></div><div class="row"><span>중국</span><div class="bw"><span class="b26" style="width:40.9%"></span><span class="b27" style="width:36.4%"></span></div><span class="nums">5.0 · <b style="color:var(--ink)">4.5</b> · 4.0</span></div><div class="row"><span>한국</span><div class="bw"><span class="b26" style="width:30.0%"></span><span class="b27" style="width:25.5%"></span></div><span class="nums">1.1 · <b style="color:var(--ink)">3.3</b> · 2.8</span></div><div class="row"><span>일본</span><div class="bw"><span class="b26" style="width:6.4%"></span><span class="b27" style="width:6.4%"></span></div><span class="nums">1.2 · <b style="color:var(--ink)">0.7</b> · 0.7</span></div><div class="row"><span>대만</span><div class="bw"><span class="b26" style="width:97.3%"></span><span class="b27" style="width:39.1%"></span></div><span class="nums">8.8 · <b style="color:var(--ink)">10.7</b> · 4.3</span></div><div class="row"><span>독일</span><div class="bw"><span class="b26" style="width:11.8%"></span><span class="b27" style="width:10.0%"></span></div><span class="nums">0.2 · <b style="color:var(--ink)">1.3</b> · 1.1</span></div></div>
+ <p class="lim">IMF DataMapper(NGDP_RPCH), 조회 2026-11-13. 어느 WEO 회차 값인지는 확인하지 못했다. 소비자물가 전망: 한국 2026 2.7% · 2027 2.3%, 미국 3.6% · 2.8%(PCPIPCH).</p>
+</div>
+<div class="pf"><span>출처: IMF World Economic Outlook DataMapper API.</span><b>2-4</b></div></section>
+<!-- 8 고지 -->
+<section class="page disc">
+<div class="ph"><h2>고지사항</h2><span class="tag">Disclaimer</span></div>
+<div class="pb"><p style="margin:0">이 자료는 개인 분석 목적의 시안이며 특정 금융투자회사가 발간한 자료가 아닙니다. 특정 종목의 매수·매도를 권유하지 않으며, 투자 판단과 결과의 책임은 투자자 본인에게 있습니다. 수치는 FRED, IMF DataMapper, 네이버 금융, 연준 보도자료와 언론 보도에서 2026-11-13에 조회했고, 각 수치의 기준일은 해당 항목에 표시했습니다. 해석·추정으로 표시한 내용은 분석자의 판단이며 사실 확인을 거치지 않았습니다. 공시(DART)·한국은행(ECOS) 원자료는 이번 시안에서 직접 조회하지 못했습니다.</p></div>
+<div class="pf"><span>작성: Claude 분석 보조 · 2026-11-13</span><b>2-5</b></div>
+</section>
+</div><div class="tab" id="t-sector" hidden>
+<section class="page">
+<div class="ph"><h2>3-1. 시나리오별 업종 민감도</h2><span class="tag">업종 동일가중 포트폴리오 · 주간 회귀 105주</span></div>
+<div class="pb">
+ <div class="scslot"></div>
+ <div class="card"><h4>업종별 예상 영향 (%)</h4>
+  <div class="cw" id="csec"></div>
+  <div class="chips" id="schips" role="group" aria-label="표시할 업종 선택"></div>
+  <span class="sub">막대는 점추정, 가는 선은 95% 범위(근사). 연한 막대는 0과 구분되지 않는 값입니다. 업종 수익률은 소속 종목의 동일가중 평균입니다.</span>
+ </div>
+ <div class="tw"><table>
+  <thead><tr><th>업종 · 구성 종목</th><th class="n">긴축형 금리<br>+10bp</th><th class="n">성장형 금리<br>+10bp</th><th class="n">유가<br>+10%</th><th class="n">원/달러<br>+1%</th><th class="n">코스피<br>베타</th><th class="n">R²</th></tr></thead>
+  <tbody id="sectab"></tbody></table></div>
+ <details class="more"><summary>이 데이터에서 뚜렷한 민감도 요약</summary><div class="two">
+  <div class="box"><h4>이 데이터에서 뚜렷한 민감도 (|t|≥2)</h4><ul>
+   <li>유가 +10%: 한국전력 −2.9%, 항공 −2.1%, 바이오 −1.3% (정유·화학 +1.6%, t=1.9로 경계선)</li>
+   <li>실질금리 +10bp: 뚜렷한 업종 없음</li>
+   <li>원/달러 +1%(원화 약세): 건설·지주 −0.8%</li>
+  </ul></div>
+  <div class="box"><h4>시장(코스피) 민감도</h4><ul>
+   <li>높음: 반도체 1.08, 전력기기·발전설비 0.85, 2차전지 0.80, 로봇 0.77</li>
+   <li>낮음: 소비재 0.01, 항공 0.15, 한국전력 0.18, 바이오·인터넷 0.20</li>
+   <li>코스피가 흔들리는 시나리오에서는 시장 베타가 금리·유가 직접 효과보다 크다.</li>
+  </ul></div>
+ </div></details>
+</div>
+<div class="pf"><span>출처: 네이버 금융 일봉(50개 종목, 코스피), FRED DGS10·DCOILWTICO·DEXKOUS·SP500, OLS 회귀, 조회 2026-11-13. 업종 분류는 작성자 임의 분류.</span><b>3-1</b></div></section><section class="page">
+<div class="ph"><h2>3-2. 내 종목</h2><span class="tag">종목 추가·삭제·체크</span></div>
+<div class="pb">
+<div class="card">
+  <h4>내 종목 <span class="sub" id="scount"></span></h4>
+  <div class="addrow">
+   <input id="addin" list="dl" placeholder="종목명 또는 코드 검색 (예: 삼성전자, 000660)" autocomplete="off">
+   <datalist id="dl"></datalist>
+   <button class="btn" id="addbtn">추가</button>
+   <button class="btn" id="delunchecked">체크 해제한 종목 일괄 삭제</button>
+   <button class="btn" id="resetbtn">기본 7종목으로 초기화</button>
+  </div>
+  <p class="lim" id="addmsg"></p>
+  <details class="cust"><summary>목록에 없는 종목: 계수 직접 입력</summary>
+   <div class="inputs" style="margin-top:8px">
+    <label>종목명<input id="cn" type="text" style="width:130px" placeholder="예: 내종목"></label>
+    <label>금리(%/bp)<input id="cb1" type="number" step="0.01" value="0"></label>
+    <label>유가(%/%)<input id="cb2" type="number" step="0.01" value="0"></label>
+    <label>환율(%/%)<input id="cb3" type="number" step="0.01" value="0"></label>
+    <label>코스피 베타<input id="cb4" type="number" step="0.05" value="1"></label>
+    <button class="btn" id="custbtn">직접 입력 종목 추가</button>
+   </div>
+  </details>
+  <div class="cw" id="cst"></div>
+  <div class="tw"><table id="st">
+   <thead><tr><th>표시</th><th>종목</th><th class="n">금리</th><th class="n">유가</th><th class="n">환율</th><th class="n">코스피(시장)</th><th class="n">합계(점추정)</th><th class="n">95% 범위(근사)</th><th class="n">주간 변동 1σ</th><th>설명력</th><th>삭제</th></tr></thead>
+   <tbody></tbody></table></div>
+  <span class="sub">후보 종목은 시가총액 상위·대표 종목 50개(이 대화의 종목 포함)입니다. 이 페이지는 외부 시세를 직접 조회할 수 없어, 목록에 없는 종목은 코드를 알려 주시면 회귀를 계산해 추가합니다. 추가·체크 상태는 이 브라우저에만 저장됩니다.</span>
+ </div>
+<details class="more"><summary>읽는 법·한계</summary><div class="box"><h4>읽는 법</h4><ul>
+  <li>미 10년물 변화를 실질금리(TIPS)와 기대인플레(BEI) 몫으로 나눠 계산합니다. 지난 2년 10년물 변화의 약 78%는 실질금리, 22%는 기대인플레 몫이었습니다.</li>
+  <li><b>유가가 가장 큰 차이를 만듭니다.</b> 유가 +10%에 코스피 −2.0%(t=−2.7), 닛케이 −1.9%(t=−3.9), 대만 −1.5%로 원유 수입국 지수가 S&amp;P 500(−1.0%)보다 크게 빠집니다. 실질금리 상승은 상하이·항셍에서만 뚜렷하게 마이너스였습니다.</li>
+  <li>굵은 글씨만 통계적으로 0과 구분되는 값(|t|≥2)입니다. 흐린 글씨는 방향만 참고하세요.</li>
+  <li>자동 추정을 켜면 금리·유가 충격이 달러지수, S&amp;P 500, 원/달러, 코스피를 거쳐 종목에 이르는 경로까지 합산합니다. 끄면 다섯 값을 독립 충격으로 직접 넣습니다(끈 상태에서 코스피 지수 막대는 입력한 코스피 값을 그대로 보여 줍니다).</li>
+  <li>대형주는 코스피 베타가 대부분의 설명력을 가져갑니다. 시장을 통제한 뒤 남는 금리·유가 민감도만 종목 고유 민감도입니다.</li>
+ </ul></div>
+ <p class="lim">한계: ① 연관성이지 인과가 아니며 지난 2년 국면이 이어진다는 보장이 없습니다. ② 지수 모형의 설명력은 8~27%로 낮고, 특히 최근 3개월 코스피 하락(−20.7%)은 모형으로는 −8% 정도만 설명되고 나머지는 반도체 이익 우려 등 다른 요인입니다. 그래서 예상 영향 대부분이 잡음 범위입니다. ③ 코스피 지수는 삼성전자·SK하이닉스 비중이 커서 종목과 겹칩니다. ④ 주간 ±30% 초과 급변 주는 액면분할·증자 의심으로 제외했고 수정주가는 확인하지 못했습니다. ⑤ 합계 범위는 요인 간 상관을 무시한 근사입니다. ⑥ 매드업은 상장 후 15주뿐이라 신뢰할 수 없습니다. 투자 권유가 아닌 분석입니다.</p></details>
+</div>
+<div class="pf"><span>출처: 네이버 금융 일봉, FRED, OLS 회귀, 금리는 FRED DFII10(실질)·T10YIE(기대인플레)로 분해, 조회 2026-11-13.</span><b>3-2</b></div></section>
+<!-- 8 고지 -->
+<section class="page disc">
+<div class="ph"><h2>고지사항</h2><span class="tag">Disclaimer</span></div>
+<div class="pb"><p style="margin:0">이 자료는 개인 분석 목적의 시안이며 특정 금융투자회사가 발간한 자료가 아닙니다. 특정 종목의 매수·매도를 권유하지 않으며, 투자 판단과 결과의 책임은 투자자 본인에게 있습니다. 수치는 FRED, IMF DataMapper, 네이버 금융, 연준 보도자료와 언론 보도에서 2026-11-13에 조회했고, 각 수치의 기준일은 해당 항목에 표시했습니다. 해석·추정으로 표시한 내용은 분석자의 판단이며 사실 확인을 거치지 않았습니다. 공시(DART)·한국은행(ECOS) 원자료는 이번 시안에서 직접 조회하지 못했습니다.</p></div>
+<div class="pf"><span>작성: Claude 분석 보조 · 2026-11-13</span><b>3-3</b></div>
+</section>
+</div>
+</div>
+<div hidden><div class="scen" id="scen"><h3>시나리오 입력 <span class="sub">(국가·업종 탭 공통)</span></h3>
+<div class="scen-top" style="display:flex;flex-direction:column;gap:8px">
+ <label class="chk"><input id="ch" type="checkbox" checked> 환율·달러·코스피 반응을 자동 추정</label>
+ <fieldset class="rtype" id="rgset"><legend>모형 기준 (금리 민감도를 어느 시기에서 뽑을지)</legend><label><input type="radio" name="rg" value="h" checked> 연준 인상기 <span class="sub">2010~2026 중 기준금리를 올린 분기만 골라 추정 (기본)</span></label><label><input type="radio" name="rg" value="s"> 2022형 스트레스 <span class="sub">2022.1~9월 10년물 +231bp 때 실제 하락률을 100bp당으로 환산</span></label><label><input type="radio" name="rg" value="w"> 평시 주간 회귀 <span class="sub">최근 2년 주간 데이터. 성장 기대로 금리가 오른 주가 섞여 하락폭이 작게 나옴</span></label></fieldset>
+ <fieldset class="rtype" id="rtset"><legend>금리 변화의 성격 (평시 주간 회귀에만 적용)</legend>
+  <label><input type="radio" name="rt" value="m" checked> 실질금리형(긴축·할인율) <span class="sub">실질금리가 움직인 금리 변화 (연준 긴축 기대)</span></label>
+  <label><input type="radio" name="rt" value="g"> 기대인플레형(경기·위험선호) <span class="sub">기대인플레(BEI)가 움직인 금리 변화</span></label>
+  <label><input type="radio" name="rt" value="x"> 과거 평균 <span class="sub">실질금리 78% · 기대인플레 22%</span></label>
+ </fieldset>
+ <div class="presets"><button class="btn" data-p="10,0">금리 +10bp</button><button class="btn" data-p="0,10">유가 +10%</button><button class="btn" data-p="10,10">둘 다</button><button class="btn" data-p="25,10">스트레스(+25bp·+10%)</button><button class="btn" data-p="-25,-10">완화(−25bp·−10%)</button></div>
+ <p class="lim" id="chain"></p>
+</div>
+<div class="inputs">
+  <label>미 10년물 변화(bp)<input id="i1" type="number" step="5" value="10" inputmode="decimal"></label>
+  <label>WTI 변화(%)<input id="i2" type="number" step="5" value="10" inputmode="decimal"></label>
+  <label>원/달러 변화(%)<input id="i3" type="number" step="0.5" value="0" inputmode="decimal"></label>
+  <label>코스피 변화(%)<input id="i4" type="number" step="0.5" value="0" inputmode="decimal"></label>
+  <label>광의 달러지수 변화(%)<input id="i5" type="number" step="0.5" value="0" inputmode="decimal"></label>
+ </div>
+</div></div>
+<script>
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const charts=[];
+const p2=v=>v.toFixed(2),p1=v=>v.toFixed(1),p0=v=>Math.round(v).toLocaleString();
+
+const R={"005930": {"n": 105, "b": [0.0082, 0.0263, -0.0438, 0.108, 1.215], "se": [0.037, 0.0898, 0.0586, 0.2579, 0.0757], "t": [0.22, 0.29, -0.75, 0.42, 16.05], "r2": 0.751, "wvol": 6.5, "dropped": 0, "name": "삼성전자"}, "000660": {"n": 104, "b": [0.0778, -0.0393, -0.0033, 0.1888, 1.7303], "se": [0.0518, 0.1263, 0.082, 0.3616, 0.1103], "t": [1.5, -0.31, -0.04, 0.52, 15.68], "r2": 0.738, "wvol": 8.87, "dropped": 1, "name": "SK하이닉스"}, "373220": {"n": 105, "b": [-0.0783, 0.0023, 0.1205, -0.3938, 0.5506], "se": [0.0694, 0.1684, 0.1099, 0.4837, 0.1419], "t": [-1.13, 0.01, 1.1, -0.81, 3.88], "r2": 0.158, "wvol": 6.64, "dropped": 0, "name": "LG에너지솔루션"}, "207940": {"n": 105, "b": [-0.0664, 0.0502, -0.0767, -0.1898, 0.0788], "se": [0.0446, 0.1082, 0.0706, 0.3108, 0.0912], "t": [-1.49, 0.46, -1.09, -0.61, 0.86], "r2": 0.06, "wvol": 4.04, "dropped": 0, "name": "삼성바이오로직스"}, "005380": {"n": 104, "b": [-0.0044, 0.1331, -0.0069, 0.3946, 0.9158], "se": [0.0654, 0.1592, 0.1038, 0.455, 0.1353], "t": [-0.07, 0.84, -0.07, 0.87, 6.77], "r2": 0.36, "wvol": 7.15, "dropped": 1, "name": "현대차"}, "000270": {"n": 105, "b": [-0.0655, 0.0457, -0.05, -0.0151, 0.4533], "se": [0.0572, 0.1387, 0.0905, 0.3984, 0.1169], "t": [-1.15, 0.33, -0.55, -0.04, 3.88], "r2": 0.174, "wvol": 5.52, "dropped": 0, "name": "기아"}, "068270": {"n": 105, "b": [-0.078, -0.008, -0.0935, -0.0511, 0.0342], "se": [0.0466, 0.1131, 0.0738, 0.3248, 0.0953], "t": [-1.67, -0.07, -1.27, -0.16, 0.36], "r2": 0.064, "wvol": 4.23, "dropped": 0, "name": "셀트리온"}, "105560": {"n": 105, "b": [0.0078, 0.1958, -0.147, 0.1154, 0.1506], "se": [0.0534, 0.1295, 0.0845, 0.372, 0.1092], "t": [0.15, 1.51, -1.74, 0.31, 1.38], "r2": 0.075, "wvol": 4.87, "dropped": 0, "name": "KB금융"}, "055550": {"n": 105, "b": [0.0169, 0.2216, -0.1443, 0.5731, 0.1814], "se": [0.0483, 0.1172, 0.0765, 0.3368, 0.0988], "t": [0.35, 1.89, -1.89, 1.7, 1.84], "r2": 0.118, "wvol": 4.52, "dropped": 0, "name": "신한지주"}, "005490": {"n": 105, "b": [-0.0679, 0.1182, 0.0495, -0.5419, 0.549], "se": [0.0651, 0.1581, 0.1032, 0.4541, 0.1333], "t": [-1.04, 0.75, 0.48, -1.19, 4.12], "r2": 0.193, "wvol": 6.37, "dropped": 0, "name": "POSCO홀딩스"}, "035420": {"n": 104, "b": [-0.0288, -0.1589, -0.0235, -0.0504, 0.2688], "se": [0.0542, 0.1315, 0.0853, 0.3758, 0.1103], "t": [-0.53, -1.21, -0.28, -0.13, 2.44], "r2": 0.09, "wvol": 4.96, "dropped": 1, "name": "NAVER"}, "035720": {"n": 105, "b": [-0.1695, -0.05, -0.0488, -0.0977, 0.2367], "se": [0.0728, 0.1765, 0.1152, 0.5072, 0.1488], "t": [-2.33, -0.28, -0.42, -0.19, 1.59], "r2": 0.094, "wvol": 6.71, "dropped": 0, "name": "카카오"}, "012450": {"n": 105, "b": [0.1133, -0.0092, 0.3094, -0.2213, 0.3372], "se": [0.1001, 0.2428, 0.1585, 0.6976, 0.2047], "t": [1.13, -0.04, 1.95, -0.32, 1.65], "r2": 0.08, "wvol": 9.16, "dropped": 0, "name": "한화에어로스페이스"}, "329180": {"n": 104, "b": [0.1223, 0.0659, -0.0125, 0.7464, 0.575], "se": [0.0764, 0.1852, 0.1227, 0.5324, 0.1572], "t": [1.6, 0.36, -0.1, 1.4, 3.66], "r2": 0.163, "wvol": 7.32, "dropped": 1, "name": "HD현대중공업"}, "009540": {"n": 105, "b": [0.0196, 0.1116, -0.0202, -0.0753, 0.4692], "se": [0.0694, 0.1684, 0.1099, 0.4838, 0.1419], "t": [0.28, 0.66, -0.18, -0.16, 3.31], "r2": 0.124, "wvol": 6.51, "dropped": 0, "name": "HD한국조선해양"}, "034020": {"n": 105, "b": [0.0191, 0.0954, 0.1121, -0.921, 0.9202], "se": [0.0852, 0.2067, 0.1349, 0.5937, 0.1742], "t": [0.22, 0.46, 0.83, -1.55, 5.28], "r2": 0.261, "wvol": 8.7, "dropped": 0, "name": "두산에너빌리티"}, "086520": {"n": 103, "b": [-0.0388, -0.0092, 0.0808, -0.3228, 0.8167], "se": [0.0779, 0.1894, 0.1238, 0.5464, 0.1602], "t": [-0.5, -0.05, 0.65, -0.59, 5.1], "r2": 0.23, "wvol": 7.78, "dropped": 2, "name": "에코프로"}, "247540": {"n": 103, "b": [-0.0008, -0.0427, 0.0905, -0.827, 0.9565], "se": [0.0772, 0.1876, 0.1227, 0.5413, 0.1587], "t": [-0.01, -0.23, 0.74, -1.53, 6.03], "r2": 0.302, "wvol": 8.1, "dropped": 2, "name": "에코프로비엠"}, "051910": {"n": 105, "b": [-0.1009, -0.0169, 0.0265, -0.4463, 0.7442], "se": [0.0788, 0.1912, 0.1248, 0.5492, 0.1611], "t": [-1.28, -0.09, 0.21, -0.81, 4.62], "r2": 0.214, "wvol": 7.8, "dropped": 0, "name": "LG화학"}, "006400": {"n": 105, "b": [-0.1432, 0.009, 0.1941, -0.544, 0.8846], "se": [0.0793, 0.1925, 0.1257, 0.5531, 0.1623], "t": [-1.8, 0.05, 1.54, -0.98, 5.45], "r2": 0.274, "wvol": 8.17, "dropped": 0, "name": "삼성SDI"}, "010950": {"n": 105, "b": [-0.0073, 0.1442, 0.379, -0.3292, 0.2024], "se": [0.0743, 0.1803, 0.1177, 0.5181, 0.152], "t": [-0.1, 0.8, 3.22, -0.64, 1.33], "r2": 0.167, "wvol": 7.15, "dropped": 0, "name": "S-Oil"}, "096770": {"n": 105, "b": [-0.0864, 0.2443, 0.3262, -1.2457, 0.4721], "se": [0.0729, 0.1768, 0.1154, 0.508, 0.1491], "t": [-1.19, 1.38, 2.83, -2.45, 3.17], "r2": 0.243, "wvol": 7.35, "dropped": 0, "name": "SK이노베이션"}, "015760": {"n": 104, "b": [-0.0034, 0.1675, -0.2861, -0.456, 0.132], "se": [0.0542, 0.1314, 0.0867, 0.3777, 0.1109], "t": [-0.06, 1.27, -3.3, -1.21, 1.19], "r2": 0.179, "wvol": 5.25, "dropped": 1, "name": "한국전력"}, "012330": {"n": 105, "b": [-0.0142, -0.0081, 0.0209, 0.3095, 0.7309], "se": [0.0644, 0.1563, 0.102, 0.4491, 0.1318], "t": [-0.22, -0.05, 0.2, 0.69, 5.55], "r2": 0.257, "wvol": 6.56, "dropped": 0, "name": "현대모비스"}, "028260": {"n": 104, "b": [0.0224, 0.0186, -0.1708, -0.0582, 0.9347], "se": [0.0427, 0.1041, 0.0676, 0.2979, 0.0909], "t": [0.52, 0.18, -2.53, -0.2, 10.28], "r2": 0.592, "wvol": 5.86, "dropped": 1, "name": "삼성물산"}, "042660": {"n": 103, "b": [0.0323, 0.2158, 0.0343, 0.4724, 0.6481], "se": [0.0918, 0.2317, 0.1469, 0.6395, 0.1866], "t": [0.35, 0.93, 0.23, 0.74, 3.47], "r2": 0.143, "wvol": 8.65, "dropped": 2, "name": "한화오션"}, "058470": {"n": 104, "b": [-0.0143, -0.1254, 0.3597, -0.3412, 0.573], "se": [0.0753, 0.1827, 0.1197, 0.5281, 0.1545], "t": [-0.19, -0.69, 3.0, -0.65, 3.71], "r2": 0.167, "wvol": 7.24, "dropped": 1, "name": "리노공업"}, "277810": {"n": 102, "b": [0.007, 0.1119, 0.0237, -0.2791, 0.7856], "se": [0.0843, 0.2036, 0.1338, 0.5879, 0.1722], "t": [0.08, 0.55, 0.18, -0.47, 4.56], "r2": 0.206, "wvol": 8.24, "dropped": 3, "name": "레인보우로보틱스"}, "028300": {"n": 103, "b": [-0.1194, 0.2624, -0.0991, 0.402, 0.4909], "se": [0.0838, 0.2028, 0.135, 0.5847, 0.17], "t": [-1.42, 1.29, -0.73, 0.69, 2.89], "r2": 0.139, "wvol": 7.85, "dropped": 2, "name": "HLB"}, "259960": {"n": 105, "b": [0.0169, -0.0594, -0.0025, 0.0884, -0.0251], "se": [0.0636, 0.1543, 0.1007, 0.4434, 0.1301], "t": [0.27, -0.39, -0.02, 0.2, -0.19], "r2": 0.004, "wvol": 5.59, "dropped": 0, "name": "크래프톤"}, "086790": {"n": 105, "b": [-0.0584, 0.1778, -0.0966, 0.1348, 0.1859], "se": [0.0503, 0.1219, 0.0796, 0.3503, 0.1028], "t": [-1.16, 1.46, -1.21, 0.38, 1.81], "r2": 0.09, "wvol": 4.62, "dropped": 0, "name": "하나금융지주"}, "032830": {"n": 105, "b": [0.0106, -0.2243, 0.0848, 0.3681, 1.118], "se": [0.0572, 0.1387, 0.0906, 0.3986, 0.117], "t": [0.18, -1.62, 0.94, 0.92, 9.56], "r2": 0.492, "wvol": 7.04, "dropped": 0, "name": "삼성생명"}, "000720": {"n": 104, "b": [0.0027, -0.0732, 0.1103, -1.6336, 0.6262], "se": [0.0897, 0.2191, 0.1423, 0.6282, 0.184], "t": [0.03, -0.33, 0.77, -2.6, 3.4], "r2": 0.168, "wvol": 8.63, "dropped": 1, "name": "현대건설"}, "011170": {"n": 105, "b": [0.0144, -0.0586, 0.1196, -0.9472, 0.618], "se": [0.0864, 0.2096, 0.1368, 0.602, 0.1767], "t": [0.17, -0.28, 0.87, -1.57, 3.5], "r2": 0.136, "wvol": 8.16, "dropped": 0, "name": "롯데케미칼"}, "011780": {"n": 105, "b": [-0.0406, 0.1906, -0.0619, -0.8553, 0.4906], "se": [0.0612, 0.1485, 0.0969, 0.4265, 0.1252], "t": [-0.66, 1.28, -0.64, -2.01, 3.92], "r2": 0.225, "wvol": 6.1, "dropped": 0, "name": "금호석유화학"}, "090430": {"n": 105, "b": [-0.0291, 0.1075, -0.1177, -0.569, -0.0365], "se": [0.0633, 0.1537, 0.1003, 0.4416, 0.1296], "t": [-0.46, 0.7, -1.17, -1.29, -0.28], "r2": 0.041, "wvol": 5.68, "dropped": 0, "name": "아모레퍼시픽"}, "097950": {"n": 105, "b": [-0.0414, 0.0789, -0.0145, -0.0559, 0.0042], "se": [0.0437, 0.106, 0.0692, 0.3047, 0.0894], "t": [-0.95, 0.74, -0.21, -0.18, 0.05], "r2": 0.014, "wvol": 3.86, "dropped": 0, "name": "CJ제일제당"}, "009830": {"n": 101, "b": [-0.0484, -0.136, 0.2159, -0.0579, 0.6131], "se": [0.097, 0.2369, 0.1529, 0.6746, 0.1983], "t": [-0.5, -0.57, 1.41, -0.09, 3.09], "r2": 0.099, "wvol": 8.78, "dropped": 4, "name": "한화솔루션"}, "042700": {"n": 104, "b": [-0.0099, 0.3734, 0.2496, -0.6464, 0.9066], "se": [0.0984, 0.2395, 0.1561, 0.6844, 0.2035], "t": [-0.1, 1.56, 1.6, -0.94, 4.45], "r2": 0.25, "wvol": 9.94, "dropped": 1, "name": "한미반도체"}, "007660": {"n": 104, "b": [-0.0196, 0.2602, -0.0296, -0.6734, 0.8986], "se": [0.097, 0.2364, 0.1541, 0.6811, 0.1986], "t": [-0.2, 1.1, -0.19, -0.99, 4.53], "r2": 0.226, "wvol": 9.67, "dropped": 1, "name": "이수페타시스"}, "214450": {"n": 105, "b": [0.0642, 0.1631, -0.2591, -0.2898, 0.0376], "se": [0.0825, 0.2002, 0.1307, 0.5753, 0.1688], "t": [0.78, 0.81, -1.98, -0.5, 0.22], "r2": 0.06, "wvol": 7.47, "dropped": 0, "name": "파마리서치"}, "010120": {"n": 105, "b": [-0.0623, 0.0671, 0.0962, -0.2655, 1.1606], "se": [0.0907, 0.2202, 0.1437, 0.6325, 0.1856], "t": [-0.69, 0.3, 0.67, -0.42, 6.25], "r2": 0.311, "wvol": 9.6, "dropped": 0, "name": "LS ELECTRIC"}, "267260": {"n": 105, "b": [0.0168, -0.1258, 0.0969, -0.7646, 0.9155], "se": [0.0756, 0.1834, 0.1197, 0.5269, 0.1546], "t": [0.22, -0.69, 0.81, -1.45, 5.92], "r2": 0.286, "wvol": 7.85, "dropped": 0, "name": "HD현대일렉트릭"}, "003490": {"n": 105, "b": [0.0228, -0.0243, -0.2871, -0.2218, 0.2838], "se": [0.0424, 0.1029, 0.0672, 0.2956, 0.0867], "t": [0.54, -0.24, -4.28, -0.75, 3.27], "r2": 0.345, "wvol": 4.6, "dropped": 0, "name": "대한항공"}, "089590": {"n": 105, "b": [-0.1447, -0.0034, -0.1347, -0.4858, -0.0079], "se": [0.0548, 0.1329, 0.0867, 0.3818, 0.112], "t": [-2.64, -0.03, -1.55, -1.27, -0.07], "r2": 0.13, "wvol": 5.15, "dropped": 0, "name": "제주항공"}, "009150": {"n": 102, "b": [0.0257, 0.1055, -0.0612, 0.4596, 1.4581], "se": [0.0706, 0.1742, 0.1109, 0.4961, 0.1497], "t": [0.36, 0.61, -0.55, 0.93, 9.74], "r2": 0.538, "wvol": 9.0, "dropped": 3, "name": "삼성전기"}, "222800": {"n": 101, "b": [0.0915, 0.2412, -0.0316, -0.3294, 0.9389], "se": [0.1207, 0.2977, 0.1925, 0.8483, 0.2618], "t": [0.76, 0.81, -0.16, -0.39, 3.59], "r2": 0.156, "wvol": 11.39, "dropped": 4, "name": "심텍"}, "196170": {"n": 104, "b": [-0.0418, 0.1442, -0.1264, -0.0591, 0.1779], "se": [0.0841, 0.2041, 0.1337, 0.586, 0.1725], "t": [-0.5, 0.71, -0.95, -0.1, 1.03], "r2": 0.035, "wvol": 7.51, "dropped": 1, "name": "알테오젠"}, "119850": {"n": 100, "b": [0.0115, -0.3192, 0.2411, -0.5528, 0.5607], "se": [0.1085, 0.26, 0.1733, 0.7623, 0.2245], "t": [0.11, -1.23, 1.39, -0.73, 2.5], "r2": 0.071, "wvol": 9.61, "dropped": 5, "name": "지엔씨에너지"}, "0039P0": {"n": 15, "b": [0.5587, -0.6614, 0.4415, -3.8192, -0.1017], "se": [0.3185, 1.2257, 0.3905, 2.3422, 0.5481], "t": [1.75, -0.54, 1.13, -1.63, -0.19], "r2": 0.557, "wvol": 10.45, "dropped": 3, "name": "매드업"}};
+const IX={"spx": {"b": [-0.0153, 0.2478, -0.1021, -0.5449], "se": [0.0201, 0.0473, 0.031, 0.2976], "t": [-0.76, 5.24, -3.29, -1.83], "r2": 0.265, "name": "S&P 500"}, "ixic": {"b": [0.0003, 0.3153, -0.1328, -0.7169], "se": [0.0277, 0.065, 0.0426, 0.4091], "t": [0.01, 4.85, -3.12, -1.75], "r2": 0.239, "name": "나스닥"}, "kospi": {"b": [-0.0246, 0.3053, -0.2037, -0.8651], "se": [0.0484, 0.1137, 0.0746, 0.7157], "t": [-0.51, 2.68, -2.73, -1.21], "r2": 0.126, "name": "코스피"}, "kosdaq": {"b": [-0.0087, 0.2012, -0.034, -1.4375], "se": [0.0466, 0.1095, 0.0718, 0.689], "t": [-0.19, 1.84, -0.47, -2.09], "r2": 0.08, "name": "코스닥"}, "n225": {"b": [-0.0236, 0.2526, -0.1896, -0.0633], "se": [0.0313, 0.0734, 0.0481, 0.462], "t": [-0.76, 3.44, -3.94, -0.14], "r2": 0.173, "name": "닛케이 225"}, "ssec": {"b": [-0.0414, 0.0562, -0.0529, -0.4741], "se": [0.0186, 0.0436, 0.0286, 0.274], "t": [-2.22, 1.29, -1.85, -1.73], "r2": 0.135, "name": "상하이종합"}, "twii": {"b": [-0.0592, 0.1968, -0.1467, 0.0684], "se": [0.0337, 0.0784, 0.0516, 0.4986], "t": [-1.76, 2.51, -2.84, 0.14], "r2": 0.121, "name": "대만 가권"}, "hsi": {"b": [-0.0704, 0.1045, -0.0107, -1.6346], "se": [0.0254, 0.0596, 0.0391, 0.3749], "t": [-2.77, 1.75, -0.27, -4.36], "r2": 0.248, "name": "항셍"}};
+const MC={"usd": {"b": [0.0038, -0.0169, 0.0323], "se": [0.0067, 0.0157, 0.0099], "t": [0.56, -1.08, 3.28], "r2": 0.104}, "krw": {"b": [-0.0083, -0.0259, 0.0566], "se": [0.0142, 0.0333, 0.0208], "t": [-0.58, -0.78, 2.71], "r2": 0.072}};
+const DEF=['009150','222800','196170','119850','0039P0','003490','089590'];
+let S={codes:DEF.slice(),custom:[],off:[],ioff:[],soff:[]};
+const SKEY='sim.v3';
+try{const x=JSON.parse(localStorage.getItem(SKEY)||'null');if(x&&x.codes)S=Object.assign(S,x)}catch(e){}
+const save=()=>{try{localStorage.setItem(SKEY,JSON.stringify(S))}catch(e){}};
+const dot=(b,x)=>b.reduce((a,c,i)=>a+c*x[i],0);
+const hw=(se,x)=>1.96*Math.sqrt(se.reduce((a,c,i)=>a+Math.pow(c*x[i],2),0));
+const sg=x=>(x>0?'+':'')+x.toFixed(2)+'%';
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function bars(el,items,aria){
+ if(!items.length){el.innerHTML='<p class="lim">표시할 항목이 없습니다. 체크박스를 켜 주세요.</p>';el._st=null;return}
+ const prev=el._st||{},dom=its=>{if(el.dataset.auto){const lo=Math.min(0,...its.map(i=>i.lo)),hi=Math.max(0,...its.map(i=>i.hi)),pd=(hi-lo)*.06||0.5;return [lo-pd,hi+pd]}const s=+(el.dataset.max||10);return [-s,s]};
+ const D1=dom(items),D0=el._dom||D1;
+ const tgt=items.map((it,i)=>Object.assign({},it,{i,op:1}));
+ const src=tgt.map(it=>{const p=prev[it.key||it.label];return p?Object.assign({},it,{v:p.v,lo:p.lo,hi:p.hi,i:p.i,op:1}):Object.assign({},it,{v:0,lo:0,hi:0,op:0})});
+ const st={};tgt.forEach(it=>st[it.key||it.label]={v:it.v,lo:it.lo,hi:it.hi,i:it.i});el._st=st;el._dom=D1;
+ const lerp=(a,b,k)=>a+(b-a)*k,ease=k=>1-Math.pow(1-k,3);
+ const frame=k=>{const e=ease(k);draw(el,tgt.map((it,j)=>{const s=src[j];return Object.assign({},it,{v:lerp(s.v,it.v,e),lo:lerp(s.lo,it.lo,e),hi:lerp(s.hi,it.hi,e),i:lerp(s.i,it.i,e),op:lerp(s.op,1,e)})}),[lerp(D0[0],D1[0],e),lerp(D0[1],D1[1],e)],aria,items.length)};
+ cancelAnimationFrame(el._raf);
+ if(RM||!el.firstChild||el.firstChild.tagName!=='svg'){frame(1);return}
+ const t0=performance.now(),dur=420;const tick=now=>{const k=Math.min(1,(now-t0)/dur);frame(k);if(k<1)el._raf=requestAnimationFrame(tick)};el._raf=requestAnimationFrame(tick);
+}
+function draw(el,items,D,aria,cnt){
+ const W=Math.max(320,Math.min(900,el.clientWidth||560)),nar=W<480,L=Math.min(nar?112:150,10+Math.max(...items.map(i=>[...String(i.label)].reduce((s,c)=>s+(c.charCodeAt(0)>255?10.6:6.2),0)))),Rr=nar?58:74,rh=nar?26:30,T=8,B=24,H=T+cnt*rh+B,[a,b]=D,X=v=>L+(v-a)/(b-a)*(W-L-Rr);
+ const r=(b-a)/4,p=Math.pow(10,Math.floor(Math.log10(r))),f=r/p,st=(f<1.5?1:f<3?2:f<7?5:10)*p;
+ let g='';for(let v=Math.ceil(a/st)*st;v<=b;v+=st)g+=`<line x1="${X(v)}" x2="${X(v)}" y1="${T}" y2="${H-B}" stroke="var(--grid)"/><text x="${X(v)}" y="${H-8}" text-anchor="middle">${(+v.toFixed(2))}%</text>`;
+ g+=`<line x1="${X(0)}" x2="${X(0)}" y1="${T}" y2="${H-B}" stroke="var(--muted)"/>`;
+ items.forEach(it=>{const y=T+it.i*rh+rh/2,x0=X(0),x1=X(Math.max(a,Math.min(b,it.v))),over=it.v<a||it.v>b,col=it.col?`var(--${it.col})`:`var(--${it.v>=0?'s3':'s2'})`;
+  g+=`<g opacity="${it.op.toFixed(3)}"><text x="2" y="${y+4}" text-anchor="start" style="fill:var(--ink)">${it.label}</text>`;
+  g+=`<rect x="${Math.min(x0,x1)}" y="${y-7}" width="${Math.max(1,Math.abs(x1-x0))}" height="14" fill="${col}" opacity="${it.solid?1:.4}"/>`;if(over)g+=`<path d="M${x1} ${y-9}l${it.v<a?-8:8} 9l${it.v<a?8:-8} 9z" fill="${col}"/>`;
+  if(it.hi-it.lo>1e-6){const cl=Math.max(a,it.lo),ch=Math.min(b,it.hi);g+=`<line x1="${X(cl)}" x2="${X(ch)}" y1="${y}" y2="${y}" stroke="var(--ink)" stroke-width="1.5"/>`;g+=it.lo>=a?`<line x1="${X(cl)}" x2="${X(cl)}" y1="${y-4}" y2="${y+4}" stroke="var(--ink)"/>`:`<path d="M${X(cl)} ${y}l6 -4v8z" fill="var(--ink)"/>`;g+=it.hi<=b?`<line x1="${X(ch)}" x2="${X(ch)}" y1="${y-4}" y2="${y+4}" stroke="var(--ink)"/>`:`<path d="M${X(ch)} ${y}l-6 -4v8z" fill="var(--ink)"/>`}
+  g+=`<text class="val" x="${W-Rr+6}" y="${y+4}">${sg(it.v)}</text>`;
+  g+=`<rect x="0" y="${y-rh/2}" width="${W}" height="${rh}" fill="transparent"><title>${it.label} ${sg(it.v)}${it.hi-it.lo>1e-6?` (95% ${it.lo.toFixed(2)}~${it.hi.toFixed(2)}%)`:''}${it.solid?'':' · 통계적으로 구분 안 됨'}</title></rect></g>`;});
+ el.innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${aria}">${g}</svg>`;
+}
+function stockList(){return S.codes.filter(c=>R[c]).map(c=>({id:c,m:R[c],cu:false})).concat(S.custom.map(c=>({id:c.id,m:{name:c.name,b:c.b,se:[0,0,0,0],t:[0,0,0,0],r2:null,n:null,wvol:null},cu:true})))}
+const SH=0.778;const RG={"asof": "2010.7~2026.11", "ep": "2021-12-31~2022-09-30 10년물 +231bp", "k": {"spx": {"hike": -4.21, "hse": 4.24, "s22": -10.74, "n": 13}, "ixic": {"hike": -8.21, "hse": 5.95, "s22": -14.03, "n": 13}, "kospi": {"hike": -6.28, "hse": 4.57, "s22": -11.95, "n": 13}, "kosdaq": {"hike": -6.58, "hse": 7.25, "s22": -15.11, "n": 13}, "n225": {"hike": 1.25, "hse": 5.3, "s22": -4.29, "n": 13}, "twii": {"hike": -6.73, "hse": 4.72, "s22": -11.39, "n": 12}, "hsi": {"hike": -10.67, "hse": 6.01, "s22": -11.43, "n": 13}, "ssec": {"hike": -4.15, "hse": 3.61, "s22": -7.32, "n": 12}, "krw": {"hike": 4.63, "hse": 3.34, "s22": 8.85, "n": 13}, "usd": {"hike": 3.26, "hse": 1.71, "s22": 4.59, "n": 13}}};
+function sim(){
+ const chain=document.getElementById('ch').checked,el=id=>document.getElementById(id);
+ const rt=(document.querySelector('input[name=rt]:checked')||{}).value||'m';
+ let x1=parseFloat(el('i1').value)||0,x2=parseFloat(el('i2').value)||0;
+ const rg=(document.querySelector('input[name=rg]:checked')||{}).value||'h';el('rtset').style.display=rg==='w'?'':'none';
+ const w=rt==='m'?1:rt==='g'?0:SH,ym=w*x1,yg=(1-w)*x1;
+ const est=(k,usd)=>{const m=IX[k];if(rg==='w'){const x=[ym,yg,x2,usd],v=dot(m.b,x),h=hw(m.se,x);return [v,h]}const r=RG.k[k],v=(rg==='h'?r.hike:r.s22)*x1/100+m.b[2]*x2,h=rg==='h'?1.96*r.hse*Math.abs(x1)/100:0;return [v,h]};
+ let usd,krw,kos;
+ if(chain){const fx=k=>rg==='w'?dot(MC[k].b,[ym,yg,x2]):(rg==='h'?RG.k[k].hike:RG.k[k].s22)*x1/100+MC[k].b[2]*x2;usd=fx('usd');krw=fx('krw');kos=est('kospi',usd)[0];
+  el('i3').value=krw.toFixed(2);el('i4').value=kos.toFixed(2);el('i5').value=usd.toFixed(2);['i3','i4','i5'].forEach(i=>el(i).readOnly=true);
+  el('chain').textContent=`자동 추정(${rg==='h'?'연준 인상기':rg==='s'?'2022형 스트레스':rt==='m'?'평시·실질금리형':rt==='g'?'평시·기대인플레형':'평시·과거 평균'}): 금리 ${x1}bp·유가 ${x2}% → 달러지수 ${sg(usd)}, 원/달러 ${sg(krw)}, 코스피 ${sg(kos)}.`}
+ else{krw=parseFloat(el('i3').value)||0;kos=parseFloat(el('i4').value)||0;usd=parseFloat(el('i5').value)||0;['i3','i4','i5'].forEach(i=>el(i).readOnly=false);el('chain').textContent='직접 입력 모드: 금리·유가·환율·코스피·달러를 독립 충격으로 적용합니다.'}
+ const ik=Object.keys(IX);
+ el('ichips').innerHTML=ik.map(k=>`<label><input type="checkbox" data-k="${k}" ${S.ioff.includes(k)?'':'checked'}><i style="border-color:var(--k-${k})"></i>${IX[k].name}</label>`).join('');
+ const it=ik.filter(k=>!S.ioff.includes(k)).map(k=>{const m=IX[k],x=[ym,yg,x2,usd];
+  if(!chain&&k==='kospi')return {key:k,col:'k-'+k,label:m.name+' (입력값)',v:kos,lo:kos,hi:kos,solid:true};
+  const [v,h]=est(k,usd);return {key:k,col:'k-'+k,label:m.name,v,lo:v-h,hi:v+h,solid:rg==='s'||(v-h>0)||(v+h<0)}});
+ bars(el('cidx'),it,'지수별 예상 영향');
+ renderSec(ym,yg,x2,krw,kos,rt);
+ el('ichips').querySelectorAll('input').forEach(c=>c.onchange=()=>{const k=c.dataset.k;S.ioff=c.checked?S.ioff.filter(z=>z!==k):S.ioff.concat(k);save();sim()});
+ const Ls=stockList();
+ el('scount').textContent=`(${Ls.length}개 중 ${Ls.filter(s=>!S.off.includes(s.id)).length}개 표시)`;
+ const rows=Ls.map(s=>{const m=s.m,on=!S.off.includes(s.id);let eff,se2,sig;
+  if(s.cu){eff=[m.b[0]*x1,m.b[1]*x2,m.b[2]*krw,m.b[3]*kos];se2=0;sig=[0,0,0,0]}
+  else{const f=[ym,yg,x2,krw,kos];const e=m.b.map((b,i)=>b*f[i]);eff=[e[0]+e[1],e[2],e[3],e[4]];se2=m.se.reduce((a,c,i)=>a+Math.pow(c*f[i],2),0);
+   const rs=(rt==='m'?Math.abs(m.t[0])>=2:rt==='g'?Math.abs(m.t[1])>=2:(Math.abs(m.t[0])>=2||Math.abs(m.t[1])>=2));sig=[rs,Math.abs(m.t[2])>=2,Math.abs(m.t[3])>=2,Math.abs(m.t[4])>=2]}
+  const tot=eff.reduce((a,c)=>a+c,0),h=1.96*Math.sqrt(se2);
+  const tt=s.cu?['','','','']:[`실질금리 ${m.b[0]} (t=${m.t[0]}) · 기대인플레 ${m.b[1]} (t=${m.t[1]})`,`계수 ${m.b[2]} · t=${m.t[2]}`,`계수 ${m.b[3]} · t=${m.t[3]}`,`계수 ${m.b[4]} · t=${m.t[4]}`];
+  const cells=eff.map((e,i)=>`<td class="n ${sig[i]?'sig':'ns'}" title="${tt[i]}">${sg(e)}</td>`).join('');
+  const conf=s.cu?'<span class="pill off" style="color:var(--muted)">사용자 입력</span>':m.n<30?`<span class="pill on">낮음(표본 ${m.n}주)</span>`:m.r2>=0.3?`<span class="pill part">높음(R² ${(m.r2*100).toFixed(0)}%)</span>`:m.r2>=0.1?`<span class="pill part">보통(R² ${(m.r2*100).toFixed(0)}%)</span>`:`<span class="pill off" style="color:var(--muted)">약함(R² ${(m.r2*100).toFixed(0)}%)</span>`;
+  return {s,m,tot,h,on,html:`<tr class="${on?'':'off'}"><td><input type="checkbox" data-id="${s.id}" ${on?'checked':''} aria-label="${m.name} 차트에 표시"></td><td>${m.name} <span class="sub">${s.cu?'':s.id}</span>${m.dropped?` <span class="est" title="수정주가 미확인, 주간 ±30% 초과 ${m.dropped}주 제외">조정 의심 ${m.dropped}주 제외</span>`:''}</td>${cells}<td class="n">${sg(tot)}</td><td class="n">${s.cu?'–':(tot-h).toFixed(1)+'% ~ '+(tot+h>=0?'+':'')+(tot+h).toFixed(1)+'%'}</td><td class="n">${m.wvol==null?'–':'±'+m.wvol.toFixed(1)+'%'}</td><td>${conf}</td><td><button class="del" data-rm="${s.id}" aria-label="${m.name} 삭제">삭제</button></td></tr>`}});
+ document.querySelector('#st tbody').innerHTML=rows.length?rows.map(r=>r.html).join(''):'<tr><td colspan="11" class="lim">목록이 비었습니다. 위 검색창에서 종목을 추가하세요.</td></tr>';
+ bars(el('cst'),rows.filter(r=>r.on).map(r=>({key:r.s.id,label:r.m.name,v:r.tot,lo:r.tot-r.h,hi:r.tot+r.h,solid:r.s.cu||r.h==0||(r.tot-r.h>0)||(r.tot+r.h<0)})),'종목별 예상 영향');
+ document.querySelectorAll('#st input[data-id]').forEach(c=>c.onchange=()=>{const k=c.dataset.id;S.off=c.checked?S.off.filter(z=>z!==k):S.off.concat(k);save();sim()});
+ document.querySelectorAll('#st [data-rm]').forEach(b=>b.onclick=()=>{const k=b.dataset.rm,n=b.closest('tr').children[1].firstChild.textContent.trim();S.codes=S.codes.filter(z=>z!==k);S.custom=S.custom.filter(z=>z.id!==k);S.off=S.off.filter(z=>z!==k);save();el('addmsg').textContent=`${n} 삭제됨. 다시 넣으려면 검색창에서 추가하세요.`;sim()});
+}
+document.getElementById('delunchecked').onclick=()=>{const n=S.off.length;if(!n){document.getElementById('addmsg').textContent='체크 해제된 종목이 없습니다.';return}S.codes=S.codes.filter(z=>!S.off.includes(z));S.custom=S.custom.filter(z=>!S.off.includes(z.id));S.off=[];save();document.getElementById('addmsg').textContent=`체크 해제한 ${n}개 종목을 삭제했습니다.`;sim()};
+document.querySelectorAll('input[name=rt],input[name=rg]').forEach(r=>r.addEventListener('change',sim));
+document.getElementById('dl').innerHTML=Object.keys(R).map(c=>`<option value="${R[c].name} ${c}"></option>`).join('');
+function addStock(){
+ const v=document.getElementById('addin').value.trim(),msg=document.getElementById('addmsg');if(!v)return;
+ let c=Object.keys(R).find(k=>v.endsWith(k)||v===k||R[k].name===v||(v.length>=2&&R[k].name.replace(/\s/g,'')===v.replace(/\s/g,'')));
+ if(!c){const cand=Object.keys(R).filter(k=>R[k].name.includes(v));if(cand.length===1)c=cand[0]}
+ if(!c){msg.textContent=`"${v}"은(는) 후보 목록에 없습니다. 코드를 알려 주시면 회귀를 계산해 추가하거나, 아래 "계수 직접 입력"을 쓰세요.`;return}
+ if(S.codes.includes(c)){msg.textContent=`${R[c].name}은(는) 이미 목록에 있습니다.`;return}
+ S.codes.push(c);S.off=S.off.filter(z=>z!==c);document.getElementById('addin').value='';msg.textContent=`${R[c].name} 추가됨 (표본 ${R[c].n}주, 설명력 R² ${(R[c].r2*100).toFixed(0)}%).`;save();sim();
+}
+document.getElementById('addbtn').onclick=addStock;
+document.getElementById('addin').addEventListener('keydown',e=>{if(e.key==='Enter')addStock()});
+document.getElementById('addin').addEventListener('change',()=>{if(Object.keys(R).some(k=>document.getElementById('addin').value.endsWith(k)))addStock()});
+document.getElementById('resetbtn').onclick=()=>{S={codes:DEF.slice(),custom:[],off:[],ioff:S.ioff,soff:S.soff||[]};save();document.getElementById('addmsg').textContent='기본 7종목으로 되돌렸습니다.';sim()};
+document.getElementById('custbtn').onclick=()=>{const n=document.getElementById('cn').value.trim()||'내 종목';const b=['cb1','cb2','cb3','cb4'].map(i=>parseFloat(document.getElementById(i).value)||0);S.custom.push({id:'u'+Date.now(),name:n,b});save();sim()};
+['i1','i2','i3','i4','i5','ch'].forEach(i=>document.getElementById(i).addEventListener('input',sim));
+document.querySelectorAll('.presets .btn').forEach(b=>b.onclick=()=>{const p=b.dataset.p.split(',');document.getElementById('i1').value=p[0];document.getElementById('i2').value=p[1];document.getElementById('ch').checked=true;sim()});
+const LV={"d": ["2024-11-01", "2024-11-08", "2024-11-15", "2024-11-22", "2024-11-29", "2024-12-06", "2024-12-13", "2024-12-20", "2024-12-27", "2025-01-06", "2025-01-13", "2025-01-20", "2025-01-27", "2025-02-03", "2025-02-10", "2025-02-17", "2025-02-24", "2025-03-03", "2025-03-10", "2025-03-17", "2025-03-24", "2025-03-31", "2025-04-07", "2025-04-14", "2025-04-21", "2025-04-28", "2025-05-05", "2025-05-12", "2025-05-19", "2025-05-26", "2025-06-02", "2025-06-09", "2025-06-16", "2025-06-23", "2025-06-30", "2025-07-07", "2025-07-14", "2025-07-21", "2025-07-28", "2025-08-04", "2025-08-11", "2025-08-18", "2025-08-25", "2025-09-01", "2025-09-08", "2025-09-15", "2025-09-22", "2025-09-29", "2025-10-06", "2025-10-13", "2025-10-20", "2025-10-27", "2025-11-03", "2025-11-10", "2025-11-17", "2025-11-24", "2025-12-01", "2025-12-08", "2025-12-15", "2025-12-22", "2025-12-29", "2026-01-06", "2026-01-13", "2026-01-20", "2026-01-27", "2026-02-03", "2026-02-10", "2026-02-17", "2026-02-24", "2026-03-03", "2026-03-10", "2026-03-17", "2026-03-24", "2026-03-31", "2026-04-07", "2026-04-14", "2026-04-21", "2026-04-28", "2026-05-05", "2026-05-12", "2026-05-19", "2026-05-26", "2026-06-02", "2026-06-09", "2026-06-16", "2026-06-23", "2026-06-30", "2026-07-07", "2026-07-14", "2026-07-21", "2026-07-28", "2026-08-04", "2026-08-11", "2026-08-18", "2026-08-25", "2026-09-01", "2026-09-08", "2026-09-15", "2026-09-22", "2026-09-29", "2026-10-06", "2026-10-13", "2026-10-20", "2026-10-27", "2026-11-03", "2026-11-10", "2026-11-13"], "kospi": [2542.36, 2561.15, 2416.86, 2501.24, 2455.91, 2428.16, 2494.46, 2404.15, 2404.77, 2488.64, 2489.56, 2520.05, 2536.8, 2453.95, 2521.27, 2610.42, 2645.27, 2532.78, 2570.39, 2610.69, 2632.07, 2481.12, 2328.2, 2455.89, 2488.42, 2548.86, 2559.79, 2607.33, 2603.42, 2644.4, 2698.97, 2855.77, 2946.66, 3014.47, 3071.7, 3059.47, 3202.03, 3210.81, 3209.52, 3147.75, 3206.77, 3177.28, 3209.86, 3142.93, 3219.59, 3407.31, 3468.65, 3431.21, 3549.21, 3584.55, 3814.69, 4042.83, 4221.87, 4073.24, 4089.25, 3846.06, 3920.37, 4154.85, 4090.59, 4105.93, 4220.56, 4525.48, 4692.64, 4885.75, 5084.85, 5288.08, 5301.69, 5507.01, 5969.64, 5791.91, 5532.59, 5640.48, 5553.92, 5052.46, 5494.78, 5967.75, 6388.47, 6641.02, 6936.99, 7643.15, 7271.66, 8047.51, 8801.49, 8096.93, 8726.6, 8203.84, 8476.48, 7656.31, 6856.83, 6747.95, 6023.66, 6358.95, 6345.53, 6869.83, 6742.74, 6835.8, 6954.52, 6627.26, 7017.91, 6870.81, 6941.39, 6035.35, 5552.74, 5638.34, 5648.79, 5239.13, 5448.22], "kosdaq": [729.05, 743.38, 685.42, 677.01, 678.19, 661.33, 693.73, 668.31, 665.97, 717.96, 708.21, 727.66, 728.74, 703.8, 749.67, 768.48, 773.33, 743.96, 725.82, 743.51, 720.22, 672.85, 651.3, 708.98, 715.45, 719.41, 721.86, 725.4, 713.75, 725.27, 740.29, 764.21, 777.26, 784.79, 781.5, 778.46, 799.37, 821.69, 804.4, 784.06, 811.85, 798.05, 798.02, 785.0, 818.6, 852.69, 874.36, 846.71, 854.25, 860.49, 875.77, 902.7, 914.55, 888.35, 902.67, 856.44, 922.38, 927.79, 938.83, 929.14, 932.59, 955.97, 948.98, 976.37, 1082.59, 1144.33, 1115.2, 1106.08, 1165.0, 1137.7, 1137.68, 1136.94, 1121.44, 1052.39, 1036.73, 1121.88, 1179.03, 1215.58, 1213.74, 1179.29, 1084.36, 1172.52, 1026.03, 967.81, 1018.68, 891.52, 916.18, 831.23, 783.98, 753.34, 705.85, 780.72, 857.84, 834.2, 827.15, 821.25, 811.88, 812.41, 834.38, 849.8, 919.92, 837.03, 781.97, 743.83, 704.39, 667.61, 719.89], "spx": [5728.8, 5995.54, 5870.62, 5969.34, 6032.38, 6090.27, 6051.09, 5930.85, 5970.84, 5975.38, 5836.22, 5996.66, 6012.28, 5994.57, 6066.44, 6114.63, 5983.25, 5849.72, 5614.56, 5675.12, 5767.57, 5611.85, 5062.25, 5405.97, 5158.2, 5528.75, 5650.38, 5844.19, 5963.6, 5802.82, 5935.94, 6005.88, 6033.11, 6025.17, 6204.95, 6229.98, 6268.56, 6305.6, 6389.77, 6329.94, 6373.45, 6449.15, 6439.32, 6460.26, 6495.15, 6615.28, 6693.75, 6661.21, 6740.28, 6654.72, 6735.13, 6875.16, 6851.97, 6832.43, 6672.41, 6705.12, 6812.63, 6846.51, 6816.51, 6878.49, 6905.74, 6944.82, 6963.74, 6796.86, 6978.6, 6917.81, 6941.81, 6843.22, 6890.07, 6816.63, 6781.48, 6716.09, 6556.37, 6528.52, 6616.85, 6967.38, 7064.01, 7138.8, 7259.22, 7400.96, 7353.61, 7519.12, 7609.78, 7386.65, 7511.35, 7365.46, 7499.36, 7503.85, 7543.59, 7509.2, 7428.78, 7736.52, 7728.2, 7691.76, 7677.28, 7631.47, 7673.52, 7585.73, 7764.64, 7670.84, 7818.93, 7805.45, 7712.57, 7722.6, 7568.92, 7520.93, 7619.38], "ixic": [18239.92, 19286.78, 18680.12, 19003.65, 19218.17, 19859.77, 19926.72, 19572.6, 19722.03, 19864.98, 19088.1, 19630.2, 19341.83, 19391.96, 19714.27, 20026.77, 19286.92, 18350.19, 17468.32, 17808.66, 18188.59, 17299.29, 15603.26, 16831.48, 15870.9, 17366.13, 17844.24, 18708.34, 19215.46, 18737.21, 19242.61, 19591.24, 19701.21, 19630.97, 20369.73, 20412.51, 20640.33, 20974.17, 21178.58, 21053.58, 21385.4, 21629.77, 21449.29, 21455.55, 21798.7, 22348.75, 22788.98, 22591.15, 22941.67, 22694.61, 22990.54, 23637.46, 23834.72, 23527.17, 22708.08, 22872.01, 23275.92, 23545.9, 23057.41, 23428.83, 23474.35, 23547.17, 23709.87, 22954.32, 23817.1, 23255.19, 23102.47, 22578.38, 22863.68, 22516.69, 22697.1, 22479.53, 21761.89, 21590.63, 22017.85, 23639.08, 24259.96, 24663.8, 25326.13, 26088.2, 25870.71, 26656.18, 27093.9, 25678.82, 26376.34, 25587.04, 26213.72, 25818.69, 26107.01, 25837.21, 24876.91, 26584.99, 26445.45, 26289.71, 26151.3, 26099.77, 26421.41, 25981.57, 27244.28, 26797.54, 27599.89, 27204.38, 26424.82, 26477.81, 25372.01, 25065.87, 25366.09], "n225": [38053.67, 39500.37, 38642.91, 38283.85, 38208.03, 39091.17, 39470.44, 38701.9, 40281.16, 39307.05, 39190.4, 38902.5, 39565.8, 38520.09, 38801.17, 39174.25, 38776.94, 37785.47, 37028.27, 37396.52, 37608.49, 35617.56, 31136.58, 33982.36, 34279.92, 35839.99, 36830.69, 37644.26, 37498.63, 37531.53, 37470.67, 38088.57, 38311.33, 38354.09, 40487.39, 39587.68, 39459.62, 39819.11, 40998.27, 40290.7, 41820.48, 43714.31, 42807.82, 42188.79, 43643.81, 44768.12, 45493.66, 45043.75, 47944.76, 48088.8, 49185.5, 50512.32, 52411.34, 50911.76, 50323.91, 48625.88, 49303.28, 50581.94, 50168.11, 50402.39, 50526.92, 52518.08, 53549.16, 52991.1, 53333.54, 54720.66, 57650.54, 56566.49, 57321.09, 56279.05, 54248.39, 53700.39, 52252.28, 51063.72, 53429.56, 57877.39, 59349.17, 59917.46, 59513.12, 62742.57, 60550.59, 64996.09, 66734.24, 65416.63, 69404.5, 69788.38, 70062.32, 68256.96, 67743.5, 66232.19, 62364.92, 63957.53, 66970.22, 67460.73, 65856.43, 66215.34, 65269.33, 63484.1, 65018.95, 65481.27, 70683.98, 67777.52, 64075.42, 63268.37, 63081.86, 60459.58, 61669.18], "ssec": [3272.01, 3452.3, 3330.73, 3267.19, 3326.46, 3404.08, 3391.88, 3368.07, 3400.14, 3206.92, 3160.76, 3244.38, 3250.6, 3250.6, 3322.17, 3355.83, 3373.03, 3316.93, 3366.16, 3426.13, 3370.03, 3335.75, 3096.58, 3262.81, 3291.43, 3288.41, 3279.03, 3369.24, 3367.58, 3346.84, 3347.49, 3399.77, 3388.73, 3381.58, 3444.43, 3473.13, 3519.65, 3559.79, 3597.94, 3583.31, 3647.55, 3728.03, 3883.56, 3875.53, 3826.84, 3860.5, 3828.58, 3862.53, 3882.78, 3889.5, 3863.89, 3996.94, 3976.52, 4018.6, 3972.03, 3836.77, 3914.01, 3924.08, 3867.92, 3917.36, 3965.28, 4083.67, 4138.76, 4113.65, 4139.9, 4067.74, 4128.37, 4082.07, 4117.41, 4122.68, 4123.14, 4049.91, 3881.28, 3891.86, 3890.16, 4026.63, 4085.08, 4078.64, 4112.16, 4214.49, 4169.54, 4145.37, 4075.1, 4010.03, 4091.89, 4106.25, 4094.4, 3990.24, 3967.13, 3864.37, 3813.31, 3822.28, 3934.09, 3990.3, 3889.44, 3979.89, 3940.55, 3864.28, 3952.13, 3830.45, 3842.19, 3800.86, 3735.37, 3648.3, 3608.1, 3663.72, 3655.83], "twii": [22780.08, 23553.89, 22742.77, 22904.32, 22262.5, 23193.27, 23020.48, 22510.25, 23275.68, 23547.71, 22488.33, 23266.82, 23525.41, 22694.71, 23252.14, 23505.33, 23565.31, 22756.25, 22459.15, 22118.63, 22106.64, 20695.9, 19232.35, 19513.09, 19106.2, 20034.41, 20532.99, 21129.54, 21523.83, 21536.57, 21002.71, 21790.29, 22049.9, 21732.02, 22256.02, 22428.72, 22614.97, 23340.56, 23412.98, 23378.94, 24135.5, 24482.52, 24277.38, 24071.73, 24547.38, 25357.16, 25880.6, 25580.32, 26761.06, 26923.42, 27688.63, 27993.63, 28334.59, 27869.51, 27447.31, 26504.24, 27342.53, 28303.78, 27866.94, 28149.64, 28810.89, 30576.3, 30707.22, 31759.99, 32317.92, 32195.36, 33072.97, 33605.71, 34700.82, 34323.65, 32771.87, 33836.57, 32612.24, 31722.99, 33229.82, 36296.12, 37605.11, 39521.73, 40769.29, 41898.32, 40175.56, 43525.37, 45557.31, 44704.44, 45809.19, 47100.65, 46125.91, 45479.11, 44737.95, 44232.87, 41603.36, 43360.66, 45120.72, 45308.68, 45169.46, 46948.72, 47105.78, 45511.49, 47800.17, 47631.96, 49822.55, 48341.31, 46292.93, 46096.23, 43307.54, 42711.92, 43091.87], "hsi": [20506.43, 20728.19, 19426.34, 19229.97, 19423.61, 19865.85, 19971.24, 19720.7, 20090.46, 19688.29, 18874.14, 19925.81, 20197.77, 20217.26, 21521.98, 22616.23, 23341.61, 23006.27, 23783.49, 24145.57, 23905.56, 23119.58, 19828.3, 21417.4, 21395.14, 21971.96, 22504.68, 23549.46, 23332.72, 23282.33, 23157.97, 24181.43, 24060.99, 23689.13, 24072.28, 23887.83, 24203.32, 24994.14, 25562.13, 24733.45, 24906.81, 25176.85, 25829.91, 25617.42, 25633.91, 26446.56, 26344.14, 26622.88, 26957.77, 25889.48, 25858.83, 26433.7, 26158.36, 26649.06, 26384.28, 25716.5, 26033.26, 25765.36, 25628.88, 25801.77, 25635.23, 26710.45, 26848.47, 26487.51, 27126.95, 26834.77, 27183.15, 26705.94, 26590.32, 25768.08, 25959.9, 25868.54, 25063.71, 24788.14, 25116.53, 25872.32, 26487.48, 25679.78, 25898.61, 26347.91, 25797.85, 25599.45, 26038.32, 24565.9, 24493.95, 23336.28, 22881.02, 23496.89, 24340.73, 25132.29, 25310.85, 25852.92, 25652.82, 25471.15, 25511.1, 25329.73, 25317.18, 24667.24, 25087.75, 24523.57, 24280.56, 24345.22, 23867.74, 23041.32, 23525.97, 24557.04, 24008.55], "usd": [124.81, 125.58, 126.88, 127.47, 126.58, 126.69, 127.31, 127.89, 128.45, 128.54, 130.04, 129.49, 128.09, 129.11, 128.64, 127.15, 127.19, 127.75, 126.27, 125.37, 126.2, 126.71, 126.83, 123.66, 122.31, 122.72, 122.26, 123.49, 122.42, 121.38, 121.19, 120.91, 120.16, 121.17, 119.41, 119.62, 120.22, 120.0, 120.61, 120.99, 120.69, 120.56, 120.42, 120.21, 120.1, 119.56, 119.82, 120.11, 120.27, 121.12, 120.62, 120.8, 121.45, 121.3, 121.11, 121.92, 120.99, 120.78, 119.96, 119.99, 119.59, 119.78, 120.14, 119.45, 117.45, 117.98, 117.52, 117.74, 117.95, 119.43, 118.73, 119.83, 120.13, 121.03, 120.32, 118.36, 118.43, 118.77, 118.62, 118.52, 119.45, 119.17, 119.04, 119.96, 119.26, 121.06, 120.92, 120.81, 120.47, 120.58, 120.62, 119.6, 119.18, 118.98, 118.23, 118.66, 117.91, 118.88, 119.59, 121.03, 120.9, 121.44, 121.12, 121.66, 121.81, 121.88, 121.88], "krw": [1376.95, 1396.69, 1397.42, 1405.49, 1396.99, 1422.4, 1434.82, 1444.52, 1470.4, 1459.94, 1466.87, 1457.04, 1433.83, 1461.21, 1451.0, 1439.89, 1429.77, 1456.49, 1456.74, 1444.71, 1466.91, 1474.44, 1470.22, 1422.56, 1420.52, 1436.31, 1375.11, 1417.77, 1388.48, 1365.03, 1376.42, 1354.99, 1357.55, 1382.61, 1353.5, 1369.6, 1382.51, 1381.22, 1388.21, 1385.71, 1392.74, 1387.34, 1389.06, 1389.76, 1386.29, 1385.09, 1392.4, 1399.76, 1410.47, 1428.39, 1420.39, 1432.72, 1430.65, 1456.34, 1459.71, 1475.94, 1467.79, 1469.19, 1468.62, 1480.13, 1433.88, 1446.93, 1475.78, 1478.33, 1437.45, 1447.7, 1456.82, 1444.43, 1440.45, 1485.6, 1465.29, 1488.68, 1496.95, 1523.5, 1501.86, 1471.51, 1478.52, 1472.37, 1478.41, 1490.32, 1508.49, 1506.75, 1517.4, 1529.94, 1508.12, 1532.43, 1548.78, 1514.43, 1490.26, 1479.77, 1453.26, 1427.48, 1412.93, 1411.6, 1383.63, 1371.76, 1341.22, 1361.84, 1359.06, 1355.4, 1337.88, 1341.16, 1327.63, 1326.17, 1344.72, 1361.89, 1361.89], "kospiusd": [1846.3706, 1833.7283, 1729.5158, 1779.6213, 1758.0011, 1707.0866, 1738.5177, 1664.3245, 1635.4529, 1704.618, 1697.192, 1729.5682, 1769.2474, 1679.3958, 1737.6085, 1812.9302, 1850.1367, 1738.9615, 1764.481, 1807.0685, 1794.2955, 1682.7541, 1583.5725, 1726.3876, 1751.767, 1774.5891, 1861.5165, 1839.036, 1875.0144, 1937.2468, 1960.8622, 2107.5949, 2170.572, 2180.275, 2269.4496, 2233.842, 2316.099, 2324.6188, 2311.9845, 2271.5792, 2302.4901, 2290.1956, 2310.8145, 2261.4912, 2322.4506, 2459.9918, 2491.1304, 2451.2845, 2516.3314, 2509.5037, 2685.6638, 2821.7865, 2951.0153, 2796.9018, 2801.4126, 2605.8376, 2670.9339, 2827.9868, 2785.3291, 2774.0334, 2943.4541, 3127.6427, 3179.7693, 3304.9116, 3537.41, 3652.7457, 3639.221, 3812.5835, 4144.2882, 3898.7009, 3775.7645, 3788.9137, 3710.1573, 3316.3505, 3658.6499, 4055.528, 4320.8546, 4510.4288, 4692.1963, 5128.5294, 4820.4894, 5340.9723, 5800.3756, 5292.3187, 5786.4096, 5353.4843, 5473.0046, 5055.5721, 4601.0965, 4560.1343, 4144.9293, 4454.6684, 4491.0434, 4866.6974, 4873.2248, 4983.2332, 5185.2194, 4866.4013, 5163.797, 5069.212, 5188.3502, 4500.0969, 4182.4454, 4251.5967, 4200.7184, 3846.9553, 4000.4846], "twd": [31.86, 32.11, 32.47, 32.55, 32.5, 32.37, 32.5, 32.69, 32.78, 32.86, 33.11, 32.92, 32.87, 33.06, 32.83, 32.73, 32.7, 32.9, 32.88, 33.01, 33.02, 33.19, 33.02, 32.36, 32.38, 32.45, 29.93, 30.37, 30.15, 29.92, 29.95, 29.91, 29.4, 29.73, 29.18, 29.03, 29.28, 29.43, 29.58, 29.89, 29.92, 30.03, 30.44, 30.59, 30.44, 30.24, 30.23, 30.46, 30.49, 30.57, 30.55, 30.66, 30.82, 30.96, 31.15, 31.43, 31.42, 31.17, 31.35, 31.53, 31.33, 31.48, 31.63, 31.6, 31.37, 31.51, 31.55, 31.44, 31.45, 31.7, 31.75, 31.92, 31.98, 32.05, 31.96, 31.63, 31.44, 31.52, 31.61, 31.55, 31.67, 31.43, 31.45, 31.62, 31.57, 31.63, 31.85, 32.17, 32.15, 32.36, 32.34, 32.4, 32.29, 31.95, 31.87, 31.66, 31.51, 31.86, 31.71, 31.9, 31.79, 32.16, 32.64, 32.48, 32.79, 32.85, 32.85]};
+const CS=[['kospi','코스피','k-kospi',0,'L'],['kospiusd','코스피(달러환산)','k-kospiusd',1,'L'],['kosdaq','코스닥','k-kosdaq',0,'L'],['spx','S&P 500','k-spx',0,'L'],['ixic','나스닥','k-ixic',0,'L'],['n225','닛케이 225','k-n225',0,'L'],['ssec','상하이종합','k-ssec',0,'L'],['twii','대만 가권','k-twii',0,'L'],['hsi','항셍','k-hsi',0,'L'],['usd','광의 달러지수','k-usd',0,'R'],['krw','원/달러','k-krw',0,'R'],['twd','대만달러/달러','k-twd',0,'R']];
+let C7=['kospi','spx','n225','ssec','twii'];
+try{const x=JSON.parse(localStorage.getItem('cmp.v1')||'null');if(Array.isArray(x))C7=x}catch(e){}
+function cmp(){
+ const base=document.getElementById('c7sel').value;let bi=LV.d.findIndex(d=>d>=base);if(bi<0)bi=0;
+ document.getElementById('c7base').textContent=`(${LV.d[bi]} = 100)`;
+ const ch=document.getElementById('c7chips');
+ ch.innerHTML=CS.map(([k,n,c,d,ax])=>`<label><input type="checkbox" data-k="${k}" ${C7.includes(k)?'checked':''}><i class="${d?'d':''}" style="border-color:var(--${c})"></i>${n}<span class="ax">${ax==='L'?'좌':'우'}</span></label>`).join('');
+ ch.querySelectorAll('input').forEach(x=>x.onchange=()=>{const k=x.dataset.k;C7=x.checked?C7.concat(k):C7.filter(z=>z!==k);try{localStorage.setItem('cmp.v1',JSON.stringify(C7))}catch(e){}cmp()});
+ const ser=CS.filter(s=>C7.includes(s[0])).map(([k,n,c,d,ax])=>({k,n,c,dash:d,ax,d:LV.d.slice(bi).map((dt,i)=>[dt,LV[k][bi+i]/LV[k][bi]*100,LV[k][bi+i]])}));
+ const el=document.getElementById('c7');
+ const lastI=LV.d.length-1;document.getElementById('c7bsub').textContent=`(${LV.d[bi]} → ${LV.d[lastI]}, 원/달러 +는 원화 약세)`;
+ bars(document.getElementById('c7b'),ser.map(s=>{const v=(LV[s.k][lastI]/LV[s.k][bi]-1)*100;return {key:s.k,col:s.c,label:s.n,v,lo:v,hi:v,solid:true}}),'기준일 대비 변화율');
+ if(!ser.length){el.innerHTML='<p class="lim">비교할 지수를 하나 이상 체크하세요.</p>';return}
+ dual(el,ser);
+}
+function nice(a,b,n){const r=(b-a)/n,p=Math.pow(10,Math.floor(Math.log10(r))),f=r/p,s=(f<1.5?1:f<3?2:f<7?5:10)*p;const o=[];for(let v=Math.ceil(a/s)*s;v<=b+1e-9;v+=s)o.push(+v.toFixed(6));return o}
+function dual(el,ser){
+ const W=Math.max(320,Math.min(900,el.clientWidth||760)),narrow=W<560,H=narrow?280:320;
+ const hasL=ser.some(s=>s.ax==='L'),hasR=ser.some(s=>s.ax==='R');
+ const m={l:hasL?46:12,r:(hasR?46:10)+(narrow?0:128),t:26,b:26};
+ const dates=ser[0].d.map(p=>p[0]),n=dates.length,X=i=>m.l+i/(n-1)*(W-m.l-m.r);
+ const dom=ax=>{const v=ser.filter(s=>s.ax===ax).flatMap(s=>s.d.map(p=>p[1]));if(!v.length)return null;let lo=Math.min(100,...v),hi=Math.max(100,...v);const pd=(hi-lo)*.08||1;return [lo-pd,hi+pd]};
+ const DL=dom('L'),DR=dom('R');
+ const Y=(ax,v)=>{const D=ax==='L'?DL:DR;return H-m.b-(v-D[0])/(D[1]-D[0])*(H-m.t-m.b)};
+ const f1=v=>v.toFixed(1),raw=(k,v)=>k==='twd'?v.toFixed(2)+'TWD':k==='krw'?Math.round(v).toLocaleString()+'원':k==='kospiusd'?(v).toFixed(3):v>=1000?Math.round(v).toLocaleString():v.toFixed(2);
+ let g='';
+ if(DL){nice(DL[0],DL[1],4).forEach(v=>{g+=`<line x1="${m.l}" x2="${W-m.r}" y1="${Y('L',v)}" y2="${Y('L',v)}" stroke="var(--grid)"/><text x="${m.l-6}" y="${Y('L',v)+3}" text-anchor="end">${f1(v)}</text>`});
+  g+=`<text x="${m.l}" y="12" text-anchor="start" style="fill:var(--ink);font-weight:700">◀ 지수 (기준=100)</text>`}
+ if(DR){const xr=W-m.r;nice(DR[0],DR[1],4).forEach(v=>{const y=Y('R',v);if(!DL)g+=`<line x1="${m.l}" x2="${xr}" y1="${y}" y2="${y}" stroke="var(--grid)"/>`;g+=`<line x1="${xr}" x2="${xr+4}" y1="${y}" y2="${y}" stroke="var(--muted)"/><text x="${xr+7}" y="${y+3}" style="fill:var(--muted)">${f1(v)}</text>`});
+  g+=`<line x1="${xr}" x2="${xr}" y1="${m.t}" y2="${H-m.b}" stroke="var(--muted)" opacity=".6"/><text x="${xr+(narrow?40:42)}" y="12" text-anchor="end" style="fill:var(--ink);font-weight:700">환율·달러 (기준=100) ▶</text>`}
+ const ax0=DL?'L':'R';g+=`<line x1="${m.l}" x2="${W-m.r}" y1="${Y(ax0,100)}" y2="${Y(ax0,100)}" stroke="var(--muted)" stroke-dasharray="4 4"/>`;
+ const span=(+new Date(dates[n-1])-+new Date(dates[0]))/864e5,step=span<270?1:span<500?3:6;let lastM='';
+ dates.forEach((d,i)=>{const mo=+d.slice(5,7);const key=d.slice(0,7);if(key!==lastM&&(mo-1)%step===0&&i>0){g+=`<text x="${X(i)}" y="${H-8}" text-anchor="middle">${d.slice(2,4)}.${mo}</text>`}if(key!==lastM)lastM=key});
+ ser.forEach(s=>{const pts=s.d.map((p,i)=>`${X(i).toFixed(1)},${Y(s.ax,p[1]).toFixed(1)}`).join(' ');
+  g+=`<polyline fill="none" stroke="var(--${s.c})" stroke-width="${s.ax==='R'?3.2:2}" ${s.dash?'stroke-dasharray="6 3"':''} stroke-linejoin="round" points="${pts}"/>`;
+  const l=s.d[n-1];s.ly=Y(s.ax,l[1]);g+=`<circle cx="${X(n-1)}" cy="${s.ly}" r="4" fill="var(--${s.c})" stroke="var(--surface)" stroke-width="2"/>`});
+ if(!narrow){const ls=[...ser].sort((a,b)=>a.ly-b.ly);ls.forEach(s=>s.ty=s.ly);for(let i=1;i<ls.length;i++)if(ls[i].ty-ls[i-1].ty<13)ls[i].ty=ls[i-1].ty+13;
+  ser.forEach(s=>{const l=s.d[n-1];g+=`<text x="${W-m.r+(hasR?46:10)}" y="${s.ty+3}" style="fill:var(--ink);font-weight:700">${s.n} ${f1(l[1])}</text>`})}
+ g+=`<line class="cx" x1="0" x2="0" y1="${m.t}" y2="${H-m.b}" stroke="var(--muted)" visibility="hidden"/><rect class="hit" x="${m.l}" y="${m.t}" width="${W-m.l-m.r}" height="${H-m.t-m.b}" fill="transparent"/>`;
+ el.innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="지수화 비교, 지수는 왼쪽 축, 환율은 오른쪽 축">${g}</svg><div class="tt" hidden></div>`;
+ const svg=el.querySelector('svg'),tt=el.querySelector('.tt'),cx=el.querySelector('.cx');
+ el.querySelector('.hit').addEventListener('pointermove',e=>{const r=svg.getBoundingClientRect(),px=(e.clientX-r.left)/r.width*W;const i=Math.max(0,Math.min(n-1,Math.round((px-m.l)/(W-m.l-m.r)*(n-1))));
+  cx.setAttribute('x1',X(i));cx.setAttribute('x2',X(i));cx.setAttribute('visibility','visible');tt.hidden=false;
+  tt.innerHTML=`${dates[i]}<br>`+ser.map(s=>`${s.n}${s.ax==='R'?'(우)':''} ${f1(s.d[i][1])} · ${raw(s.k,s.d[i][2])}`).join('<br>');
+  const lx=e.clientX-el.getBoundingClientRect().left;tt.style.left=Math.max(0,Math.min(lx+10,el.clientWidth-190))+'px';tt.style.top='8px'});
+ el.querySelector('.hit').addEventListener('pointerleave',()=>{tt.hidden=true;cx.setAttribute('visibility','hidden')});
+ const tb=document.createElement('div');tb.className='tw tview';tb.hidden=!(document.getElementById('tv').getAttribute('aria-pressed')==='true');
+ const pick=dates.map((d,i)=>i).filter(i=>i%Math.ceil(n/10)==0||i==n-1);
+ tb.innerHTML=`<table style="min-width:0"><thead><tr><th>날짜</th>${ser.map(s=>`<th class="n">${s.n}${s.ax==='R'?'(우)':''}</th>`).join('')}</tr></thead><tbody>${pick.map(i=>`<tr><td>${dates[i]}</td>${ser.map(s=>`<td class="n">${f1(s.d[i][1])}<br><span class="sub">${raw(s.k,s.d[i][2])}</span></td>`).join('')}</tr>`).join('')}</tbody></table>`;
+ el.appendChild(tb);if(tb.hidden===false)svg.style.display='none';if(!charts.includes(el))charts.push(el);
+}
+document.getElementById('c7sel').onchange=cmp;
+let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{cmp();sim()},200)});
+document.getElementById('c7all').onclick=()=>{C7=CS.map(s=>s[0]);cmp()};
+document.getElementById('c7none').onclick=()=>{C7=[];cmp()};
+
+
+// ---- 숫자 조정 버튼·슬라이더 (휴대폰 키보드 없이 조정)
+(function(){
+ const cfg={i1:{st:5,min:-100,max:100,rng:1},i2:{st:5,min:-50,max:50,rng:1},i3:{st:0.5},i4:{st:0.5},i5:{st:0.5}};
+ Object.keys(cfg).forEach(id=>{const inp=document.getElementById(id);if(!inp||inp.dataset.step)return;inp.dataset.step=1;const c=cfg[id];
+  const box=document.createElement('div');box.className='stepper';inp.parentNode.insertBefore(box,inp);
+  let r=null;
+  const mk=(txt,d,lab)=>{const b=document.createElement('button');b.type='button';b.className='stp';b.textContent=txt;b.setAttribute('aria-label',lab);
+   b.onclick=()=>{if(inp.readOnly)return;const v=(parseFloat(inp.value)||0)+d;inp.value=+v.toFixed(2);inp.dispatchEvent(new Event('input',{bubbles:true}));if(r)r.value=inp.value};return b};
+  box.appendChild(mk('−',-c.st,'줄이기'));box.appendChild(inp);box.appendChild(mk('+',c.st,'늘리기'));
+  if(c.rng){r=document.createElement('input');r.type='range';r.className='rng';r.min=c.min;r.max=c.max;r.step=c.st;r.value=inp.value||0;r.setAttribute('aria-label',id==='i1'?'미 10년물 변화 슬라이더':'WTI 변화 슬라이더');
+   r.oninput=()=>{inp.value=r.value;inp.dispatchEvent(new Event('input',{bubbles:true}))};box.after(r);inp.addEventListener('input',()=>{r.value=inp.value})}
+ });
+ const sync=()=>document.querySelectorAll('.stepper').forEach(b=>b.classList.toggle('ro',b.querySelector('input').readOnly));
+ document.getElementById('ch').addEventListener('change',()=>setTimeout(sync,0));
+ document.querySelectorAll('.presets .btn').forEach(b=>b.addEventListener('click',()=>setTimeout(()=>{sync();document.querySelectorAll('.rng').forEach(r=>{r.value=r.previousElementSibling.querySelector('input').value})},0)));
+ setTimeout(sync,0);
+})();
+const tv=document.getElementById('tv');
+tv.onclick=()=>{const on=tv.getAttribute('aria-pressed')!=='true';tv.setAttribute('aria-pressed',on);charts.forEach(c=>{c.querySelector('svg').style.display=on?'none':'block';c.querySelector('.tview').hidden=!on})};
+
+const SEC={"반도체": {"n": 105, "b": [0.0168, 0.145, 0.0674, -0.2146, 1.0625], "se": [0.0464, 0.1126, 0.0735, 0.3235, 0.0949], "t": [0.36, 1.29, 0.92, -0.66, 11.19], "r2": 0.598, "name": "반도체", "members": [["005930", "삼성전자"], ["000660", "SK하이닉스"], ["042700", "한미반도체"], ["058470", "리노공업"], ["007660", "이수페타시스"], ["222800", "심텍"], ["009150", "삼성전기"]]}, "2차전지": {"n": 105, "b": [-0.0638, -0.0305, 0.1219, -0.5284, 0.8156], "se": [0.0656, 0.1592, 0.1039, 0.4575, 0.1342], "t": [-0.97, -0.19, 1.17, -1.15, 6.08], "r2": 0.299, "name": "2차전지", "members": [["373220", "LG에너지솔루션"], ["086520", "에코프로"], ["247540", "에코프로비엠"], ["006400", "삼성SDI"]]}, "자동차": {"n": 105, "b": [-0.0316, 0.0449, -0.0052, 0.2166, 0.7153], "se": [0.055, 0.1334, 0.0871, 0.3832, 0.1124], "t": [-0.58, 0.34, -0.06, 0.57, 6.36], "r2": 0.323, "name": "자동차", "members": [["005380", "현대차"], ["000270", "기아"], ["012330", "현대모비스"]]}, "은행·보험": {"n": 105, "b": [-0.0058, 0.0927, -0.0758, 0.2978, 0.409], "se": [0.0404, 0.0981, 0.064, 0.2818, 0.0827], "t": [-0.14, 0.95, -1.18, 1.06, 4.95], "r2": 0.255, "name": "은행·보험", "members": [["105560", "KB금융"], ["055550", "신한지주"], ["086790", "하나금융지주"], ["032830", "삼성생명"]]}, "조선·방산": {"n": 105, "b": [0.0679, 0.0913, 0.0822, 0.2529, 0.509], "se": [0.0691, 0.1677, 0.1094, 0.4817, 0.1413], "t": [0.98, 0.54, 0.75, 0.53, 3.6], "r2": 0.146, "name": "조선·방산", "members": [["329180", "HD현대중공업"], ["009540", "HD한국조선해양"], ["042660", "한화오션"], ["012450", "한화에어로스페이스"]]}, "전력기기·발전설비": {"n": 105, "b": [-0.0051, -0.0522, 0.1223, -0.6815, 0.8649], "se": [0.0699, 0.1697, 0.1108, 0.4876, 0.1431], "t": [-0.07, -0.31, 1.1, -1.4, 6.05], "r2": 0.294, "name": "전력기기·발전설비", "members": [["034020", "두산에너빌리티"], ["010120", "LS ELECTRIC"], ["267260", "HD현대일렉트릭"], ["119850", "지엔씨에너지"]]}, "바이오": {"n": 105, "b": [-0.0471, 0.1186, -0.1266, -0.0473, 0.1651], "se": [0.0377, 0.0915, 0.0597, 0.2629, 0.0771], "t": [-1.25, 1.3, -2.12, -0.18, 2.14], "r2": 0.141, "name": "바이오", "members": [["207940", "삼성바이오로직스"], ["068270", "셀트리온"], ["028300", "HLB"], ["196170", "알테오젠"], ["214450", "파마리서치"]]}, "인터넷·게임·광고": {"n": 105, "b": [-0.0548, -0.0568, -0.0011, -0.2393, 0.1972], "se": [0.048, 0.1164, 0.076, 0.3345, 0.0981], "t": [-1.14, -0.49, -0.01, -0.72, 2.01], "r2": 0.068, "name": "인터넷·게임·광고", "members": [["035420", "NAVER"], ["035720", "카카오"], ["259960", "크래프톤"], ["0039P0", "매드업"]]}, "정유·화학": {"n": 105, "b": [-0.0469, 0.0633, 0.1639, -0.6706, 0.5159], "se": [0.0556, 0.1348, 0.088, 0.3873, 0.1136], "t": [-0.84, 0.47, 1.86, -1.73, 4.54], "r2": 0.228, "name": "정유·화학", "members": [["010950", "S-Oil"], ["096770", "SK이노베이션"], ["011170", "롯데케미칼"], ["011780", "금호석유화학"], ["051910", "LG화학"], ["009830", "한화솔루션"]]}, "항공": {"n": 105, "b": [-0.0609, -0.0139, -0.2109, -0.3538, 0.1379], "se": [0.0403, 0.0979, 0.0639, 0.2812, 0.0825], "t": [-1.51, -0.14, -3.3, -1.26, 1.67], "r2": 0.247, "name": "항공", "members": [["003490", "대한항공"], ["089590", "제주항공"]]}, "건설·지주": {"n": 105, "b": [0.0097, -0.001, -0.0366, -0.7966, 0.7459], "se": [0.0499, 0.1211, 0.079, 0.3479, 0.1021], "t": [0.2, -0.01, -0.46, -2.29, 7.31], "r2": 0.42, "name": "건설·지주", "members": [["000720", "현대건설"], ["028260", "삼성물산"]]}, "전력(유틸리티)": {"n": 104, "b": [-0.0034, 0.1675, -0.2861, -0.456, 0.132], "se": [0.0542, 0.1314, 0.0867, 0.3777, 0.1109], "t": [-0.06, 1.27, -3.3, -1.21, 1.19], "r2": 0.179, "name": "전력(유틸리티)", "members": [["015760", "한국전력"]]}, "소비재": {"n": 105, "b": [-0.0353, 0.0932, -0.0661, -0.3124, -0.0161], "se": [0.0447, 0.1084, 0.0707, 0.3113, 0.0914], "t": [-0.79, 0.86, -0.93, -1.0, -0.18], "r2": 0.032, "name": "소비재", "members": [["090430", "아모레퍼시픽"], ["097950", "CJ제일제당"]]}, "로봇": {"n": 102, "b": [0.007, 0.1119, 0.0237, -0.2791, 0.7856], "se": [0.0843, 0.2036, 0.1338, 0.5879, 0.1722], "t": [0.08, 0.55, 0.18, -0.47, 4.56], "r2": 0.206, "name": "로봇", "members": [["277810", "레인보우로보틱스"]]}};
+function renderSec(ym,yg,x2,krw,kos,rt){
+ if(!S.soff)S.soff=[];const el=id=>document.getElementById(id),ks=Object.keys(SEC);
+ el('schips').innerHTML=ks.map(k=>`<label><input type="checkbox" data-k="${k}" ${S.soff.includes(k)?'':'checked'}>${k}</label>`).join('');
+ el('schips').querySelectorAll('input').forEach(c=>c.onchange=()=>{const k=c.dataset.k;S.soff=c.checked?S.soff.filter(z=>z!==k):S.soff.concat(k);save();sim()});
+ const f=[ym,yg,x2,krw,kos];
+ bars(el('csec'),ks.filter(k=>!S.soff.includes(k)).map(k=>{const m=SEC[k],v=dot(m.b,f),h=hw(m.se,f);return {key:k,label:k,v,lo:v-h,hi:v+h,solid:(v-h>0)||(v+h<0)}}),'업종별 예상 영향');
+ const B=(m,i,u)=>{const s=Math.abs(m.t[i])>=2,v=m.b[i]*u,a=Math.min(85,Math.abs(v)/2.5*85*(s?1:.45));return `<td class="n hm ${s?'sig':'ns'}" title="t=${m.t[i]}" style="background:color-mix(in srgb, ${v>=0?'var(--k-spx)':'var(--on)'} ${a.toFixed(0)}%, transparent)">${(v>0?'+':'')+v.toFixed(2)}</td>`};
+ el('sectab').innerHTML=ks.map(k=>{const m=SEC[k];return `<tr><td><b>${k}</b><br><span class="sub">${m.members.map(x=>x[1]).join(', ')}</span></td>${B(m,0,10)}${B(m,1,10)}${B(m,2,10)}${B(m,3,1)}<td class="n ${Math.abs(m.t[4])>=2?'sig':'ns'}">${m.b[4].toFixed(2)}</td><td class="n">${(m.r2*100).toFixed(0)}%</td></tr>`}).join('');
+}
+// ---- mini charts (3개월)
+const MINI=[{"k": "us10", "n": "미 10년물", "u": "%", "src": "네이버(US10YT)", "d": [["2026-08-13", 4.649], ["2026-08-14", 4.696], ["2026-08-17", 4.726], ["2026-08-18", 4.706], ["2026-08-19", 4.653], ["2026-08-20", 4.698], ["2026-08-21", 4.738], ["2026-08-24", 4.7], ["2026-08-25", 4.639], ["2026-08-26", 4.664], ["2026-08-27", 4.672], ["2026-08-28", 4.722], ["2026-08-31", 4.758], ["2026-09-01", 4.796], ["2026-09-02", 4.794], ["2026-09-03", 4.762], ["2026-09-04", 4.784], ["2026-09-08", 4.804], ["2026-09-09", 4.845], ["2026-09-10", 4.961], ["2026-09-11", 4.975], ["2026-09-14", 4.961], ["2026-09-15", 4.996], ["2026-09-16", 5.004], ["2026-09-17", 4.947], ["2026-09-18", 4.996], ["2026-09-21", 4.963], ["2026-09-22", 4.967], ["2026-09-23", 5.114], ["2026-09-24", 5.162], ["2026-09-25", 5.181], ["2026-09-28", 5.242], ["2026-09-29", 5.255], ["2026-09-30", 5.293], ["2026-10-01", 5.234], ["2026-10-02", 5.277], ["2026-10-05", 5.311], ["2026-10-06", 5.271], ["2026-10-07", 5.277], ["2026-10-08", 5.233], ["2026-10-09", 5.244], ["2026-10-13", 5.217], ["2026-10-14", 5.19], ["2026-10-15", 5.087], ["2026-10-16", 5.098], ["2026-10-19", 5.136], ["2026-10-20", 5.117], ["2026-10-21", 5.146], ["2026-10-22", 4.961], ["2026-10-23", 4.988], ["2026-10-26", 4.986], ["2026-10-27", 4.993], ["2026-10-28", 5.045], ["2026-10-29", 4.989], ["2026-10-30", 4.929], ["2026-11-02", 4.894], ["2026-11-03", 4.95], ["2026-11-04", 4.892], ["2026-11-05", 4.837], ["2026-11-06", 4.859], ["2026-11-09", 4.862], ["2026-11-10", 4.983], ["2026-11-11", 4.989], ["2026-11-12", 5.103]], "mode": "bp", "f": 3}, {"k": "us2", "n": "미 2년물", "u": "%", "src": "네이버(US2YT)", "d": [["2026-08-13", 4.149], ["2026-08-14", 4.171], ["2026-08-17", 4.182], ["2026-08-18", 4.175], ["2026-08-19", 4.179], ["2026-08-20", 4.185], ["2026-08-21", 4.234], ["2026-08-24", 4.238], ["2026-08-25", 4.197], ["2026-08-26", 4.224], ["2026-08-27", 4.232], ["2026-08-28", 4.35], ["2026-08-31", 4.35], ["2026-09-01", 4.394], ["2026-09-02", 4.386], ["2026-09-03", 4.334], ["2026-09-04", 4.379], ["2026-09-08", 4.398], ["2026-09-09", 4.436], ["2026-09-10", 4.586], ["2026-09-11", 4.644], ["2026-09-14", 4.634], ["2026-09-15", 4.663], ["2026-09-16", 4.727], ["2026-09-17", 4.69], ["2026-09-18", 4.743], ["2026-09-21", 4.753], ["2026-09-22", 4.751], ["2026-09-23", 4.895], ["2026-09-24", 4.895], ["2026-09-25", 4.864], ["2026-09-28", 4.924], ["2026-09-29", 4.889], ["2026-09-30", 4.887], ["2026-10-01", 4.787], ["2026-10-02", 4.825], ["2026-10-05", 4.833], ["2026-10-06", 4.791], ["2026-10-07", 4.764], ["2026-10-08", 4.756], ["2026-10-09", 4.791], ["2026-10-13", 4.793], ["2026-10-14", 4.802], ["2026-10-15", 4.751], ["2026-10-16", 4.736], ["2026-10-19", 4.761], ["2026-10-20", 4.787], ["2026-10-21", 4.823], ["2026-10-22", 4.648], ["2026-10-23", 4.682], ["2026-10-26", 4.714], ["2026-10-27", 4.737], ["2026-10-28", 4.735], ["2026-10-29", 4.656], ["2026-10-30", 4.581], ["2026-11-02", 4.583], ["2026-11-03", 4.614], ["2026-11-04", 4.581], ["2026-11-05", 4.477], ["2026-11-06", 4.522], ["2026-11-09", 4.547], ["2026-11-10", 4.727], ["2026-11-12", 4.864]], "mode": "bp", "f": 3}, {"k": "spr", "n": "10년−2년 금리차", "u": "bp", "src": "네이버 산출", "d": [["2026-08-13", 50.0], ["2026-08-14", 52.5], ["2026-08-17", 54.4], ["2026-08-18", 53.1], ["2026-08-19", 47.4], ["2026-08-20", 51.3], ["2026-08-21", 50.4], ["2026-08-24", 46.2], ["2026-08-25", 44.2], ["2026-08-26", 44.0], ["2026-08-27", 44.0], ["2026-08-28", 37.2], ["2026-08-31", 40.8], ["2026-09-01", 40.2], ["2026-09-02", 40.8], ["2026-09-03", 42.8], ["2026-09-04", 40.5], ["2026-09-08", 40.6], ["2026-09-09", 40.9], ["2026-09-10", 37.5], ["2026-09-11", 33.1], ["2026-09-14", 32.7], ["2026-09-15", 33.3], ["2026-09-16", 27.7], ["2026-09-17", 25.7], ["2026-09-18", 25.3], ["2026-09-21", 21.0], ["2026-09-22", 21.6], ["2026-09-23", 21.9], ["2026-09-24", 26.7], ["2026-09-25", 31.7], ["2026-09-28", 31.8], ["2026-09-29", 36.6], ["2026-09-30", 40.6], ["2026-10-01", 44.7], ["2026-10-02", 45.2], ["2026-10-05", 47.8], ["2026-10-06", 48.0], ["2026-10-07", 51.3], ["2026-10-08", 47.7], ["2026-10-09", 45.3], ["2026-10-13", 42.4], ["2026-10-14", 38.8], ["2026-10-15", 33.6], ["2026-10-16", 36.2], ["2026-10-19", 37.5], ["2026-10-20", 33.0], ["2026-10-21", 32.3], ["2026-10-22", 31.3], ["2026-10-23", 30.6], ["2026-10-26", 27.2], ["2026-10-27", 25.6], ["2026-10-28", 31.0], ["2026-10-29", 33.3], ["2026-10-30", 34.8], ["2026-11-02", 31.1], ["2026-11-03", 33.6], ["2026-11-04", 31.1], ["2026-11-05", 36.0], ["2026-11-06", 33.7], ["2026-11-09", 31.5], ["2026-11-10", 25.6], ["2026-11-12", 23.9]], "mode": "bpabs", "f": 0}, {"k": "ff", "n": "연방기금 목표 상단", "u": "%", "src": "FRED DFEDTARU", "d": [["2026-08-13", 3.75], ["2026-08-14", 3.75], ["2026-08-15", 3.75], ["2026-08-16", 3.75], ["2026-08-17", 3.75], ["2026-08-18", 3.75], ["2026-08-19", 3.75], ["2026-08-20", 3.75], ["2026-08-21", 3.75], ["2026-08-22", 3.75], ["2026-08-23", 3.75], ["2026-08-24", 3.75], ["2026-08-25", 3.75], ["2026-08-26", 3.75], ["2026-08-27", 3.75], ["2026-08-28", 3.75], ["2026-08-29", 3.75], ["2026-08-30", 3.75], ["2026-08-31", 3.75], ["2026-09-01", 3.75], ["2026-09-02", 3.75], ["2026-09-03", 3.75], ["2026-09-04", 3.75], ["2026-09-05", 3.75], ["2026-09-06", 3.75], ["2026-09-07", 3.75], ["2026-09-08", 3.75], ["2026-09-09", 3.75], ["2026-09-10", 3.75], ["2026-09-11", 3.75], ["2026-09-12", 3.75], ["2026-09-13", 3.75], ["2026-09-14", 3.75], ["2026-09-15", 3.75], ["2026-09-16", 3.75], ["2026-09-17", 4.0], ["2026-09-18", 4.0], ["2026-09-19", 4.0], ["2026-09-20", 4.0], ["2026-09-21", 4.0], ["2026-09-22", 4.0], ["2026-09-23", 4.0], ["2026-09-24", 4.0], ["2026-09-25", 4.0], ["2026-09-26", 4.0], ["2026-09-27", 4.0], ["2026-09-28", 4.0], ["2026-09-29", 4.0], ["2026-09-30", 4.0], ["2026-10-01", 4.0], ["2026-10-02", 4.0], ["2026-10-03", 4.0], ["2026-10-04", 4.0], ["2026-10-05", 4.0], ["2026-10-06", 4.0], ["2026-10-07", 4.0], ["2026-10-08", 4.0], ["2026-10-09", 4.0], ["2026-10-10", 4.0], ["2026-10-11", 4.0], ["2026-10-12", 4.0], ["2026-10-13", 4.0], ["2026-10-14", 4.0], ["2026-10-15", 4.0], ["2026-10-16", 4.0], ["2026-10-17", 4.0], ["2026-10-18", 4.0], ["2026-10-19", 4.0], ["2026-10-20", 4.0], ["2026-10-21", 4.0], ["2026-10-22", 4.0], ["2026-10-23", 4.0], ["2026-10-24", 4.0], ["2026-10-25", 4.0], ["2026-10-26", 4.0], ["2026-10-27", 4.0], ["2026-10-28", 4.0], ["2026-10-29", 4.0], ["2026-10-30", 4.0], ["2026-10-31", 4.0], ["2026-11-01", 4.0], ["2026-11-02", 4.0], ["2026-11-03", 4.0], ["2026-11-04", 4.0], ["2026-11-05", 4.0], ["2026-11-06", 4.0], ["2026-11-07", 4.0], ["2026-11-08", 4.0], ["2026-11-09", 4.0], ["2026-11-10", 4.0], ["2026-11-11", 4.0], ["2026-11-12", 4.0]], "mode": "bp", "f": 2, "step": 1}, {"k": "wti", "n": "WTI 근월물", "u": "$", "src": "네이버(NYMEX CLcv1)", "d": [["2026-08-13", 81.25], ["2026-08-14", 82.4], ["2026-08-17", 84.5], ["2026-08-18", 84.94], ["2026-08-19", 85.83], ["2026-08-20", 87.83], ["2026-08-21", 87.06], ["2026-08-24", 85.01], ["2026-08-25", 82.36], ["2026-08-26", 82.23], ["2026-08-27", 83.53], ["2026-08-28", 83.4], ["2026-08-31", 85.76], ["2026-09-01", 90.22], ["2026-09-02", 91.01], ["2026-09-03", 91.3], ["2026-09-04", 91.48], ["2026-09-08", 93.03], ["2026-09-09", 96.05], ["2026-09-10", 102.48], ["2026-09-11", 100.05], ["2026-09-14", 101.39], ["2026-09-15", 105.83], ["2026-09-16", 102.43], ["2026-09-17", 101.91], ["2026-09-18", 100.3], ["2026-09-21", 95.78], ["2026-09-22", 94.59], ["2026-09-23", 92.16], ["2026-09-24", 94.61], ["2026-09-25", 92.41], ["2026-09-28", 92.6], ["2026-09-29", 89.38], ["2026-09-30", 90.42], ["2026-10-01", 92.87], ["2026-10-02", 91.11], ["2026-10-05", 89.43], ["2026-10-06", 89.44], ["2026-10-07", 88.28], ["2026-10-08", 91.49], ["2026-10-09", 91.85], ["2026-10-12", 93.74], ["2026-10-13", 94.14], ["2026-10-14", 95.09], ["2026-10-15", 97.97], ["2026-10-16", 101.41], ["2026-10-19", 103.66], ["2026-10-20", 101.79], ["2026-10-21", 97.15], ["2026-10-22", 99.47], ["2026-10-23", 103.27], ["2026-10-26", 101.76], ["2026-10-27", 99.9], ["2026-10-28", 102.78], ["2026-10-29", 102.0], ["2026-10-30", 104.12], ["2026-11-02", 96.46], ["2026-11-03", 96.09], ["2026-11-04", 88.12], ["2026-11-05", 90.52], ["2026-11-06", 90.83], ["2026-11-09", 86.85], ["2026-11-10", 86.04], ["2026-11-11", 86.53], ["2026-11-12", 88.74]], "mode": "pct", "f": 2}, {"k": "krw", "n": "원/달러", "u": "원", "src": "네이버", "d": [["2026-08-13", 1420.2], ["2026-08-14", 1417.5], ["2026-08-18", 1413.5], ["2026-08-19", 1390.0], ["2026-08-20", 1394.8], ["2026-08-21", 1387.0], ["2026-08-24", 1383.0], ["2026-08-25", 1383.5], ["2026-08-26", 1386.0], ["2026-08-27", 1382.0], ["2026-08-28", 1380.5], ["2026-08-31", 1369.5], ["2026-09-01", 1375.5], ["2026-09-02", 1360.3], ["2026-09-03", 1358.0], ["2026-09-04", 1349.5], ["2026-09-07", 1346.0], ["2026-09-08", 1341.5], ["2026-09-09", 1340.5], ["2026-09-10", 1351.0], ["2026-09-11", 1345.0], ["2026-09-14", 1348.5], ["2026-09-15", 1363.7], ["2026-09-16", 1377.5], ["2026-09-17", 1381.0], ["2026-09-18", 1388.0], ["2026-09-21", 1374.0], ["2026-09-22", 1355.5], ["2026-09-23", 1359.0], ["2026-09-28", 1360.0], ["2026-09-29", 1351.5], ["2026-09-30", 1358.0], ["2026-10-01", 1359.5], ["2026-10-02", 1342.5], ["2026-10-06", 1340.0], ["2026-10-07", 1341.0], ["2026-10-08", 1344.0], ["2026-10-12", 1336.0], ["2026-10-13", 1343.0], ["2026-10-14", 1343.0], ["2026-10-15", 1342.5], ["2026-10-16", 1338.0], ["2026-10-19", 1333.5], ["2026-10-20", 1327.0], ["2026-10-21", 1327.5], ["2026-10-22", 1326.5], ["2026-10-23", 1326.0], ["2026-10-26", 1327.0], ["2026-10-27", 1328.0], ["2026-10-28", 1343.5], ["2026-10-29", 1340.5], ["2026-10-30", 1335.8], ["2026-11-02", 1346.0], ["2026-11-03", 1346.0], ["2026-11-04", 1342.5], ["2026-11-05", 1357.0], ["2026-11-06", 1363.5], ["2026-11-09", 1342.0], ["2026-11-10", 1344.5], ["2026-11-11", 1337.5], ["2026-11-12", 1336.5], ["2026-11-13", 1331.7]], "mode": "pct", "f": 1}, {"k": "usd", "n": "광의 달러지수", "u": "", "src": "FRED DTWEXBGS", "d": [["2026-08-13", 119.1848], ["2026-08-14", 118.9028], ["2026-08-17", 118.814], ["2026-08-18", 118.9831], ["2026-08-19", 118.3328], ["2026-08-20", 118.2548], ["2026-08-21", 118.0628], ["2026-08-24", 118.3195], ["2026-08-25", 118.2283], ["2026-08-26", 118.4461], ["2026-08-27", 118.3583], ["2026-08-28", 118.7479], ["2026-08-31", 118.5679], ["2026-09-01", 118.6568], ["2026-09-02", 118.5296], ["2026-09-03", 118.127], ["2026-09-04", 118.0732], ["2026-09-08", 117.9127], ["2026-09-09", 117.8834], ["2026-09-10", 118.0787], ["2026-09-11", 118.2126], ["2026-09-14", 118.6923], ["2026-09-15", 118.8822], ["2026-09-16", 118.9206], ["2026-09-17", 119.3489], ["2026-09-18", 119.5133], ["2026-09-21", 119.4014], ["2026-09-22", 119.5933], ["2026-09-23", 120.1169], ["2026-09-24", 120.5521], ["2026-09-25", 120.33], ["2026-09-28", 120.6958], ["2026-09-29", 121.0296], ["2026-09-30", 120.9693], ["2026-10-01", 121.7882], ["2026-10-02", 121.3848], ["2026-10-05", 121.2708], ["2026-10-06", 120.8976], ["2026-10-07", 121.2558], ["2026-10-08", 121.4469], ["2026-10-09", 121.6023], ["2026-10-13", 121.4433], ["2026-10-14", 122.0037], ["2026-10-15", 121.5693], ["2026-10-16", 121.4048], ["2026-10-19", 121.3248], ["2026-10-20", 121.116], ["2026-10-21", 121.3422], ["2026-10-22", 121.3531], ["2026-10-23", 121.3202], ["2026-10-26", 121.6042], ["2026-10-27", 121.6622], ["2026-10-28", 121.8491], ["2026-10-29", 121.7361], ["2026-10-30", 121.6656], ["2026-11-02", 121.3702], ["2026-11-03", 121.8084], ["2026-11-04", 121.3983], ["2026-11-05", 121.5061], ["2026-11-06", 121.8803]], "mode": "pct", "f": 2}, {"k": "real", "n": "실질금리 10년(TIPS)", "u": "%", "src": "FRED DFII10", "d": [["2026-08-13", 2.39], ["2026-08-14", 2.41], ["2026-08-17", 2.44], ["2026-08-18", 2.41], ["2026-08-19", 2.35], ["2026-08-20", 2.35], ["2026-08-21", 2.4], ["2026-08-24", 2.38], ["2026-08-25", 2.32], ["2026-08-26", 2.34], ["2026-08-27", 2.34], ["2026-08-28", 2.42], ["2026-08-31", 2.44], ["2026-09-01", 2.44], ["2026-09-02", 2.45], ["2026-09-03", 2.42], ["2026-09-04", 2.43], ["2026-09-08", 2.43], ["2026-09-09", 2.46], ["2026-09-10", 2.55], ["2026-09-11", 2.6], ["2026-09-14", 2.6], ["2026-09-15", 2.62], ["2026-09-16", 2.68], ["2026-09-17", 2.61], ["2026-09-18", 2.68], ["2026-09-21", 2.62], ["2026-09-22", 2.63], ["2026-09-23", 2.76], ["2026-09-24", 2.85], ["2026-09-25", 2.83], ["2026-09-28", 2.9], ["2026-09-29", 2.91], ["2026-09-30", 2.93], ["2026-10-01", 2.88], ["2026-10-02", 2.92], ["2026-10-05", 2.95], ["2026-10-06", 2.91], ["2026-10-07", 2.92], ["2026-10-08", 2.87], ["2026-10-09", 2.91], ["2026-10-13", 2.88], ["2026-10-14", 2.84], ["2026-10-15", 2.78], ["2026-10-16", 2.74], ["2026-10-19", 2.8], ["2026-10-20", 2.77], ["2026-10-21", 2.76], ["2026-10-22", 2.64], ["2026-10-23", 2.66], ["2026-10-26", 2.66], ["2026-10-27", 2.64], ["2026-10-28", 2.67], ["2026-10-29", 2.63], ["2026-10-30", 2.6], ["2026-11-02", 2.62], ["2026-11-03", 2.65], ["2026-11-04", 2.64], ["2026-11-05", 2.6], ["2026-11-06", 2.63], ["2026-11-09", 2.66], ["2026-11-10", 2.78]], "mode": "bp", "f": 2}, {"k": "be", "n": "기대인플레 10년", "u": "%", "src": "FRED T10YIE", "d": [["2026-08-13", 2.24], ["2026-08-14", 2.27], ["2026-08-17", 2.28], ["2026-08-18", 2.3], ["2026-08-19", 2.3], ["2026-08-20", 2.34], ["2026-08-21", 2.34], ["2026-08-24", 2.32], ["2026-08-25", 2.32], ["2026-08-26", 2.32], ["2026-08-27", 2.33], ["2026-08-28", 2.31], ["2026-08-31", 2.31], ["2026-09-01", 2.35], ["2026-09-02", 2.34], ["2026-09-03", 2.35], ["2026-09-04", 2.35], ["2026-09-08", 2.37], ["2026-09-09", 2.37], ["2026-09-10", 2.4], ["2026-09-11", 2.36], ["2026-09-14", 2.37], ["2026-09-15", 2.38], ["2026-09-16", 2.33], ["2026-09-17", 2.33], ["2026-09-18", 2.33], ["2026-09-21", 2.34], ["2026-09-22", 2.33], ["2026-09-23", 2.35], ["2026-09-24", 2.33], ["2026-09-25", 2.34], ["2026-09-28", 2.34], ["2026-09-29", 2.35], ["2026-09-30", 2.36], ["2026-10-01", 2.36], ["2026-10-02", 2.36], ["2026-10-05", 2.36], ["2026-10-06", 2.36], ["2026-10-07", 2.36], ["2026-10-08", 2.35], ["2026-10-09", 2.33], ["2026-10-13", 2.33], ["2026-10-14", 2.35], ["2026-10-15", 2.32], ["2026-10-16", 2.35], ["2026-10-19", 2.35], ["2026-10-20", 2.35], ["2026-10-21", 2.37], ["2026-10-22", 2.32], ["2026-10-23", 2.34], ["2026-10-26", 2.34], ["2026-10-27", 2.35], ["2026-10-28", 2.38], ["2026-10-29", 2.35], ["2026-10-30", 2.34], ["2026-11-02", 2.29], ["2026-11-03", 2.3], ["2026-11-04", 2.26], ["2026-11-05", 2.24], ["2026-11-06", 2.23], ["2026-11-09", 2.22], ["2026-11-10", 2.2], ["2026-11-12", 2.24]], "mode": "bp", "f": 2}, {"k": "vix", "n": "VIX", "u": "", "src": "FRED VIXCLS", "d": [["2026-08-13", 14.63], ["2026-08-14", 14.25], ["2026-08-17", 15.19], ["2026-08-18", 15.84], ["2026-08-19", 14.89], ["2026-08-20", 16.01], ["2026-08-21", 15.13], ["2026-08-24", 15.85], ["2026-08-25", 15.45], ["2026-08-26", 15.21], ["2026-08-27", 14.51], ["2026-08-28", 14.43], ["2026-08-31", 14.92], ["2026-09-01", 16.34], ["2026-09-02", 15.2], ["2026-09-03", 14.32], ["2026-09-04", 14.53], ["2026-09-07", 15.3], ["2026-09-08", 15.72], ["2026-09-09", 16.46], ["2026-09-10", 17.84], ["2026-09-11", 15.84], ["2026-09-14", 17.1], ["2026-09-15", 17.2], ["2026-09-16", 17.71], ["2026-09-17", 15.44], ["2026-09-18", 14.81], ["2026-09-21", 14.87], ["2026-09-22", 14.21], ["2026-09-23", 15.18], ["2026-09-24", 15.67], ["2026-09-25", 14.87], ["2026-09-28", 16.07], ["2026-09-29", 16.04], ["2026-09-30", 16.34], ["2026-10-01", 16.39], ["2026-10-02", 15.31], ["2026-10-05", 15.52], ["2026-10-06", 15.01], ["2026-10-07", 15.08], ["2026-10-08", 15.41], ["2026-10-09", 14.84], ["2026-10-12", 15.21], ["2026-10-13", 15.27], ["2026-10-14", 16.87], ["2026-10-15", 16.46], ["2026-10-16", 19.99], ["2026-10-19", 18.44], ["2026-10-20", 17.31], ["2026-10-21", 16.68], ["2026-10-22", 19.03], ["2026-10-23", 19.45], ["2026-10-26", 18.39], ["2026-10-27", 17.52], ["2026-10-28", 16.91], ["2026-10-29", 17.2], ["2026-10-30", 19.42], ["2026-11-02", 21.15], ["2026-11-03", 20.83], ["2026-11-04", 16.61], ["2026-11-05", 28.18], ["2026-11-06", 25.64], ["2026-11-09", 19.92], ["2026-11-10", 19.46], ["2026-11-11", 17.49]], "mode": "abs", "f": 2}, {"k": "hy", "n": "하이일드 스프레드", "u": "%p", "src": "FRED BAMLH0A0HYM2", "d": [["2026-08-13", 2.71], ["2026-08-14", 2.67], ["2026-08-17", 2.7], ["2026-08-18", 2.75], ["2026-08-19", 2.73], ["2026-08-20", 2.75], ["2026-08-21", 2.7], ["2026-08-24", 2.69], ["2026-08-25", 2.7], ["2026-08-26", 2.67], ["2026-08-27", 2.63], ["2026-08-28", 2.6], ["2026-08-31", 2.63], ["2026-09-01", 2.65], ["2026-09-02", 2.66], ["2026-09-03", 2.65], ["2026-09-04", 2.68], ["2026-09-07", 2.68], ["2026-09-08", 2.67], ["2026-09-09", 2.71], ["2026-09-10", 2.7], ["2026-09-11", 2.65], ["2026-09-14", 2.71], ["2026-09-15", 2.76], ["2026-09-16", 2.7], ["2026-09-17", 2.7], ["2026-09-18", 2.68], ["2026-09-21", 2.66], ["2026-09-22", 2.68], ["2026-09-23", 2.73], ["2026-09-24", 2.8], ["2026-09-25", 2.93], ["2026-09-28", 3.02], ["2026-09-29", 3.08], ["2026-09-30", 3.12], ["2026-10-01", 3.24], ["2026-10-02", 3.1], ["2026-10-05", 3.12], ["2026-10-06", 3.03], ["2026-10-07", 3.09], ["2026-10-08", 3.15], ["2026-10-09", 3.11], ["2026-10-12", 3.11], ["2026-10-13", 3.16], ["2026-10-14", 3.25], ["2026-10-15", 3.23], ["2026-10-16", 3.31], ["2026-10-19", 3.29], ["2026-10-20", 3.33], ["2026-10-21", 3.27], ["2026-10-22", 3.4], ["2026-10-23", 3.38], ["2026-10-26", 3.3], ["2026-10-27", 3.18], ["2026-10-28", 3.14], ["2026-10-29", 3.26], ["2026-10-30", 3.44], ["2026-11-02", 3.43], ["2026-11-03", 3.4], ["2026-11-04", 3.32], ["2026-11-05", 3.48], ["2026-11-06", 3.42], ["2026-11-09", 3.34], ["2026-11-11", 3.3]], "mode": "bp", "f": 2}, {"k": "kospi", "n": "코스피", "u": "", "src": "네이버", "d": [["2026-08-13", 6813.34], ["2026-08-14", 6977.94], ["2026-08-18", 6869.83], ["2026-08-19", 6471.17], ["2026-08-20", 6852.58], ["2026-08-21", 6912.95], ["2026-08-24", 6696.96], ["2026-08-25", 6742.74], ["2026-08-26", 6808.21], ["2026-08-27", 6912.37], ["2026-08-28", 6788.88], ["2026-08-31", 6820.02], ["2026-09-01", 6835.8], ["2026-09-02", 6562.72], ["2026-09-03", 6579.48], ["2026-09-04", 6687.21], ["2026-09-07", 6995.39], ["2026-09-08", 6954.52], ["2026-09-09", 7051.64], ["2026-09-10", 7033.92], ["2026-09-11", 6909.91], ["2026-09-14", 6684.37], ["2026-09-15", 6627.26], ["2026-09-16", 6717.97], ["2026-09-17", 6715.41], ["2026-09-18", 6894.23], ["2026-09-21", 7007.72], ["2026-09-22", 7017.91], ["2026-09-23", 7080.92], ["2026-09-28", 6889.74], ["2026-09-29", 6870.81], ["2026-09-30", 6838.04], ["2026-10-01", 6971.35], ["2026-10-02", 7003.74], ["2026-10-06", 6941.39], ["2026-10-07", 6803.9], ["2026-10-08", 6625.93], ["2026-10-12", 6384.24], ["2026-10-13", 6035.35], ["2026-10-14", 6008.81], ["2026-10-15", 5554.22], ["2026-10-16", 5668.05], ["2026-10-19", 5768.01], ["2026-10-20", 5552.74], ["2026-10-21", 5735.66], ["2026-10-22", 5533.77], ["2026-10-23", 5550.3], ["2026-10-26", 5469.47], ["2026-10-27", 5638.34], ["2026-10-28", 6012.44], ["2026-10-29", 5937.66], ["2026-10-30", 5730.74], ["2026-11-02", 5859.08], ["2026-11-03", 5648.79], ["2026-11-04", 5683.8], ["2026-11-05", 5383.8], ["2026-11-06", 5059.69], ["2026-11-09", 5018.85], ["2026-11-10", 5239.13], ["2026-11-11", 5375.36], ["2026-11-12", 5342.73], ["2026-11-13", 5448.22]], "mode": "pct", "f": 2}, {"k": "spx", "n": "S&P 500", "u": "", "src": "FRED SP500", "d": [["2026-08-13", 7798.99], ["2026-08-14", 7785.76], ["2026-08-17", 7745.06], ["2026-08-18", 7691.76], ["2026-08-19", 7707.98], ["2026-08-20", 7641.16], ["2026-08-21", 7674.37], ["2026-08-24", 7652.86], ["2026-08-25", 7677.28], ["2026-08-26", 7675.7], ["2026-08-27", 7730.99], ["2026-08-28", 7711.76], ["2026-08-31", 7686.14], ["2026-09-01", 7631.47], ["2026-09-02", 7666.6], ["2026-09-03", 7747.71], ["2026-09-04", 7718.6], ["2026-09-08", 7673.52], ["2026-09-09", 7636.36], ["2026-09-10", 7591.7], ["2026-09-11", 7656.98], ["2026-09-14", 7619.98], ["2026-09-15", 7585.73], ["2026-09-16", 7551.81], ["2026-09-17", 7637.76], ["2026-09-18", 7650.5], ["2026-09-21", 7764.7], ["2026-09-22", 7764.64], ["2026-09-23", 7706.03], ["2026-09-24", 7704.13], ["2026-09-25", 7743.41], ["2026-09-28", 7683.69], ["2026-09-29", 7670.84], ["2026-09-30", 7651.54], ["2026-10-01", 7666.45], ["2026-10-02", 7722.72], ["2026-10-05", 7773.95], ["2026-10-06", 7818.93], ["2026-10-07", 7801.77], ["2026-10-08", 7765.36], ["2026-10-09", 7811.54], ["2026-10-12", 7807.24], ["2026-10-13", 7805.45], ["2026-10-14", 7718.94], ["2026-10-15", 7744.06], ["2026-10-16", 7659.44], ["2026-10-19", 7690.73], ["2026-10-20", 7712.57], ["2026-10-21", 7757.17], ["2026-10-22", 7663.43], ["2026-10-23", 7623.68], ["2026-10-26", 7676.77], ["2026-10-27", 7722.6], ["2026-10-28", 7743.98], ["2026-10-29", 7720.39], ["2026-10-30", 7580.07], ["2026-11-02", 7541.4], ["2026-11-03", 7568.92], ["2026-11-04", 7688.62], ["2026-11-05", 7353.73], ["2026-11-06", 7376.86], ["2026-11-09", 7549.94], ["2026-11-10", 7520.93], ["2026-11-11", 7619.38]], "mode": "pct", "f": 2}, {"k": "cpce", "n": "근원 PCE 전년비", "u": "%", "src": "FRED PCEPILFE 산출", "d": [["2025-10-01", 2.7], ["2025-11-01", 2.72], ["2025-12-01", 2.87], ["2026-01-01", 2.94], ["2026-02-01", 2.96], ["2026-03-01", 3.11], ["2026-04-01", 3.08], ["2026-05-01", 3.16], ["2026-06-01", 3.04], ["2026-07-01", 3.0], ["2026-08-01", 3.03], ["2026-09-01", 3.12]], "mode": "bp", "f": 2, "monthly": 1}, {"k": "cpi", "n": "CPI 전년비", "u": "%", "src": "FRED CPIAUCSL 산출", "d": [["2025-11-01", 2.99], ["2025-12-01", 3.0], ["2026-01-01", 2.83], ["2026-02-01", 2.66], ["2026-03-01", 3.32], ["2026-04-01", 3.95], ["2026-05-01", 4.27], ["2026-06-01", 3.73], ["2026-07-01", 3.54], ["2026-08-01", 3.71], ["2026-09-01", 4.02], ["2026-10-01", 4.08]], "mode": "bp", "f": 2, "monthly": 1}];
+function fmtv(c,v){return c.u==='원'?v.toLocaleString('ko-KR',{minimumFractionDigits:1,maximumFractionDigits:1}):v.toFixed(c.f)}
+function chg(c){const a=c.d[0][1],b=c.d[c.d.length-1][1];if(c.mode==='pct')return ((b/a-1)*100>=0?'+':'')+((b/a-1)*100).toFixed(1)+'%';if(c.mode==='bp')return ((b-a)*100>=0?'+':'')+Math.round((b-a)*100)+'bp';if(c.mode==='bpabs')return ((b-a)>=0?'+':'')+Math.round(b-a)+'bp';return ((b-a)>=0?'+':'')+(b-a).toFixed(2)}
+function minis(){
+ const g=document.getElementById('minis');
+ g.innerHTML=MINI.map((c,i)=>{const l=c.d[c.d.length-1];return `<div class="mini"><div class="mh"><span>${c.n}</span><span class="hv" id="hv${i}"></span></div><div class="mv"><b>${fmtv(c,l[1])}${c.u&&c.u!=='원'&&c.u!=='bp'?'<small>'+c.u+'</small>':c.u==='원'?'<small>원</small>':c.u==='bp'?'<small>bp</small>':''}</b><span class="mc">${chg(c)} <small>${c.monthly?'12개월':'3개월'}</small></span></div><div class="ms" id="ms${i}"></div><div class="mf">${c.src} · ${l[0]}</div></div>`}).join('');
+ MINI.forEach((c,i)=>{const el=document.getElementById('ms'+i),W=260,H=74,p={l:2,r:2,t:6,b:6};const v=c.d.map(x=>x[1]);let lo=Math.min(...v),hi=Math.max(...v);if(hi===lo){hi+=.5;lo-=.5}
+  const X=j=>p.l+j/(c.d.length-1)*(W-p.l-p.r),Y=x=>H-p.b-(x-lo)/(hi-lo)*(H-p.t-p.b);
+  let pts=c.d.map((x,j)=>[X(j),Y(x[1])]);if(c.step){const s=[];pts.forEach((q,j)=>{if(j)s.push([q[0],pts[j-1][1]]);s.push(q)});pts=s}
+  const ps=pts.map(q=>q[0].toFixed(1)+','+q[1].toFixed(1)).join(' ');
+  el.innerHTML=`<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="${c.n} 추이"><line x1="0" x2="${W}" y1="${Y(c.d[0][1])}" y2="${Y(c.d[0][1])}" stroke="var(--grid)" stroke-dasharray="3 3"/><polygon points="${p.l},${H-p.b} ${ps} ${W-p.r},${H-p.b}" fill="var(--accent)" opacity=".14"/><polyline points="${ps}" fill="none" stroke="var(--ink)" stroke-width="1.6" vector-effect="non-scaling-stroke"/><line class="cx" x1="0" x2="0" y1="0" y2="${H}" stroke="var(--muted)" visibility="hidden" vector-effect="non-scaling-stroke"/></svg><span class="mx">${fmtv(c,Math.max(...v))}</span><span class="mn">${fmtv(c,Math.min(...v))}</span><i class="dot" style="left:calc(${(X(c.d.length-1)/W*100).toFixed(2)}% - 4px);top:${(Y(v[v.length-1])/H*100).toFixed(1)}%"></i>`;
+  const svg=el.querySelector('svg'),cx=el.querySelector('.cx'),hv=document.getElementById('hv'+i);
+  el.onpointermove=e=>{const r=svg.getBoundingClientRect(),j=Math.max(0,Math.min(c.d.length-1,Math.round((e.clientX-r.left)/r.width*(c.d.length-1))));cx.setAttribute('x1',X(j));cx.setAttribute('x2',X(j));cx.setAttribute('visibility','visible');hv.textContent=`${c.d[j][0].slice(5)} ${fmtv(c,c.d[j][1])}`};
+  el.onpointerleave=()=>{cx.setAttribute('visibility','hidden');hv.textContent=''};
+ });
+}
+// ---- FedWatch 입력
+let fwRedraw=null;
+function fw(){
+ const DEF={fwd:'12/1 07:02 CT',fwc:'0',fw0:'0',fw1:'88.4',fw2:'11.6'},ids=Object.keys(DEF);
+ let F=DEF;try{const x=JSON.parse(localStorage.getItem('fw.v3')||'null');if(x)F=x}catch(e){}
+ ids.forEach(i=>document.getElementById(i).value=F[i]??'');
+ const seg=[['fwc','인하','3.50~3.75%','var(--k-spx)'],['fw0','동결','3.75~4.00%','var(--muted)'],['fw1','+25bp 인상','4.00~4.25%','var(--accent)'],['fw2','+50bp 인상','4.25~4.50%','var(--on)']];
+ const draw=keep=>{const g=i=>parseFloat(document.getElementById(i).value)||0,tot=seg.reduce((a,x)=>a+g(x[0]),0),out=document.getElementById('fwout'),big=document.getElementById('fwbig');
+  if(keep){const o={};ids.forEach(i=>o[i]=document.getElementById(i).value);try{localStorage.setItem('fw.v3',JSON.stringify(o))}catch(e){}}
+  const when=document.getElementById('fwd').value;
+  if(!tot){big.innerHTML='';out.innerHTML='<p class="lim">확률을 입력하면 여기에 그려집니다.</p>';return}
+  const top=seg.map(x=>({k:x,v:g(x[0])})).filter(x=>x.v>0).sort((a,b)=>b.v-a.v).slice(0,2);
+  {const W=Math.max(300,Math.min(560,big.clientWidth||560)),k=Math.max(.68,W/560),H=Math.round(304*Math.max(.8,k)),m={l:6,r:6,t:Math.round(58*k),b:48},bs=seg.filter(x=>g(x[0])>0||x[0]==='fw0'),n=bs.length,bw=Math.min(120,(W-m.l-m.r)/n*0.55),X=i=>m.l+(i+.5)*(W-m.l-m.r)/n,Y=v=>H-m.b-v/100*(H-m.t-m.b);
+   const rank=bs.map(x=>g(x[0])).slice().sort((p,q)=>q-p);
+   let svg=`<line x1="${m.l}" x2="${W-m.r}" y1="${Y(0)}" y2="${Y(0)}" stroke="var(--muted)"/>`;
+   [25,50,75,100].forEach(v=>svg+=`<line x1="${m.l}" x2="${W-m.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--grid)"/>`);
+   bs.forEach((x,i)=>{const v=g(x[0]),r=rank.indexOf(v),topN=v>0&&r<2,cx=X(i);
+    svg+=`<rect x="${cx-bw/2}" y="${Y(v)}" width="${bw}" height="${Math.max(0,Y(0)-Y(v))}" fill="${x[3]}"><title>${x[2]} ${v}%</title></rect>`;
+    svg+=`<text x="${cx}" y="${Y(v)-10}" text-anchor="middle" style="fill:${(x[0]==='fw1'||x[0]==='fw2')?'var(--on)':'var(--ink)'};font-weight:900;font-size:${Math.round((topN?(r===0?44:34):15)*k)}px">${v.toFixed(1)}%</text>`;
+    svg+=`<text x="${cx}" y="${H-m.b+18}" text-anchor="middle" style="fill:var(--ink);font-weight:700;font-size:${Math.round(Math.max(11.5,14*k))}px">${x[2]}</text><text x="${cx}" y="${H-m.b+37}" text-anchor="middle" style="font-size:${Math.round((x[0]==='fw0'?13:17)*Math.max(.8,k))}px;font-weight:${x[0]==='fw0'?400:900};fill:${(x[0]==='fw1'||x[0]==='fw2')?'var(--on)':'var(--muted)'}">${x[1]}${x[0]==='fw0'?' (현재)':''}</text>`});
+   const hk=g('fw1')+g('fw2'),hd=g('fw0'),ct=g('fwc'),vd=hk>=hd&&hk>=ct?`<span class="vd up">인상 ${hk.toFixed(1)}%</span>`:hd>=ct?`<span class="vd hold">동결 ${hd.toFixed(1)}%</span>`:`<span class="vd dn">인하 ${ct.toFixed(1)}%</span>`;
+   const BP={fwc:['−25bp 인하','dn'],fw0:['동결','hold'],fw1:['+25bp 인상','up'],fw2:['+50bp 인상','up']},tp=seg.slice().sort((p,q)=>g(q[0])-g(p[0]))[0],bp=BP[tp[0]];
+   big.innerHTML=`<div class="verdict">다음 FOMC 예상 ${vd}<span class="ml">가장 유력</span><span class="bpx ${bp[1]}">${bp[0]}</span><span class="ml">${tp[2]} · ${g(tp[0]).toFixed(1)}%</span></div><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="12월 9일 FOMC 목표금리 확률: ${bs.map(x=>x[2]+' '+g(x[0])+'%').join(', ')}">${svg}</svg>`}
+  const hike=g('fw1')+g('fw2');
+  out.innerHTML=`<p class="fwsum">인상 확률 합계 <b class="red">${hike.toFixed(1)}%</b> · 동결 ${g('fw0').toFixed(1)}% · 인하 ${g('fwc').toFixed(1)}%${when?' · '+when+' 기준':''}${Math.abs(tot-100)>0.6?` · <span class="neg">합계 ${tot.toFixed(1)}%, 100%가 아님</span>`:''}</p>`};
+ ids.forEach(i=>document.getElementById(i).addEventListener('input',()=>draw(true)));
+ document.getElementById('fwclr').onclick=()=>{ids.forEach(i=>document.getElementById(i).value=DEF[i]);try{localStorage.setItem('fw.v3','null')}catch(e){}draw(false)};
+ draw(false);fwRedraw=()=>draw(false);
+ const dd=Math.ceil((new Date('2026-12-09T14:00:00-05:00')-new Date())/864e5);document.getElementById('dday').textContent=dd>0?`D-${dd}`:dd===0?'D-day':'종료';
+}
+
+function heroKpi(){
+ const pick=[['us10','미 10년물'],['wti','WTI'],['krw','원/달러'],['kospi','코스피']],el=document.getElementById('hkpi');
+ if(el)el.innerHTML=pick.map(([k,n])=>{const c=MINI.find(x=>x.k===k);if(!c)return'';const v=c.d.map(x=>x[1]),W=120,H=34,lo=Math.min(...v),hi=Math.max(...v),pts=v.map((y,i)=>`${(i/(v.length-1)*W).toFixed(1)},${(H-2-(y-lo)/(hi-lo||1)*(H-4)).toFixed(1)}`).join(' ');
+  return `<div class="kp"><span class="kn">${n}</span><b>${fmtv(c,v[v.length-1])}${c.u==='%'?'%':''}</b><span class="kc">${chg(c)} · 3개월</span><svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true"><polyline points="${pts}" fill="none" stroke="var(--ink)" stroke-width="1.5" vector-effect="non-scaling-stroke"/></svg></div>`}).join('');
+ document.querySelectorAll('[data-jump]').forEach(a=>a.addEventListener('click',()=>setTimeout(()=>document.getElementById('scen').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'}),60)));
+}
+
+// ---- 챗봇
+const PREP={
+q1:`<p><b>근거</b> 광의 달러지수(연준 DTWEXBGS) 현재 121.88(11/6). 주간 회귀 모형에서 유가 +10%는 달러지수 +0.32%(t=3.3)와 연관되고, 실질금리 변화는 뚜렷하지 않습니다(t=0.6).</p>
+<p><b>계산</b> 유가 88.74→100달러(+12.7%), 10년물 5.10→5.00%(−10bp)를 넣으면 단기 반응은 <b class="red">+0.4~0.6%</b>, 달러지수 <b class="red">약 122.3~122.6</b>입니다(추정, 금리 성격에 따라 범위).</p>
+<p><b>해석</b> 유가·금리가 지금 수준에 "고정"되는 것만으로는 달러가 크게 오르지 않습니다. 더 오르려면 연준 추가 인상으로 금리차가 벌어지거나 위험회피(VIX 급등)가 겹쳐야 합니다. 참고로 유가 100달러대·연준 급속 인상이 겹친 2022년에는 연초 115.41에서 9/26 128.45까지 <b>+11.3%</b> 올랐습니다. 같은 비율이면 상단은 약 135.6(가정에 따른 상단 참고치)입니다.</p>
+<p class="cfoot">한계: 주간 반응 모형이라 수개월 누적 효과는 과소평가될 수 있음. ICE 달러인덱스(DXY)가 아닌 연준 광의 달러지수 기준. 출처: FRED, 대시보드 회귀(2024.11~2026.11).</p>`,
+q2:`<p><b>근거</b> 광의 달러지수 121.88(11/6): 3개월 <b>+2.3%</b>, 1월 저점 117.44 대비 +3.8%. 다만 2025년 1월 고점 130.04보다는 6.3% 낮아 "강세 전환 초기"에 가깝습니다.</p>
+<p><b>이유(데이터로 확인되는 것)</b><br>① <b>미 금리 급등</b>: 2년물 3개월 4.15→4.86%(+71bp). 9월 인상에 이어 12월 인상 확률 100%(CME) → 금리차 확대.<br>② <b>유가</b>: WTI 3개월 81→88.7달러, 10월 말 104달러. 모형상 유가 상승은 달러 강세와 함께 움직임.<br>③ <b>위험회피</b>: 하이일드 스프레드 3개월 +59bp, VIX 11/5 28.2까지 급등.<br>④ <b>유로 약세</b>: EUR/USD 3개월 −3.5%.</p>
+<p><b>해석</b> 달러 강세는 "미국만 금리를 더 올린다"는 기대가 중심입니다. 반면 원화는 3개월 −6.1%(원/달러 하락)로 오히려 강해, 한국은 수출 호조가 달러 강세를 상쇄하고 있습니다.</p>
+<p class="cfoot">한계: 지정학(중동 전쟁 관련 보도)·정책 뉴스의 직접 효과는 정량화하지 못함. 출처: FRED, 네이버, CME FedWatch(12/1).</p>`};
+const CTX=`오늘 2026-11-13. 대시보드 데이터(출처·시점 포함):
+- 미 10년물 5.103%, 2년물 4.864% (네이버, 11/12). 연방기금 목표 3.75~4.00% (9/16 +25bp, 10/28 동결 10-2).
+- CME FedWatch(12/1 07:02 CT): 12/9 회의 4.00~4.25% 88.4%, 4.25~4.50% 11.6%, 동결 0%. 1개월 전(10/30) 동결 29.3%.
+- WTI 근월물 88.74달러(네이버 11/12 종가, 10/30 104.12). 광의 달러지수 121.88(FRED 11/6, 3개월 +2.3%). 원/달러 1,331.70(11/13, 3개월 -6.1%). EUR/USD 1.1154(3개월 -3.5%).
+- 코스피 5,448.22(11/13, 6/22 고점 대비 -40.2%), S&P 500 7,619(11/11). VIX 17.49, 하이일드 스프레드 3.30%.
+- 근원 PCE 3.12%(9월), CPI 4.08%(10월), 10년 BEI 2.24%, 실업률 4.1%. 한국은행 기준금리 3.00%(보도), 11/26 금통위.
+- IMF 성장률 2026/2027: 한국 3.3/2.8, 미국 2.3/2.3, 중국 4.5/4.0.
+- 주간 회귀(2024.11~2026.11, 105주). 금리 변화는 실질금리(DFII10)와 기대인플레(T10YIE) 몫으로 분리(과거 78:22). 업종 유의 계수: 유가 +10%에 한국전력 -2.9%, 항공 -2.1%, 바이오 -1.3%; 원/달러 +1%에 건설·지주 -0.8%. 지수: 유가 +10%에 코스피 -2.0%, 닛케이 -1.9%, 대만 -1.5%, S&P -1.0%; 실질금리 +10bp는 상하이 -0.4%, 항셍 -0.7%만 유의. 최근 3개월 코스피 하락의 대부분은 모형 밖 요인(반도체 이익 우려 등).`;
+const RULES=`너는 이 금리·유가 시나리오 대시보드의 질문 답변 도우미다. 한국어로, 6~10줄 이내, "근거 수치 → 해석 → 한계" 순서로 답한다. 아래 데이터와 simulate 도구 결과만 숫자로 쓰고, 데이터에 없는 수치는 만들지 말고 "확인 못함"이라고 쓴다. 추정은 (추정)이라고 표시한다. 투자 권유를 하지 않는다. 시나리오 질문(금리·유가가 변하면?)은 simulate 도구로 계산해 답한다.\n\n`+CTX;
+function scen(x1,x2,rt){const w=rt==='m'?1:rt==='g'?0:SH,ym=w*x1,yg=(1-w)*x1,usd=dot(MC.usd.b,[ym,yg,x2]),krw=dot(MC.krw.b,[ym,yg,x2]),kos=dot(IX.kospi.b,[ym,yg,x2,usd]);
+ const r=v=>Math.round(v*100)/100,idx={},sec={};Object.keys(IX).forEach(k=>idx[IX[k].name]=r(dot(IX[k].b,[ym,yg,x2,usd])));Object.keys(SEC).forEach(k=>sec[k]=r(dot(SEC[k].b,[ym,yg,x2,krw,kos])));
+ return {입력:{미10년물_bp:x1,WTI_pct:x2,금리성격:rt==='m'?'긴축형':rt==='g'?'성장형':'과거평균'},주간반응_추정_pct:{광의달러지수:r(usd),원달러:r(krw),코스피:r(kos)},지수_pct:idx,업종_pct:sec,주의:'주간 수익률 회귀의 평균 반응(추정). 대부분 계수는 통계적으로 약함.'}}
+let SMP=null,CT=null;const turns=[];
+function bub(role,html,isText){const d=document.createElement('div');d.className='bb '+role;if(isText)d.textContent=html;else d.innerHTML=html;document.getElementById('clog').appendChild(d);return d}
+async function ask(q,key){
+ const cin=document.getElementById('cin'),send=document.getElementById('csend'),stop=document.getElementById('cstop');
+ bub('me',q,true);
+ if(key&&PREP[key]){bub('bot',PREP[key]);turns.push({role:'user',content:q},{role:'assistant',content:document.getElementById('clog').lastChild.textContent});return}
+ if(!SMP){const k=/달러/.test(q)&&/(강|이유|왜)/.test(q)?'q2':/달러/.test(q)&&/(100|유가|고정|얼마)/.test(q)?'q1':null;
+  if(k){bub('bot',PREP[k]);return}
+  bub('bot','<p>이 주소에서는 위 예시 질문에만 답할 수 있어요. 자유 질문은 claude.ai에서 이 대시보드를 열면 Claude가 데이터로 답합니다.</p>');return}
+ const out=bub('bot','생각 중…',true);out.classList.add('wait');send.disabled=true;stop.hidden=false;CT=new AbortController();
+ turns.push({role:'user',content:q});while(turns.length>8)turns.shift();
+ const lim=await SMP.limits().catch(()=>null),opts={cache:false,signal:CT.signal,onText:({text})=>{out.classList.remove('wait');out.textContent=text}};
+ if(lim&&lim.tools)opts.tools=[{name:'simulate',description:'금리·유가 충격을 넣으면 대시보드 회귀 모형으로 달러지수·원달러·코스피·국가지수·업종의 주간 예상 변화율(%)을 돌려준다.',inputSchema:{type:'object',properties:{y10_bp:{type:'number',description:'미 10년물 변화(bp)'},wti_pct:{type:'number',description:'WTI 변화율(%)'},rate_type:{type:'string',enum:['m','g','x'],description:'m=긴축형, g=성장형, x=과거평균'}},required:['y10_bp','wti_pct']},execute:i=>scen(Number(i.y10_bp)||0,Number(i.wti_pct)||0,['m','g','x'].includes(i.rate_type)?i.rate_type:'m')}];
+ try{const {text,truncated}=await SMP([{role:'user',content:RULES},...turns],opts);out.textContent=text+(truncated?'\n(답이 길어 잘렸습니다)':'');turns.push({role:'assistant',content:text})}
+ catch(e){out.classList.remove('wait');const m={not_granted:'Claude 사용이 허용되지 않아 답할 수 없어요. 예시 질문은 계속 쓸 수 있어요.',sampling_disabled:'이 계정에서는 Claude를 쓸 수 없어요.',rate_limited:'질문이 많아 잠시 쉬어야 해요. 조금 뒤 다시 보내 주세요.',refused:'이 질문에는 답할 수 없어요. 다르게 물어봐 주세요.',session_expired:'다시 로그인해야 해요.'};
+  if(e.code==='cancelled'){out.textContent=(e.text||'')+'\n(중지됨)'}else{out.textContent=(e.text?e.text+'\n':'')+(m[e.code]||'답을 받지 못했어요. 다시 보내 주세요.')}
+  turns.pop();if(['not_granted','sampling_disabled','not_declared','capability_disabled'].includes(e.code)){SMP=null;document.getElementById('cnote').textContent='예시 질문에만 답할 수 있어요.'}}
+ finally{send.disabled=false;stop.hidden=true;cin.focus()}
+}
+function chatInit(){
+ document.querySelectorAll('.qchip').forEach(b=>b.onclick=()=>ask(b.textContent.trim(),b.dataset.q));
+ document.getElementById('cform').addEventListener('submit',e=>{e.preventDefault();const v=document.getElementById('cin').value.trim();if(!v)return;document.getElementById('cin').value='';ask(v,null)});
+ document.getElementById('cstop').onclick=()=>CT&&CT.abort();
+ if(window.claude&&window.claude.use)window.claude.use('sample').then(f=>{if(f){SMP=f;document.getElementById('cnote').textContent='자유 질문은 Claude가 이 대시보드 데이터로 답합니다(첫 질문 때 허용을 묻고, 내 Claude 사용량을 씁니다).'}}).catch(()=>{});
+ else document.getElementById('cnote').textContent='예시 질문을 누르면 대시보드 데이터로 계산한 답을 보여 줍니다. 자유 질문은 claude.ai 버전에서 가능합니다.';
+}
+// ---- 탭
+const TABS=['country','overview','sector'];
+function show(){let h=(location.hash||'').slice(1);if(!TABS.includes(h))h='country';
+ TABS.forEach(t=>{document.getElementById('t-'+t).hidden=t!==h;const b=document.querySelector(`.tabs a[href="#${t}"]`);b.setAttribute('aria-current',t===h?'page':'false')});
+ const slot=document.querySelector(`#t-${h} .scslot`);if(slot)slot.appendChild(document.getElementById('scen'));
+ requestAnimationFrame(()=>{if(h==='overview'&&fwRedraw)fwRedraw();if(h!=='overview'){sim();if(h==='country')cmp()}});
+}
+addEventListener('hashchange',()=>{show();scrollTo(0,0)});
+minis();heroKpi();fw();sim();cmp();show();chatInit();
+addEventListener('resize',()=>{clearTimeout(window._fr);window._fr=setTimeout(()=>{fwRedraw&&fwRedraw()},200)});
+document.querySelectorAll('table.stack').forEach(t=>{const h=[...t.querySelectorAll('thead th')].map(x=>x.textContent.trim());t.querySelectorAll('tbody tr').forEach(r=>[...r.children].forEach((c,i)=>c.dataset.l=h[i]||''))});
+</script>
