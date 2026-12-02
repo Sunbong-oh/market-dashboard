@@ -286,6 +286,10 @@ def build_script(data):
         if q:
             c = chg(q)
             parts.append(f"{name} {pct(c)} {'상승' if c > 0.005 else '하락' if c < -0.005 else '보합'}")
+    dx = q_of(data, "DX-Y.NYB")  # 홈 주요 지표에 AMD 대신 들어간 달러 인덱스(2026-12-02 사용자 지시: 출근길에도 내일부터)
+    if dx:
+        c = chg(dx)
+        parts.insert(1, f"달러 인덱스 {num(dx['last'])}, {pct(c)} {'상승' if c > 0.005 else '하락' if c < -0.005 else '보합'}")
     t = q_of(data, "^TNX")
     if t:
         bp = (t["last"] - t["prev"]) * 100
