@@ -39,7 +39,7 @@ ITEMS = [
     ("나스닥 종합", "^IXIC", "price", "", "https://www.investing.com/indices/nasdaq-composite"),
     ("금 (Gold)", "GC=F", "price", "$", "https://www.investing.com/commodities/gold"),
     ("비트코인", "BTC-USD", "price", "$", "https://www.investing.com/crypto/bitcoin"),
-    ("AMD", "AMD", "price", "$", "https://www.investing.com/equities/adv-micro-device"),
+    ("달러 인덱스", "DX-Y.NYB", "price", "", "https://www.investing.com/indices/usdollar"),
     ("마이크론", "MU", "price", "$", "https://www.investing.com/equities/micron-tech"),
     ("SK하이닉스 ADR", "SKHY", "price", "$", "https://finance.yahoo.com/quote/SKHY"),
     ("팔로알토", "PANW", "price", "$", "https://www.investing.com/equities/palo-alto-networks"),
