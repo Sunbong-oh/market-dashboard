@@ -172,9 +172,9 @@ def build_closed_script(data):
     say(f"{GAP}어제 {d.month}월 {d.day}일 미국 증시는 {name or '휴장일'}로 쉬었습니다. 지난밤에는 정규장 거래가 없어 새로 전할 지수 등락은 없습니다.")
     picks = data.get("strong") or []
     if picks:
-        say(f"{GAP}전일 강세종목입니다.{P}오늘 투자노트에 올린 강세종목 리포트는 {len(picks)}종목입니다.")
+        say(f"{GAP}전일 강세종목입니다.{P}{strong_intro(picks, now.date())}")
         for e in picks:
-            say(strong_sentence(e, False))
+            say(strong_sentence(e, False, now.date()))
         say("리포트 전문은 투자노트 홈페이지 강세종목 메뉴에서 보실 수 있습니다.")
     kr = [t for t in data.get("kr") or [] if t][:3]
     if kr:
@@ -340,9 +340,9 @@ def build_script(data):
     picks = data.get("strong") or []
     if picks:
         read = {m["sym"] for m in movers or []}
-        say(f"{GAP}전일 강세종목입니다.{P}오늘 투자노트에 올린 강세종목 리포트는 {len(picks)}종목입니다.")
+        say(f"{GAP}전일 강세종목입니다.{P}{strong_intro(picks, now.date())}")
         for e in picks:
-            say(strong_sentence(e, e["ticker"] in read))
+            say(strong_sentence(e, e["ticker"] in read and e.get("date") == f"{now:%Y-%m-%d}", now.date()))
         say("리포트 전문은 투자노트 홈페이지 강세종목 메뉴에서 보실 수 있습니다.")
 
     # 7) 52주 신고가(종목명만)
@@ -668,18 +668,48 @@ def briefing_notes(now):
 
 
 def strong_picks(now):
-    """us_strong/index.json(강세종목 리포트) 중 오늘(KST) 게시분, 등락률 큰 순."""
+    """us_strong/index.json(강세종목 리포트) 중 이번 회차에 읽을 것, 오늘 게시분 먼저·등락률 큰 순.
+    - 오늘(KST) 게시분
+    - 지난 회차 뒤 브리핑이 없는 날(일·월)에 올라온 미국·해외 종목: 화요일 회차에서 읽는다
+      (2026-11-29(일) 게시한 앤스로픽이 어느 회차에도 안 들어갔다. 한국 종목은 퇴근길 브리핑이 읽으므로 제외)
+    - podDate(KST 날짜)가 오늘인 항목: 놓친 꼭지를 정한 날 회차에 한 번 읽게 할 때"""
     try:
         idx = json.loads((ROOT / "us_strong" / "index.json").read_text(encoding="utf-8"))
     except (OSError, ValueError):
         return []
-    return sorted((e for e in idx if e.get("date") == f"{now:%Y-%m-%d}"), key=lambda e: -(e.get("changePct") or 0))
+    today = now.date()
+    prev = today - timedelta(days=1)
+    while prev.weekday() not in (1, 2, 3, 4, 5):  # 출근길 브리핑은 화~토
+        prev -= timedelta(days=1)
+
+    def due(e):
+        if e.get("date") == f"{today}" or e.get("podDate") == f"{today}":
+            return True
+        if "한국" in (e.get("region") or ""):
+            return False
+        try:
+            d = date.fromisoformat(e.get("date") or "")
+        except ValueError:
+            return False
+        return prev < d < today
+
+    return sorted((e for e in idx if due(e)), key=lambda e: (e.get("date") != f"{today}", -(e.get("changePct") or 0)))
+
+
+def strong_intro(picks, today):
+    """꼭지 첫 줄. 지난 리포트가 섞이면 그렇게 말한다."""
+    n_today = sum(e.get("date") == f"{today}" for e in picks)
+    if n_today == len(picks):
+        return f"오늘 투자노트에 올린 강세종목 리포트는 {len(picks)}종목입니다."
+    if n_today:
+        return f"오늘 올린 강세종목 리포트 {n_today}종목과, 지난 브리핑에서 전해 드리지 못한 리포트 {len(picks) - n_today}종목입니다."
+    return f"지난 브리핑에서 전해 드리지 못한 강세종목 리포트 {len(picks)}종목입니다."
 
 
 CURRENCY = {"$": "달러", "¥": "위안", "HK$": "홍콩달러", "€": "유로", "₩": "원"}
 
 
-def strong_sentence(e, already=False):
+def strong_sentence(e, already=False, today=None):
     """강세종목 한 종목: '루멘텀 홀딩스, 8.2% 올라 818.10달러.' + 요점(index.json의 pod, 없으면 headline 첫 문장).
     pod는 소리 내어 읽을 2~3문장(강세 이유·핵심 숫자·다음 이벤트). 위스퍼 넘버는 넣지 않는다(공개 피드)."""
     name = NAME_SPLIT.get(e["name"], e["name"])
@@ -693,7 +723,13 @@ def strong_sentence(e, already=False):
         if "일본" in (e.get("region") or ""):  # 일본 종목도 "¥" 를 쓰므로 위안이 아니라 엔으로 읽는다
             unit = "엔"
         s = f"{where}{name}, {pct(c, 1)} {updown(c)}고, 종가는 {num(e['price'], 0 if unit == '엔' else 2)}{unit}입니다."
-    body = e.get("pod")
+    late = today is not None and e.get("date") != f"{today}"
+    if late:  # 지난 리포트: 언제 올린 글이고 언제 장의 숫자인지 먼저 밝힌다
+        posted = date.fromisoformat(e["date"])
+        day = (e.get("market") or {}).get("day")
+        when = f"{date.fromisoformat(day).month}월 {date.fromisoformat(day).day}일 장에서 " if day else ""
+        s = f"{posted.month}월 {posted.day}일에 올린 {where}{name} 리포트입니다. {when}" + s[len(where) + len(name) + 2:]
+    body = (late and e.get("podLate")) or e.get("pod")
     if not body:  # 홈페이지용 한 줄 요약에서 첫 문장(강세 이유)만
         body = re.split(r"\.\s", e.get("headline", ""))[0]
     body = speakable(body)
