@@ -1,0 +1,55 @@
+name: brief-video
+
+# 모닝 브리프 쇼츠(세로 1분) 시험 제작: 오전 데일리 자료 → brief_video.py → MP4 를 brief-video 브랜치에 올린다.
+# 지금은 수동 실행과 시험용 push 로만 돈다(매일 자동은 사용자 확인 뒤에 붙인다).
+on:
+  workflow_dispatch:
+  push:
+    branches: ["claude/**"]
+    paths: ["brief_video.py", ".github/workflows/brief-video.yml"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: brief-video
+  cancel-in-progress: true
+
+jobs:
+  make:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: 도구 설치 (음성·글꼴·크롬)
+        run: |
+          sudo apt-get update -q && sudo apt-get install -y -q ffmpeg
+          pip install -q edge-tts gTTS
+          mkdir -p _tools && cd _tools && npm init -y >/dev/null && npm i -q playwright @fontsource/noto-sans-kr
+          npx playwright install --with-deps chromium
+      - name: 데일리 자료 (briefing.json)
+        env:
+          PYTHONIOENCODING: utf-8
+        run: python dashboard.py --no-telegram --no-open
+      - name: 영상 만들기
+        env:
+          PYTHONIOENCODING: utf-8
+          NODE_PATH: ${{ github.workspace }}/_tools/node_modules
+          FONT_DIR: ${{ github.workspace }}/_tools/node_modules/@fontsource/noto-sans-kr/files
+        run: python brief_video.py --out brief_short.mp4
+      - name: brief-video 브랜치에 올리기 (커밋 하나로 덮어쓰기)
+        run: |
+          day=$(date -u -d '+9 hours' +%Y-%m-%d)
+          mkdir -p _out && cp brief_short.mp4 "_out/$day.mp4" && cp briefing.json "_out/$day.json"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          export GIT_INDEX_FILE="$RUNNER_TEMP/bv.index"
+          git --work-tree=_out add -A -f .
+          commit=$(git commit-tree "$(git write-tree)" -m "brief-video: $day")
+          git push --force origin "$commit:refs/heads/brief-video"

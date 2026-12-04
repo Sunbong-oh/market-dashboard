@@ -21,6 +21,7 @@
 !/us_live.py
 !/clock.py
 !/briefing.py
+!/brief_video.py
 !/memo_pod.py
 !/briefing_notes/
 !/earnings_notify.py
