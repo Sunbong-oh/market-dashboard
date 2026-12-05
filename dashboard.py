@@ -83,7 +83,10 @@ def fetch_quote(item):
         pts = [(t, c) for t, c in zip(ts, closes) if c is not None]
         # 날짜가 바뀌는 시간대에 마지막 일봉 종가가 비는 경우가 있어, 그때는 meta의 최신 정규장 가격으로 채운다
         m, rt = res["meta"], res["meta"].get("regularMarketTime")
-        us_day = lambda t: datetime.fromtimestamp(t, US_DAY_TZ).date()
+        # 날짜는 그 종목 거래소 시간대로 비교한다. 비트코인(24시간, UTC 0시 일봉)을 미국 동부 기준으로 보면
+        # 오늘 일봉이 '어제'로 보여 같은 가격을 한 번 더 붙이고 전일 대비 0%(변동 없음)가 됐다(2026-12-05).
+        tz = timezone(timedelta(seconds=m["gmtoffset"])) if isinstance(m.get("gmtoffset"), int) else US_DAY_TZ
+        us_day = lambda t: datetime.fromtimestamp(t, tz).date()
         if pts and rt and m.get("regularMarketPrice") and us_day(rt) > us_day(pts[-1][0]):
             pts.append((rt, m["regularMarketPrice"]))
         if len(pts) < 2:
