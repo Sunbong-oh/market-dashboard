@@ -1891,6 +1891,7 @@ HOME_CSS = """
 iframe.embed{display:block;width:100%;border:0;border-radius:14px;background:var(--card);min-height:400px}
 @media (max-width:520px){iframe.embed{width:calc(100% + 32px);margin:0 -16px;border-radius:0}}
 #usmv{order:-2}
+#fomc{order:-3;margin-top:0}
 .mv{background:var(--card);border:1px solid var(--line);border-left:4px solid #F2A900;border-radius:14px;padding:12px 14px}
 .mv-r{padding:8px 0;border-top:1px solid var(--line)}.mv-r:first-child{border-top:0;padding-top:2px}
 .mv-h{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}.mv-n{font-size:16px}.mv-s{font-size:12.5px;color:var(--muted);font-weight:700}
@@ -2711,14 +2712,13 @@ def build_home(now, daily, close, live=None, target=None, us=None, strong=None, 
             f'{strong_home(strong)}'
             f'{ad_strip()}'
             f'{fomc_home(now)}'
-            f'{podcast_home()}'
             f'<section class="sec" id="issue" hidden></section>'
             f'<section class="sec" id="usmv" hidden></section>'
             f'{earnings_home(now)}'
             f'<section class="sec" id="daily">{s1}</section>'
             f'{target_home(target)}{us_home(us)}{STRONG_LOW_JS if strong else ""}'
             f'<section class="sec" id="close" data-day="{close["day"] if close and close.get("embed") else ""}"><div class="sec-h"><h2>📊 장마감 수급</h2>{more3}</div>{s3}</section>'
-            f'{play_page.home_section(kospi_hist or [], VISIT_API, VISIT_NS)}{quiz_home(news_quiz(now, target, strong))}{tools_home()}</div>'
+            f'{play_page.home_section(kospi_hist or [], VISIT_API, VISIT_NS)}{quiz_home(news_quiz(now, target, strong))}{tools_home()}{podcast_home()}</div>'
             f'{ad_home()}{FIT_JS}{LIVE_HOME_JS}{ISSUE_JS}{EARN_JS}{EARN_LIVE_JS}{MOVERS_JS}{VCNT_JS}')
     (OUT / "index.html").write_text(page(SITE_NAME, body, "", "", hero=False),
                                     encoding="utf-8")
