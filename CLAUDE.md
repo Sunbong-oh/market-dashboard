@@ -60,6 +60,7 @@ GitHub Pages 주식 홈페이지(https://sunbong-oh.github.io/market-dashboard/)
 - `rates/index.html`(단일 HTML) ← `rates/work/b/tpl.html` → `build2.py` → `mkstandalone.py`. 데이터 갱신·회귀는 `rates/README.md`. FRED 키는 환경변수 `fred_api_key` 로만.
 - 코드 build_site.py `build_rates()`(메뉴만 붙여 복사).
 - 자동 갱신(2026-12-02): `rates-update.yml` 평일 07:40·16:10 → `rates/work/update.py`(FRED 키 없는 CSV·네이버) → rates-data 브랜치 → site.yml 이 `_rates/` 로 받아 씀. 숫자·차트·회귀·다음 FOMC 금리 확률(연방기금 선물 ZQ 야후 종가로 FedWatch 방식 계산 — CME 사이트는 수집 금지, `FOMC_DAYS` 2027-11 까지)만 자동, 해설 글은 수동('해설 2026.11.13' 표시). 결과·오류는 rates-data 의 state.json.
+- 홈 'FOMC 금리 확률' 칸(2026-12-07 사용자 지시): 결정일 10일 전 00:00(KST)부터 결정일 23:59(미국 동부)까지만 보인다. build_site.py `fomc_home()`·`FOMC_JS`(`FOMC_HOME_DAYS`), 자료는 rates-data 의 fw.json. 누르면 /rates/#overview.
 
 ## 저점신호 (/bottom/) — 폭락장 지수 저점 점검 (2026-11-22 시작)
 - 홈 칸 '📉 저점신호기'(풋콜 5일 평균 0.9 이상일 때만 보임, `HOME_PC_MIN`) + `/bottom/` 페이지, 메뉴 '저점신호기'. 자세한 내용·지금 상태는 `docs/sessions/08_저점신호.md`.
