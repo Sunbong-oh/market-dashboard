@@ -27,6 +27,20 @@ for a,b in [('<tr><td>원/달러</td><td class="n">1,361.89</td><td class="n">+1
 R4=json.load(open('reg4.json'))
 SEC={k:{kk:vv for kk,vv in m.items() if kk in('name','b','se','t','r2','n','members')} for k,m in R4['sec'].items()}
 MINI=json.load(open('mini.json'))
+# 다음 FOMC 금리 확률(fw.json). update.py 가 연방기금 선물 가격으로 매일 계산해 덮어쓴다. 처음 값은 CME 화면 12/1.
+import datetime as _dt
+from zoneinfo import ZoneInfo as _Z
+FW=json.load(open('fw.json'))
+_m=_dt.date.fromisoformat(FW['meet']);_et=_dt.datetime(_m.year,_m.month,_m.day,14,0,tzinfo=_Z('America/New_York'));_kr=_et.astimezone(_Z('Asia/Seoul'))
+_wd='월화수목금토일'
+FW['et']=_et.isoformat();FW['ml']=f'{_m.month}월 {_m.day}일'
+def _rg(d): return f"{FW['lo']+d:.2f}~{FW['lo']+d+.25:.2f}%"
+def _pc(v,b=False): return f'<b class="red">{v:.1f}%</b>' if b else f'{v:.1f}%'
+FWHEAD='<thead><tr><th>목표금리</th>'+''.join(f'<th class="n">{a}<br>{b}</th>' for a,b,_ in FW['hist'])+'</tr></thead>'
+_rows=[(0,'인하 '+_rg(-.25),'−25bp'),(1,_rg(0)+' (현재, 동결)',''),(2,_rg(.25),'+25bp'),(3,_rg(.5),'+50bp')]
+_show=[r for r in _rows if r[0]==1 or any(h[2][r[0]]>0 for h in FW['hist'])]
+FWBODY='<tbody>'+''.join(f'<tr><td>{n}'+(f' <b class="red">{t}</b>' if t else '')+'</td>'+''.join(f'<td class="n">{_pc(h[2][i],j==0 and i>=2 and h[2][i]>0)}</td>' for j,h in enumerate(FW['hist']))+'</tr>' for i,n,t in _show)+'</tbody>'
+
 # ---------- remove old line() charts & data
 a=js.index('function line(id,lid,series,o){');b=js.index('const p2=v=>')
 js=js[:a]+js[b:]
@@ -50,6 +64,7 @@ function renderSec(ym,yg,x2,krw,kos,rt){
 }
 // ---- mini charts (3개월)
 const MINI=__MINI__;
+const FW=__FW__;
 function fmtv(c,v){return c.u==='원'?v.toLocaleString('ko-KR',{minimumFractionDigits:1,maximumFractionDigits:1}):v.toFixed(c.f)}
 function chg(c){const a=c.d[0][1],b=c.d[c.d.length-1][1];if(c.mode==='pct')return ((b/a-1)*100>=0?'+':'')+((b/a-1)*100).toFixed(1)+'%';if(c.mode==='bp')return ((b-a)*100>=0?'+':'')+Math.round((b-a)*100)+'bp';if(c.mode==='bpabs')return ((b-a)>=0?'+':'')+Math.round(b-a)+'bp';return ((b-a)>=0?'+':'')+(b-a).toFixed(2)}
 function minis(){
@@ -68,12 +83,12 @@ function minis(){
 // ---- FedWatch 입력
 let fwRedraw=null;
 function fw(){
- const DEF={fwd:'12/1 07:02 CT',fwc:'0',fw0:'0',fw1:'88.4',fw2:'11.6'},ids=Object.keys(DEF);
- let F=DEF;try{const x=JSON.parse(localStorage.getItem('fw.v3')||'null');if(x)F=x}catch(e){}
+ const DEF={fwd:FW.when,fwc:String(FW.p[0]),fw0:String(FW.p[1]),fw1:String(FW.p[2]),fw2:String(FW.p[3])},ids=Object.keys(DEF),FK='fw.'+FW.when;
+ let F=DEF;try{const x=JSON.parse(localStorage.getItem(FK)||'null');if(x)F=x}catch(e){}
  ids.forEach(i=>document.getElementById(i).value=F[i]??'');
- const seg=[['fwc','인하','3.50~3.75%','var(--k-spx)'],['fw0','동결','3.75~4.00%','var(--muted)'],['fw1','+25bp 인상','4.00~4.25%','var(--accent)'],['fw2','+50bp 인상','4.25~4.50%','var(--on)']];
+ const rg=d=>`${(FW.lo+d).toFixed(2)}~${(FW.lo+d+.25).toFixed(2)}%`,seg=[['fwc','인하',rg(-.25),'var(--k-spx)'],['fw0','동결',rg(0),'var(--muted)'],['fw1','+25bp 인상',rg(.25),'var(--accent)'],['fw2','+50bp 인상',rg(.5),'var(--on)']];
  const draw=keep=>{const g=i=>parseFloat(document.getElementById(i).value)||0,tot=seg.reduce((a,x)=>a+g(x[0]),0),out=document.getElementById('fwout'),big=document.getElementById('fwbig');
-  if(keep){const o={};ids.forEach(i=>o[i]=document.getElementById(i).value);try{localStorage.setItem('fw.v3',JSON.stringify(o))}catch(e){}}
+  if(keep){const o={};ids.forEach(i=>o[i]=document.getElementById(i).value);try{localStorage.setItem(FK,JSON.stringify(o))}catch(e){}}
   const when=document.getElementById('fwd').value;
   if(!tot){big.innerHTML='';out.innerHTML='<p class="lim">확률을 입력하면 여기에 그려집니다.</p>';return}
   const top=seg.map(x=>({k:x,v:g(x[0])})).filter(x=>x.v>0).sort((a,b)=>b.v-a.v).slice(0,2);
@@ -87,13 +102,13 @@ function fw(){
     svg+=`<text x="${cx}" y="${H-m.b+18}" text-anchor="middle" style="fill:var(--ink);font-weight:700;font-size:${Math.round(Math.max(11.5,14*k))}px">${x[2]}</text><text x="${cx}" y="${H-m.b+37}" text-anchor="middle" style="font-size:${Math.round((x[0]==='fw0'?13:17)*Math.max(.8,k))}px;font-weight:${x[0]==='fw0'?400:900};fill:${(x[0]==='fw1'||x[0]==='fw2')?'var(--on)':'var(--muted)'}">${x[1]}${x[0]==='fw0'?' (현재)':''}</text>`});
    const hk=g('fw1')+g('fw2'),hd=g('fw0'),ct=g('fwc'),vd=hk>=hd&&hk>=ct?`<span class="vd up">인상 ${hk.toFixed(1)}%</span>`:hd>=ct?`<span class="vd hold">동결 ${hd.toFixed(1)}%</span>`:`<span class="vd dn">인하 ${ct.toFixed(1)}%</span>`;
    const BP={fwc:['−25bp 인하','dn'],fw0:['동결','hold'],fw1:['+25bp 인상','up'],fw2:['+50bp 인상','up']},tp=seg.slice().sort((p,q)=>g(q[0])-g(p[0]))[0],bp=BP[tp[0]];
-   big.innerHTML=`<div class="verdict">다음 FOMC 예상 ${vd}<span class="ml">가장 유력</span><span class="bpx ${bp[1]}">${bp[0]}</span><span class="ml">${tp[2]} · ${g(tp[0]).toFixed(1)}%</span></div><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="12월 9일 FOMC 목표금리 확률: ${bs.map(x=>x[2]+' '+g(x[0])+'%').join(', ')}">${svg}</svg>`}
+   big.innerHTML=`<div class="verdict">다음 FOMC 예상 ${vd}<span class="ml">가장 유력</span><span class="bpx ${bp[1]}">${bp[0]}</span><span class="ml">${tp[2]} · ${g(tp[0]).toFixed(1)}%</span></div><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${FW.ml} FOMC 목표금리 확률: ${bs.map(x=>x[2]+' '+g(x[0])+'%').join(', ')}">${svg}</svg>`}
   const hike=g('fw1')+g('fw2');
   out.innerHTML=`<p class="fwsum">인상 확률 합계 <b class="red">${hike.toFixed(1)}%</b> · 동결 ${g('fw0').toFixed(1)}% · 인하 ${g('fwc').toFixed(1)}%${when?' · '+when+' 기준':''}${Math.abs(tot-100)>0.6?` · <span class="neg">합계 ${tot.toFixed(1)}%, 100%가 아님</span>`:''}</p>`};
  ids.forEach(i=>document.getElementById(i).addEventListener('input',()=>draw(true)));
- document.getElementById('fwclr').onclick=()=>{ids.forEach(i=>document.getElementById(i).value=DEF[i]);try{localStorage.setItem('fw.v3','null')}catch(e){}draw(false)};
+ document.getElementById('fwclr').onclick=()=>{ids.forEach(i=>document.getElementById(i).value=DEF[i]);try{localStorage.setItem(FK,'null')}catch(e){}draw(false)};
  draw(false);fwRedraw=()=>draw(false);
- const dd=Math.ceil((new Date('2026-12-09T14:00:00-05:00')-new Date())/864e5);document.getElementById('dday').textContent=dd>0?`D-${dd}`:dd===0?'D-day':'종료';
+ const dd=Math.ceil((new Date(FW.et)-new Date())/864e5);document.getElementById('dday').textContent=dd>0?`D-${dd}`:dd===0?'D-day':'종료';
 }
 
 function heroKpi(){
@@ -162,7 +177,7 @@ addEventListener('hashchange',()=>{show();scrollTo(0,0)});
 minis();heroKpi();fw();sim();cmp();show();chatInit();
 addEventListener('resize',()=>{clearTimeout(window._fr);window._fr=setTimeout(()=>{fwRedraw&&fwRedraw()},200)});
 '''
-NEWJS=NEWJS.replace('__SEC__',json.dumps(SEC,ensure_ascii=False)).replace('__MINI__',json.dumps(MINI,ensure_ascii=False))
+NEWJS=NEWJS.replace('__SEC__',json.dumps(SEC,ensure_ascii=False)).replace('__MINI__',json.dumps(MINI,ensure_ascii=False)).replace('__FW__',json.dumps(FW,ensure_ascii=False))
 js=js+NEWJS
 # ---------- CSS additions
 css+='''
@@ -344,10 +359,10 @@ FOMC='''<section class="page">
 <div class="pb">
  <div class="fomc">
   <div class="card"><h4>다음 FOMC</h4>
-   <div class="dd"><b>12월 8~9일</b><span class="pill part" id="dday"></span></div>
-   <span class="sub">결정 발표 12/9(수) 14:00 ET, 한국 시간 12/10(목) 04:00. 경제전망(SEP)·점도표 포함.</span>
+   <div class="dd"><b>__FWDAYS__</b><span class="pill part" id="dday"></span></div>
+   <span class="sub">__FWWHEN__</span>
    <table class="kv"><tbody>
-    <tr><td>현재 목표</td><td class="n"><b>3.75~4.00%</b></td></tr>
+    <tr><td>현재 목표</td><td class="n"><b>__FWCUR__</b></td></tr>
     <tr><td>9/16</td><td class="n">+25bp 인상 (12–0)</td></tr>
     <tr><td>10/28</td><td class="n">동결 (10–2, Cook·Hammack 인상 주장)</td></tr>
     <tr><td>SEP 연말 금리</td><td class="n">4.1% (9월 전망, 6월 3.8%)</td></tr>
@@ -355,23 +370,21 @@ FOMC='''<section class="page">
    </tbody></table>
    <span class="sub">출처: 연준 보도자료 2026.10.28, 9/16 결정 관련 AP 계열 보도, 일정은 일정 사이트 다수 일치(연준 원문 대조 미실시).</span>
   </div>
-  <div class="card"><div class="fwhead"><h4>다음 FOMC(12월 9일) 금리 확률 — CME FedWatch</h4><a class="btn lnk" href="https://www.cmegroup.com/markets/interest-rates/cme-fedwatch-tool.html" target="_blank" rel="noopener">CME FedWatch 열기 ↗</a></div>
+  <div class="card"><div class="fwhead"><h4>다음 FOMC(__FWML__) 금리 확률 — __FWTITLE__</h4><a class="btn lnk" href="https://www.cmegroup.com/markets/interest-rates/cme-fedwatch-tool.html" target="_blank" rel="noopener">CME FedWatch 열기 ↗</a></div>
    <div class="fwchart" id="fwbig"></div>
    <div id="fwout"></div>
    <div class="tw"><table style="min-width:0">
-    <thead><tr><th>목표금리</th><th class="n">현재<br>12/1</th><th class="n">1일 전<br>11/30</th><th class="n">1주 전<br>11/24</th><th class="n">1개월 전<br>10/30</th></tr></thead>
-    <tbody><tr><td>3.75~4.00% (현재, 동결)</td><td class="n">0.0%</td><td class="n">0.0%</td><td class="n">0.0%</td><td class="n">29.3%</td></tr>
-    <tr><td>4.00~4.25% <b class="red">+25bp</b></td><td class="n"><b class="red">88.4%</b></td><td class="n">95.3%</td><td class="n">97.6%</td><td class="n">70.7%</td></tr>
-    <tr><td>4.25~4.50% <b class="red">+50bp</b></td><td class="n"><b class="red">11.6%</b></td><td class="n">4.7%</td><td class="n">2.4%</td><td class="n">0.0%</td></tr></tbody></table></div>
-   <span class="sub">출처: CME FedWatch 화면, 2026-12-01 07:02:07 CT(한국 12/1 22:02) 기준 값을 옮겨 적음. 1개월 전(10/30) 동결 29.3%가 0%로 사라졌고, +50bp 확률은 1주 전 2.4%에서 11.6%로 올랐다.</span>
-   <details class="cap"><summary>새 값으로 갱신 (CME에서 옮겨 적기)</summary>
+    __FWHEAD__
+    __FWBODY__</table></div>
+   <span class="sub">__FWNOTE__</span>
+   <details class="cap"><summary>직접 값 넣어 보기 (CME 화면에서 옮겨 적기)</summary>
    <div class="fwin">
     <label>기준 시각<input id="fwd" type="text" placeholder="예: 11/13 09:00"></label>
-    <label>인하 3.50~3.75%<input id="fwc" type="number" step="0.1" min="0" max="100" inputmode="decimal"></label>
-    <label>동결 3.75~4.00%<input id="fw0" type="number" step="0.1" min="0" max="100" inputmode="decimal"></label>
-    <label>+25bp 4.00~4.25%<input id="fw1" type="number" step="0.1" min="0" max="100" inputmode="decimal"></label>
-    <label>+50bp 4.25~4.50%<input id="fw2" type="number" step="0.1" min="0" max="100" inputmode="decimal"></label>
-    <label>&nbsp;<button class="btn" id="fwclr" type="button">12/1 값으로 되돌리기</button></label>
+    <label>인하 __R0__<input id="fwc" type="number" step="0.1" min="0" max="100" inputmode="decimal"></label>
+    <label>동결 __R1__<input id="fw0" type="number" step="0.1" min="0" max="100" inputmode="decimal"></label>
+    <label>+25bp __R2__<input id="fw1" type="number" step="0.1" min="0" max="100" inputmode="decimal"></label>
+    <label>+50bp __R3__<input id="fw2" type="number" step="0.1" min="0" max="100" inputmode="decimal"></label>
+    <label>&nbsp;<button class="btn" id="fwclr" type="button">__FWWHENS__ 값으로 되돌리기</button></label>
    </div></details>
   </div>
  </div>
@@ -386,6 +399,12 @@ FOMC='''<section class="page">
  <p class="lim">해석: 만기가 짧은 금리부터 정책금리보다 높아 시장은 향후 3~6개월 안의 추가 인상을 반영하고 있다. 2년물은 11/6 4.52%에서 11/12 4.86%로 일주일 새 34bp 올랐다. T-bill은 국채 공급·만기 프리미엄 영향을 받으므로 이 차이를 확률로 바꾸지 않았다. CME FedWatch의 12월 인상 확률 100%와 방향이 같다.</p>
 </div>
 '''+pf('출처: CME FedWatch(2026-12-01 07:02 CT 기준), FRED DFF·DGS3MO·DGS6MO·DGS1, 네이버 증권 US2YT, 연준 보도자료.','1-2')+'</section>'
+
+_lab=f"{_m.month}월 {_m.day-1}~{_m.day}일";_sep=' 경제전망(SEP)·점도표 포함.' if _m.month in (3,6,9,12) else ''
+for _a,_b in [('__FWDAYS__',_lab),('__FWWHEN__',f"결정 발표 {_m.month}/{_m.day}({_wd[_m.weekday()]}) 14:00 ET, 한국 시간 {_kr.month}/{_kr.day}({_wd[_kr.weekday()]}) {_kr:%H:%M}.{_sep}"),
+  ('__FWCUR__',_rg(0)),('__FWML__',FW['ml']),('__FWTITLE__',FW['title']),('__FWHEAD__',FWHEAD),('__FWBODY__',FWBODY),('__FWNOTE__',FW['note']),
+  ('__R0__',_rg(-.25)),('__R1__',_rg(0)),('__R2__',_rg(.25)),('__R3__',_rg(.5)),('__FWWHENS__',FW['when'].split(' ')[0])]:
+    assert _a in FOMC,_a;FOMC=FOMC.replace(_a,_b)
 MINIS='''<section class="page">
 <div class="ph"><h2>1-3. 주요 지표 — 값과 최근 3개월</h2><span class="tag">2026.8.13 ~ 최신 · 월간 지표는 12개월</span></div>
 <div class="pb">

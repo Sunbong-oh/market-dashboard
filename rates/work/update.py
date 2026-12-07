@@ -24,7 +24,7 @@ def get(url, tries=3, ua=True):
 
 # ---------------- 1) 자료 받기
 FRED = ['DGS10', 'DFII10', 'T10YIE', 'DCOILWTICO', 'DEXKOUS', 'DTWEXBGS', 'SP500', 'DEXTAUS',
-        'DFEDTARU', 'VIXCLS', 'BAMLH0A0HYM2', 'PCEPILFE', 'CPIAUCSL']
+        'DFEDTARU', 'DFEDTARL', 'DFF', 'VIXCLS', 'BAMLH0A0HYM2', 'PCEPILFE', 'CPIAUCSL']
 
 
 def fred(s):
@@ -182,6 +182,72 @@ put('MC', {k: {kk: v[kk] for kk in ('b', 'se', 't', 'r2')} for k, v in R4['mac']
 put('LV', LV)
 open('b/tpl.html', 'w').write(tpl)
 
+# ---------------- 3-2) 다음 FOMC 금리 확률 (CME FedWatch 와 같은 방식, 추정)
+# CME 사이트는 자동 수집을 막고 약관으로 금지해서, CME 에 상장된 30일 연방기금 선물(ZQ) 일별 종가를 야후에서 받아 직접 계산한다.
+# 회의 달 선물 평균금리 = (회의 전 일수 × 시작 금리 + 회의 뒤 일수 × 끝 금리) / 그 달 일수. 다음 달에 회의가 없으면 다음 달 선물이 곧 끝 금리.
+# 시작 금리 = 실효 연방기금금리(FRED DFF). (끝 − 시작) ÷ 0.25 = 예상 인상 횟수 → 가까운 두 칸에 나눠 확률로.
+FOMC_DAYS = ['2026-12-09', '2027-01-27', '2027-03-17', '2027-04-28', '2027-06-09', '2027-07-28', '2027-09-15',
+             '2027-10-27', '2027-11-17']  # 결정 발표일(연준 2026-11-12 수정 일정). 2028년 일정이 나오면 더한다.
+MCODE = 'FGHJKMNQUVXZ'
+
+
+def zq(y, m):
+    t = f'ZQ{MCODE[m - 1]}{y % 100:02d}.CBT'
+    try:
+        r = json.loads(get(f'https://query1.finance.yahoo.com/v8/finance/chart/{t}?range=3mo&interval=1d'))['chart']['result'][0]
+        q = r['indicators']['quote'][0]['close']
+        return t, {dt.datetime.fromtimestamp(a, dt.timezone.utc).date().isoformat(): v for a, v in zip(r['timestamp'], q) if v}
+    except (ValueError, KeyError, TypeError, IndexError):
+        return t, {}
+
+
+def fedwatch():
+    meet = next((d for d in FOMC_DAYS if d >= TODAY.isoformat()), None)
+    if not meet:
+        log.append('FOMC 일정 없음(FOMC_DAYS 에 다음 해 일정 추가 필요)'); return
+    m = dt.date.fromisoformat(meet)
+    nm = dt.date(m.year + (m.month == 12), m.month % 12 + 1, 1)
+    nxt_has = any(d[:7] == nm.isoformat()[:7] for d in FOMC_DAYS)
+    if nxt_has:
+        tk, P = zq(m.year, m.month)
+    else:
+        tk, P = zq(nm.year, nm.month)
+    dff, tl = L('DFF'), L('DFEDTARL')
+    lo = sorted(tl.items())[-1][1]
+    if len(P) < 5:
+        log.append(f'연방기금 선물 {tk} 못 받음(금리 확률은 예전 값)'); return
+    days = sorted(P)
+    N = ((nm - dt.timedelta(days=1)).day)
+
+    def prob(d):
+        s0 = [v for k, v in sorted(dff.items()) if k <= d][-1]
+        sh = round(([v for k, v in sorted(tl.items()) if k <= d] or [lo])[-1] - lo, 2) / 0.25  # 그날 목표 하단과 지금의 차이(칸)
+        avg = 100 - P[d]
+        end = (avg * N - s0 * m.day) / (N - m.day) if nxt_has else avg
+        n = (end - s0) / 0.25
+        k = int(n // 1)
+        f = n - k
+        out = [0.0] * 4
+        for kk, w in ((k, 1 - f), (k + 1, f)):
+            out[min(3, max(0, kk + 1 + round(sh)))] += w * 100
+        return [round(x, 1) for x in out]
+
+    last = days[-1]
+    pick = lambda back: max([d for d in days if d <= (dt.date.fromisoformat(last) - dt.timedelta(days=back)).isoformat()] or [days[0]])
+    md2 = lambda d: f'{int(d[5:7])}/{int(d[8:10])}'
+    hist = [['현재', md2(last), prob(last)], ['1일 전', md2(days[-2]), prob(days[-2])],
+            ['1주 전', md2(pick(7)), prob(pick(7))], ['1개월 전', md2(pick(30)), prob(pick(30))]]
+    FW = {'meet': meet, 'lo': lo, 'when': f'{md2(last)} 종가', 'p': hist[0][2], 'hist': hist,
+          'title': 'CME FedWatch 방식 계산',
+          'note': (f'출처: CBOT 30일 연방기금 선물 {tk[:5]} 일별 종가(야후 파이낸스, CME 상장)와 실효 연방기금금리(FRED DFF)로 '
+                   f'CME FedWatch 와 같은 방식으로 매일 계산한 추정치. CME 화면은 장중 가격을 써서 몇 %p 다를 수 있다'
+                   f'(12/1 CME 화면 +25bp 88.4%, 같은 날 종가 계산 92.9%). 정확한 값은 위 CME FedWatch 버튼.')}
+    json.dump(FW, open('b/fw.json', 'w'), ensure_ascii=False)
+    return FW
+
+
+FWR = fedwatch()
+
 # ---------------- 4) 빌드 + 최신 값 문구
 for s in ['build2.py', 'mkstandalone.py']:
     subprocess.run([sys.executable, s], cwd='b', check=True, capture_output=True)
@@ -207,7 +273,7 @@ for a, b in rep:
         log.append(f'문구 못 찾음: {a[:30]}')
     html = html.replace(a, b)
 open('../index.html', 'w').write(html)
-json.dump({'updated': dt.datetime.now(dt.timezone.utc).strftime('%Y-%m-%d %H:%M UTC'), 'asof': asof, 'weeks': nweeks, 'log': log},
+json.dump({'updated': dt.datetime.now(dt.timezone.utc).strftime('%Y-%m-%d %H:%M UTC'), 'asof': asof, 'weeks': nweeks, 'fedwatch': FWR and FWR['hist'], 'log': log},
           open('../state.json', 'w'), ensure_ascii=False, indent=1)
 print('asof', asof, 'weeks', nweeks)
 print('\n'.join(log) or '문제 없음')
