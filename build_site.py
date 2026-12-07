@@ -2622,6 +2622,64 @@ document.querySelectorAll('.pod .play').forEach(b => b.addEventListener('click',
 </script>"""
 
 
+# ---------- 다음 FOMC 금리 확률 (홈, 2026-12-07 사용자 지시: FOMC 10일 전부터 회의 날까지만) ----------
+# 자료는 rates-update.yml 이 평일 두 번 계산한 fw.json(rates-data 브랜치 → _rates/, 없으면 rates/work/b/fw.json).
+# 보이는 기간: 결정일 10일 전 00:00(KST) ~ 결정일 23:59(미국 동부). 보는 사람 브라우저 시각으로 다시 확인한다(FOMC_JS).
+FOMC_HOME_DAYS = 10
+
+
+def fomc_home(now=None):
+    from zoneinfo import ZoneInfo
+    src = ROOT / "_rates" / "fw.json"
+    if not src.exists():
+        src = ROOT / "rates" / "work" / "b" / "fw.json"
+    try:
+        fw = json.loads(src.read_text(encoding="utf-8"))
+        m = datetime.fromisoformat(fw["meet"])
+    except (OSError, ValueError, KeyError):
+        return ""
+    kst = timezone(timedelta(hours=9))
+    start = datetime(m.year, m.month, m.day, tzinfo=kst) - timedelta(days=FOMC_HOME_DAYS)
+    end = datetime(m.year, m.month, m.day, 23, 59, 59, tzinfo=ZoneInfo("America/New_York"))
+    t = datetime.now(kst)
+    if t > end or t < start - timedelta(days=1):
+        return ""
+    lo, p = fw["lo"], fw["p"]
+    rg = lambda d: f"{lo + d:.2f}~{lo + d + .25:.2f}%"
+    seg = [("인하 −25bp", rg(-.25), "#3F6C9A"), ("동결", rg(0), "#8A857C"), ("+25bp 인상", rg(.25), "#F2A900"), ("+50bp 인상", rg(.5), "#B3261E")]
+    show = [i for i in range(4) if p[i] > 0 or i == 1]
+    top = max(range(4), key=lambda i: p[i])
+    hike, cut = p[2] + p[3], p[0]
+    vd = (f'인상 {hike:.1f}%', "#B3261E") if hike >= max(p[1], cut) else (f'동결 {p[1]:.1f}%', "#3D3A35") if p[1] >= cut else (f'인하 {cut:.1f}%', "#3F6C9A")
+    bars = "".join(
+        f'<div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;min-width:0">'
+        f'<b style="font-size:{22 if i == top else 15}px;font-weight:900;color:{"#B3261E" if i >= 2 and p[i] > 0 else "#3D3A35"}">{p[i]:.1f}%</b>'
+        f'<i style="display:block;width:64%;max-width:90px;height:{max(2, round(p[i] * 1.1))}px;background:{seg[i][2]};margin-top:4px"></i>'
+        f'<span style="margin-top:6px;font-size:13px;font-weight:700;color:#3D3A35;white-space:nowrap">{seg[i][1]}</span>'
+        f'<span style="font-size:12.5px;font-weight:{800 if i >= 2 else 400};color:{"#B3261E" if i >= 2 else "#6B665D"}">{seg[i][0]}{" (현재)" if i == 1 else ""}</span></div>'
+        for i in show)
+    return (f'<a href="rates/#overview" class="sec" id="fomc" data-from="{start.isoformat()}" data-until="{end.isoformat()}" data-meet="{fw.get("et") or (m.strftime("%Y-%m-%d") + "T14:00:00-05:00")}" '
+            f'style="display:block;text-decoration:none;background:#fff;color:#3D3A35;border:1px solid #E6E0D2;border-left:8px solid #F2A900;'
+            f'border-radius:12px;padding:14px 16px;margin:0 0 14px;font-family:\'Noto Sans KR\',sans-serif;line-height:1.45">'
+            f'<span style="display:flex;align-items:center;gap:8px;font-size:20px;font-weight:900;white-space:nowrap">🏦 FOMC 금리 확률'
+            f'<span style="font-size:15px;font-weight:700;color:#6B665D">{m.month}/{m.day}</span>'
+            f'<span class="fomc-dd" style="padding:2px 8px;border-radius:999px;background:#FBE7B0;font-size:14px;font-weight:800;white-space:nowrap"></span>'
+            f'<span style="margin-left:auto;font-size:15px;font-weight:800;white-space:nowrap">자세히 →</span></span>'
+            f'<span style="display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;margin-top:6px">'
+            f'<b style="font-size:24px;font-weight:900;color:{vd[1]}">{vd[0]}</b>'
+            f'<span style="font-size:15px;font-weight:700">가장 유력 {seg[top][0]} {p[top]:.1f}%</span></span>'
+            f'<span style="display:flex;align-items:flex-end;gap:6px;height:170px;margin-top:8px;border-bottom:1px solid #E6E0D2;padding-bottom:4px">{bars}</span>'
+            f'<span style="display:block;margin-top:6px;font-size:12.5px;color:#6B665D">{escape(fw.get("when", ""))} 기준 · 연방기금 선물로 CME FedWatch 방식 계산(추정, CME 화면과 1%p 안팎 차이)</span></a>'
+            + FOMC_JS)
+
+
+FOMC_JS = """<script>(function(){var c=document.getElementById('fomc');if(!c)return;
+ function go(){var n=Date.now();if(n<Date.parse(c.dataset.from)||n>Date.parse(c.dataset.until)){c.style.display='none';return}c.style.display='block';
+  var d=Math.ceil((Date.parse(c.dataset.meet)-n)/864e5),e=c.querySelector('.fomc-dd');if(e)e.textContent=d>0?'D-'+d:'D-day'}
+ go();setInterval(go,60000)})()</script>"""
+
+
+
 def podcast_home():
     rows = "".join(
         f'<div class="pod-row"><div class="pod-name">🎧 {escape(name)}<small>{escape(when)} 업데이트</small></div>'
@@ -2652,6 +2710,7 @@ def build_home(now, daily, close, live=None, target=None, us=None, strong=None, 
             f'{bottom_page.home(bottom) if bottom_page.PUBLIC else ""}'
             f'{strong_home(strong)}'
             f'{ad_strip()}'
+            f'{fomc_home(now)}'
             f'{podcast_home()}'
             f'<section class="sec" id="issue" hidden></section>'
             f'<section class="sec" id="usmv" hidden></section>'

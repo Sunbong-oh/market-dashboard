@@ -1,7 +1,7 @@
 name: 금리·유가 시나리오 자동 갱신
 
 # rates/work/update.py 가 FRED(키 없음)·네이버에서 자료를 받아 작은 차트·비교 차트·주간 회귀(지수·업종·종목 민감도)와
-# 헤드라인 '최신 시장값'을 다시 만들고, 결과 페이지를 rates-data 브랜치(index.html·state.json)에 저장한다.
+# 헤드라인 '최신 시장값'을 다시 만들고, 결과 페이지를 rates-data 브랜치(index.html·state.json·fw.json)에 저장한다. fw.json 은 홈 'FOMC 금리 확률' 칸에도 쓴다.
 # site.yml 이 그 브랜치 페이지를 /rates/ 로 올린다(없으면 main 의 rates/index.html). 해설 글은 사람이 고친다.
 # 실행 결과(받기 실패 등)는 rates-data 브랜치 state.json 의 log.
 on:
@@ -38,7 +38,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          mkdir -p _out && cp rates/index.html rates/state.json _out/
+          mkdir -p _out && cp rates/index.html rates/state.json rates/work/b/fw.json _out/
           export GIT_INDEX_FILE="$RUNNER_TEMP/rates.index"
           rm -f "$GIT_INDEX_FILE"
           git --work-tree=_out add -A -f .
