@@ -185,7 +185,7 @@ open('b/tpl.html', 'w').write(tpl)
 # ---------------- 3-2) 다음 FOMC 금리 확률 (CME FedWatch 와 같은 방식, 추정)
 # CME 사이트는 자동 수집을 막고 약관으로 금지해서, CME 에 상장된 30일 연방기금 선물(ZQ) 일별 종가를 야후에서 받아 직접 계산한다.
 # 회의 달 선물 평균금리 = (회의 전 일수 × 시작 금리 + 회의 뒤 일수 × 끝 금리) / 그 달 일수. 다음 달에 회의가 없으면 다음 달 선물이 곧 끝 금리.
-# 시작 금리 = 실효 연방기금금리(FRED DFF). (끝 − 시작) ÷ 0.25 = 예상 인상 횟수 → 가까운 두 칸에 나눠 확률로.
+# 시작 금리 = 앞 달에 회의가 없으면 앞 달 평균 실효금리(CME 와 같음), 있으면 최근 실효금리(FRED DFF). (끝 − 시작) ÷ 0.25 = 예상 인상 횟수 → 가까운 두 칸에 나눠 확률로.
 FOMC_DAYS = ['2026-12-09', '2027-01-27', '2027-03-17', '2027-04-28', '2027-06-09', '2027-07-28', '2027-09-15',
              '2027-10-27', '2027-11-17']  # 결정 발표일(연준 2026-11-12 수정 일정). 2028년 일정이 나오면 더한다.
 MCODE = 'FGHJKMNQUVXZ'
@@ -219,8 +219,27 @@ def fedwatch():
     days = sorted(P)
     N = ((nm - dt.timedelta(days=1)).day)
 
+    pm = (m.replace(day=1) - dt.timedelta(days=1)).replace(day=1)   # 회의 달의 앞 달
+    pm_has = any(x[:7] == pm.isoformat()[:7] for x in FOMC_DAYS + ['2026-10-28'])
+
+    def start(d):
+        # CME 처럼 앞 달에 회의가 없으면 '앞 달 평균 실효금리'(= 앞 달 선물 정산값)를 회의 전 금리로 쓴다. d 뒤 날짜는 d 의 값으로 채운다.
+        last = [v for k, v in sorted(dff.items()) if k <= d][-1]
+        if pm_has:
+            return last
+        v, x, cur = [], pm, None
+        while x.month == pm.month:
+            k = x.isoformat()
+            if k <= d and k in dff:
+                cur = dff[k]
+            elif cur is None:
+                cur = ([vv for kk, vv in sorted(dff.items()) if kk < k] or [last])[-1]
+            v.append(cur)
+            x += dt.timedelta(days=1)
+        return sum(v) / len(v)
+
     def prob(d):
-        s0 = [v for k, v in sorted(dff.items()) if k <= d][-1]
+        s0 = start(d)
         sh = round(([v for k, v in sorted(tl.items()) if k <= d] or [lo])[-1] - lo, 2) / 0.25  # 그날 목표 하단과 지금의 차이(칸)
         avg = 100 - P[d]
         end = (avg * N - s0 * m.day) / (N - m.day) if nxt_has else avg
@@ -241,7 +260,7 @@ def fedwatch():
           'title': 'CME FedWatch 방식 계산',
           'note': (f'출처: CBOT 30일 연방기금 선물 {tk[:5]} 일별 종가(야후 파이낸스, CME 상장)와 실효 연방기금금리(FRED DFF)로 '
                    f'CME FedWatch 와 같은 방식으로 매일 계산한 추정치. CME 화면은 장중 가격을 써서 몇 %p 다를 수 있다'
-                   f'(12/1 CME 화면 +25bp 88.4%, 같은 날 종가 계산 92.9%). 정확한 값은 위 CME FedWatch 버튼.')}
+                   f'(맞춰 보기: 12/1 CME +25bp 88.4% · 계산 87.5%, 12/7 CME 93.6% · 계산 94.5%). 정확한 값은 위 CME FedWatch 버튼.')}
     json.dump(FW, open('b/fw.json', 'w'), ensure_ascii=False)
     return FW
 
