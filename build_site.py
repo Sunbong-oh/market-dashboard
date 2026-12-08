@@ -720,6 +720,8 @@ function futChart(el,d,live){
  var link=function(ps,y){var o="",q=null;ps.forEach(function(p){if(q&&p[0]-q[0]>5&&!cl(q[0],p[0]))o+=" M"+x(q[0]).toFixed(1)+","+y(q[1]).toFixed(1)+" L"+x(p[0]).toFixed(1)+","+y(p[1]).toFixed(1);q=p});return o.trim()};
  var n0=function(v){return Math.round(v).toLocaleString('ko-KR')},sg0=function(v){return (v>0?'+':v<0?'-':'')+n0(Math.abs(v))};
  var f2=function(v){return v.toLocaleString('ko-KR',{minimumFractionDigits:2,maximumFractionDigits:2})};
+ /* 수급·등락 색: 매수(+)는 빨강, 매도(-)는 파랑, 0은 회색 (2026-12-08 사용자 지시 — 우측 눈금·수치가 매도인데도 빨갛던 것) */
+ var CUP='#e03131',CDN='#1c6dd0',C0='#6b7385',clr=function(v){return v>0?CUP:v<0?CDN:C0};
  var step=[15,30,60,90].filter(function(s){return END/s<=6})[0]||90,tk=[];
  for(var m=15;m<=END;m+=step){var hm=m+525;tk.push(('0'+Math.floor(hm/60)).slice(-2)+('0'+hm%60).slice(-2))}
  var grid=tk.map(function(t){var X=x(tm(t));return '<line x1="'+X+'" y1="'+T+'" x2="'+X+'" y2="'+B+'" stroke="#e3e6ec"/>'+
@@ -727,14 +729,18 @@ function futChart(el,d,live){
  var fsvg='',flab='',cid='fc'+(window._fcn=(window._fcn||0)+1);
  if(hf){var yz=sg.y(0);
   var z0=sg.lo<0&&sg.hi>0;  /* 외국인 선은 자기 범위로 꽉 차게(0을 억지로 넣지 않음), 0선은 범위 안일 때만 */
-  flab='<text x="'+(R+6)+'" y="'+(T+12)+'" fill="#e03131">'+sg0(sg.hi)+'</text><text x="'+(R+6)+'" y="'+(B+4)+'" fill="#e03131">'+sg0(sg.lo)+'</text>'+
-   (z0&&yz-T>=24&&B-yz>=20?'<text x="'+(R+6)+'" y="'+(yz+5).toFixed(1)+'" fill="#e03131">0</text>':'');
-  fsvg=(z0?'<line x1="'+L+'" y1="'+yz.toFixed(1)+'" x2="'+R+'" y2="'+yz.toFixed(1)+'" stroke="#e03131" stroke-dasharray="4 4" opacity=".45"/>':'')+
-   ''+
-   (link(fl,sg.y)?'<path d="'+link(fl,sg.y)+'" fill="none" stroke="#e03131" stroke-width="2" stroke-dasharray="3 5" opacity=".55"/>':'')+
-   '<path d="'+path(fl,sg.y)+'" fill="none" stroke="#e03131" stroke-width="3.2" stroke-linejoin="round"/>'+
-   '<circle cx="'+x(fl[fl.length-1][0]).toFixed(1)+'" cy="'+sg.y(fl[fl.length-1][1]).toFixed(1)+'" r="5" fill="#e03131"/>'}
- var svg='<svg viewBox="0 0 '+W+' '+H+'" width="100%" role="img" aria-label="'+NM+'과 외국인 선물 순매수 누적 교차 차트" style="font:15px \'Malgun Gothic\',sans-serif;fill:#6b7385;display:block">'+
+  flab='<text x="'+(R+6)+'" y="'+(T+12)+'" fill="'+clr(sg.hi)+'">'+sg0(sg.hi)+'</text><text x="'+(R+6)+'" y="'+(B+4)+'" fill="'+clr(sg.lo)+'">'+sg0(sg.lo)+'</text>'+
+   (z0&&yz-T>=24&&B-yz>=20?'<text x="'+(R+6)+'" y="'+(yz+5).toFixed(1)+'" fill="'+C0+'">0</text>':'');
+  /* 외국인 선도 0선 위(순매수)는 빨강, 아래(순매도)는 파랑 — 같은 선을 위/아래 영역으로 잘라 두 번 그린다 */
+  var ya=Math.max(T,Math.min(B,yz)),fp=path(fl,sg.y),lp=link(fl,sg.y),fcur=fl[fl.length-1][1],
+   fdefs=z0?'<defs><clipPath id="'+cid+'u"><rect x="'+L+'" y="'+T+'" width="'+(R-L)+'" height="'+(ya-T).toFixed(1)+'"/></clipPath><clipPath id="'+cid+'d"><rect x="'+L+'" y="'+ya.toFixed(1)+'" width="'+(R-L)+'" height="'+(B-ya).toFixed(1)+'"/></clipPath></defs>':'',
+   fline=(lp?'<path d="'+lp+'" fill="none" stroke-width="2" stroke-dasharray="3 5" opacity=".55"/>':'')+'<path d="'+fp+'" fill="none" stroke-width="3.2" stroke-linejoin="round"/>';
+  fsvg=fdefs+(z0?'<line x1="'+L+'" y1="'+yz.toFixed(1)+'" x2="'+R+'" y2="'+yz.toFixed(1)+'" stroke="#adb5bd" stroke-dasharray="4 4" opacity=".7"/>':'')+
+   (z0?'<g clip-path="url(#'+cid+'u)" stroke="'+CUP+'">'+fline+'</g><g clip-path="url(#'+cid+'d)" stroke="'+CDN+'">'+fline+'</g>'
+     :'<g stroke="'+clr(fcur)+'">'+fline+'</g>')+
+   '<circle cx="'+x(fl[fl.length-1][0]).toFixed(1)+'" cy="'+sg.y(fcur).toFixed(1)+'" r="5" fill="'+clr(fcur)+'"/>'}
+ var fword=fg!=null&&fg<0?'순매도':'순매수',ng=S==='코스피'?'와':'과';  /* '코스피와', 'KOSPI200 선물과' (받침에 맞춰) */
+ var svg='<svg viewBox="0 0 '+W+' '+H+'" width="100%" role="img" aria-label="'+NM+ng+' '+FN+' '+fword+' 누적 교차 차트" style="font:15px \'Malgun Gothic\',sans-serif;fill:#6b7385;display:block">'+
   '<defs><clipPath id="'+cid+'"><rect x="'+L+'" y="0" width="0" height="'+H+'"/></clipPath></defs><rect x="'+L+'" y="'+T+'" width="'+(R-L)+'" height="'+(B-T)+'" fill="#fafbfc" stroke="#e3e6ec"/>'+grid+
   '<text x="'+(L-6)+'" y="'+(T+12)+'" text-anchor="end">'+f2(sf.hi)+'</text><text x="'+(L-6)+'" y="'+(B+4)+'" text-anchor="end">'+f2(sf.lo)+'</text>'+
   '<g class="fg1"><path d="'+path(bars,sf.y)+'" fill="none" stroke="#1c2330" stroke-width="1.4" stroke-linejoin="round" opacity=".7"/>'+fsvg+'</g>'+flab+
@@ -743,7 +749,7 @@ function futChart(el,d,live){
  var back=hf?fl.filter(function(p){return p[0]<=fl[fl.length-1][0]-30}):[],d30=!fin0&&back.length&&fl[fl.length-1][0]-30-back[back.length-1][0]<=5?fg-back[back.length-1][1]:null;  /* 30분 전 기록이 5분 넘게 비어 있으면(수집이 끊긴 날) 건너뛴 값을 '30분 변화'로 보이지 않게 */
  var gc=fg>0?'up':fg<0?'dn':'';
  var badge='<div class="badge2">'+(fg!=null?'<div class="fg '+gc+'"><span class="k">'+FN+' 누적'+(S==='fut'?' · 주간장':'')+(hf?'':' (마감)')+'</span><b>'+sg0(fg)+'억</b>'+
-  '<span class="c">'+(fg>0?'순매수':fg<0?'순매도':'')+(d30!=null?' · 30분 '+(d30>0?'▲':d30<0?'▼':'')+n0(Math.abs(d30))+'억 '+(d30>0?'사는 중':d30<0?'파는 중':''):'')+(fin0?' · 15:45 마감 확정':'')+'</span></div>':'')+
+  '<span class="c">'+(fg>0?'순매수':fg<0?'순매도':'')+(d30!=null?' · <span style="color:'+clr(d30)+'">30분 '+(d30>0?'▲':d30<0?'▼':'')+n0(Math.abs(d30))+'억 '+(d30>0?'사는 중':d30<0?'파는 중':'')+'</span>':'')+(fin0?' · 15:45 마감 확정':'')+'</span></div>':'')+
   (ch!=null?'<div class="fu '+cls+'"><span class="k">'+NM+'</span><b>'+f2(last)+'</b><span class="c"><em class="pc">'+(pct>0?'+':'')+pct.toFixed(2)+'%</em> '+
   (ch>0?'▲':ch<0?'▼':'')+f2(Math.abs(ch))+'</span></div>':'')+'</div>';
  var rest=hf?(d.flows||[]).slice(-1)[0]||{}:cf,oth=['기관계','개인'].filter(function(k){return rest[k]!=null}).map(function(k){return k+' '+sg0(rest[k])}).join(' · ');
@@ -751,7 +757,7 @@ function futChart(el,d,live){
  var tabs=Object.keys(IX).length?'<div class="ftab">'+[['fut','외국인 선물<br>× K200 선물']].concat(Object.keys(IX).map(function(k){return [k,'외국인 '+k+'<br>× '+k+' 지수']})).map(function(t){
    return '<button type="button" data-fs="'+t[0]+'"'+(t[0]===S?' class="on"':'')+'>'+t[1]+'</button>'}).join('')+'</div>':'';
  var nt=d.night,nl=(S==='fut'&&nt&&nt.price!=null)?'<p class="lg" style="margin:8px 0 2px">🌙 <b>야간선물 마감</b> '+f2(nt.price)+(nt.change!=null?' ('+(nt.change<0?'▼':'▲')+f2(Math.abs(nt.change))+', '+(nt.change_pct>0?'+':'')+nt.change_pct.toFixed(2)+'%)':'')+(nt.volume?' · 야간 거래량 '+n0(nt.volume)+'계약':'')+'<br><span style="font-size:12px">'+nt.at+' 시세(주간 개장 직전 값) 기준</span></p>':'';
- el.innerHTML=tabs+badge+nl+'<p class="lg">'+(hf?'<b style="color:#e03131">━ '+FN+' 순매수 누적</b> (우, 억원) · ':'')+
+ el.innerHTML=tabs+badge+nl+'<p class="lg">'+(hf?'<b style="color:'+clr(fg)+'">━ '+FN+' '+fword+' 누적</b> (우, 억원) · ':'')+
   '<b style="color:#495057">━ '+NM+'</b> (좌) '+f2(last)+'<br><span style="font-size:12px">'+(S==='fut'?'※ 주간장 기준(08:45~15:45) · 야간장 미포함 — MTS·HTS 투자자동향(야간 포함)과 다를 수 있음':
   '※ 정규장 당일 누적(억원) · 두 선은 각자 범위에 맞춰 그림'+(hf?'':' · 외국인 현물 분 단위 기록은 10/27 장부터 쌓여요'))+'</span></p>'+svg+
   '<button type="button" class="frp" data-rp="1">▶ 오늘 흐름 되감기</button><span class="frt"></span>'+
@@ -774,7 +780,7 @@ function futChart(el,d,live){
    if(a&&bu&&prev!=null){var c1=a[1]-prev,p1=c1/prev*100;bu.className='fu '+(c1>0?'up':c1<0?'dn':'');
     bu.querySelector('b').textContent=f2(a[1]);bu.querySelector('.c').innerHTML='<em class="pc">'+(p1>0?'+':'')+p1.toFixed(2)+'%</em> '+(c1>0?'▲':c1<0?'▼':'')+f2(Math.abs(c1))}
    if(b&&bg){bg.className='fg '+(b[1]>0?'up':b[1]<0?'dn':'');bg.querySelector('b').textContent=sg0(b[1])+'억';bg.querySelector('.c').textContent=b[1]>0?'순매수':b[1]<0?'순매도':''}
-   if(b){dr.setAttribute('cx',x(b[0]).toFixed(1));dr.setAttribute('cy',sg.y(b[1]).toFixed(1));dr.setAttribute('display','')}
+   if(b){dr.setAttribute('fill',clr(b[1]));dr.setAttribute('cx',x(b[0]).toFixed(1));dr.setAttribute('cy',sg.y(b[1]).toFixed(1));dr.setAttribute('display','')}
    var hm=Math.floor(m)+525;if(tt)tt.textContent=Math.floor(hm/60)+':'+('0'+hm%60).slice(-2);
    if(k<1)requestAnimationFrame(tick);else fin()};
   requestAnimationFrame(tick)};
