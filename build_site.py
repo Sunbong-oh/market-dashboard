@@ -671,6 +671,8 @@ FUT_CSS = """<style>
 .fut .badge2 .dn{background:#eef4ff}.fut .badge2 .dn b,.fut .badge2 .dn .c{color:#1c6dd0}
 .fut .g.up{color:#e03131}.fut .g.dn{color:#1c6dd0}
 .fut .lg{margin:0 0 8px;font-size:13px;color:#6b7385;line-height:1.5}
+.fut .frp{margin:6px 0 0;padding:6px 12px;border-radius:999px;border:1px solid #F2A900;background:#FBE7B0;color:#3D3A35;font-weight:800;font-size:13px;font-family:inherit;cursor:pointer}
+.fut .frt{margin-left:8px;font-size:15px;font-weight:900;color:#e03131}
 .fut .note{margin:6px 0 0;font-size:12px;color:#8a92a3}
 .fut .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#e03131;margin-right:5px;animation:futp 1.4s infinite}
 @keyframes futp{50%{opacity:.25}}
@@ -687,8 +689,9 @@ function futIdx(it){var o={};[['KGG01P','코스피'],['QGG01P','코스닥']].for
 function futChart(el,d,live){
  var tm=function(t){t=String(t);while(t.length<4)t='0'+t;return (+t.slice(0,2))*60+(+t.slice(2,4))-525};
  var ok=function(m){return m>=0&&m<=420};
+ if(el._playing){el._pend=[d,live];return true}  /* 되감기 중에는 새 자료를 모아 뒀다가 끝나면 그린다 */
  var IX=d.idx||{},S=el._s&&IX[el._s]?el._s:'fut';el._d=d;el._live=live;
- el.onclick=function(e){var b=e.target.closest('[data-fs]');if(!b)return;el._s=b.dataset.fs;futChart(el,el._d,el._live)};
+ el.onclick=function(e){if(e.target.closest('[data-rp]')){el._play&&el._play();return}var b=e.target.closest('[data-fs]');if(!b)return;el._s=b.dataset.fs;futChart(el,el._d,el._live)};
  var fbars=(d.bars||[]).filter(function(b){return b.c!=null});
  var bars=(S==='fut'?fbars.map(function(b){return [tm(b.t),b.c]}):IX[S].pts.map(function(p){return [tm(p[0]),p[1]]})).filter(function(p){return ok(p[0])});
  var NM=S==='fut'?'KOSPI200 선물':S,FK=S==='fut'?'외국인':'외국인·'+S,FN=S==='fut'?'외국인 선물':'외국인 '+S+' 현물';
@@ -721,7 +724,7 @@ function futChart(el,d,live){
  for(var m=15;m<=END;m+=step){var hm=m+525;tk.push(('0'+Math.floor(hm/60)).slice(-2)+('0'+hm%60).slice(-2))}
  var grid=tk.map(function(t){var X=x(tm(t));return '<line x1="'+X+'" y1="'+T+'" x2="'+X+'" y2="'+B+'" stroke="#e3e6ec"/>'+
   '<text x="'+X+'" y="'+(B+24)+'" text-anchor="middle">'+t.slice(0,2)+':'+t.slice(2)+'</text>'}).join('');
- var fsvg='';
+ var fsvg='',cid='fc'+(window._fcn=(window._fcn||0)+1);
  if(hf){var yz=sg.y(0);
   var z0=sg.lo<0&&sg.hi>0;  /* 외국인 선은 자기 범위로 꽉 차게(0을 억지로 넣지 않음), 0선은 범위 안일 때만 */
   fsvg=(z0?'<line x1="'+L+'" y1="'+yz.toFixed(1)+'" x2="'+R+'" y2="'+yz.toFixed(1)+'" stroke="#e03131" stroke-dasharray="4 4" opacity=".45"/>':'')+
@@ -731,9 +734,10 @@ function futChart(el,d,live){
    '<path d="'+path(fl,sg.y)+'" fill="none" stroke="#e03131" stroke-width="3.2" stroke-linejoin="round"/>'+
    '<circle cx="'+x(fl[fl.length-1][0]).toFixed(1)+'" cy="'+sg.y(fl[fl.length-1][1]).toFixed(1)+'" r="5" fill="#e03131"/>'}
  var svg='<svg viewBox="0 0 '+W+' '+H+'" width="100%" role="img" aria-label="'+NM+'과 외국인 선물 순매수 누적 교차 차트" style="font:15px \'Malgun Gothic\',sans-serif;fill:#6b7385;display:block">'+
-  '<rect x="'+L+'" y="'+T+'" width="'+(R-L)+'" height="'+(B-T)+'" fill="#fafbfc" stroke="#e3e6ec"/>'+grid+
+  '<defs><clipPath id="'+cid+'"><rect x="'+L+'" y="0" width="0" height="'+H+'"/></clipPath></defs><rect x="'+L+'" y="'+T+'" width="'+(R-L)+'" height="'+(B-T)+'" fill="#fafbfc" stroke="#e3e6ec"/>'+grid+
   '<text x="'+(L-6)+'" y="'+(T+12)+'" text-anchor="end">'+f2(sf.hi)+'</text><text x="'+(L-6)+'" y="'+(B+4)+'" text-anchor="end">'+f2(sf.lo)+'</text>'+
-  '<path d="'+path(bars,sf.y)+'" fill="none" stroke="#1c2330" stroke-width="1.4" stroke-linejoin="round" opacity=".7"/>'+fsvg+'</svg>';
+  '<g class="fg1"><path d="'+path(bars,sf.y)+'" fill="none" stroke="#1c2330" stroke-width="1.4" stroke-linejoin="round" opacity=".7"/>'+fsvg+'</g>'+
+  '<circle class="fdk" r="4.5" fill="#1c2330" display="none"/><circle class="fdr" r="5" fill="#e03131" display="none"/></svg>';
  var ch=prev!=null?last-prev:null,pct=ch!=null&&prev?ch/prev*100:0,cls=ch>0?'up':ch<0?'dn':'';
  var back=hf?fl.filter(function(p){return p[0]<=fl[fl.length-1][0]-30}):[],d30=!fin0&&back.length&&fl[fl.length-1][0]-30-back[back.length-1][0]<=5?fg-back[back.length-1][1]:null;  /* 30분 전 기록이 5분 넘게 비어 있으면(수집이 끊긴 날) 건너뛴 값을 '30분 변화'로 보이지 않게 */
  var gc=fg>0?'up':fg<0?'dn':'';
@@ -749,8 +753,27 @@ function futChart(el,d,live){
  el.innerHTML=tabs+badge+nl+'<p class="lg">'+(hf?'<b style="color:#e03131">━ '+FN+' 순매수 누적</b> (우, 억원) · ':'')+
   '<b style="color:#495057">━ '+NM+'</b> (좌) '+f2(last)+'<br><span style="font-size:12px">'+(S==='fut'?'※ 주간장 기준(08:45~15:45) · 야간장 미포함 — MTS·HTS 투자자동향(야간 포함)과 다를 수 있음':
   '※ 정규장 당일 누적(억원) · 두 선은 각자 범위에 맞춰 그림'+(hf?'':' · 외국인 현물 분 단위 기록은 10/27 장부터 쌓여요'))+'</span></p>'+svg+
+  '<button type="button" class="frp" data-rp="1">▶ 오늘 흐름 되감기</button><span class="frt"></span>'+
   '<p class="note">'+(live?'<span class="dot"></span>'+hhmm+' 기준 · 1분마다 기록, 화면은 1~2분마다 자동 갱신':
   (d.note||(hf?'회사 PC 서버가 08:45~15:45 1분마다 기록한 값 (서버가 꺼져 있던 시간은 비어 있음)':'외국인 분 단위 추이는 회사 PC 기록이 있는 날부터 함께 그려집니다')))+'</p>';
+ /* 하루 흐름 되감기: 선이 왼쪽에서 오른쪽으로 자라고 현재 시각이 흐른다(클립 사각형 폭을 키우는 방식이라 자료는 그대로) */
+ el._play=function(){
+  var g=el.querySelector('.fg1'),cr=el.querySelector('#'+cid+' rect'),dk=el.querySelector('.fdk'),dr=el.querySelector('.fdr'),tt=el.querySelector('.frt'),bt=el.querySelector('.frp');
+  if(!g||!cr||el._playing)return;
+  var end=Math.max(lf[0],hf?fl[fl.length-1][0]:0),t0=null,DUR=Math.min(9000,Math.max(4500,end*45));
+  var at=function(ps,m){var r=null;ps.forEach(function(p){if(p[0]<=m)r=p});return r};
+  el._playing=true;g.setAttribute('clip-path','url(#'+cid+')');cr.setAttribute('width','0');if(bt)bt.disabled=true;
+  var fin=function(){g.removeAttribute('clip-path');cr.setAttribute('width',R-L);dk.setAttribute('display','none');dr.setAttribute('display','none');
+   if(tt)tt.textContent='';if(bt)bt.disabled=false;el._playing=false;if(el._pend){var q=el._pend;el._pend=null;futChart(el,q[0],q[1])}};
+  var tick=function(now){if(!el.isConnected){el._playing=false;return}
+   if(t0===null)t0=now;var k=Math.min(1,(now-t0)/DUR),m=end*k;
+   cr.setAttribute('width',Math.max(0,x(m)-L).toFixed(1));
+   var a=at(bars,m),b=hf?at(fl,m):null;
+   if(a){dk.setAttribute('cx',x(a[0]).toFixed(1));dk.setAttribute('cy',sf.y(a[1]).toFixed(1));dk.setAttribute('display','')}
+   if(b){dr.setAttribute('cx',x(b[0]).toFixed(1));dr.setAttribute('cy',sg.y(b[1]).toFixed(1));dr.setAttribute('display','')}
+   var hm=Math.floor(m)+525;if(tt)tt.textContent=Math.floor(hm/60)+':'+('0'+hm%60).slice(-2);
+   if(k<1)requestAnimationFrame(tick);else fin()};
+  requestAnimationFrame(tick)};
  return true}
 </script>"""
 
