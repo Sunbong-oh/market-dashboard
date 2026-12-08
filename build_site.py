@@ -454,6 +454,15 @@ VISIT_JS = """<script>
  var d=new Date(Date.now()+9*36e5).toISOString().slice(0,10).replace(/-/g,'');
  var hit=function(k){try{fetch('{VISIT_API}/hit/{VISIT_NS}/'+k,{mode:'cors',cache:'no-store'}).catch(function(){})}catch(e){}};
  hit('p-'+d);hit('t-p');
+ /* 접속 시간대(한국 시각, 사용자 요청 2026-12-08): h-시 = 그 시각 조회수, hw-시 = 그중 주말 */
+ var kn=new Date(Date.now()+9*36e5),hh=('0'+kn.getUTCHours()).slice(-2);hit('h-'+hh);if(kn.getUTCDay()%6===0)hit('hw-'+hh);
+ /* 칸·메뉴별 클릭: 홈 칸(.sec[id]) 안의 링크·버튼과 상단 메뉴 링크를 센다(k-s-칸이름, k-m-메뉴이름). 안에 끼운 리포트(iframe) 속 클릭은 셀 수 없다 */
+ document.addEventListener('click',function(e){
+  var t=e.target&&e.target.closest?e.target.closest('a,button,summary,[role=button]'):null;if(!t)return;
+  var nv=t.closest('nav');
+  if(nv){var h=t.getAttribute('href')||'';if(h.indexOf('http')===0)return;
+   var sg=((t.pathname||'').split('market-dashboard/').pop().split('/').filter(Boolean)[0]||'home').replace(/[^a-z0-9-]/gi,'').slice(0,20)||'home';hit('k-m-'+sg);return}
+  var sc=t.closest('.home .sec[id]');if(sc)hit('k-s-'+sc.id.replace(/[^a-z0-9-]/gi,'').slice(0,20))},true);
  var first=function(){hit('v-'+d);hit('t-v')};
  try{if(localStorage.getItem('brian-seen')!==d){localStorage.setItem('brian-seen',d);first()}}catch(e){first()}
  /* 아티팩트(연금 계산기·라이프 플랜)는 claude.ai 안에서 돌아가 바깥으로 집계를 보내지 못할 수 있다
@@ -566,11 +575,33 @@ VISITS_JS = """<script>
    '<div class="tile"><div class="k">누적</div><div class="v">'+n(TV)+'</div><div class="s">'+(art?'화면 자체 집계 '+n(TP):'조회수 '+n(TP)+'회')+'</div></div></div>'+
    '<section class="panel"><table><thead><tr><th>날짜</th><th>'+(art?'들어간 횟수':'방문자')+'</th><th>'+(art?'자체 집계':'조회수')+'</th><th></th></tr></thead><tbody>'+rows+'</tbody></table></section>';
  }
+ /* 시간대·클릭 순위: 기록을 시작한 날(2026-12-08)부터 쌓인 누적 */
+ var SEC={fomc:'🏦 FOMC 금리 확률',issue:'오늘의 이슈',usmv:'미국 시장 한 줄','earn-live':'실적 속보',daily:'🌅 오전 데일리',target:'목표주가',us:'해외주식 리포트',close:'📊 장마감 수급',predict:'코스피 오를까 내릴까',quiz:'오늘의 주식 퀴즈',tools:'계산기·공부',podcast:'🎧 음성 브리핑',strong:'🚀 전일 강세종목'},
+  MEN={home:'홈',daily:'오전 데일리',target:'목표주가',reports:'실적발표 종목',us:'해외주식',strong:'전일 강세종목',memo:"Brian's memo",close:'장마감 수급',bottom:'저점신호기',rates:'금리·유가',study:'재무제표 공부',play:'놀이터'};
+ function extra(){var H=[],i;for(i=0;i<24;i++)H.push(('0'+i).slice(-2));
+  var sk=Object.keys(SEC),mk=Object.keys(MEN),ks=[];
+  H.forEach(function(h){ks.push('h-'+h,'hw-'+h)});sk.forEach(function(k){ks.push('k-s-'+k)});mk.forEach(function(k){ks.push('k-m-'+k)});
+  return Promise.all(ks.map(get)).then(function(v){
+   var hv=H.map(function(h,j){return v[j*2]||0}),hw=H.map(function(h,j){return v[j*2+1]||0}),o=48,
+    sv=sk.map(function(k,j){return [SEC[k],v[o+j]||0]}),mv=mk.map(function(k,j){return [MEN[k],v[o+sk.length+j]||0]}),
+    tot=hv.reduce(function(a,b){return a+b},0),mx=Math.max.apply(0,hv.concat([1]));
+   var hr=H.map(function(h,j){if(!hv[j])return '';return '<tr><td>'+h+'시</td><td>'+n(hv[j])+'</td><td>'+(tot?Math.round(hv[j]/tot*100):0)+'%</td><td>'+n(hw[j])+'</td>'+
+     '<td style="width:38%"><i class="bar" style="width:'+Math.round(hv[j]/mx*100)+'%"></i></td></tr>'}).join('');
+   var top=H.map(function(h,j){return [h,hv[j]]}).sort(function(a,b){return b[1]-a[1]}).slice(0,3).filter(function(x){return x[1]}).map(function(x){return x[0]+'시'}).join(' · ');
+   var rank=function(arr){arr=arr.filter(function(x){return x[1]}).sort(function(a,b){return b[1]-a[1]});var m=Math.max.apply(0,arr.map(function(x){return x[1]}).concat([1]));
+    return arr.length?arr.map(function(x){return '<tr><td>'+x[0]+'</td><td>'+n(x[1])+'</td><td style="width:45%"><i class="bar" style="width:'+Math.round(x[1]/m*100)+'%"></i></td></tr>'}).join(''):'<tr><td colspan="3">아직 기록이 없어요</td></tr>'};
+   return '<h2 class="vzh">⏰ 접속 시간대 (한국 시각, 12/8부터 누적)</h2>'+
+    (tot?'<p class="note" style="margin:0 0 8px">조회 '+n(tot)+'회 · 가장 붐비는 시간: <b>'+top+'</b></p>':'')+
+    '<section class="panel"><table><thead><tr><th>시간</th><th>조회</th><th>비율</th><th>주말</th><th></th></tr></thead><tbody>'+(hr||'<tr><td colspan="5">아직 기록이 없어요. 홈페이지가 열릴 때마다 쌓여요.</td></tr>')+'</tbody></table></section>'+
+    '<h2 class="vzh">👆 홈 칸별 클릭 (누적)</h2><section class="panel"><table><thead><tr><th>칸</th><th>클릭</th><th></th></tr></thead><tbody>'+rank(sv)+'</tbody></table></section>'+
+    '<h2 class="vzh">🧭 상단 메뉴 클릭 (누적)</h2><section class="panel"><table><thead><tr><th>메뉴</th><th>클릭</th><th></th></tr></thead><tbody>'+rank(mv)+'</tbody></table></section>'+
+    '<p class="note">· 클릭은 칸 안의 링크·버튼·접기 항목을 누른 횟수입니다. 장마감 수급·오전 데일리처럼 홈에 끼워 넣은 화면(iframe) 안에서 누른 것은 셀 수 없어, 그 칸은 실제보다 적게 나옵니다.</p>'})}
  function seq(pgs,all){if(!pgs.length)return Promise.resolve(all);
   return Promise.all(keys(pgs[0]).map(get)).then(function(v){all.push(v);return seq(pgs.slice(1),all)})}
  function load(){box.innerHTML='<p class="note">불러오는 중…</p>';
   seq(PAGES.slice(0),[]).then(function(all){
    if(all[0][0]===null&&all[0][1]===null){box.innerHTML='<p class="note">집계를 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요.</p>';return}
+   extra().then(function(h){box.insertAdjacentHTML('afterbegin',h)}).catch(function(){});
    box.innerHTML=PAGES.map(function(pg,i){return block(pg,all[i])}).join('')+
      '<p class="note">· 방문자는 브라우저 하나당 하루 한 번, 조회수는 페이지를 열 때마다 셉니다.<br>'+
      '· 연금 계산기·라이프 플랜의 “들어간 횟수”는 <b>홈페이지에서 그 링크를 누른 횟수</b>입니다. 링크를 직접 받아 들어간 사람은 빠집니다.<br>'+
