@@ -724,19 +724,20 @@ function futChart(el,d,live){
  for(var m=15;m<=END;m+=step){var hm=m+525;tk.push(('0'+Math.floor(hm/60)).slice(-2)+('0'+hm%60).slice(-2))}
  var grid=tk.map(function(t){var X=x(tm(t));return '<line x1="'+X+'" y1="'+T+'" x2="'+X+'" y2="'+B+'" stroke="#e3e6ec"/>'+
   '<text x="'+X+'" y="'+(B+24)+'" text-anchor="middle">'+t.slice(0,2)+':'+t.slice(2)+'</text>'}).join('');
- var fsvg='',cid='fc'+(window._fcn=(window._fcn||0)+1);
+ var fsvg='',flab='',cid='fc'+(window._fcn=(window._fcn||0)+1);
  if(hf){var yz=sg.y(0);
   var z0=sg.lo<0&&sg.hi>0;  /* 외국인 선은 자기 범위로 꽉 차게(0을 억지로 넣지 않음), 0선은 범위 안일 때만 */
+  flab='<text x="'+(R+6)+'" y="'+(T+12)+'" fill="#e03131">'+sg0(sg.hi)+'</text><text x="'+(R+6)+'" y="'+(B+4)+'" fill="#e03131">'+sg0(sg.lo)+'</text>'+
+   (z0&&yz-T>=24&&B-yz>=20?'<text x="'+(R+6)+'" y="'+(yz+5).toFixed(1)+'" fill="#e03131">0</text>':'');
   fsvg=(z0?'<line x1="'+L+'" y1="'+yz.toFixed(1)+'" x2="'+R+'" y2="'+yz.toFixed(1)+'" stroke="#e03131" stroke-dasharray="4 4" opacity=".45"/>':'')+
-   '<text x="'+(R+6)+'" y="'+(T+12)+'" fill="#e03131">'+sg0(sg.hi)+'</text><text x="'+(R+6)+'" y="'+(B+4)+'" fill="#e03131">'+sg0(sg.lo)+'</text>'+
-   (z0&&yz-T>=24&&B-yz>=20?'<text x="'+(R+6)+'" y="'+(yz+5).toFixed(1)+'" fill="#e03131">0</text>':'')+
+   ''+
    (link(fl,sg.y)?'<path d="'+link(fl,sg.y)+'" fill="none" stroke="#e03131" stroke-width="2" stroke-dasharray="3 5" opacity=".55"/>':'')+
    '<path d="'+path(fl,sg.y)+'" fill="none" stroke="#e03131" stroke-width="3.2" stroke-linejoin="round"/>'+
    '<circle cx="'+x(fl[fl.length-1][0]).toFixed(1)+'" cy="'+sg.y(fl[fl.length-1][1]).toFixed(1)+'" r="5" fill="#e03131"/>'}
  var svg='<svg viewBox="0 0 '+W+' '+H+'" width="100%" role="img" aria-label="'+NM+'과 외국인 선물 순매수 누적 교차 차트" style="font:15px \'Malgun Gothic\',sans-serif;fill:#6b7385;display:block">'+
   '<defs><clipPath id="'+cid+'"><rect x="'+L+'" y="0" width="0" height="'+H+'"/></clipPath></defs><rect x="'+L+'" y="'+T+'" width="'+(R-L)+'" height="'+(B-T)+'" fill="#fafbfc" stroke="#e3e6ec"/>'+grid+
   '<text x="'+(L-6)+'" y="'+(T+12)+'" text-anchor="end">'+f2(sf.hi)+'</text><text x="'+(L-6)+'" y="'+(B+4)+'" text-anchor="end">'+f2(sf.lo)+'</text>'+
-  '<g class="fg1"><path d="'+path(bars,sf.y)+'" fill="none" stroke="#1c2330" stroke-width="1.4" stroke-linejoin="round" opacity=".7"/>'+fsvg+'</g>'+
+  '<g class="fg1"><path d="'+path(bars,sf.y)+'" fill="none" stroke="#1c2330" stroke-width="1.4" stroke-linejoin="round" opacity=".7"/>'+fsvg+'</g>'+flab+
   '<circle class="fdk" r="4.5" fill="#1c2330" display="none"/><circle class="fdr" r="5" fill="#e03131" display="none"/></svg>';
  var ch=prev!=null?last-prev:null,pct=ch!=null&&prev?ch/prev*100:0,cls=ch>0?'up':ch<0?'dn':'';
  var back=hf?fl.filter(function(p){return p[0]<=fl[fl.length-1][0]-30}):[],d30=!fin0&&back.length&&fl[fl.length-1][0]-30-back[back.length-1][0]<=5?fg-back[back.length-1][1]:null;  /* 30분 전 기록이 5분 넘게 비어 있으면(수집이 끊긴 날) 건너뛴 값을 '30분 변화'로 보이지 않게 */
@@ -758,22 +759,26 @@ function futChart(el,d,live){
   (d.note||(hf?'회사 PC 서버가 08:45~15:45 1분마다 기록한 값 (서버가 꺼져 있던 시간은 비어 있음)':'외국인 분 단위 추이는 회사 PC 기록이 있는 날부터 함께 그려집니다')))+'</p>';
  /* 하루 흐름 되감기: 선이 왼쪽에서 오른쪽으로 자라고 현재 시각이 흐른다(클립 사각형 폭을 키우는 방식이라 자료는 그대로) */
  el._play=function(){
-  var g=el.querySelector('.fg1'),cr=el.querySelector('#'+cid+' rect'),dk=el.querySelector('.fdk'),dr=el.querySelector('.fdr'),tt=el.querySelector('.frt'),bt=el.querySelector('.frp');
+  var bg=el.querySelector('.badge2 .fg'),bu=el.querySelector('.badge2 .fu'),g=el.querySelector('.fg1'),cr=el.querySelector('#'+cid+' rect'),dk=el.querySelector('.fdk'),dr=el.querySelector('.fdr'),tt=el.querySelector('.frt'),bt=el.querySelector('.frp');
   if(!g||!cr||el._playing)return;
   var end=Math.max(lf[0],hf?fl[fl.length-1][0]:0),t0=null,DUR=Math.min(9000,Math.max(4500,end*45));
   var at=function(ps,m){var r=null;ps.forEach(function(p){if(p[0]<=m)r=p});return r};
   el._playing=true;g.setAttribute('clip-path','url(#'+cid+')');cr.setAttribute('width','0');if(bt)bt.disabled=true;
   var fin=function(){g.removeAttribute('clip-path');cr.setAttribute('width',R-L);dk.setAttribute('display','none');dr.setAttribute('display','none');
-   if(tt)tt.textContent='';if(bt)bt.disabled=false;el._playing=false;if(el._pend){var q=el._pend;el._pend=null;futChart(el,q[0],q[1])}};
+   if(tt)tt.textContent='';if(bt)bt.disabled=false;el._playing=false;var q=el._pend||[el._d,el._live];el._pend=null;futChart(el,q[0],q[1])};
   var tick=function(now){if(!el.isConnected){el._playing=false;return}
    if(t0===null)t0=now;var k=Math.min(1,(now-t0)/DUR),m=end*k;
    cr.setAttribute('width',Math.max(0,x(m)-L).toFixed(1));
    var a=at(bars,m),b=hf?at(fl,m):null;
    if(a){dk.setAttribute('cx',x(a[0]).toFixed(1));dk.setAttribute('cy',sf.y(a[1]).toFixed(1));dk.setAttribute('display','')}
+   if(a&&bu&&prev!=null){var c1=a[1]-prev,p1=c1/prev*100;bu.className='fu '+(c1>0?'up':c1<0?'dn':'');
+    bu.querySelector('b').textContent=f2(a[1]);bu.querySelector('.c').innerHTML='<em class="pc">'+(p1>0?'+':'')+p1.toFixed(2)+'%</em> '+(c1>0?'▲':c1<0?'▼':'')+f2(Math.abs(c1))}
+   if(b&&bg){bg.className='fg '+(b[1]>0?'up':b[1]<0?'dn':'');bg.querySelector('b').textContent=sg0(b[1])+'억';bg.querySelector('.c').textContent=b[1]>0?'순매수':b[1]<0?'순매도':''}
    if(b){dr.setAttribute('cx',x(b[0]).toFixed(1));dr.setAttribute('cy',sg.y(b[1]).toFixed(1));dr.setAttribute('display','')}
    var hm=Math.floor(m)+525;if(tt)tt.textContent=Math.floor(hm/60)+':'+('0'+hm%60).slice(-2);
    if(k<1)requestAnimationFrame(tick);else fin()};
   requestAnimationFrame(tick)};
+ if(!el._auto){el._auto=1;setTimeout(function(){el._play&&el._play()},400)}  /* 처음 그릴 때 한 번 자동 재생 */
  return true}
 </script>"""
 
