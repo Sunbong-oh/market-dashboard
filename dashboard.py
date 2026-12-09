@@ -44,7 +44,6 @@ ITEMS = [
     ("SK하이닉스 ADR", "SKHY", "price", "$", "https://finance.yahoo.com/quote/SKHY"),
     ("팔로알토", "PANW", "price", "$", "https://www.investing.com/equities/palo-alto-networks"),
     ("스페이스X", "SPCX", "price", "$", "https://finance.yahoo.com/quote/SPCX"),
-    ("루멘텀", "LITE", "price", "$", "https://www.investing.com/equities/lumentum-holdings-inc"),
 ]
 
 FINVIZ_MAP_URL = "https://finviz.com/map?t=sec"
