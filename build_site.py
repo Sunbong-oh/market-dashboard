@@ -734,6 +734,7 @@ function futChart(el,d,live){
  var hf=fl.length>=2,cf=d.current_flows||{},lf=bars[bars.length-1],last=lf[1];
  var fg=hf?fl[fl.length-1][1]:cf[FK];
  var F=d.futures||{},prev=S!=='fut'?IX[S].p:(F.price!=null&&F.change!=null)?F.price-F.change:null;
+ var ch=prev!=null?last-prev:null,pct=ch!=null&&prev?ch/prev*100:0,cls=ch>0?'up':ch<0?'dn':'';
  /* 장중에는 가로축을 08:45~(마지막 기록+30분)으로 줄여 지금까지의 흐름을 넓게 보여 준다. 장 마감 뒤엔 하루 전체 */
  var lastM=Math.max(lf[0],hf?fl[fl.length-1][0]:0),END=live?Math.min(420,Math.max(lastM+30,90)):420;
  var W=640,H=310,L=92,R=548,T=14,B=262,x=function(m){return L+(R-L)*m/END};
@@ -757,6 +758,15 @@ function futChart(el,d,live){
  for(var m=15;m<=END;m+=step){var hm=m+525;tk.push(('0'+Math.floor(hm/60)).slice(-2)+('0'+hm%60).slice(-2))}
  var grid=tk.map(function(t){var X=x(tm(t));return '<line x1="'+X+'" y1="'+T+'" x2="'+X+'" y2="'+B+'" stroke="#e3e6ec"/>'+
   '<text x="'+X+'" y="'+(B+24)+'" text-anchor="middle">'+t.slice(0,2)+':'+t.slice(2)+'</text>'}).join('');
+ /* 전일 종가 점선(지수 기준선) + 오른쪽 끝 지수 등락 표시 (2026-12-11 사용자 지시: 지수가 플러스인지 차트에서 바로 보이게) */
+ var pvY=prev!=null?sf.y(prev):null,pvIn=pvY!=null&&pvY>=T&&pvY<=B;
+ var pvSvg=pvIn?'<line x1="'+L+'" y1="'+pvY.toFixed(1)+'" x2="'+R+'" y2="'+pvY.toFixed(1)+'" stroke="#adb5bd" stroke-dasharray="4 4" opacity=".8"/>':'';
+ if(pvIn&&pvY-T>=20&&B-pvY>=16)pvSvg+='<text x="'+(L-6)+'" y="'+(pvY+4).toFixed(1)+'" text-anchor="end" fill="#6b7385" font-size="13">전일 '+f2(prev)+'</text>';
+ var ixUp=ch!=null&&sf.y(last)-T>=46,ixSvg='';
+ if(ch!=null){var ixX=x(lf[0]),ixY=sf.y(last),ixC=ch>0?CUP:ch<0?CDN:C0,ixS=ch>0?'▲':ch<0?'▼':'';
+  ixSvg='<circle cx="'+ixX.toFixed(1)+'" cy="'+ixY.toFixed(1)+'" r="4.5" fill="#1c2330" stroke="#fff" stroke-width="1.5"/>'+
+  '<text x="'+(R-6)+'" y="'+(ixUp?(ixY-26).toFixed(1):(ixY+22).toFixed(1))+'" text-anchor="end" fill="'+ixC+'" font-weight="800" font-size="15" style="paint-order:stroke" stroke="#fff" stroke-width="4">'+f2(last)+'</text>'+
+  '<text x="'+(R-6)+'" y="'+(ixUp?(ixY-8).toFixed(1):(ixY+40).toFixed(1))+'" text-anchor="end" fill="'+ixC+'" font-weight="800" font-size="15" style="paint-order:stroke" stroke="#fff" stroke-width="4">'+ixS+f2(Math.abs(ch))+' ('+(pct>0?'+':'')+pct.toFixed(2)+'%)</text>'}
  var fsvg='',flab='',cid='fc'+(window._fcn=(window._fcn||0)+1);
  if(hf){var yz=sg.y(0);
   var z0=sg.lo<0&&sg.hi>0;  /* 외국인 선은 자기 범위로 꽉 차게(0을 억지로 넣지 않음), 0선은 범위 안일 때만 */
@@ -773,10 +783,9 @@ function futChart(el,d,live){
  var fword=fg!=null&&fg<0?'순매도':'순매수',ng=S==='코스피'?'와':'과';  /* '코스피와', 'KOSPI200 선물과' (받침에 맞춰) */
  var svg='<svg viewBox="0 0 '+W+' '+H+'" width="100%" role="img" aria-label="'+NM+ng+' '+FN+' '+fword+' 누적 교차 차트" style="font:15px \'Malgun Gothic\',sans-serif;fill:#6b7385;display:block">'+
   '<defs><clipPath id="'+cid+'"><rect x="'+L+'" y="0" width="0" height="'+H+'"/></clipPath></defs><rect x="'+L+'" y="'+T+'" width="'+(R-L)+'" height="'+(B-T)+'" fill="#fafbfc" stroke="#e3e6ec"/>'+grid+
-  '<text x="'+(L-6)+'" y="'+(T+12)+'" text-anchor="end">'+f2(sf.hi)+'</text><text x="'+(L-6)+'" y="'+(B+4)+'" text-anchor="end">'+f2(sf.lo)+'</text>'+
-  '<g class="fg1"><path d="'+path(bars,sf.y)+'" fill="none" stroke="#1c2330" stroke-width="1.4" stroke-linejoin="round" opacity=".7"/>'+fsvg+'</g>'+flab+
+  '<text x="'+(L-6)+'" y="'+(T+12)+'" text-anchor="end">'+f2(sf.hi)+'</text><text x="'+(L-6)+'" y="'+(B+4)+'" text-anchor="end">'+f2(sf.lo)+'</text>'+pvSvg+
+  '<g class="fg1"><path d="'+path(bars,sf.y)+'" fill="none" stroke="#1c2330" stroke-width="1.4" stroke-linejoin="round" opacity=".7"/>'+fsvg+ixSvg+'</g>'+flab+
   '<circle class="fdk" r="4.5" fill="#1c2330" display="none"/><circle class="fdr" r="5" fill="#e03131" display="none"/></svg>';
- var ch=prev!=null?last-prev:null,pct=ch!=null&&prev?ch/prev*100:0,cls=ch>0?'up':ch<0?'dn':'';
  var back=hf?fl.filter(function(p){return p[0]<=fl[fl.length-1][0]-30}):[],d30=!fin0&&back.length&&fl[fl.length-1][0]-30-back[back.length-1][0]<=5?fg-back[back.length-1][1]:null;  /* 30분 전 기록이 5분 넘게 비어 있으면(수집이 끊긴 날) 건너뛴 값을 '30분 변화'로 보이지 않게 */
  var gc=fg>0?'up':fg<0?'dn':'';
  var badge='<div class="badge2">'+(fg!=null?'<div class="fg '+gc+'"><span class="k">'+FN+' 누적'+(S==='fut'?' · 주간장':'')+(hf?'':' (마감)')+'</span><b>'+sg0(fg)+'억</b>'+
@@ -790,7 +799,7 @@ function futChart(el,d,live){
  var nt=d.night,nl=(S==='fut'&&nt&&nt.price!=null)?'<p class="lg" style="margin:8px 0 2px">🌙 <b>야간선물 마감</b> '+f2(nt.price)+(nt.change!=null?' ('+(nt.change<0?'▼':'▲')+f2(Math.abs(nt.change))+', '+(nt.change_pct>0?'+':'')+nt.change_pct.toFixed(2)+'%)':'')+(nt.volume?' · 야간 거래량 '+n0(nt.volume)+'계약':'')+'<br><span style="font-size:12px">'+nt.at+' 시세(주간 개장 직전 값) 기준</span></p>':'';
  el.innerHTML=tabs+badge+nl+'<p class="lg">'+(hf?'<b style="color:'+clr(fg)+'">━ '+FN+' '+fword+' 누적</b> (우, 억원) · ':'')+
   '<b style="color:#495057">━ '+NM+'</b> (좌) '+f2(last)+'<br><span style="font-size:12px">'+(S==='fut'?'※ 주간장 기준(08:45~15:45) · 야간장 미포함 — MTS·HTS 투자자동향(야간 포함)과 다를 수 있음':
-  '※ 정규장 당일 누적(억원) · 두 선은 각자 범위에 맞춰 그림'+(hf?'':' · 외국인 현물 분 단위 기록은 10/27 장부터 쌓여요'))+'</span></p>'+svg+
+  '※ 정규장 당일 누적(억원) · 두 선은 각자 범위에 맞춰 그림'+(hf?'':' · 외국인 현물 분 단위 기록은 10/27 장부터 쌓여요'))+' · 지수 등락은 차트 오른쪽 끝 수치로 확인하고, 외국인 순매도가 곧 지수 하락을 뜻하지는 않는다.</span></p>'+svg+
   '<button type="button" class="frp" data-rp="1">▶ 오늘 흐름 되감기</button><span class="frt"></span>'+
   '<p class="note">'+(live?'<span class="dot"></span>'+hhmm+' 기준 · 1분마다 기록, 화면은 1~2분마다 자동 갱신':
   (d.note||(hf?'회사 PC 서버가 08:45~15:45 1분마다 기록한 값 (서버가 꺼져 있던 시간은 비어 있음)':'외국인 분 단위 추이는 회사 PC 기록이 있는 날부터 함께 그려집니다')))+'</p>';
@@ -2762,6 +2771,60 @@ def podcast_home():
             f'구독해 두면 새 회차가 자동으로 내려받아져 안드로이드 오토·카플레이에서 바로 재생됩니다.</div></section>{POD_JS}')
 
 
+# 📌 주요이슈 — 그날 발표된 거시 지표·대형주 실적·시장 영향 뉴스를 맨 위에 한데 모은다.
+# major_issues.json(당일분만 유지)을 읽어 그린다. 파일이 없거나 날짜가 오늘이나 어제가 아니면 숨긴다.
+# (어제까지 허용하는 이유: 저녁에 올린 이슈는 다음 날 아침·낮에도 보여야 하고, 저녁 작업이 파일을 새로 쓰면 그날분으로 바뀐다.)
+MAJOR_ISSUES = ROOT / "major_issues.json"
+
+MAJOR_CSS = """
+.mj{border:1px solid var(--line);border-radius:14px;padding:12px 16px;background:var(--card)}
+.mj h2{margin:0 0 8px;font-size:17px}
+.mj h2 small{font-size:12.5px;font-weight:400;color:var(--muted);margin-left:6px}
+.mj .it{border-top:1px solid var(--line);padding:10px 0}
+.mj .it:first-of-type{border-top:0}
+.mj .tm{font-size:12.5px;font-weight:800;color:var(--muted)}
+.mj .ti{font-size:15.5px;font-weight:900;margin:2px 0 4px}
+.mj .bd{font-size:14px;line-height:1.55}
+.mj .rx{margin:6px 0 0;font-size:13.5px;line-height:1.55}
+.mj .rx b{color:#B3261E}
+.mj .src{margin-top:6px;font-size:12px;color:var(--muted)}
+.mj .src a{color:var(--muted)}
+"""
+
+
+def major_home(now):
+    try:
+        data = json.loads(MAJOR_ISSUES.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return ""
+    today = now.strftime("%Y-%m-%d")
+    yesterday = (now - timedelta(days=1)).strftime("%Y-%m-%d")
+    if data.get("date") not in (today, yesterday):
+        return ""
+    cards = []
+    for it in data.get("items", []):
+        rx = "".join(
+            f'<div class="rx">📈 {escape(r.get("label", ""))}: <b>{escape(r.get("text", ""))}</b></div>'
+            for r in it.get("reactions", []))
+        src = "".join(
+            f'<a href="{escape(s.get("url", ""))}">{escape(s.get("name", ""))}</a>'
+            for s in it.get("sources", []))
+        src = f'<div class="src">출처: {src}</div>' if src else ""
+        link = it.get("link")
+        body = escape(it.get("body", ""))
+        if link:
+            body += f' <a href="{escape(link)}">실적 속보 카드 보기 →</a>'
+        cards.append(
+            f'<div class="it"><div class="tm">{escape(it.get("time", ""))} · {escape(it.get("tag", ""))}</div>'
+            f'<div class="ti">{escape(it.get("title", ""))}</div>'
+            f'<div class="bd">{body}</div>{rx}{src}</div>')
+    if not cards:
+        return ""
+    return (f'<style>{MAJOR_CSS}</style><section class="sec mj" id="major-issues">'
+            f'<h2>📌 주요이슈<small>{escape(data.get("date", ""))} 발표분 · 발표 뒤 반응 포함</small></h2>'
+            f'{"".join(cards)}</section>')
+
+
 def build_home(now, daily, close, live=None, target=None, us=None, strong=None, kospi_hist=None, risk=None, bottom=None):
     if live:
         s1 = f'<iframe class="embed" scrolling="no" src="{live["embed"]}?v={VER}" title="실시간 시세" loading="eager"></iframe>'
@@ -2776,6 +2839,7 @@ def build_home(now, daily, close, live=None, target=None, us=None, strong=None, 
         s3, more3 = '<section class="panel"><p class="err">장마감 리포트를 불러오지 못했습니다.</p></section>', ""
     body = (f'<style>{HOME_CSS}{ISSUE_CSS}{VCNT_CSS}</style>{CLOSE_FIRST_JS}<div class="home">'
             f'<div id="vcnt" hidden></div>'
+            f'{major_home(now)}'
             f'{risk_page.home(risk) if risk_page.PUBLIC else ""}'
             f'{bottom_page.home(bottom) if bottom_page.PUBLIC else ""}'
             f'{strong_home(strong)}'
