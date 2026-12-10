@@ -2783,18 +2783,58 @@ MAJOR_ISSUES = ROOT / "major_issues.json"
 
 MAJOR_CSS = """
 .mj{border:1px solid var(--line);border-radius:14px;padding:12px 16px;background:var(--card)}
-.mj h2{margin:0 0 8px;font-size:17px}
+.mj h2{margin:0 0 4px;font-size:17px}
 .mj h2 small{font-size:12.5px;font-weight:400;color:var(--muted);margin-left:6px}
+.mj .lg{font-size:12px;color:var(--muted);margin:0 0 8px}
 .mj .it{border-top:1px solid var(--line);padding:10px 0}
 .mj .it:first-of-type{border-top:0}
 .mj .tm{font-size:12.5px;font-weight:800;color:var(--muted)}
-.mj .ti{font-size:15.5px;font-weight:900;margin:2px 0 4px}
+.mj .ti{font-size:15.5px;font-weight:900;margin:2px 0 6px}
+.mj table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:13.5px}
+.mj th{background:#3D3A35;color:#fff;font-weight:800;padding:6px 8px;text-align:right;font-size:12.5px}
+.mj th:first-child{text-align:left}
+.mj td{padding:6px 8px;border-top:1px solid var(--line);text-align:right;white-space:nowrap}
+.mj td:first-child{text-align:left;white-space:normal;word-break:keep-all}
+.mj td.a{font-weight:900}
+.mj td.up{color:#B3261E}
+.mj td.dn{color:#1558B0}
+.mj .nt{font-size:13.5px;line-height:1.55;color:var(--muted);margin-top:6px}
 .mj .bd{font-size:14px;line-height:1.55}
-.mj .rx{margin:6px 0 0;font-size:13.5px;line-height:1.55}
-.mj .rx b{color:#B3261E}
+.mj .rx{margin:8px 0 0;font-size:13px}
+.mj .rx .rh{font-size:12.5px;font-weight:800;color:var(--muted);margin-bottom:4px}
+.mj .rb{display:flex;align-items:center;gap:8px;margin:3px 0}
+.mj .rb .lb{flex:0 0 118px;font-size:12.5px;color:var(--fg)}
+.mj .rb .tr{flex:1;height:10px;background:#F0EBE0;border-radius:5px;position:relative;overflow:hidden}
+.mj .rb .tr i{position:absolute;top:0;height:100%}
+.mj .rb .tr i.up{background:#B3261E;left:50%}
+.mj .rb .tr i.dn{background:#1558B0;right:50%}
+.mj .rb .vl{flex:0 0 118px;font-size:12.5px;font-weight:800;text-align:right}
+.mj .rb .vl.up{color:#B3261E}
+.mj .rb .vl.dn{color:#1558B0}
+.mj .rb .vl.eq{color:var(--muted)}
+.mj .rt{font-size:13px;line-height:1.55;margin:3px 0}
 .mj .src{margin-top:6px;font-size:12px;color:var(--muted)}
 .mj .src a{color:var(--muted)}
+@media (max-width:480px){.mj{padding:10px 12px}.mj table{font-size:12.5px}.mj th,.mj td{padding:5px 6px}.mj .rb .lb{flex-basis:96px}.mj .rb .vl{flex-basis:96px}}
 """
+
+
+def _maj_num(s):
+    try:
+        return float(str(s).replace("%", "").replace(",", "").replace("K", "").strip())
+    except (TypeError, ValueError):
+        return None
+
+
+def _maj_cmp(actual, forecast):
+    a, f = _maj_num(actual), _maj_num(forecast)
+    if a is None or f is None:
+        return ""
+    if a > f:
+        return "up"
+    if a < f:
+        return "dn"
+    return "eq"
 
 
 def major_home(now):
@@ -2808,25 +2848,47 @@ def major_home(now):
         return ""
     cards = []
     for it in data.get("items", []):
-        rx = "".join(
-            f'<div class="rx">📈 {escape(r.get("label", ""))}: <b>{escape(r.get("text", ""))}</b></div>'
-            for r in it.get("reactions", []))
+        rows = it.get("rows") or []
+        if rows:
+            trs = "".join(
+                f'<tr><td>{escape(r.get("label", ""))}</td>'
+                f'<td class="a {_maj_cmp(r.get("actual"), r.get("forecast"))}">{escape(str(r.get("actual", "")))}</td>'
+                f'<td>{escape(str(r.get("forecast", "")))}</td>'
+                f'<td>{escape(str(r.get("previous", "")))}</td></tr>'
+                for r in rows)
+            body = (f'<table><thead><tr><th>지표</th><th>실제</th><th>예상</th><th>이전</th></tr></thead>'
+                    f'<tbody>{trs}</tbody></table>')
+            note = it.get("note")
+            if note:
+                body += f'<div class="nt">{escape(note)}</div>'
+        else:
+            body = f'<div class="bd">{escape(it.get("body", ""))}</div>'
+        rx_parts = []
+        for r in it.get("reactions", []):
+            pct = r.get("pct")
+            if pct is None:
+                rx_parts.append(f'<div class="rt">📈 {escape(r.get("label", ""))}: {escape(r.get("text", ""))}</div>')
+                continue
+            cls = "up" if pct > 0 else ("dn" if pct < 0 else "eq")
+            w = min(abs(pct) / 2.5 * 50, 50)
+            rx_parts.append(
+                f'<div class="rb"><span class="lb">{escape(r.get("label", ""))}</span>'
+                f'<span class="tr"><i class="{cls}" style="width:{w:.1f}%"></i></span>'
+                f'<span class="vl {cls}">{escape(r.get("text", ""))}</span></div>')
+        rx = f'<div class="rx"><div class="rh">📈 발표 뒤 반응</div>{"".join(rx_parts)}</div>' if rx_parts else ""
         src = "".join(
             f'<a href="{escape(s.get("url", ""))}">{escape(s.get("name", ""))}</a>'
             for s in it.get("sources", []))
         src = f'<div class="src">출처: {src}</div>' if src else ""
-        link = it.get("link")
-        body = escape(it.get("body", ""))
-        if link:
-            body += f' <a href="{escape(link)}">실적 속보 카드 보기 →</a>'
         cards.append(
             f'<div class="it"><div class="tm">{escape(it.get("time", ""))} · {escape(it.get("tag", ""))}</div>'
             f'<div class="ti">{escape(it.get("title", ""))}</div>'
-            f'<div class="bd">{body}</div>{rx}{src}</div>')
+            f'{body}{rx}{src}</div>')
     if not cards:
         return ""
     return (f'<style>{MAJOR_CSS}</style><section class="sec mj" id="major-issues">'
             f'<h2>📌 주요이슈<small>{escape(data.get("date", ""))} 발표분 · 발표 뒤 반응 포함</small></h2>'
+            f'<p class="lg">실제치가 예상보다 높으면 빨강, 낮으면 파랑 · 같으면 검정. 실적은 아래 실적 속보에서 확인하세요.</p>'
             f'{"".join(cards)}</section>')
 
 
