@@ -2771,6 +2771,60 @@ def podcast_home():
             f'구독해 두면 새 회차가 자동으로 내려받아져 안드로이드 오토·카플레이에서 바로 재생됩니다.</div></section>{POD_JS}')
 
 
+# 📌 주요이슈 — 그날 발표된 거시 지표·대형주 실적·시장 영향 뉴스를 맨 위에 한데 모은다.
+# major_issues.json(당일분만 유지)을 읽어 그린다. 파일이 없거나 날짜가 오늘이나 어제가 아니면 숨긴다.
+# (어제까지 허용하는 이유: 저녁에 올린 이슈는 다음 날 아침·낮에도 보여야 하고, 저녁 작업이 파일을 새로 쓰면 그날분으로 바뀐다.)
+MAJOR_ISSUES = ROOT / "major_issues.json"
+
+MAJOR_CSS = """
+.mj{border:1px solid var(--line);border-radius:14px;padding:12px 16px;background:var(--card)}
+.mj h2{margin:0 0 8px;font-size:17px}
+.mj h2 small{font-size:12.5px;font-weight:400;color:var(--muted);margin-left:6px}
+.mj .it{border-top:1px solid var(--line);padding:10px 0}
+.mj .it:first-of-type{border-top:0}
+.mj .tm{font-size:12.5px;font-weight:800;color:var(--muted)}
+.mj .ti{font-size:15.5px;font-weight:900;margin:2px 0 4px}
+.mj .bd{font-size:14px;line-height:1.55}
+.mj .rx{margin:6px 0 0;font-size:13.5px;line-height:1.55}
+.mj .rx b{color:#B3261E}
+.mj .src{margin-top:6px;font-size:12px;color:var(--muted)}
+.mj .src a{color:var(--muted)}
+"""
+
+
+def major_home(now):
+    try:
+        data = json.loads(MAJOR_ISSUES.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return ""
+    today = now.strftime("%Y-%m-%d")
+    yesterday = (now - timedelta(days=1)).strftime("%Y-%m-%d")
+    if data.get("date") not in (today, yesterday):
+        return ""
+    cards = []
+    for it in data.get("items", []):
+        rx = "".join(
+            f'<div class="rx">📈 {escape(r.get("label", ""))}: <b>{escape(r.get("text", ""))}</b></div>'
+            for r in it.get("reactions", []))
+        src = "".join(
+            f'<a href="{escape(s.get("url", ""))}">{escape(s.get("name", ""))}</a>'
+            for s in it.get("sources", []))
+        src = f'<div class="src">출처: {src}</div>' if src else ""
+        link = it.get("link")
+        body = escape(it.get("body", ""))
+        if link:
+            body += f' <a href="{escape(link)}">실적 속보 카드 보기 →</a>'
+        cards.append(
+            f'<div class="it"><div class="tm">{escape(it.get("time", ""))} · {escape(it.get("tag", ""))}</div>'
+            f'<div class="ti">{escape(it.get("title", ""))}</div>'
+            f'<div class="bd">{body}</div>{rx}{src}</div>')
+    if not cards:
+        return ""
+    return (f'<style>{MAJOR_CSS}</style><section class="sec mj" id="major-issues">'
+            f'<h2>📌 주요이슈<small>{escape(data.get("date", ""))} 발표분 · 발표 뒤 반응 포함</small></h2>'
+            f'{"".join(cards)}</section>')
+
+
 def build_home(now, daily, close, live=None, target=None, us=None, strong=None, kospi_hist=None, risk=None, bottom=None):
     if live:
         s1 = f'<iframe class="embed" scrolling="no" src="{live["embed"]}?v={VER}" title="실시간 시세" loading="eager"></iframe>'
@@ -2785,6 +2839,7 @@ def build_home(now, daily, close, live=None, target=None, us=None, strong=None, 
         s3, more3 = '<section class="panel"><p class="err">장마감 리포트를 불러오지 못했습니다.</p></section>', ""
     body = (f'<style>{HOME_CSS}{ISSUE_CSS}{VCNT_CSS}</style>{CLOSE_FIRST_JS}<div class="home">'
             f'<div id="vcnt" hidden></div>'
+            f'{major_home(now)}'
             f'{risk_page.home(risk) if risk_page.PUBLIC else ""}'
             f'{bottom_page.home(bottom) if bottom_page.PUBLIC else ""}'
             f'{strong_home(strong)}'
