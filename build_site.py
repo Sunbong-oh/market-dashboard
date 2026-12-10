@@ -970,17 +970,22 @@ LIVE_HOME_JS = """<script>
 (function(){var sec=document.getElementById('close');if(!sec)return;
  var h=sec.querySelector('.sec-h h2'),fr=sec.querySelector('iframe.embed'),day=(sec.dataset.day||'').replace(/-/g,''),note=null,WD='일월화수목금토';
  function kst(){var n=new Date(Date.now()+9*3600e3);return {d:n.toISOString().slice(0,10).replace(/-/g,''),hm:n.toISOString().slice(11,16),wd:n.getUTCDay()}}
- /* 날짜가 바뀐 평일 08:10 전: 어제 장마감 화면 대신 '개장 전' 안내만 보여 준다(2026-11-25 '날짜가 바뀌었는데 어제 거가 보인다', 09:00 은 너무 늦다 → 08:10).
-    08:10(회사 PC 가 켜져 수집이 시작되는 시각) 이후에는 화면 안의 실시간 덮어쓰기가 오늘 값으로 바꾸고, 오늘 값이 아직 없으면 화면 맨 위에 경고를 띄운다 */
+ /* 08:10 전(평일, 날짜가 바뀐 뒤): 전 거래일 장마감 수급을 그 자리에서 그대로 보여 준다(2026-12-11 요청: 오전 8시 전에는 전일자 수급이 보이게).
+    기준은 08:00이 아니라 08:10이다 — 회사 PC가 08:10에 켜져 오늘 수집이 시작되므로, 08:00으로 끊으면 08:00~08:10에 다시 빈 화면이 뜬다.
+    day는 홈에 들어 있는 직전 거래일 장마감 리포트 날짜라 달력상 어제가 아니라 직전 거래일이다(주말·휴장일 다음날도 직전 거래일 자료가 보인다).
+    08:10 이후에는 화면 안의 실시간 덮어쓰기가 오늘 값으로 바꾸고, 오늘 값이 아직 없으면 화면 맨 위에 경고를 띄운다 */
  var got=false;  /* 오늘 값이 화면 안에 들어와 덮어썼는지(리포트 iframe 이 알려 줌) */
  function pre(){var k=kst();return !!day&&k.wd>0&&k.wd<6&&k.d>day&&(k.hm<'08:10'||(!got&&k.hm<='16:10'))}
+ function early(){var k=kst();return !!day&&k.wd>0&&k.wd<6&&k.d>day&&k.hm<'08:10'}  /* 08:10 전: 전 거래일 장마감 자료를 보여 줄 시간 */
  function md(d){var dt=new Date(Date.UTC(+d.slice(0,4),+d.slice(4,6)-1,+d.slice(6,8)));return (+d.slice(4,6))+'/'+(+d.slice(6,8))+'('+WD[dt.getUTCDay()]+')'}
  function paint(){if(!fr)return;
-  if(pre()){var k=kst();
+  if(early()){  /* 전일 장마감 수급을 그 자리에서 보여 준다. 오해하지 않게 제목에 '전일'과 날짜를 붙인다 */
+   if(note){note.remove();note=null}
+   fr.style.display='';if(h)h.textContent='📊 전일 장마감 수급 · '+md(day)}
+  else if(pre()){var k=kst();
    if(!note){note=document.createElement('div');note.className='panel';note.style.cssText='text-align:center;padding:22px 14px;line-height:1.7;font-size:15px';fr.insertAdjacentElement('beforebegin',note)}
-   note.innerHTML=(k.hm<'08:10'?'<b style="font-size:17px">⏳ '+md(k.d)+' 개장 전</b><br>08:10 부터 오늘 화면으로 바뀌어요. 정규장은 09:00 에 시작하고, 지수·투자자별 수급은 개장 후에 채워져요.':
-    '<b style="font-size:17px">⏳ '+md(k.d)+' 오늘 수급 준비 중</b><br>선물은 08:45, 정규장은 09:00 에 열려요. 오늘 수집이 시작되면 이 자리가 저절로 오늘 화면으로 바뀌어요(휴장일이면 계속 이 안내예요).')+'<br><span style="color:var(--muted)">어제 '+md(day)+' 장마감 자료는 오른쪽 위 날짜 링크에서 볼 수 있어요.</span>';
-   fr.style.display='none';if(h)h.textContent='📊 '+md(k.d)+(k.hm<'08:10'?' 개장 전':' 준비 중')}
+   note.innerHTML='<b style="font-size:17px">⏳ '+md(k.d)+' 오늘 수급 준비 중</b><br>선물은 08:45, 정규장은 09:00 에 열려요. 오늘 수집이 시작되면 이 자리가 저절로 오늘 화면으로 바뀌어요(휴장일이면 계속 이 안내예요).'+'<br><span style="color:var(--muted)">어제 '+md(day)+' 장마감 자료는 오른쪽 위 날짜 링크에서 볼 수 있어요.</span>';
+   fr.style.display='none';if(h)h.textContent='📊 '+md(k.d)+' 준비 중'}
   else if(note){note.remove();note=null;fr.style.display='';if(h)h.textContent='📊 장마감 수급'}}
  addEventListener('message',function(e){var m=e.data;if(!m||!m.liveClose)return;
   if(!got){got=true;paint()}
