@@ -2777,8 +2777,8 @@ def podcast_home():
 
 
 # 📌 주요이슈 — 그날 발표된 거시 지표·대형주 실적·시장 영향 뉴스를 맨 위에 한데 모은다.
-# major_issues.json(당일분만 유지)을 읽어 그린다. 파일이 없거나 날짜가 오늘이나 어제가 아니면 숨긴다.
-# (어제까지 허용하는 이유: 저녁에 올린 이슈는 다음 날 아침·낮에도 보여야 하고, 저녁 작업이 파일을 새로 쓰면 그날분으로 바뀐다.)
+# major_issues.json(당일분만 유지)을 읽어 그린다. 당일분은 항상 보이고, 어제분은 다음 날 17:00(KST)까지만 보인다. 그 외 날짜면 숨긴다.
+# (어제분을 17:00까지 허용하는 이유: 저녁에 올린 이슈는 다음 날 아침·낮에도 보여야 하고, 저녁 작업이 파일을 새로 쓰면 그날분으로 바뀐다. 17:00 이후에는 어제 이슈가 필요 없어 내린다 — 2026-12-11 사용자 요청.)
 MAJOR_ISSUES = ROOT / "major_issues.json"
 
 MAJOR_CSS = """
@@ -2844,7 +2844,12 @@ def major_home(now):
         return ""
     today = now.strftime("%Y-%m-%d")
     yesterday = (now - timedelta(days=1)).strftime("%Y-%m-%d")
-    if data.get("date") not in (today, yesterday):
+    date = data.get("date")
+    if date == today:
+        pass
+    elif date == yesterday and now.hour < 17:  # now는 KST(main에서 datetime.now(d.KST))
+        pass
+    else:
         return ""
     cards = []
     for it in data.get("items", []):
