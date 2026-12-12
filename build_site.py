@@ -2804,18 +2804,18 @@ MAJOR_CSS = """
 .mj .rx .rh{font-size:12.5px;font-weight:800;color:var(--muted);margin-bottom:4px}
 .mj .rb{display:flex;align-items:center;gap:8px;margin:3px 0}
 .mj .rb .lb{flex:0 0 118px;font-size:12.5px;color:var(--fg)}
-.mj .rb .tr{flex:1;height:10px;background:#F0EBE0;border-radius:5px;position:relative;overflow:hidden}
+.mj .rb .tr{flex:1 1 auto;min-width:60px;height:10px;background:#F0EBE0;border-radius:5px;position:relative;overflow:hidden}
 .mj .rb .tr i{position:absolute;top:0;height:100%}
 .mj .rb .tr i.up{background:#B3261E;left:50%}
 .mj .rb .tr i.dn{background:#1558B0;right:50%}
-.mj .rb .vl{flex:0 0 118px;font-size:12.5px;font-weight:800;text-align:right}
+.mj .rb .vl{flex:0 0 auto;min-width:118px;font-size:12.5px;font-weight:800;text-align:right;white-space:nowrap}
 .mj .rb .vl.up{color:#B3261E}
 .mj .rb .vl.dn{color:#1558B0}
 .mj .rb .vl.eq{color:var(--muted)}
 .mj .rt{font-size:13px;line-height:1.55;margin:3px 0}
 .mj .src{margin-top:6px;font-size:12px;color:var(--muted)}
 .mj .src a{color:var(--muted)}
-@media (max-width:480px){.mj{padding:10px 12px}.mj table{font-size:12.5px}.mj th,.mj td{padding:5px 6px}.mj .rb .lb{flex-basis:96px}.mj .rb .vl{flex-basis:96px}}
+@media (max-width:480px){.mj{padding:10px 12px}.mj table{font-size:12.5px}.mj th,.mj td{padding:5px 6px}.mj .rb .lb{flex-basis:96px}.mj .rb .vl{min-width:96px}}
 """
 
 
