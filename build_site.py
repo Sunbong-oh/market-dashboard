@@ -2881,7 +2881,7 @@ def major_home(now):
                 f'<span class="tr"><i class="{cls}" style="width:{w:.1f}%"></i></span>'
                 f'<span class="vl {cls}">{escape(r.get("text", ""))}</span></div>')
         rx = f'<div class="rx"><div class="rh">📈 발표 뒤 반응</div>{"".join(rx_parts)}</div>' if rx_parts else ""
-        src = "".join(
+        src = " · ".join(
             f'<a href="{escape(s.get("url", ""))}">{escape(s.get("name", ""))}</a>'
             for s in it.get("sources", []))
         src = f'<div class="src">출처: {src}</div>' if src else ""
