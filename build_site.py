@@ -271,7 +271,12 @@ def pc_up(html):
     html = re.sub(r'<section class="panel pc-solo">\s*(?:<a class="fg-link".*?</a>)?\s*</section>', '', html, count=1, flags=re.S)
     link = (f'<a class="hl-cnn" href="{CNN_FG}" target="_blank" rel="noopener">😨 CNN 공포·탐욕 지수 보러 가기 →</a>')
     hm = re.search(r'<a class="headline"[^>]*>.*?</a>', html, re.S)
-    html = (html[:hm.start()] + f'<div class="hl-row">{hm.group(0)}<div class="hl-pc">{pcb}</div></div>{link}' + html[hm.end():])
+    html = (html[:hm.start()] + f'<div class="hl-row">{hm.group(0)}<div class="hl-pc">{pcb}</div></div>' + html[hm.end():])
+    # '간밤 시장 요약 · 아래 설명' 줄은 없애고(사용자 지시 2026-12-14), 나스닥·S&P500 칩 아래에 CNN 링크를 둔다
+    html = re.sub(r'<div class="hl-src">\s*간밤 시장 요약 · 아래 설명\s*</div>', '', html, count=1)
+    j = html.find('</section>', hm.start())
+    if j >= 0:
+        html = html[:j] + link + html[j:]
     i = html.lower().rfind("</head>")
     return html[:i] + PC_UP_CSS + html[i:] if i >= 0 else PC_UP_CSS + html
 
