@@ -304,8 +304,11 @@ def build_script(data):
         c = chg(v)
         say(f"{P}{SLOW}변동성 지수, 빅스는 {num(v['last'])}, 전날보다 {pct(c)} "
             f"{'올랐' if c > 0.005 else '내렸' if c < -0.005 else '변동이 없었'}습니다.{SLOW_END}{P}")
+    major = data.get("major") or []
     issues = data.get("issues") or []
-    if issues:
+    if major:  # 홈·데일리 '📌 주요이슈' 카드(아침 루틴이 조사해 쓴 것)가 있으면 기사 제목 나열 대신 이것을 읽는다
+        say(f"{GAP}간밤 주요 이슈입니다.{P}" + f"{P}".join(major))
+    elif issues:
         say(f"{GAP}증시에 영향을 줄 만한 소식입니다.{P}" + f"{P}".join(f"{speakable(t)}." for t in issues))
 
     # 4) 실적: 실적 속보(earnings_flash) + 미국 장 전후 발표 대형주
@@ -662,6 +665,40 @@ def calendar_next(now):
     return [(e, values(d, e)) for e in ev]
 
 
+def major_issue_sentences(now, limit=7):
+    """major_issues.json(오늘 KST 날짜분)의 카드마다 '제목. 본문 앞 두 문장.' 시장 총평 카드는 앞의 나스닥 칸과 겹쳐 뺀다.
+    지표 표(rows) 카드는 '지표 실제 ○, 예상 ○' 으로 읽는다."""
+    try:
+        d = json.loads((ROOT / "major_issues.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return []
+    if d.get("date") != f"{now:%Y-%m-%d}":
+        return []
+    out = []
+    for it in d.get("items", []):
+        if it.get("tag") == "시장":
+            continue
+        title = re.sub(r"\s*[—–]\s*", ", ", it.get("title", "")).strip()
+        if it.get("rows"):
+            body = " ".join(f"{r.get('label', '')} 실제 {r.get('actual', '')}, 예상 {r.get('forecast', '')}." for r in it["rows"][:3])
+            if it.get("note"):
+                body += " " + it["note"]
+        else:
+            sents = re.findall(r".+?(?:다\.|요\.)(?=\s|$)", it.get("body", ""))
+            body = " ".join(sents[:2]) if sents else it.get("body", "")
+        body = re.sub(r"\(([A-Za-z0-9 .,&/'-]+)\)", "", body)  # 엔스케일(Nscale) -> 엔스케일
+        body = re.sub(r"\s*\([^()]+\)(?=[을를이가은는의에와과로])", "", body)  # 조사가 바로 붙은 괄호는 뺀다
+        body = re.sub(r"\s*\(([^()]+)\)", r", \1,", body)  # 남은 괄호는 쉼표로 풀어 읽는다
+        t = f"{title}. {body}"
+        t = re.sub(r"(?<![\w.])[+](\d[\d.,]*%)", r"\1 상승", t)  # +3.84% -> 3.84% 상승
+        t = re.sub(r"(?<![\w.])[-\u2212](\d[\d.,]*%)", r"\1 하락", t)  # -2.91% -> 2.91% 하락
+        t = re.sub(r"(?<![\w.])[-\u2212](\d)", r"마이너스 \1", t)  # -244억달러 -> 마이너스 244억달러
+        out.append(re.sub(r",\s*([.,])", r"\1", speakable(t)).rstrip(".") + ".")
+        if len(out) >= limit:
+            break
+    return out
+
+
 def briefing_notes(now):
     """아침 루틴이 조사해 남긴 해설 briefing_notes/YYYY-MM-DD.txt(있을 때만)."""
     f = ROOT / "briefing_notes" / f"{now:%Y-%m-%d}.txt"
@@ -935,6 +972,7 @@ def main():
     data["flashes"] = earnings_flashes(now)
     data["cal_tomorrow"] = calendar_next(now)
     data["notes"] = briefing_notes(now)
+    data["major"] = major_issue_sentences(now)
     data["strong"] = strong_picks(now)
     try:
         data["ind_reasons"] = indicator_reasons(data)

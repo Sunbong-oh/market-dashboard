@@ -294,6 +294,7 @@ def pc_up(html):
 
 def daily_grid3(html):
     html = why_card(html)
+    html = daily_issues(html)
     html = pc_up(html)
     i = html.lower().rfind("</body>")
     return html[:i] + GRID3 + DAILY_THEME + html[i:] if i >= 0 else html + GRID3 + DAILY_THEME
@@ -2953,6 +2954,16 @@ def major_home(now):
         pass
     else:
         return ""
+    cards = _major_cards(data)
+    if not cards:
+        return ""
+    return (f'<style>{MAJOR_CSS}</style><section class="sec mj" id="major-issues">'
+            f'<h2>📌 주요이슈<small>{escape(data.get("date", ""))} 발표분 · 발표 뒤 반응 포함</small></h2>'
+            f'<p class="lg">실제치가 예상보다 높으면 빨강, 낮으면 파랑 · 같으면 검정. 실적은 아래 실적 속보에서 확인하세요.</p>'
+            f'{"".join(cards)}</section>')
+
+
+def _major_cards(data):
     cards = []
     for it in data.get("items", []):
         rows = it.get("rows") or []
@@ -2991,12 +3002,36 @@ def major_home(now):
             f'<div class="it"><div class="tm">{escape(it.get("time", ""))} · {escape(it.get("tag", ""))}</div>'
             f'<div class="ti">{escape(it.get("title", ""))}</div>'
             f'{body}{rx}{src}</div>')
+    return cards
+
+
+# 오전 데일리의 '간밤 미국증시, 왜 올랐나/내렸나'(#why) 글 칸 자리에 📌 주요이슈 카드를 넣는다(사용자 지시 2026-12-15:
+# '이걸 지우고 주요이슈를 이 자리에'). major_issues.json 날짜가 그 데일리 날짜와 같을 때만. #why 의 data-hl 헤드라인은 그대로 쓴다.
+def daily_issues(html):
+    try:
+        data = json.loads(MAJOR_ISSUES.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return html
+    m = re.search(r"(\d{4}-\d{2}-\d{2})\(", html)
+    if not m or data.get("date") != m.group(1):
+        return html
+    cards = _major_cards(data)
     if not cards:
-        return ""
-    return (f'<style>{MAJOR_CSS}</style><section class="sec mj" id="major-issues">'
-            f'<h2>📌 주요이슈<small>{escape(data.get("date", ""))} 발표분 · 발표 뒤 반응 포함</small></h2>'
-            f'<p class="lg">실제치가 예상보다 높으면 빨강, 낮으면 파랑 · 같으면 검정. 실적은 아래 실적 속보에서 확인하세요.</p>'
-            f'{"".join(cards)}</section>')
+        return html
+    block = (f'<section class="fg mj" id="why"><h2 style="margin:0 0 4px;font-size:19px;font-weight:800">📌 간밤 미국증시 주요이슈'
+             f'<small>{escape(data.get("updated", data.get("date", "")))} 기준</small></h2>'
+             f'<p class="lg">왜 올랐나·내렸나를 재료별로 정리 · 실제치가 예상보다 높으면 빨강, 낮으면 파랑</p>{"".join(cards)}</section>')
+    w = re.search(r'<section class="fg driver" id="why".*?</section>', html, re.S)
+    if w:
+        html = html[:w.start()] + block + html[w.end():]
+    else:
+        d = re.search(r'<section class="fg driver".*?</section>', html, re.S)
+        if not d:
+            return html
+        html = html[:d.end()] + block + html[d.end():]
+    css = f"<style id=\"mjd\">{MAJOR_CSS}.mj.fg{{padding:14px 16px}}.mj h2 small{{display:block;margin:2px 0 0}}</style>"
+    i = html.lower().rfind("</head>")
+    return html[:i] + css + html[i:] if i >= 0 else css + html
 
 
 def build_home(now, daily, close, live=None, target=None, us=None, strong=None, kospi_hist=None, risk=None, bottom=None):
@@ -3013,7 +3048,7 @@ def build_home(now, daily, close, live=None, target=None, us=None, strong=None, 
         s3, more3 = '<section class="panel"><p class="err">장마감 리포트를 불러오지 못했습니다.</p></section>', ""
     body = (f'<style>{HOME_CSS}{ISSUE_CSS}{VCNT_CSS}</style>{CLOSE_FIRST_JS}<div class="home">'
             f'<div id="vcnt" hidden></div>'
-            f'{major_home(now)}'
+            f'{"" if daily and daily.get("embed") else major_home(now)}'
             f'{risk_page.home(risk) if risk_page.PUBLIC else ""}'
             f'{bottom_page.home(bottom) if bottom_page.PUBLIC else ""}'
             f'{strong_home(strong)}'
