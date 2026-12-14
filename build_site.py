@@ -247,8 +247,38 @@ def why_card(html):
     return html.replace("</head>", WHY_CSS + "</head>", 1)
 
 
+# Put/Call 칸을 헤드라인 카드로 올린다(사용자 지시 2026-12-14): 헤드라인 오른쪽에 풋콜 비율, 헤드라인 아래에 CNN 공포·탐욕 지수 링크.
+# 데일리 HTML 은 이미 만들어진 파일이라 사이트를 만들 때 고쳐서, 지난 데일리에도 같이 적용된다.
+PC_UP_CSS = """<style id="pcup">
+.hl-row{display:flex;align-items:flex-start;gap:12px 18px;flex-wrap:wrap}
+.hl-row .headline{flex:1 1 360px;min-width:0}
+.hl-pc{flex:none;margin-left:auto}.hl-pc .pcb{margin:0}
+.hl-cnn{display:inline-flex;align-items:center;gap:6px;margin-top:10px;font-size:14px;font-weight:700;color:var(--muted);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:5px 11px}
+.hl-cnn:hover{color:var(--text);border-color:var(--muted)}
+@media (max-width:700px){.hl-pc{margin-left:0;width:100%}.hl-pc .pcb{width:100%;box-sizing:border-box}.hl-cnn{font-size:13px}}
+</style>"""
+CNN_FG = "https://edition.cnn.com/markets/fear-and-greed"
+
+
+def pc_up(html):
+    """.pcb(풋콜 표시)를 .pc-solo 칸·실적 칸 머리에서 떼어 헤드라인 옆으로 옮긴다. 헤드라인이 없으면 그대로 둔다."""
+    hm = re.search(r'<a class="headline"[^>]*>.*?</a>', html, re.S)
+    pm = re.search(r'<div class="pcb[^"]*">.*?</div>', html, re.S)
+    if not hm or not pm or "hl-row" in html or pm.start() < hm.end():
+        return html
+    pcb = pm.group(0)
+    html = html[:pm.start()] + html[pm.end():]
+    html = re.sub(r'<section class="panel pc-solo">\s*(?:<a class="fg-link".*?</a>)?\s*</section>', '', html, count=1, flags=re.S)
+    link = (f'<a class="hl-cnn" href="{CNN_FG}" target="_blank" rel="noopener">😨 CNN 공포·탐욕 지수 보러 가기 →</a>')
+    hm = re.search(r'<a class="headline"[^>]*>.*?</a>', html, re.S)
+    html = (html[:hm.start()] + f'<div class="hl-row">{hm.group(0)}<div class="hl-pc">{pcb}</div></div>{link}' + html[hm.end():])
+    i = html.lower().rfind("</head>")
+    return html[:i] + PC_UP_CSS + html[i:] if i >= 0 else PC_UP_CSS + html
+
+
 def daily_grid3(html):
     html = why_card(html)
+    html = pc_up(html)
     i = html.lower().rfind("</body>")
     return html[:i] + GRID3 + DAILY_THEME + html[i:] if i >= 0 else html + GRID3 + DAILY_THEME
 
