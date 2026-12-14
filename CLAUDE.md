@@ -49,6 +49,10 @@ GitHub Pages 주식 홈페이지(https://sunbong-oh.github.io/market-dashboard/)
   · **한 회차(MP3) 크기는 9MB 이하**: GitHub raw 가 10MiB(10,485,760바이트) 넘는 파일을 `audio/mpeg` 가 아닌 `application/octet-stream` 으로 내려 줘 팟캐스트 앱이 그 회차를 못 받는다(2026-11-22 13.4MB 회차가 앱에 안 보임). 그래서 `memo_pod.py` 가 긴 메모를 문단 사이에서 '(1/2부)' '(2/2부)' 회차로 나눠 만든다(약 7.5MB 넘으면 새 회차, 한 회차 최대 9MB≈25분). 글이 그대로라도 9MB 넘는 옛 회차는 다시 만든다. 작업 제한 시간 90분(음성 만들기가 메모 길이만큼 걸림: 48분 원고 ≈ 23분).
 - 첫 글: 2026-10-27 "한국만 약한가, 메모리가 약한가"(빌더 /mnt/project-files/kr-weak/, make.sh).
 
+## 오전 데일리 '간밤 미국증시, 왜 올랐나/내렸나'(#why) 칸 (사용자 지시 2026-12-14)
+- 데일리 HTML(`archive/daily/<날짜>/index.html`)에 이 칸을 넣을 때는 `<section class="fg" data-hl="짧은 헤드라인" id="why">` 로 쓴다.
+- `data-hl` = 이 요약의 핵심 재료 2가지로 만든 20~30자 헤드라인(예: "국제유가 급락과 AI칩 반등으로 나스닥 상승", 내린 날은 "…로 나스닥 하락"). 뉴스 기사 제목 대신 이 문구가 위 헤드라인 카드에 쓰인다. 자세한 내용은 `docs/sessions/01_오전데일리.md`.
+
 ## 홈 광고 (PC 왼쪽 날개 · 휴대폰 상단 띠)
 - 지금: 제이풀 2호점(제주 어린이 전문 수영장) → 네이버 플레이스 https://m.place.naver.com/place/1196127004/home. 2026-11-03 제주 만보농장에서 교체.
 - 코드: build_site.py `AD_URL`·`AD_KEY`·`AD_NAME`·`AD_SUB`·`AD_IMG` 와 `ad_home()`(PC)·`ad_strip()`(휴대폰). 이미지는 `assets/ad-<키>.webp`(300×427 비율 세로, 2배 600×854).
