@@ -1,1 +1,310 @@
-{"date": "2026-12-12", "updated": "2026-12-12 11:55 KST", "items": [{"time": "12/12 06:00", "tag": "시장", "title": "뉴욕증시, 유가 급락·반도체 반발 매수에 혼조 — 나스닥 +1.09%", "body": "전날 3%대 급락에 대한 반발 매수와 국제유가 급락이 겹치며 반도체를 중심으로 기술주가 반등했습니다. 다우는 유가 하락으로 에너지주(셰브런 -5.53%·엑슨모빌 -5.27%)가 밀려 0.31% 내렸지만, S&P500은 0.28%, 나스닥은 1.09% 올랐습니다. 다만 주간으로는 다우 -3.48%·S&P500 -3.17%·나스닥 -2.48%로 3대 지수가 모두 하락했고, 10년물 금리도 5% 선을 위협하는 4.895%에 머물렀습니다.", "reactions": [{"label": "S&P500", "pct": 0.28, "text": "+0.28% · 7,066.17"}, {"label": "나스닥", "pct": 1.09, "text": "+1.09% · 23,587.96"}, {"label": "다우", "pct": -0.31, "text": "-0.31% · 48,993.88"}, {"label": "필라델피아 반도체", "pct": 4.24, "text": "+4.24% · 9,167.8"}], "sources": [{"name": "연합뉴스", "url": "https://www.yna.co.kr/view/AKR20261212009951072"}, {"name": "뉴스투데이", "url": "https://www.news2day.co.kr/article/20261212500030"}]}, {"time": "12/11 뉴욕장", "tag": "유가·중동", "title": "네타냐후 퇴진·미 하원 전쟁권한 결의에 유가 4개월 최저 — 항공주 급등", "body": "미 하원이 10일(현지시간) 이란과의 적대 행위에서 미군을 철수시키라는 전쟁권한 결의안(H.Con.Res.126)을 찬성 213·반대 208로 통과시켰고(트럼프 대통령은 앞선 결의도 무시), 이스라엘에서는 19년 집권한 네타냐후 총리가 물러나 가디 아이젠코트 신임 총리가 취임했습니다. 2월말 시작된 이란전쟁의 확전 우려가 후퇴하며 브렌트유(2월물)는 6.00% 내린 84.77달러, WTI(1월물)는 5.75% 내린 77.20달러로 지난 8월 이후 최저치를 찍었습니다. 같은 날 IEA 월간 보고서도 올해 세계 원유 수요가 하루 270만배럴 줄어든다고 전망해 수요 쪽 압력이 크지 않다는 시각을 보탰습니다(내년 공급 전망은 130만배럴 하향). 연료비 절감 기대에 유나이티드항공 +10.81%·델타항공 +6.76%·사우스웨스트항공 +6.86%가 급등한 반면 에너지 업종은 4.85% 밀렸고, 물가 부담 완화로 10년물 금리는 3.4bp 내린 4.895%를 기록했습니다.", "reactions": [{"label": "브렌트유", "pct": -6.0, "text": "-6.00% · $84.77"}, {"label": "WTI", "pct": -5.75, "text": "-5.75% · $77.20"}, {"label": "유나이티드항공", "pct": 10.81, "text": "+10.81%"}, {"label": "델타항공", "pct": 6.76, "text": "+6.76%"}, {"label": "사우스웨스트항공", "pct": 6.86, "text": "+6.86%"}, {"label": "에너지 업종", "pct": -4.85, "text": "-4.85%"}, {"label": "미 10년물 금리", "pct": null, "text": "4.895% (-3.4bp)"}], "sources": [{"name": "KB의 생각", "url": "https://kbthink.com/news-list/view.html?newsId=20261212062636251"}, {"name": "메가경제", "url": "https://megaeconomy.co.kr/news/newsview.php?ncode=1065565102335778"}, {"name": "IEA 12월 보고서", "url": "https://www.iea.org/reports/oil-market-report-december-2026"}]}, {"time": "12/11 뉴욕장", "tag": "AI·반도체", "title": "브로드컴·마이크론은 실적·제품으로 반등, 코어위브·네비우스는 자금난에 이틀째 급락", "body": "전날 엔스케일의 데이터센터 공사 중단으로 AI 자금조달 우려가 번졌지만, 실적과 제품으로 확인된 칩 쪽에 매수가 몰렸습니다. 브로드컴은 4분기 AI 반도체 매출 223억달러(+245%), 이번 분기 약 260억달러 전망, 2027회계연도 AI 매출 목표 1,150억→1,250억달러 상향을 내놓으며 8.7% 오른 350.80달러에 마감했습니다. 마이크론은 차량용 LPDDR6 인증 샘플을 업계 처음으로 출하했다고 밝혀 6.62% 올랐고, 필라델피아 반도체지수는 4.24% 반등했습니다. 반면 자금조달 우려가 직접 걸린 네오클라우드는 코어위브 -7.24%·네비우스 -6.58%·아이렌 -12.23%로 이틀째 급락했습니다.", "reactions": [{"label": "브로드컴", "pct": 8.7, "text": "+8.7% · $350.80"}, {"label": "마이크론", "pct": 6.62, "text": "+6.62% · $756.75"}, {"label": "엔비디아", "pct": 1.45, "text": "+1.45% · $127.32"}, {"label": "코어위브", "pct": -7.24, "text": "-7.24%"}, {"label": "네비우스", "pct": -6.58, "text": "-6.58%"}, {"label": "아이렌", "pct": -12.23, "text": "-12.23%"}], "sources": [{"name": "메가경제", "url": "https://megaeconomy.co.kr/news/newsview.php?ncode=1065565102335778"}, {"name": "Financial Market News", "url": "https://financialmarketnews.com/p/how-far-broadcom-s-beat-has-run-oil-s-gift-to-airlines-what-rh-blamed-for-its-quarter"}]}, {"time": "12/12 02:00", "tag": "연준", "title": "월러·쿡·굴스비 '내년에도 2~3회 더 인상' — 고금리 부담이 상단 눌러", "body": "월러 이사는 점도표가 2027년 두세 차례 추가 인상을 시사한 것을 '매우 매파적인 신호'라며 지지했고, 쿡 이사는 '최소 두세 차례 더 인상이 필요하다', 굴스비 시카고 연은 총재는 서비스 물가가 '불안할 정도'라고 말했습니다. 1월 인상 확률은 73.5%(CME FedWatch)까지 반영됐고, 10일 나온 11월 근원 CPI도 전년 대비 2.9%로 지난 5월 이후 최고치였습니다. 유가 급락으로 숨통은 트였지만 고금리 부담이 지수 상단을 눌렀습니다.", "reactions": [{"label": "미 10년물 금리", "pct": null, "text": "4.895% (-3.4bp)"}, {"label": "미 2년물 금리", "pct": null, "text": "4.763% (-0.8bp)"}, {"label": "1월 인상 확률", "pct": null, "text": "73.5% (CME FedWatch)"}, {"label": "근원 CPI (11월, YoY)", "pct": null, "text": "2.9% · 5월 이후 최고"}], "sources": [{"name": "CNBC", "url": "https://www.cnbc.com/2026/12/11/chicago-fed-president-goolsbee-worries-that-inflation-is-getting-worse.html"}, {"name": "뉴스핌", "url": "https://newspim.com/news/view/20261212000014"}]}]}
+{
+ "date": "2026-12-15",
+ "updated": "2026-12-15 07:50 KST",
+ "items": [
+  {
+   "time": "12/14 뉴욕장",
+   "tag": "시장",
+   "title": "오전 1% 가까이 오르던 증시, 막판 AI주 매도에 하락 — 나스닥 -1.18%",
+   "body": "S&P500은 장 초반 1% 가까이 올랐다가 장 막판 인공지능(AI) 데이터센터 관련주가 한꺼번에 밀리며 1.15% 내린 6,984.58로 마감했습니다. 다우는 494포인트(-1.01%), 나스닥은 1.18% 내렸고, 필라델피아 반도체지수는 3.07% 떨어졌습니다. 지난주 3대 지수가 3% 안팎 내린 데 이어 하락이 이어졌고, 변동성지수(VIX)는 24.61로 5.85% 올랐습니다. 이번 주 도매물가(화)·소매판매(수)·마이크론 실적(목)·옵션 만기(금)를 앞두고 경계 심리가 컸습니다.",
+   "reactions": [
+    {
+     "label": "나스닥",
+     "pct": -1.18,
+     "text": "-1.18% · 23,308.75"
+    },
+    {
+     "label": "S&P500",
+     "pct": -1.15,
+     "text": "-1.15% · 6,984.58"
+    },
+    {
+     "label": "다우",
+     "pct": -1.01,
+     "text": "-1.01% · 48,499.55"
+    },
+    {
+     "label": "필라델피아 반도체",
+     "pct": -3.07,
+     "text": "-3.07% · 8,886.08"
+    },
+    {
+     "label": "VIX",
+     "pct": 5.85,
+     "text": "+5.85% · 24.61"
+    }
+   ],
+   "sources": [
+    {
+     "name": "AP(BNN Bloomberg)",
+     "url": "https://www.bnnbloomberg.ca/markets/2026/12/14/us-stocks-remain-relatively-steady-following-last-weeks-sell-off/"
+    },
+    {
+     "name": "Around Prague(종가표)",
+     "url": "https://aroundprague.cz/en/news/us/why-the-stock-market-fell-today-dow-drops-494-points-s-p-500-slides-1-15-as"
+    },
+    {
+     "name": "야후 파이낸스 종가",
+     "url": "https://finance.yahoo.com/quote/%5EIXIC/"
+    }
+   ]
+  },
+  {
+   "time": "12/14 뉴욕장",
+   "tag": "AI·반도체",
+   "title": "AI 데이터센터 '돈줄' 걱정 재점화 — 엔비디아 -3.07%, 마이크론 +6.6%→-2.3%",
+   "body": "지난주(12/9) 엔비디아가 투자한 데이터센터 업체 엔스케일(Nscale)이 앤트로픽용 웨스트버지니아 데이터센터 공사를 자금 조달 지연으로 멈춘 뒤, AI 설비투자를 누가 어떻게 대느냐는 걱정이 이어지고 있습니다. 이날도 오전에는 반도체·데이터센터주가 반등했지만 장 막판 매물이 쏟아졌습니다. 브로드컴은 장중 4.4% 오르다 0.76% 하락으로, 목요일 실적 발표를 앞둔 마이크론은 6.6% 상승에서 2.26% 하락으로 돌아섰습니다. 엔비디아(-3.07%)·AMD(-2.80%)·메타(-4.10%)·마이크로소프트(-2.66%)도 함께 밀렸습니다.",
+   "reactions": [
+    {
+     "label": "엔비디아",
+     "pct": -3.07,
+     "text": "-3.07% · $123.62"
+    },
+    {
+     "label": "마이크론",
+     "pct": -2.26,
+     "text": "-2.26% · $739.65"
+    },
+    {
+     "label": "브로드컴",
+     "pct": -0.76,
+     "text": "-0.76% · $348.12"
+    },
+    {
+     "label": "메타",
+     "pct": -4.1,
+     "text": "-4.10%"
+    },
+    {
+     "label": "반도체 ETF(SMH)",
+     "pct": -2.85,
+     "text": "-2.85%"
+    }
+   ],
+   "sources": [
+    {
+     "name": "AP(BNN Bloomberg)",
+     "url": "https://www.bnnbloomberg.ca/markets/2026/12/14/us-stocks-remain-relatively-steady-following-last-weeks-sell-off/"
+    },
+    {
+     "name": "로이터(엔스케일 공사 중단)",
+     "url": "https://www.reuters.com/business/nscale-temporarily-pause-work-west-virginia-ai-campus-over-financing-delays-2026-12-10/"
+    },
+    {
+     "name": "WSJ",
+     "url": "https://www.wsj.com/tech/ai/nvidia-backed-nscale-pauses-anthropic-data-center-work-amid-financing-holdup-a34e049c"
+    }
+   ]
+  },
+  {
+   "time": "12/15 06:00",
+   "tag": "AI·실적 반응",
+   "title": "오라클, 매출 예상 웃돌아 시간외 +3% — 다만 한 분기 현금 -244억달러",
+   "body": "장 마감 뒤 오라클이 2분기(9~11월) 매출 220억9천만달러를 발표해 시장 예상(213억달러)을 웃돌았습니다. 아직 매출로 잡지 않은 계약 잔고(RPO)는 6,380억달러로 1년 전보다 22% 늘었지만 직전 분기보다는 4% 줄었습니다. 데이터센터 투자를 앞당기면서 잉여현금흐름은 -244억달러로 시장 예상(-145억달러)보다 컸고, 회사는 2028회계연도 하반기에 현금흐름이 플러스로 돌아선다고 밝혔습니다. 주가는 정규장 1.46%, 시간외 3% 안팎 올랐습니다. 실적 수치는 아래 '실적 속보'에서 확인하세요.",
+   "reactions": [
+    {
+     "label": "오라클(정규장)",
+     "pct": 1.46,
+     "text": "+1.46% · $98.60"
+    },
+    {
+     "label": "오라클(시간외)",
+     "pct": 3.0,
+     "text": "약 +3%"
+    }
+   ],
+   "sources": [
+    {
+     "name": "오라클 실적 발표",
+     "url": "https://investor.oracle.com/investor-news/news-details/2026/Oracle-announces-Strong-Q2-Results-beating-revenue-guidance-by-nearly-1-billion/default.aspx"
+    },
+    {
+     "name": "야후 파이낸스",
+     "url": "https://finance.yahoo.com/markets/stocks/article/oracle-beats-on-earnings-and-revenue-210729373.html"
+    }
+   ]
+  },
+  {
+   "time": "12/14 뉴욕장",
+   "tag": "연준·금리",
+   "title": "'내년 금리 2~3번 더 올린다' — 고금리 부담에 은행주 동반 약세, JP모건 -2.91%",
+   "body": "연준은 지난주(12/9) 기준금리를 4.00~4.25%로 0.25%포인트 올렸고, 위원 18명 중 17명이 2027년에 최소 두 번 더 올린다고 내다봤습니다(8명은 세 번). 이날 카시카리 미니애폴리스 연은 총재도 물가가 여전히 너무 높다며 추가 인상 가능성을 언급했습니다. 높은 금리가 경기를 늦추고 연체를 늘려 대출이 줄 수 있다는 걱정에 JP모건이 2.91% 내려 여름 고점 대비 18.7% 낮아졌고, 금융 업종(XLF)은 1.20% 내렸습니다. 다만 주가가 흔들리자 채권으로 돈이 몰려 10년물 금리는 4.86%로 소폭 내렸습니다.",
+   "reactions": [
+    {
+     "label": "JP모건",
+     "pct": -2.91,
+     "text": "-2.91% · $294.09"
+    },
+    {
+     "label": "금융 업종(XLF)",
+     "pct": -1.2,
+     "text": "-1.20%"
+    },
+    {
+     "label": "미 10년물 금리",
+     "pct": null,
+     "text": "4.859% (-2.4bp)"
+    },
+    {
+     "label": "미 3개월물 금리",
+     "pct": null,
+     "text": "4.263% (+1.8bp)"
+    }
+   ],
+   "sources": [
+    {
+     "name": "AP(BNN Bloomberg)",
+     "url": "https://www.bnnbloomberg.ca/markets/2026/12/14/us-stocks-remain-relatively-steady-following-last-weeks-sell-off/"
+    },
+    {
+     "name": "로이터(연준 금리 인상)",
+     "url": "https://www.reuters.com/business/fed-poised-unveil-rate-hike-updated-policymaker-projections-2026-12-09/"
+    },
+    {
+     "name": "24/7 Wall St.(카시카리)",
+     "url": "https://247wallst.com/investing/2026/12/14/feds-kashkari-says-inflation-is-still-way-too-high-and-more-rate-hikes-are-likely-in-2027/"
+    }
+   ]
+  },
+  {
+   "time": "12/14 뉴욕장",
+   "tag": "개별 급락",
+   "title": "브리스톨마이어스 -8.40% — 차세대 혈전약 밀벡시안 뇌졸중 임상 실패",
+   "body": "브리스톨마이어스스퀴브(BMS)는 존슨앤드존슨과 함께 개발하는 혈전 치료제 밀벡시안이 뇌졸중 재발 예방 3상 임상에서 위약보다 낫다는 것을 입증하지 못했다고 밝혔습니다. 대표 약 엘리퀴스의 뒤를 이을 기대주였던 만큼 실망이 컸고, 주가는 8.40% 내려 올해 오른 몫을 대부분 반납했습니다. 경쟁사 바이엘은 6% 넘게 올랐습니다. 심방세동 환자 대상 별도 임상은 계속됩니다.",
+   "reactions": [
+    {
+     "label": "브리스톨마이어스",
+     "pct": -8.4,
+     "text": "-8.40% · $54.87"
+    }
+   ],
+   "sources": [
+    {
+     "name": "로이터",
+     "url": "https://www.reuters.com/business/healthcare-pharmaceuticals/bristol-myers-jj-stroke-drug-fails-main-goal-late-stage-trial-2026-12-14/"
+    },
+    {
+     "name": "CNBC",
+     "url": "https://www.cnbc.com/2026/12/14/bristol-myers-jj-drug-fails-to-prevent-repeat-strokes-in-late-stage-trial.html"
+    }
+   ]
+  },
+  {
+   "time": "12/14 뉴욕장",
+   "tag": "급등락 종목",
+   "title": "보잉 -5.44%·루시드 -7.38%·스텔란티스 -8.08% 하락, 테슬라 +3.84% 역주행",
+   "body": "보잉은 시험 실패 소식에 5.44%, 전기차 업체 루시드는 리콜 소식에 7.38% 내렸습니다. 크라이슬러·지프를 가진 스텔란티스는 재고를 줄이려 미국 미시간·오하이오와 캐나다·멕시코 공장 가동을 멈춘다고 밝혀 미국 상장 주식이 8.08% 떨어졌습니다. 넷플릭스는 증권사 목표주가 하향과 스포츠 중계권 지출 부담에 4.01% 내렸습니다. 반면 테슬라는 소프트웨어 기능 강화 기대에 3.84% 올라 하락장에서 돋보였습니다.",
+   "reactions": [
+    {
+     "label": "스텔란티스",
+     "pct": -8.08,
+     "text": "-8.08%"
+    },
+    {
+     "label": "루시드",
+     "pct": -7.38,
+     "text": "-7.38%"
+    },
+    {
+     "label": "보잉",
+     "pct": -5.44,
+     "text": "-5.44%"
+    },
+    {
+     "label": "넷플릭스",
+     "pct": -4.01,
+     "text": "-4.01%"
+    },
+    {
+     "label": "테슬라",
+     "pct": 3.84,
+     "text": "+3.84% · $362.57"
+    }
+   ],
+   "sources": [
+    {
+     "name": "모틀리풀",
+     "url": "https://www.fool.com/coverage/stock-market-today/2026/12/14/stock-market-today-dec-14-s-and-p-500-sinks-1-as-oracle-earnings-raise-the-stakes-for-micron-and-the-ai-trade/"
+    },
+    {
+     "name": "AP(BNN Bloomberg)",
+     "url": "https://www.bnnbloomberg.ca/markets/2026/12/14/us-stocks-remain-relatively-steady-following-last-weeks-sell-off/"
+    },
+    {
+     "name": "야후 파이낸스 종가",
+     "url": "https://finance.yahoo.com/quote/%5EIXIC/"
+    }
+   ]
+  },
+  {
+   "time": "12/14 뉴욕장",
+   "tag": "앤트로픽",
+   "title": "앤트로픽, 오늘부터 보호예수 일부 풀려 — 21일 나스닥100 편입",
+   "body": "상장 뒤 주식을 팔지 않기로 했던 기존 투자자들이 15일(현지)부터 최대 3억300만주를 팔 수 있게 돼 물량 부담이 생겼습니다. 앤트로픽 주가는 장 초반 내리다가 1.3% 올라 마감했습니다. 나스닥은 앤트로픽이 21일(현지) 나스닥100 지수에 들어간다고 밝혔고, 제너럴모터스·힐튼·킴벌리클라크·메드라인도 함께 편입됩니다. QQQ처럼 이 지수를 따라가는 상장지수펀드는 편입일에 맞춰 자동으로 주식을 사게 됩니다.",
+   "reactions": [
+    {
+     "label": "앤트로픽",
+     "pct": 1.3,
+     "text": "+1.3%"
+    }
+   ],
+   "sources": [
+    {
+     "name": "AP(BNN Bloomberg)",
+     "url": "https://www.bnnbloomberg.ca/markets/2026/12/14/us-stocks-remain-relatively-steady-following-last-weeks-sell-off/"
+    },
+    {
+     "name": "BNN Bloomberg(래리 버먼)",
+     "url": "https://www.bnnbloomberg.ca/investing/opinion/2026/12/14/anthropic-added-to-qqq-dec-21-what-you-may-need-to-know-larry-berman/"
+    }
+   ]
+  },
+  {
+   "time": "12/14 뉴욕장",
+   "tag": "원자재·달러·코인",
+   "title": "유가 제자리, 금 -1.53%·비트코인 -2.6% — 달러는 강세",
+   "body": "지난주 4개월 만의 최저로 떨어졌던 국제유가는 오르내리다 거의 제자리에서 끝났습니다(브렌트 배럴당 84.78달러). 금 선물은 1.53% 내린 온스당 3,686.5달러, 비트코인은 2.6% 내린 4만6천달러대로 위험자산 회피 분위기를 보였고, 달러지수는 0.38% 올랐습니다. 한국 관련 미국 상장지수펀드(EWY)는 2.05% 내렸습니다.",
+   "reactions": [
+    {
+     "label": "WTI",
+     "pct": 0.14,
+     "text": "+0.14% · $77.31"
+    },
+    {
+     "label": "금",
+     "pct": -1.53,
+     "text": "-1.53% · $3,686.5"
+    },
+    {
+     "label": "비트코인",
+     "pct": -2.59,
+     "text": "-2.59% · $46,355"
+    },
+    {
+     "label": "달러지수",
+     "pct": 0.38,
+     "text": "+0.38% · 105.91"
+    },
+    {
+     "label": "한국 ETF(EWY)",
+     "pct": -2.05,
+     "text": "-2.05%"
+    }
+   ],
+   "sources": [
+    {
+     "name": "AP(BNN Bloomberg)",
+     "url": "https://www.bnnbloomberg.ca/markets/2026/12/14/us-stocks-remain-relatively-steady-following-last-weeks-sell-off/"
+    },
+    {
+     "name": "Around Prague",
+     "url": "https://aroundprague.cz/en/news/us/why-the-stock-market-fell-today-dow-drops-494-points-s-p-500-slides-1-15-as"
+    },
+    {
+     "name": "야후 파이낸스 종가",
+     "url": "https://finance.yahoo.com/quote/%5EIXIC/"
+    }
+   ]
+  }
+ ]
+}
