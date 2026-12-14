@@ -73,6 +73,17 @@ def fetch_intraday(sym):
         return None
 
 
+def fetch_weekly(sym):
+    """최근 1년 주봉 종가(미니차트 '주' 보기용). 못 받으면 None."""
+    try:
+        res = fetch_json(f"https://query1.finance.yahoo.com/v8/finance/chart/{sym}?range=1y&interval=1wk")["chart"]["result"][0]
+        vals = [c for c in (res["indicators"]["quote"][0].get("close") or []) if c is not None]
+        return vals if len(vals) >= 8 else None
+    except Exception as e:
+        print("주봉 실패:", sym, type(e).__name__, e, file=sys.stderr)
+        return None
+
+
 def fetch_quote(item):
     name, sym, kind, unit, link = item
     try:
@@ -92,7 +103,7 @@ def fetch_quote(item):
         if len(pts) < 2:
             raise ValueError("데이터 부족")
         return dict(name=name, sym=sym, kind=kind, unit=unit, link=link,
-                    pts=pts, meta=res["meta"], intra=fetch_intraday(sym), ok=True)
+                    pts=pts, meta=res["meta"], intra=fetch_intraday(sym), wk=fetch_weekly(sym), ok=True)
     except Exception as e:  # 한 종목 실패가 전체를 막지 않도록
         return dict(name=name, sym=sym, kind=kind, unit=unit, link=link, ok=False, err=str(e))
 
@@ -594,6 +605,20 @@ def card(q):
     # 미니차트는 가장 최근 거래일의 분봉 흐름(못 받으면 3개월 일봉), 색은 전일 대비와 같게
     vals = q.get("intra") or recent
     trend_cls = cls(d1)
+    # 터치로 바꿔 보는 분·일·주 미니차트(분봉을 못 받은 종목은 일·주만). 일·주는 그 기간 처음→끝 변화로 색을 칠한다
+    def _tr(v):
+        return cls(v[-1] - v[0])
+    views = []
+    if q.get("intra"):
+        views.append(("m", "분", q["intra"], trend_cls))
+    views.append(("d", "일", recent, _tr(recent)))
+    if q.get("wk"):
+        views.append(("w", "주", q["wk"], _tr(q["wk"])))
+    first = views[0][0]
+    tabs = "".join(f'<button type="button" class="rt{" on" if k == first else ""}" data-r="{k}">{lb}</button>'
+                   for k, lb, _, _ in views) if len(views) > 1 else ""
+    sparks = "".join(f'<div class="rv" data-r="{k}"{"" if k == first else " hidden"}>{sparkline(v, color_cls=c)}</div>'
+                     for k, _, v, c in views)
     lo, hi = min(recent), max(recent)
     pos = (last - lo) / ((hi - lo) or 1) * 100
     fmt = (lambda v: fnum(v, 3)) if is_yield else fnum
@@ -605,7 +630,8 @@ def card(q):
   <span class="sym">{escape(q["sym"])} · {asof}</span></header>
   <div class="price">{main} {badge}</div>
   <div class="delta">{sub}</div>
-  {sparkline(vals, color_cls=trend_cls)}
+  {('<div class="rtabs">' + tabs + '</div>') if tabs else ''}
+  {sparks}
   <div class="range"><span>{fmt(lo)}</span><div class="bar"><i style="left:{pos:.0f}%"></i></div><span>{fmt(hi)}</span></div>
   <div class="range-cap">3개월 범위 내 위치</div>
   <div class="chips">{chips}</div>
@@ -820,7 +846,9 @@ def putcall_badge(cnn):
 
 def putcall_block(cnn):
     """실적 발표가 없는 날 쓰는 단독 Put/Call 칸."""
-    return f'<section class="panel pc-solo">{putcall_badge(cnn)}</section>'
+    return ('<section class="panel pc-solo"><a class="fg-link" href="https://edition.cnn.com/markets/fear-and-greed" '
+            'target="_blank" rel="noopener">😨 CNN 공포·탐욕 지수<small>실시간 점수 보러 가기 →</small></a>'
+            f'{putcall_badge(cnn)}</section>')
 
 
 def top_section(cnn, news, earnings, kr, quotes=(), cal=(), impact="", weekly=(), done=(), closed=None, session_day=None):
@@ -1349,6 +1377,9 @@ a{color:inherit;text-decoration:none}a:hover{text-decoration:underline}
 .range{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--muted);margin-top:8px;font-variant-numeric:tabular-nums}
 .bar{flex:1;height:4px;background:var(--line);border-radius:4px;position:relative}
 .bar i{position:absolute;top:-3px;width:10px;height:10px;margin-left:-5px;border-radius:50%;background:var(--accent)}
+.rtabs{display:flex;gap:4px;margin-top:6px}.rt{font:inherit;font-size:12px;font-weight:700;line-height:1;padding:5px 9px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--muted);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.rt.on{background:var(--text);color:var(--card);border-color:transparent}
+.rv[hidden]{display:none}:root[data-part] .rtabs{display:none}
 .range-cap{font-size:13px;color:var(--muted);text-align:center;margin-top:2px}
 .chips{display:flex;gap:5px;margin-top:10px}.chip{flex:1;background:var(--bg);border-radius:8px;padding:6px 6px;font-size:14px;display:flex;flex-direction:column;min-width:0}
 .chip span{color:var(--muted)}.chip b{white-space:nowrap;font-size:16px;font-variant-numeric:tabular-nums}.chip small{color:var(--muted);font-size:12px}
@@ -1370,7 +1401,8 @@ a{color:inherit;text-decoration:none}a:hover{text-decoration:underline}
 .pcb.buy .pcb-v,.pcb.buy .pcb-a{color:#e03131}.pcb.sell .pcb-v,.pcb.sell .pcb-a{color:#1c6dd0}
 .pcb.buy{border-color:#e03131;box-shadow:0 0 0 3px rgba(224,49,49,.2)}.pcb.sell{border-color:#1c6dd0;box-shadow:0 0 0 3px rgba(28,109,208,.2)}
 .pcb-a{font-size:20px;font-weight:900;white-space:nowrap}.pcb-w{grid-column:2;font-size:11.5px;color:var(--muted)}
-.pc-solo{display:flex;justify-content:flex-end}
+.pc-solo{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.fg-link{display:flex;flex-direction:column;gap:2px;font-size:16px;font-weight:800;color:inherit;text-decoration:none;min-width:0}.fg-link small{font-size:12px;font-weight:600;color:var(--muted)}.fg-link:hover small{text-decoration:underline}
 .wh,.vs small.wh{color:var(--wh)!important;font-weight:800}
 .wk-l{list-style:none;margin:0;padding:0}.wk-l li{display:flex;gap:10px;padding:7px 0;border-top:1px solid var(--line);font-size:16px;line-height:1.4}
 .wk-l li:first-child{border-top:0}.wk-d{flex:0 0 auto;min-width:96px}.panel.cal+.panel.cal{margin-top:10px}
@@ -1444,6 +1476,7 @@ footer{font-size:12px}
 """
 
 JS = """
+document.addEventListener('click',e=>{const b=e.target.closest('.rt');if(!b)return;const c=b.closest('.card');c.querySelectorAll('.rt').forEach(x=>x.classList.toggle('on',x===b));c.querySelectorAll('.rv').forEach(x=>{x.hidden=x.dataset.r!==b.dataset.r})});
 const r=document.documentElement,g=k=>{try{return localStorage.getItem(k)}catch(e){return null}},s=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
 const sh=location.hash.match(/^#shot([0-9]*)(?:-([a-z]))?/);if(sh){r.dataset.shot='1';if(sh[1])r.style.zoom=innerWidth/+sh[1];const pt=sh[2];if(pt){r.dataset.part=pt;document.querySelectorAll('[data-part]').forEach(e=>{if(!e.dataset.part.includes(pt))e.style.display='none'});if(pt==='b'||pt==='c'){const cs=[...document.querySelectorAll('.grid>.card')],h=Math.ceil(cs.length/2);cs.forEach((c,i)=>{if((pt==='b')!==(i<h))c.style.display='none'});const t=document.querySelector('.ind-h');t.textContent+=pt==='b'?' (1/2)':' (2/2)';t.style.marginTop='4px'}}}if(g('color')==='us')r.dataset.color='us';if(g('theme'))r.dataset.theme=g('theme');
 document.getElementById('bc').onclick=()=>{const u=r.dataset.color!=='us';u?r.dataset.color='us':delete r.dataset.color;s('color',u?'us':'kr');lab()};
