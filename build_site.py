@@ -251,9 +251,8 @@ def why_card(html):
 # 데일리 HTML 은 이미 만들어진 파일이라 사이트를 만들 때 고쳐서, 지난 데일리에도 같이 적용된다.
 PC_UP_CSS = """<style id="pcup">
 .hl-row{display:flex;align-items:flex-start;gap:12px 18px;flex-wrap:wrap}
-.hl-row .headline{flex:1 1 360px;min-width:0}
+.hl-row .hl-l{flex:1 1 360px;min-width:0}.hl-l .hl-foot{margin-top:10px}
 .hl-pc{flex:none;margin-left:auto;display:flex;flex-direction:column;align-items:stretch;gap:6px}.hl-pc .pcb{margin:0}
-.hl-row+.hl-foot{margin-top:6px}
 .hl-cnn{display:flex;align-items:center;justify-content:center;gap:6px;font-size:13px;font-weight:700;color:var(--muted);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:4px 10px;white-space:nowrap}
 .hl-cnn:hover{color:var(--text);border-color:var(--muted)}
 @media (max-width:700px){.hl-pc{margin-left:0;width:100%}.hl-pc .pcb{width:100%;box-sizing:border-box}.hl-cnn{font-size:12.5px}}
@@ -272,9 +271,23 @@ def pc_up(html):
     html = re.sub(r'<section class="panel pc-solo">\s*(?:<a class="fg-link".*?</a>)?\s*</section>', '', html, count=1, flags=re.S)
     link = (f'<a class="hl-cnn" href="{CNN_FG}" target="_blank" rel="noopener">😨 CNN 공포·탐욕 지수 보러 가기 →</a>')
     hm = re.search(r'<a class="headline"[^>]*>.*?</a>', html, re.S)
-    html = (html[:hm.start()] + f'<div class="hl-row">{hm.group(0)}<div class="hl-pc">{pcb}{link}</div></div>' + html[hm.end():])
+    html = (html[:hm.start()] + f'<div class="hl-row"><div class="hl-l">{hm.group(0)}</div><div class="hl-pc">{pcb}{link}</div></div>' + html[hm.end():])
     # '간밤 시장 요약 · 아래 설명' 줄은 없애고(사용자 지시 2026-12-14), 나스닥·S&P500 칩 아래에 CNN 링크를 둔다
     html = re.sub(r'<div class="hl-src">\s*간밤 시장 요약 · 아래 설명\s*</div>', '', html, count=1)
+    row_end = html.find('</div></div>', html.find('class="hl-row"')) + len('</div></div>')
+    fm = re.match(r'\s*<div class="hl-foot">', html[row_end:])
+    if fm:  # 짝이 맞는 </div> 까지 잘라 왼쪽 칸(.hl-l) 안으로
+        k, depth, pos = row_end + fm.end(), 1, row_end + fm.end()
+        for t in re.finditer(r'<div\b|</div>', html[k:]):
+            depth += 1 if t.group(0) == '<div' else -1
+            if depth == 0:
+                pos = k + t.end()
+                break
+        if depth == 0:
+            foot = html[row_end + fm.start():pos].strip()
+            html = html[:row_end + fm.start()] + html[pos:]
+            ins = html.find('</div><div class="hl-pc">', html.find('class="hl-row"'))
+            html = html[:ins] + foot + html[ins:]
     i = html.lower().rfind("</head>")
     return html[:i] + PC_UP_CSS + html[i:] if i >= 0 else PC_UP_CSS + html
 
