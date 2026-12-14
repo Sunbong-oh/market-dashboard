@@ -3021,6 +3021,15 @@ def daily_issues(html):
     block = (f'<section class="fg mj" id="why"><h2 style="margin:0 0 4px;font-size:19px;font-weight:800">📌 간밤 미국증시 주요이슈'
              f'<small>{escape(data.get("updated", data.get("date", "")))} 기준</small></h2>'
              f'<p class="lg">왜 올랐나·내렸나를 재료별로 정리 · 실제치가 예상보다 높으면 빨강, 낮으면 파랑</p>{"".join(cards)}</section>')
+    # 헤드라인도 주요이슈로(사용자 지시 2026-12-15): headline 값, 없으면 '시장' 카드 제목에서 ' — 나스닥 …' 꼬리를 뗀 것
+    hl = (data.get("headline") or "").strip()
+    if not hl:
+        mk = next((it for it in data.get("items", []) if it.get("tag") == "시장"), None)
+        hl = re.split(r"\s+[—–]\s+", mk.get("title", ""))[0].strip() if mk else ""
+    if hl:
+        html = re.sub(r'<a class="headline"[^>]*>.*?</a>',
+                      lambda _: f'<a class="headline" href="#why" data-fixed="1">{escape(hl)}</a>', html, count=1, flags=re.S)
+        html = re.sub(r'<div class="hl-src">.*?</div>', '<div class="hl-src">간밤 주요이슈 요약 · 아래 카드</div>', html, count=1, flags=re.S)
     w = re.search(r'<section class="fg driver" id="why".*?</section>', html, re.S)
     if w:
         html = html[:w.start()] + block + html[w.end():]
