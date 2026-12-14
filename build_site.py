@@ -192,7 +192,63 @@ g.style.width='600px';g.style.zoom=(p.clientWidth-parseFloat(s.paddingLeft)-pars
 addEventListener('DOMContentLoaded',f);addEventListener('resize',f)})()</script>"""
 
 
+WHY_CSS = """<style>
+#why.driver{padding:18px 22px}
+#why .headline{font-size:24px}
+#why p{margin:0 0 11px;font-size:15.5px;line-height:1.65;color:var(--text)}#why p:last-child{margin-bottom:0}#why b{font-weight:800}
+#why .hl-foot{margin:0 0 14px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+@media (max-width:520px){#why p{font-size:15px}#why .headline{font-size:21px}#why.driver{padding:14px 16px}}
+</style>"""
+
+
+def _josa_gwa(w):
+    """'급락'+과 / '반등'+과 / '하락'+과 : 받침이 있으면 과, 없으면 와"""
+    for ch in reversed(w.strip()):
+        if "가" <= ch <= "힣":
+            return "과" if (ord(ch) - 0xAC00) % 28 else "와"
+    return "와"
+
+
+def why_card(html):
+    """'간밤 미국증시, 왜 올랐나/내렸나' 요약(#why, 아침 루틴이 데일리 HTML 에 직접 넣는 칸)을 헤드라인 카드와 같은 모양으로 맞춘다.
+    - 카드: .driver(왼쪽 주황 띠) + 제목은 .headline 글꼴, 지수 칩 아래 구분선, 본문 문단.
+    - 색: 부호 붙은 등락률(+1.09%, -0.31%)은 상승 빨강·하락 파랑(.up/.down).
+    - 헤드라인: 칸에 data-hl="..." 가 있으면 위 헤드라인(뉴스 기사 제목)을 그 문장으로 바꾼다. 없으면 첫 문단 굵은 글씨 2개로 만든다
+      ('국제유가 급락과 AI 옥석 가리기에 나스닥 상승'). 바꾼 헤드라인은 실시간 기사 덮어쓰기에서 뺀다(data-fixed)."""
+    m = re.search(r'<section class="fg"( data-hl="([^"]*)")? id="why"([^>]*)>(.*?)</section>', html, re.S)
+    if not m:
+        return html
+    hl_attr, rest, inner = m.group(2), m.group(3), m.group(4)
+    h2 = re.search(r"<h2>(.*?)</h2>", inner, re.S)
+    title = re.sub(r"<[^>]+>", "", h2.group(1)).strip() if h2 else "간밤 미국증시"
+    body = inner[h2.end():] if h2 else inner
+    body = re.sub(r"<style>.*?</style>", "", body, flags=re.S).strip()
+    col = lambda t: re.sub(r"(?<![\w.])([+\-\u2212]\d[\d,]*(?:\.\d+)?%)",
+                           lambda x: f'<span class="{"down" if x.group(1)[0] in "-\u2212" else "up"}">{x.group(1)}</span>', t)
+    # 부호가 없어도 '6% 급락'·'8.7% 올랐고' 처럼 뒤에 오르내림 말이 붙은 등락률은 같은 색으로
+    col2 = lambda t: re.sub(r"(?<![\w.+\-\u2212>])(\d[\d,]*(?:\.\d+)?%대?)(?=\s*(?:(내린|내렸|내려|급락|하락|밀리|밀렸|떨어|빠졌|약세|감소)|(올랐|오른|올라|상승|급등|반등|뛰|강세|증가)))",
+                            lambda x: '<span class="%s">%s</span>' % ("down" if re.match(r"\s*(내린|내렸|내려|급락|하락|밀리|밀렸|떨어|빠졌|약세|감소)", t[x.end():]) else "up", x.group(1)), t)
+    body = re.sub(r">([^<]+)<", lambda x: ">" + col2(col(x.group(1))) + "<", body)
+    hl = unescape(hl_attr) if hl_attr else ""
+    if not hl:
+        p1 = re.search(r"<p>(.*?)</p>", body, re.S)
+        bs = re.findall(r"<b>(.*?)</b>", p1.group(1), re.S) if p1 else []
+        bs = [re.sub(r"<[^>]+>", "", b).strip() for b in bs][:2]
+        up = "올랐" in title or "상승" in title
+        if bs:
+            hl = (bs[0] + _josa_gwa(bs[0]) + " " + bs[1] if len(bs) > 1 else bs[0]) + "에 나스닥 " + ("상승" if up else "하락")
+    new = (f'<section class="fg driver" id="why"{rest}><div class="why-t" style="font-size:19px;font-weight:800;margin:0 0 10px">{escape(title)}</div>'
+           f'{body}</section>')
+    html = html[:m.start()] + new + html[m.end():]
+    if hl:
+        html = re.sub(r'<a class="headline"[^>]*>.*?</a>',
+                      lambda _: f'<a class="headline" href="#why" data-fixed="1">{escape(hl)}</a>', html, count=1, flags=re.S)
+        html = re.sub(r'<div class="hl-src">.*?</div>', '<div class="hl-src">간밤 시장 요약 · 아래 설명</div>', html, count=1, flags=re.S)
+    return html.replace("</head>", WHY_CSS + "</head>", 1)
+
+
 def daily_grid3(html):
+    html = why_card(html)
     i = html.lower().rfind("</body>")
     return html[:i] + GRID3 + DAILY_THEME + html[i:] if i >= 0 else html + GRID3 + DAILY_THEME
 
@@ -234,7 +290,7 @@ function apply(j){if(!j||!j.data||!(j.time>=SINCE))return;var hm=j.time.slice(5,
    /* 장전·시간외: 최근 정규장 종가 대비 */
    (q.x!=null?'<div class="xh" style="font-size:.86em;margin-top:3px"><b>'+q.xs+'</b> $'+f(q.x,2)+' <span class="'+c(q.x-p)+'">('+((q.x/p-1)*100>0?'+':'')+((q.x/p-1)*100).toFixed(2)+'%%)</span> <small>'+q.xt+'</small></div>':'')});
  var h=j.hl,a=document.querySelector('a.headline');  /* 실시간 헤드라인: 리포트 이후 기사일 때만 */
- if(h&&a&&h.dt>=SINCE&&a.textContent!==h.t){a.textContent=h.t;a.href=h.u;var hs=document.querySelector('.hl-src');
+ if(h&&a&&!a.dataset.fixed&&h.dt>=SINCE&&a.textContent!==h.t){a.textContent=h.t;a.href=h.u;var hs=document.querySelector('.hl-src');
   if(hs)hs.textContent=h.s+' \u00B7 '+h.dt.slice(5).replace('-','/')+' \u00B7 \uc2e4\uc2dc\uac04'}
  var IX={'\ub098\uc2a4\ub2e5':'^IXIC','S&P500':'^GSPC'};
  document.querySelectorAll('.ix').forEach(function(x){var k=x.dataset.sym||IX[(x.firstChild&&x.firstChild.nodeValue||'').trim()],q=j.data[k],b=x.querySelector('b');if(!q||!b)return;
