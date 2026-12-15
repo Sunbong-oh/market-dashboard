@@ -71,7 +71,7 @@ for s in FRED:
     fred(s)
 for c in ['KOSPI', 'KOSDAQ']:
     naver_kr(c, f'd/{c}.txt')
-for c in ['.IXIC', '.N225', '.SSEC', '.TWII', '.HSI']:
+for c in ['.IXIC', '.N225', '.SSEC', '.TWII', '.HSI', '.BSESN']:
     naver_world(c)
 
 
@@ -130,7 +130,7 @@ json.dump(MINI, open('b/mini.json', 'w'), ensure_ascii=False)
 
 def weekly_levels():
     ser = dict(kospi=kidx('KOSPI'), kosdaq=kidx('KOSDAQ'), spx=L('SP500'), ixic=widx('.IXIC'), n225=widx('.N225'),
-               ssec=widx('.SSEC'), twii=widx('.TWII'), hsi=widx('.HSI'), usd=L('DTWEXBGS'), krw=L('DEXKOUS'), twd=L('DEXTAUS'))
+               ssec=widx('.SSEC'), twii=widx('.TWII'), hsi=widx('.HSI'), bse=widx('.BSESN'), usd=L('DTWEXBGS'), krw=L('DEXKOUS'), twd=L('DEXTAUS'))
     # 원/달러는 네이버(당일)로 FRED 공백을 메운다
     for d, v in nv['krw']:
         ser['krw'].setdefault(d, v)
@@ -150,8 +150,11 @@ def weekly_levels():
             if w in label and last is not None:
                 vals[w] = last
         out[k] = [round(vals.get(w, float('nan')), 2) for w in sorted(label)]
+        v = out[k]  # 첫 주가 그 나라 휴장일이면 비므로 첫 값으로 채운다 (예: 인도 2024-11-01 디왈리)
+        first = next((x for x in v if x == x), None)
+        out[k] = [first if (x != x and i < v.index(first)) else x for i, x in enumerate(v)] if first is not None else v
     out['kospiusd'] = [round(a / b * 1000, 4) for a, b in zip(out['kospi'], out['krw'])]
-    order = ['d', 'kospi', 'kosdaq', 'spx', 'ixic', 'n225', 'ssec', 'twii', 'hsi', 'usd', 'krw', 'kospiusd', 'twd']
+    order = ['d', 'kospi', 'kosdaq', 'spx', 'ixic', 'n225', 'ssec', 'twii', 'hsi', 'bse', 'usd', 'krw', 'kospiusd', 'twd']
     return {k: out[k] for k in order}
 
 
