@@ -1,357 +1,346 @@
 {
- "date": "2026-12-16",
- "updated": "2026-12-16 06:09 KST",
+ "date": "2026-12-17",
+ "updated": "2026-12-17 06:08 KST",
  "items": [
   {
-   "time": "12/15 뉴욕장",
+   "time": "12/16 뉴욕장",
    "tag": "시장",
-   "title": "끈질긴 물가·연준 추가 인상 걱정에 다우 -1.62% — 올해 상승분 모두 반납",
-   "body": "오라클 호실적에 장 초반 나스닥이 0.9% 오르며 출발했지만, 도매물가(PPI)에서 서비스 물가가 계속 오른 것으로 나오자 '연준이 1월에 또 금리를 올린다'는 걱정이 커지며 오전 11시께 상승분을 모두 지웠습니다. 엔비디아가 2025년 5월 이후 가장 낮은 값으로 떨어졌고, 유가 급락에 에너지주(-2%대)와 금융주도 함께 밀렸습니다. 다우는 5거래일 연속 내려 올해 수익률이 마이너스로 돌아섰고, S&P500은 1.30%, 나스닥은 0.87% 내렸습니다. 필라델피아 반도체지수는 0.52% 하락에 그쳤고, 11개 업종 가운데 부동산만 올랐습니다.",
+   "title": "반도체 하루 만에 반등 — 필라델피아 반도체 +5.99%, 나스닥 +1.48%",
+   "body": "트럼프 대통령이 시진핑 주석에게 '미국은 중국에 반도체를 더 수출할 용의가 있다'고 말했다는 중국 측 발표와, 애플이 마이크론과 85억달러 규모 메모리 협력을 맺었다는 소식이 겹치며 전날 신저가까지 밀렸던 반도체주가 크게 반등했습니다. 필라델피아 반도체지수는 5.99% 뛰었고 나스닥은 1.48%, S&P500은 1.17% 올랐습니다. 다우는 0.43% 올라 6거래일 만에 반등했지만 올해 수익률은 여전히 약간 마이너스입니다. S&P500 11개 업종 중 정보기술(+2%대)이 가장 많이 올랐고, 필수소비재만 약했습니다. 변동성지수(VIX)는 7% 넘게 내렸습니다.",
    "reactions": [
     {
-     "label": "다우",
-     "pct": -1.62,
-     "text": "-1.62% · 47,713.51"
+     "label": "나스닥",
+     "pct": 1.48,
+     "text": "+1.48% · 23,448.50"
     },
     {
      "label": "S&P500",
-     "pct": -1.3,
-     "text": "-1.30% · 6,893.46"
+     "pct": 1.17,
+     "text": "+1.17% · 6,974.08"
     },
     {
-     "label": "나스닥",
-     "pct": -0.87,
-     "text": "-0.87% · 23,106.43"
+     "label": "다우",
+     "pct": 0.43,
+     "text": "+0.43% · 47,916.42"
     },
     {
      "label": "필라델피아 반도체",
-     "pct": -0.52,
-     "text": "-0.52% · 8,840.19"
+     "pct": 5.99,
+     "text": "+5.99% · 9,369.93"
     },
     {
      "label": "VIX",
-     "pct": 1.71,
-     "text": "+1.71% · 25.03"
+     "pct": -7.44,
+     "text": "-7.44% · 23.51"
     }
    ],
    "sources": [
     {
-     "name": "Reuters",
-     "url": "https://www.reuters.com/business/wall-st-futures-rebound-oracle-results-ease-ai-nervousness-2026-12-15/"
+     "name": "CNBC(라이브)",
+     "url": "https://www.cnbc.com/2026/12/15/stock-market-today-live-updates.html"
     },
     {
-     "name": "야후 파이낸스(라이브)",
-     "url": "https://finance.yahoo.com/markets/live/stock-market-today-dow-slips-sp-500-and-nasdaq-pare-gains-as-oracle-stock-rises-bitcoin-drops-154553516.html"
+     "name": "야후 파이낸스 종가",
+     "url": "https://finance.yahoo.com/quote/%5ESOX/"
+    },
+    {
+     "name": "Biggo Finance",
+     "url": "https://finance.biggo.com/news/0c731293-f08a-417f-bbbf-c27268cf5c34"
     }
    ]
   },
   {
-   "time": "12/15 뉴욕장",
-   "tag": "금리·연준",
-   "title": "윌리엄스 뉴욕연은 총재 \"내년 추가 긴축 필요\" — 1월 인상 확률 82.7%",
-   "body": "존 윌리엄스 뉴욕 연방준비은행 총재가 물가를 목표로 되돌리려면 내년에 금리를 더 올려야 할 것 같다고 말했습니다. 도매물가까지 끈질기게 나오자 시카고상품거래소(CME) 페드워치 기준 1월 회의에서 0.25%포인트 이상 올릴 확률은 82.7%로 일주일 전(약 67%)보다 높아졌습니다. 연준은 12월 점도표에서 내년 두 번 더 올리는 그림을 내놨습니다. 골드만삭스는 '통화정책이 주식시장의 가장 큰 위험'이라며 1년 안 경기침체 확률을 15%에서 20%로 올렸습니다. 10년물 국채금리는 경기 걱정에 오히려 0.02%포인트 내린 4.84%였습니다.",
+   "time": "12/16 뉴욕장",
+   "tag": "AI·반도체",
+   "title": "\"중국에 칩 더 수출\" 트럼프 발언에 AMD +9.30%·암 +9.17%·엔비디아 +3.41%",
+   "body": "G20 정상회의 뒤 플로리다 만찬에서 트럼프 대통령이 '중국에 칩을 더 수출할 용의가 있다'고 말했다고 중국 신화통신·외교부가 전하자, 중국 매출 비중이 큰 반도체 설계·장비주가 일제히 올랐습니다. AMD는 9.30%, 암은 9.17%, 퀄컴은 7.69% 뛰었습니다. 전날 2025년 5월 이후 최저가로 마감했던 엔비디아도 3.41% 올랐지만, 올해 들어 여전히 약 35% 내린 상태입니다. 브로드컴(+3.07%)·마벨(+6.70%) 등 AI 맞춤형 칩주도 함께 올랐습니다.",
    "reactions": [
     {
-     "label": "1월 인상 확률",
-     "pct": null,
-     "text": "82.7% (1주 전 약 67%)"
+     "label": "AMD",
+     "pct": 9.3,
+     "text": "+9.30% · 454.45달러"
     },
     {
-     "label": "미 10년물",
-     "pct": null,
-     "text": "4.84% (-0.02%p)"
+     "label": "암(ARM)",
+     "pct": 9.17,
+     "text": "+9.17% · 170.79달러"
     },
     {
-     "label": "미 5년물",
-     "pct": null,
-     "text": "4.67% (-0.03%p)"
+     "label": "퀄컴",
+     "pct": 7.69,
+     "text": "+7.69%"
     },
     {
-     "label": "골드만 침체 확률",
-     "pct": null,
-     "text": "15% → 20%"
+     "label": "엔비디아",
+     "pct": 3.41,
+     "text": "+3.41% · 123.28달러"
+    },
+    {
+     "label": "브로드컴",
+     "pct": 3.07,
+     "text": "+3.07%"
     }
    ],
    "sources": [
     {
-     "name": "Reuters",
-     "url": "https://www.reuters.com/business/wall-st-futures-rebound-oracle-results-ease-ai-nervousness-2026-12-15/"
+     "name": "CNBC(칩 수출 발언)",
+     "url": "https://www.cnbc.com/2026/12/16/us-export-more-chips-china.html"
     },
     {
-     "name": "Reuters(윌리엄스 발언)",
-     "url": "https://www.reuters.com/business/feds-williams-says-some-further-tightening-us-monetary-policy-likely-2026-12-15/"
+     "name": "CNBC(라이브)",
+     "url": "https://www.cnbc.com/2026/12/15/stock-market-today-live-updates.html"
     },
     {
-     "name": "야후 파이낸스(라이브)",
-     "url": "https://finance.yahoo.com/markets/live/stock-market-today-dow-slips-sp-500-and-nasdaq-pare-gains-as-oracle-stock-rises-bitcoin-drops-154553516.html"
+     "name": "AP·CNN(야후)",
+     "url": "https://sg.news.yahoo.com/trump-told-xi-willing-export-131623430.html"
     }
    ]
   },
   {
-   "time": "12/15 22:30",
+   "time": "12/16 뉴욕장",
+   "tag": "급등락 종목",
+   "title": "애플-마이크론 85억달러 메모리 계약 — 마이크론 +7.87%, 샌디스크·WDC·시게이트 +11%",
+   "body": "애플이 미국 내 메모리 칩 개발을 늘리기 위해 마이크론과 약 85억달러 규모의 직접 투자 계약을 맺었다고 발표했습니다. 하루 뒤(17일) 실적 발표를 앞둔 마이크론은 7.87% 올라 801.79달러로 마감했습니다. 메모리 가격이 계속 오를 것이라는 기대에 저장장치주는 더 크게 뛰어 샌디스크 11.87%, 시게이트 11.14%, 웨스턴디지털 11.06% 올랐습니다. 슈퍼마이크로(+9.25%)·인텔(+4.54%)도 반도체 반등에 동참했습니다.",
+   "reactions": [
+    {
+     "label": "마이크론",
+     "pct": 7.87,
+     "text": "+7.87% · 801.79달러"
+    },
+    {
+     "label": "샌디스크",
+     "pct": 11.87,
+     "text": "+11.87%"
+    },
+    {
+     "label": "시게이트",
+     "pct": 11.14,
+     "text": "+11.14%"
+    },
+    {
+     "label": "웨스턴디지털",
+     "pct": 11.06,
+     "text": "+11.06%"
+    },
+    {
+     "label": "애플",
+     "pct": -0.34,
+     "text": "-0.34%"
+    }
+   ],
+   "sources": [
+    {
+     "name": "CNBC(라이브)",
+     "url": "https://www.cnbc.com/2026/12/15/stock-market-today-live-updates.html"
+    },
+    {
+     "name": "TipRanks",
+     "url": "https://www.tipranks.com/news/nasdaq-rallies-after-apples-8-5-billion-micron-deal"
+    },
+    {
+     "name": "Biggo Finance",
+     "url": "https://finance.biggo.com/news/0c731293-f08a-417f-bbbf-c27268cf5c34"
+    }
+   ]
+  },
+  {
+   "time": "12/16 22:30",
    "tag": "경제지표",
-   "title": "11월 생산자물가(PPI) 전월 -0.1% — 휘발유 빼면 서비스 물가는 +0.5%",
+   "title": "11월 소매판매 전월 0.0% — 예상 부합, 휘발유 빼면 소비 탄탄",
    "rows": [
     {
-     "label": "PPI 전월 대비",
-     "actual": "-0.1%",
-     "forecast": "-0.2%",
-     "previous": "0.1%"
+     "label": "소매판매 전월 대비",
+     "actual": "0.0%",
+     "forecast": "0.0%",
+     "previous": "0.3%"
     },
     {
-     "label": "PPI 전년 대비",
-     "actual": "5.7%",
-     "forecast": "5.9%",
-     "previous": "6.3%"
-    },
-    {
-     "label": "근원 PPI(식품·에너지·무역 제외) 전월",
-     "actual": "0.4%",
+     "label": "소매판매 전년 대비",
+     "actual": "6.2%",
      "forecast": "—",
-     "previous": "0.4%"
+     "previous": "—"
     },
     {
-     "label": "근원 PPI(식품·에너지·무역 제외) 전년",
-     "actual": "4.9%",
+     "label": "자동차 제외 전월 대비",
+     "actual": "0.0%",
      "forecast": "—",
      "previous": "—"
     }
    ],
-   "note": "휘발유(-15.6%) 급락으로 상품 물가는 -1.4%였지만 서비스 물가가 0.5% 올라 '물가가 쉽게 안 잡힌다'는 해석이 우세했습니다. 이전 값은 10월 수정치(미 노동통계국).",
+   "note": "휘발유 가격 하락으로 주유소 매출이 줄었지만 다른 곳 소비는 강해, 4분기 성장 둔화가 생각보다 덜할 수 있다는 평가(로이터). 매출액 7,487억달러. 이전 값은 10월 수정치.",
    "reactions": [
     {
-     "label": "상품 물가",
-     "pct": -1.4,
-     "text": "-1.4% (휘발유 -15.6%)"
-    },
-    {
-     "label": "서비스 물가",
-     "pct": 0.5,
-     "text": "+0.5%"
+     "label": "11월 소매판매",
+     "pct": null,
+     "text": "7,487억달러 (전년 +6.2%)"
     },
     {
      "label": "장 반응",
      "pct": null,
-     "text": "발표 뒤 오전 11시께 3대 지수 상승분 반납"
+     "text": "예상 부합으로 큰 영향 없음, 10년물 금리 소폭 상승"
     }
    ],
    "sources": [
     {
-     "name": "미 노동통계국(BLS)",
-     "url": "https://www.bls.gov/news.release/ppi.nr0.htm"
+     "name": "미 인구조사국",
+     "url": "https://www.census.gov/retail/sales.html"
     },
-    {
-     "name": "CNBC",
-     "url": "https://www.cnbc.com/2026/12/15/wholesale-prices-fell-0point1percent-in-november-but-core-excluding-food-and-energy-rose-0point4percent.html"
-    },
-    {
-     "name": "FXStreet(예상치)",
-     "url": "https://www.fxstreet.com/news/us-producer-price-index-rises-57-yoy-in-november-vs-59-expected-202612151335"
-    }
-   ]
-  },
-  {
-   "time": "12/15 뉴욕장",
-   "tag": "AI·반도체",
-   "title": "오라클 +9.89% 날았지만 엔비디아 -3.59% 19개월 최저 — AI주 온도차",
-   "body": "오라클은 클라우드 매출이 80% 늘고 다음 분기 매출 전망이 예상을 웃돈 데다 구글·메타와 420억달러 규모 새 계약을 발표해 S&P500에서 가장 많이 올랐습니다. 하지만 AI 투자 수익과 자금 조달 걱정이 남아 기술·통신 업종 전체는 내렸습니다. 엔비디아는 미국 수출 통제 조사 속에 중국행 AI 칩 일부 출하를 멈췄다는 로이터 보도까지 겹치며 119.18달러로 마감해 2025년 5월 이후 가장 낮았고, 10월 고점 대비 시가총액이 약 절반으로 줄었습니다. AMD는 1.78% 올랐습니다.",
-   "reactions": [
-    {
-     "label": "오라클",
-     "pct": 9.89,
-     "text": "+9.89% · 108.35달러"
-    },
-    {
-     "label": "엔비디아",
-     "pct": -3.59,
-     "text": "-3.59% · 119.18달러"
-    },
-    {
-     "label": "AMD",
-     "pct": 1.78,
-     "text": "+1.78%"
-    },
-    {
-     "label": "마이크로소프트",
-     "pct": -1.38,
-     "text": "-1.38%"
-    },
-    {
-     "label": "메타",
-     "pct": -0.22,
-     "text": "-0.22%"
-    }
-   ],
-   "sources": [
     {
      "name": "Reuters",
-     "url": "https://www.reuters.com/business/wall-st-futures-rebound-oracle-results-ease-ai-nervousness-2026-12-15/"
+     "url": "https://www.reuters.com/business/us-retail-sales-unchanged-november-expected-2026-12-16/"
     },
     {
-     "name": "Reuters(엔비디아 중국 출하 중단)",
-     "url": "https://www.reuters.com/world/china/nvidia-halts-china-shipments-ai-chips-that-comply-with-us-export-rules-sources-2026-12-15/"
-    },
-    {
-     "name": "야후 파이낸스(라이브)",
-     "url": "https://finance.yahoo.com/markets/live/stock-market-today-dow-slips-sp-500-and-nasdaq-pare-gains-as-oracle-stock-rises-bitcoin-drops-154553516.html"
+     "name": "Trading Economics(예상치)",
+     "url": "https://tradingeconomics.com/united-states/retail-sales"
     }
    ]
   },
   {
-   "time": "12/15 뉴욕장",
+   "time": "12/16 뉴욕장",
+   "tag": "정책·미중",
+   "title": "트럼프-시진핑 만찬 \"칩 협력\" — 백악관 확인 없고, 관세 휴전은 1월 10일 만료",
+   "body": "중국 외교부와 신화통신은 트럼프 대통령과 시진핑 주석이 15일 밤 마이애미 도럴 리조트 만찬에서 '양국에 이익이 되도록 반도체에서 협력하기로 했다'고 밝혔습니다. 다만 어떤 칩을, 수출 규제를 어떻게 바꿀지는 나오지 않았고 백악관은 아직 이 내용을 확인하지 않았습니다. 중국 측 발표에는 1월 10일 끝나는 미중 관세 휴전 연장 이야기도 없었습니다. 미국 의회에서는 여야 모두 중국의 AI 칩 확보를 막으려는 움직임이 있어 실제 수출 확대까지는 넘어야 할 산이 많습니다.",
+   "reactions": [
+    {
+     "label": "미중 관세 휴전",
+     "pct": null,
+     "text": "2027년 1월 10일 만료"
+    },
+    {
+     "label": "필라델피아 반도체",
+     "pct": 5.99,
+     "text": "+5.99%"
+    },
+    {
+     "label": "인텔",
+     "pct": 4.54,
+     "text": "+4.54%"
+    }
+   ],
+   "sources": [
+    {
+     "name": "CNBC",
+     "url": "https://www.cnbc.com/2026/12/16/us-export-more-chips-china.html"
+    },
+    {
+     "name": "Fox News",
+     "url": "https://www.foxnews.com/politics/china-says-trump-told-xi-us-willing-export-more-chips"
+    },
+    {
+     "name": "AP·CNN(야후)",
+     "url": "https://sg.news.yahoo.com/trump-told-xi-willing-export-131623430.html"
+    }
+   ]
+  },
+  {
+   "time": "12/16 뉴욕장",
    "tag": "유가·원자재",
-   "title": "국제유가 4개월 최저 — 브렌트 83.17달러(-1.9%), 에너지주 -2%대",
-   "body": "내년 공급 과잉 걱정이 사우디아라비아 감산과 호르무즈 해협 인근 유조선 공격 소식을 눌렀습니다. 브렌트유는 배럴당 83.17달러, 서부텍사스유(WTI)는 76.08달러로 둘 다 1.9% 내려 8월 초 이후 가장 낮게 마감했습니다. 브렌트는 10월 30일(117.64달러)보다 약 29% 싼 수준입니다. 유가 하락에 S&P500 에너지 업종이 2% 넘게 빠져 가장 많이 내린 업종이 됐습니다. 반면 금 선물은 1.02% 올랐습니다.",
+   "title": "국제유가 하루 만에 3% 반등 — 미 원유 재고 깜짝 감소·걸프 유조선 공격",
+   "body": "미국 원유 재고가 예상과 달리 줄었고, 걸프 해역에서 유조선이 또 공격받으면서 전날 4개월 최저까지 내려갔던 유가가 반등했습니다. 브렌트유는 3.62% 오른 배럴당 86.18달러, 서부텍사스유(WTI)는 2.97% 오른 78.34달러로 마감했습니다. 브렌트는 11월 5일 이후 하루 상승 폭이 가장 컸습니다. 다만 수요 약화와 공급 과잉 걱정이 오름폭을 제한했고, 금 선물은 달러 강세에 1.68% 내렸습니다.",
    "reactions": [
     {
      "label": "브렌트유",
-     "pct": -1.9,
-     "text": "83.17달러 (정산가)"
+     "pct": 3.62,
+     "text": "86.18달러 (정산가)"
     },
     {
      "label": "WTI",
-     "pct": -1.9,
-     "text": "76.08달러 (정산가)"
-    },
-    {
-     "label": "에너지 ETF(XLE)",
-     "pct": -2.3,
-     "text": "-2.30%"
+     "pct": 2.97,
+     "text": "78.34달러 (정산가)"
     },
     {
      "label": "금 선물",
-     "pct": 1.02,
-     "text": "+1.02% · 3,727.4달러"
+     "pct": -1.68,
+     "text": "3,675.2달러"
+    },
+    {
+     "label": "에너지 ETF(XLE)",
+     "pct": 0.4,
+     "text": "+0.40%"
     }
    ],
    "sources": [
     {
      "name": "Reuters(유가)",
-     "url": "https://www.reuters.com/business/energy/oil-slips-surplus-concerns-even-saudi-arabia-cuts-output-2026-12-15/"
+     "url": "https://www.reuters.com/business/energy/oil-prices-edge-higher-us-inventory-draw-2026-12-16/"
     },
     {
-     "name": "Invezz",
-     "url": "https://invezz.com/ng/news/2026/12/15/oil-price-today-brent-hits-lowest-since-early-august-as-surplus-fears-bite/"
-    },
-    {
-     "name": "Reuters(증시 마감)",
-     "url": "https://www.reuters.com/business/wall-st-futures-rebound-oracle-results-ease-ai-nervousness-2026-12-15/"
+     "name": "FinanceFeeds",
+     "url": "https://financefeeds.com/oil-price-today-brent-85-wednesday-rebounds-after-surprise-us-stock-draw-bull-90-bear-82/"
     }
    ]
   },
   {
-   "time": "12/15 뉴욕장",
-   "tag": "급등락 종목",
-   "title": "클라우드플레어 +10.31% 사상 최대 86억달러 AI 계약 — 화이자 -4.86% 내년 역성장 전망",
-   "body": "클라우드플레어는 미국의 한 AI 연구소와 7년간 86억달러가 넘는 계약을 맺었다고 밝혀 회사 역사상 가장 큰 계약에 주가가 10% 넘게 뛰었습니다. AI 에이전트가 늘며 컴퓨팅 수요가 빠르게 커진다는 신호로 읽혔습니다. 화이자는 내년 매출과 이익이 5% 넘게 줄어들 것이라고 밝혀 4.86% 내렸습니다. 테슬라는 유럽연합(EU)이 주행 보조 기능 도입을 승인해 0.99% 올랐지만 경기소비재 업종 전체는 약세였습니다.",
+   "time": "12/16 뉴욕장",
+   "tag": "금리·달러",
+   "title": "달러 21개월 최고·10년물 4.89% — 은행주는 12일 연속 하락 끝에 반등",
+   "body": "시장이 연준의 내년 추가 금리 인상을 점점 더 반영하면서 달러는 21개월 만의 최고 수준으로 올랐습니다. 달러인덱스는 0.82% 오른 106.59, 10년물 국채금리는 0.05%포인트 오른 4.89%였습니다. 뱅크오브아메리카는 3월까지 두 번 더 올린 뒤 멈출 것으로 봤습니다. 은행주 ETF(KBE)는 전날까지 사상 최장인 12거래일 연속 하락해 약세장(고점 대비 -20%)에 들어갔고, 이날은 0.68% 반등했습니다.",
    "reactions": [
     {
-     "label": "클라우드플레어",
-     "pct": 10.31,
-     "text": "+10.31% · 343.65달러"
+     "label": "달러인덱스",
+     "pct": 0.82,
+     "text": "106.59"
     },
     {
-     "label": "화이자",
-     "pct": -4.86,
-     "text": "-4.86% · 26.60달러"
-    },
-    {
-     "label": "테슬라",
-     "pct": 0.99,
-     "text": "+0.99% · 366.18달러"
-    },
-    {
-     "label": "머크",
-     "pct": -2.18,
-     "text": "-2.18%"
-    }
-   ],
-   "sources": [
-    {
-     "name": "야후 파이낸스(라이브)",
-     "url": "https://finance.yahoo.com/markets/live/stock-market-today-dow-slips-sp-500-and-nasdaq-pare-gains-as-oracle-stock-rises-bitcoin-drops-154553516.html"
-    },
-    {
-     "name": "Reuters",
-     "url": "https://www.reuters.com/business/wall-st-futures-rebound-oracle-results-ease-ai-nervousness-2026-12-15/"
-    },
-    {
-     "name": "Boston Herald(AP)",
-     "url": "https://www.bostonherald.com/2026/12/15/wall-street-oracle/"
-    }
-   ]
-  },
-  {
-   "time": "12/15 뉴욕장",
-   "tag": "전망·금융주",
-   "title": "JP모건·제프리스 S&P500 목표 하향 — 금융주 5거래일 연속 하락",
-   "body": "JP모건은 S&P500 목표치를 7,700으로, 제프리스는 9,000에서 8,200으로 낮췄습니다. 금융 여건이 빡빡해지고 AI 투자 결과가 불확실해 주가를 누를 수 있다는 이유입니다. 고금리 부담에 금융 업종은 5거래일 연속 내렸고, 야후 파이낸스는 AI에서 시작된 매도세가 은행주로 번졌다고 전했습니다. 다우 구성 종목 중에서는 IBM·엔비디아·머크의 하락 폭이 컸습니다.",
-   "reactions": [
-    {
-     "label": "금융 ETF(XLF)",
-     "pct": -1.58,
-     "text": "-1.58%"
-    },
-    {
-     "label": "JP모건",
-     "pct": -1.24,
-     "text": "-1.24%"
-    },
-    {
-     "label": "IBM",
-     "pct": -1.88,
-     "text": "-1.88%"
-    },
-    {
-     "label": "제프리스 목표",
+     "label": "미 10년물",
      "pct": null,
-     "text": "9,000 → 8,200"
+     "text": "4.89% (+0.05%p)"
+    },
+    {
+     "label": "미 5년물",
+     "pct": null,
+     "text": "4.72% (+0.05%p)"
+    },
+    {
+     "label": "은행 ETF(KBE)",
+     "pct": 0.68,
+     "text": "+0.68% · 12일 연속 하락 뒤 반등"
     }
    ],
    "sources": [
     {
-     "name": "Reuters",
-     "url": "https://www.reuters.com/business/wall-st-futures-rebound-oracle-results-ease-ai-nervousness-2026-12-15/"
+     "name": "CNBC(라이브)",
+     "url": "https://www.cnbc.com/2026/12/15/stock-market-today-live-updates.html"
     },
     {
-     "name": "Reuters(제프리스 목표 하향)",
-     "url": "https://www.reuters.com/business/jefferies-cuts-2027-sp-500-target-market-risks-mount-2026-12-15/"
+     "name": "야후 파이낸스(10년물)",
+     "url": "https://finance.yahoo.com/quote/%5ETNX/"
     },
     {
-     "name": "야후 파이낸스(라이브)",
-     "url": "https://finance.yahoo.com/markets/live/stock-market-today-dow-slips-sp-500-and-nasdaq-pare-gains-as-oracle-stock-rises-bitcoin-drops-154553516.html"
+     "name": "Trading Economics",
+     "url": "https://tradingeconomics.com/united-states/government-bond-yield"
     }
    ]
   },
   {
-   "time": "12/16 06:00",
-   "tag": "달러·코인",
-   "title": "비트코인 4만5천달러대, 약 3년 만의 저점권 — '달러 매수'가 가장 붐비는 거래",
-   "body": "연준의 매파적 태도와 강한 달러에 비트코인이 한때 4만5천달러 근처까지 떨어져 12월 들어 두 번째로 약 3년 만의 저점을 찍었습니다. 글래스노드는 비트코인이 최근 석 달 동안 기술·반도체주와 가장 비슷하게 움직였다며 추가 저점 가능성을 경고했습니다. 뱅크오브아메리카 12월 펀드매니저 조사에서는 '달러 매수'(25%)가 거의 4년 만에 가장 붐비는 거래로 꼽혔습니다. 달러인덱스는 105.76으로 소폭 내렸습니다.",
+   "time": "12/17 06:00",
+   "tag": "코인",
+   "title": "비트코인 한때 4만2천달러대 — 스트래티지 -5.51%, 이더리움은 시총 3위로",
+   "body": "달러 강세와 상장지수펀드(ETF) 자금 유출, 기업들이 보유한 비트코인에 대한 불안이 겹치며 비트코인은 장중 5% 넘게 빠져 4만2천달러대까지 내려갔습니다. 이더리움도 6% 내리며 테더(달러 연동 코인)에 시가총액 2위 자리를 내줬습니다. 비트코인을 가장 많이 가진 기업 스트래티지는 5.51%, 코인베이스는 4.13% 내렸습니다. 반도체가 반등한 날에도 코인은 약세를 이어갔습니다.",
    "reactions": [
     {
      "label": "비트코인",
-     "pct": -2.18,
-     "text": "약 45,300달러 (06:07 기준)"
+     "pct": -1.2,
+     "text": "약 43,700달러 (야후 일봉)"
     },
     {
-     "label": "달러인덱스",
-     "pct": -0.15,
-     "text": "105.76"
+     "label": "스트래티지",
+     "pct": -5.51,
+     "text": "-5.51%"
     },
     {
-     "label": "앤트로픽",
-     "pct": 4.88,
-     "text": "+4.88% · 사상 최고가 경신"
+     "label": "코인베이스",
+     "pct": -4.13,
+     "text": "-4.13%"
     }
    ],
    "sources": [
     {
-     "name": "야후 파이낸스(라이브)",
-     "url": "https://finance.yahoo.com/markets/live/stock-market-today-dow-slips-sp-500-and-nasdaq-pare-gains-as-oracle-stock-rises-bitcoin-drops-154553516.html"
+     "name": "CNBC(라이브)",
+     "url": "https://www.cnbc.com/2026/12/15/stock-market-today-live-updates.html"
     },
     {
-     "name": "야후 파이낸스(비트코인 시세)",
+     "name": "야후 파이낸스(비트코인)",
      "url": "https://finance.yahoo.com/quote/BTC-USD/"
     }
    ]
