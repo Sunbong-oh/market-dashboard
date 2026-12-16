@@ -1233,6 +1233,8 @@ def build_close():
         if chart:
             fchart = futures_chart(p)
             html = (p / "장마감 수급체크.html").read_text(encoding="utf-8")
+            # 나스닥 선물도 미니차트를 그린다(사용자 지시 2026-12-16). 옛 리포트에 구워진 목록에 CME@NQ 를 더한다. 자료는 live_snapshot.add_nq
+            html = html.replace('MINI_IDS = ["KGG01P", "QGG01P"]', 'MINI_IDS = ["KGG01P", "QGG01P", "CME@NQ"]')
             (dest / "index.html").write_text(
                 with_extra(with_nav(html, "../../", "close/"), close_extra(lines, days, p.name, "../", fchart)),
                 encoding="utf-8")
