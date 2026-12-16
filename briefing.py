@@ -322,13 +322,14 @@ def build_script(data):
     if movers:
         say(f"{GAP}AI 기업 급등락입니다.{P}{AI_MOVE:.0f}% 넘게 움직인 종목을 보겠습니다.")
         notes = data.get("notes")
-        # 해설은 그 해설이 다루는 종목(처음 이름이 나오는 급등락 종목, 없으면 첫 종목)을 읽은 바로 뒤에 붙인다
-        at = next((m["name"] for m in movers if notes and m["name"].split()[0] in notes), movers[0]["name"])
+        # 해설은 그 해설이 다루는 종목(처음 이름이 나오는 급등락 종목)을 읽은 바로 뒤에 붙인다.
+        # 해설이 급등락 종목 이야기가 아니면(예: 마이크론 해설인데 급등락 종목은 코어위브) 종목들을 다 읽은 뒤에 붙인다.
+        at = next((m["name"] for m in movers if notes and m["name"].split()[0] in notes), movers[-1]["name"])
         for m in movers:
             s = f"{m['name']} {pct(m['chg'], 1)} {'급등' if m['chg'] > 0 else '급락'}."
             if m.get("why"):
                 s += f" 관련 기사는, {speakable(m['why'])}" + ("" if m["why"].endswith("?") else ".")
-                extra = distinct([h for h in m.get("heads") or [] if reason_score(m["name"], h) > 0], seen=[m["why"]], limit=1)
+                extra = distinct([h for h in m.get("heads") or [] if reason_score(m["name"], h, m["chg"]) > 0], seen=[m["why"]], limit=1)
                 if extra:
                     s += f" 또, {speakable(extra[0])}" + ("" if extra[0].endswith("?") else ".")
             say(s)
@@ -522,10 +523,19 @@ NOISE = re.compile(r"움직였습니다|전체 분석|주식 분석|\([A-Z]{2,5}
                    r"美증시|미국 증시|오늘의|체크포인트|총정리|모음|TOP ?\d|\d+선")
 
 
-def reason_score(name, t):
-    """기사 제목이 그 종목의 등락 이유로 쓸 만한지 점수. 0 이하는 버린다."""
+# 등락 방향과 반대인 기사는 이유가 될 수 없다(2026-12-17 코어위브 +14.4% 급등에 '15% 급락·목표주가 하향' 옛 기사를 읽음)
+UP_WORD = re.compile(r"급등|폭등|상승|반등|강세|뛰|치솟|상향|날개|랠리|신고가|올라|오른|날아|훨훨|수혜|호재|호실적")
+DOWN_WORD = re.compile(r"급락|폭락|하락|약세|추락|곤두박질|떨어|밀려|하향|공포|쇼크|내려|내린|빠져|우려")
+
+
+def reason_score(name, t, c=None):
+    """기사 제목이 그 종목의 등락 이유로 쓸 만한지 점수. 0 이하는 버린다. c(등락률)를 주면 반대 방향 기사는 버린다."""
     if name.split()[0] not in t or NOISE.search(t):
         return 0
+    if c is not None:  # 같은 방향 낱말이 있어야 이유로 쓴다(반대 방향만 있거나 방향이 없는 기사는 버림)
+        up, down = bool(UP_WORD.search(t)), bool(DOWN_WORD.search(t))
+        if (c > 0 and not up) or (c < 0 and not down) or (c > 0 and down and not up) or (c < 0 and up and not down):
+            return 0
     latin = sum(ch.isascii() and ch.isalpha() for ch in t)
     if latin > len(t) * 0.35:  # 영문이 많은 제목은 기계 번역·원문 그대로인 경우가 대부분
         return 0
@@ -627,9 +637,10 @@ def market_issues(data, already=()):
 def move_reason(name, c):
     """('{종목} 주가 when:1d' 국내 기사 중 주가에 영향을 줄 재료가 담긴 제목(없으면 None), 그 종목의 오늘 기사 제목들)."""
     import dashboard as d
-    items = sorted(d.google_news(f"{name} 주가 when:1d"), key=lambda n: -n["ts"])
+    cutoff = datetime.now(timezone.utc).timestamp() - 20 * 3600  # 간밤 미국장(전날 22:30~06:00 KST) 무렵 기사만
+    items = sorted((n for n in d.google_news(f"{name} 주가 when:1d") if n["ts"] >= cutoff), key=lambda n: -n["ts"])
     heads = [n["title"] for n in items[:12]]
-    scored = sorted(((reason_score(name, t), -i, t) for i, t in enumerate(heads)), reverse=True)
+    scored = sorted(((reason_score(name, t, c), -i, t) for i, t in enumerate(heads)), reverse=True)
     why = scored[0][2] if scored and scored[0][0] > 0 else None
     return why, heads
 
