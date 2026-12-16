@@ -1003,6 +1003,17 @@ def main():
     except Exception as e:
         print("증시 소식 실패:", type(e).__name__, e, file=sys.stderr)
     text = build_script(data)
+    # 검사기: 실제 시세와 반대 방향 기사·검증 에이전트가 빼라고 한 문장을 빼고 기록한다(briefing_check.py)
+    import briefing_check
+    fixes = briefing_check.load_fixes(now)
+    try:
+        text, check_log = briefing_check.check(text, data, fixes)
+        check_log += briefing_check.check_issues(now, data)
+    except Exception as e:  # 검사가 실패해도 음성은 만든다
+        print("원고 검사 실패:", type(e).__name__, e, file=sys.stderr)
+        check_log = [{"kind": "검사 실패", "text": type(e).__name__, "why": str(e)[:200]}]
+    for x in check_log:
+        print("검사:", x["kind"], "|", x["text"][:80], "|", x["why"])
     plain = re.sub(f"{PAUSE}+", " ", text).replace(SLOW, "").replace(SLOW_END, "").replace(" \n", "\n").strip()  # 피드 설명·원고 파일용
     TXT.write_text(plain, encoding="utf-8")
     print(f"원고 {len(plain)}자 (약 {len(plain) / CPM + text.count(PAUSE) * 0.5 / 60:.1f}분)\n" + text)
@@ -1014,7 +1025,9 @@ def main():
     secs = mp3_seconds(MP3, kbps)
     print(f"음성 생성: {MP3} ({MP3.stat().st_size // 1024}KB, 약 {secs // 60}분 {secs % 60}초)")
     if "--pod" in sys.argv:
-        update_feed(Path(sys.argv[sys.argv.index("--pod") + 1]), MP3, plain, now, kbps)
+        pod = Path(sys.argv[sys.argv.index("--pod") + 1])
+        update_feed(pod, MP3, plain, now, kbps)
+        briefing_check.save(pod, now, plain, check_log, fixes)
     if "--notify" in sys.argv:
         send_audio(MP3, f"{now.month}/{now.day} 출근길 미국 증시 브리핑")
 

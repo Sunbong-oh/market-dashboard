@@ -50,3 +50,5 @@
 !/kb_overseas_tickers.txt
 !/docs/
 !/rates/
+!/briefing_check.py
+!/briefing_fix/
