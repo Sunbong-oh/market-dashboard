@@ -120,6 +120,7 @@ GitHub Pages 주식 홈페이지(https://sunbong-oh.github.io/market-dashboard/)
 - 파일 `earnings_flash/<YYYYMMDD(발표 KST 날짜)>-<한글 회사명>.json`. 형식은 기존 카드(메타·테슬라·넷플릭스)와 같게:
   day, time(KST), company, period, verdict, rows[[항목, 값, 비교, 판정]], guidance[], sym[[야후심볼, 표시 이름]], sources[[제목, URL]], px.
 - 수치는 회사 발표문(SEC 8-K) 포함 2곳 이상 교차 확인, 컨센서스와 비교. 콜 전이면 guidance 첫 줄 "컨퍼런스콜(HH:MM 한국시간) 후 업데이트".
+- 위스퍼 넘버 대비(사용자 지시 2026-12-18): rows 의 '조정 EPS' 바로 아래에 '위스퍼 대비' 줄을 넣는다. 값은 `https://www.earningswhispers.com/epsdetails/<심볼>` 페이지 본문('The Earnings Whisper number was')에서 읽는다(옛 api 주소는 410 Gone). 그 사이트의 실제치가 회사 공시와 다르면 공시 기준으로 계산하고 차이를 적는다. 못 구하면 '위스퍼 확인 불가'.
 - 주가 반응은 `python earnings_px.py <카드>` 로 채운다(c = 발표 전 종가 대비, d1 = 발표 뒤 첫 정규장 종가).
 - 실적 발표 감지: `python earnings_sec.py --hours 30` (SEC 8-K Item 2.02 / 해외 6-K). 캘린더 날짜는 틀릴 수 있다.
 - 매시간 점검은 먼저 `python earnings_gate.py` 를 돌린다. `NO_WORK` 면 웹 검색·카드 작성 없이 '·' 만 남기고 끝낸다(토큰 절약). 할 일이 있으면 NEW/LIVE/CAL/CALL/D1 줄로 알려 준다.
