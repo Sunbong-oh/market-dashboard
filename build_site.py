@@ -2595,7 +2595,7 @@ EARN_CSS = """
 .earn h2 .pvb{display:inline-block;font-size:12px;font-weight:800;color:#fff;background:var(--muted);border-radius:999px;padding:2px 8px;margin-right:6px;vertical-align:2px}
 .earn .vd{font-size:15px;font-weight:800;color:var(--up);margin:4px 0 8px}
 .earn table{width:100%;border-collapse:collapse;font-size:14px}.earn td{padding:6px 4px;border-top:1px solid var(--line);vertical-align:top}
-.earn td:first-child{color:var(--muted);font-weight:700;white-space:nowrap}.earn td.v{font-weight:800}.earn td.c{overflow-wrap:anywhere}
+.earn td:first-child{color:var(--muted);font-weight:700;white-space:nowrap}.earn td.wh{color:var(--text);font-weight:900}.earn td.v{font-weight:800}.earn td.c{overflow-wrap:anywhere}
 .home{max-width:100%;overflow-x:clip}
 @media(max-width:560px){.earn table,.earn tbody{display:block}.earn tr{display:grid;grid-template-columns:1fr auto;column-gap:10px;padding:6px 0;border-top:1px solid var(--line)}
 .earn td{border-top:0;padding:1px 4px}.earn td.v{text-align:right}.earn td.c{grid-column:1/-1;padding-top:2px}.earn td.c .j{margin-right:6px}.earn td.c .j+br{display:none}}
@@ -2740,7 +2740,7 @@ def earn_px_html(item):
 
 def earn_card(e, key):
     """실적 속보 카드 한 장 (홈페이지와 텔레그램 이미지 earnings_notify.py 가 같이 쓴다)."""
-    rows = "".join(f'<tr><td>{escape(r[0])}</td><td class="v">{escape(r[1])}</td><td class="c">'
+    rows = "".join(f'<tr><td{" class=wh" if "위스퍼" in r[0] else ""}>{escape(r[0])}</td><td class="v">{escape(r[1])}</td><td class="c">'
                    f'{f"<b class=j>{escape(r[3])}</b><br>" if r[3] else ""}{escape(r[2])}</td></tr>' for r in e.get("rows") or [])
     guide = "".join(f"<li>{escape(g)}</li>" for g in e.get("guidance") or [])
     src = " · ".join(f'<a href="{escape(u)}" target="_blank" rel="noopener">{escape(t)}</a>' for t, u in e.get("sources") or [])
