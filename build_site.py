@@ -927,9 +927,9 @@ function futChart(el,d,live){
  if(pvIn&&pvY-T>=20&&B-pvY>=16)pvSvg+='<text x="'+(L-6)+'" y="'+(pvY+4).toFixed(1)+'" text-anchor="end" fill="#6b7385" font-size="13">전일 '+f2(prev)+'</text>';
  /* 지수 저점 표기(사용자 지시 2026-12-18): 오늘 지수의 가장 낮은 값에 점선과 점, 왼쪽에 '저점' 값 */
  var lw=bars[0];bars.forEach(function(p){if(p[1]<lw[1])lw=p});
- var lwY=sf.y(lw[1]),lwSvg='<line x1="'+L+'" y1="'+lwY.toFixed(1)+'" x2="'+R+'" y2="'+lwY.toFixed(1)+'" stroke="#1c6dd0" stroke-dasharray="2 4" opacity=".7"/>'+
-  '<circle cx="'+x(lw[0]).toFixed(1)+'" cy="'+lwY.toFixed(1)+'" r="4" fill="#fff" stroke="#1c6dd0" stroke-width="2"/>'+
-  '<text x="'+(L-6)+'" y="'+(lwY-(pvIn&&Math.abs(lwY-pvY)<16?-12:-4)).toFixed(1)+'" text-anchor="end" fill="#1c6dd0" font-size="13">저점 '+f2(lw[1])+'</text>';
+ var lwY=sf.y(lw[1]),lwSvg='<line x1="'+L+'" y1="'+lwY.toFixed(1)+'" x2="'+R+'" y2="'+lwY.toFixed(1)+'" stroke="#1c2330" stroke-dasharray="2 4" opacity=".75"/>'+
+  '<circle cx="'+x(lw[0]).toFixed(1)+'" cy="'+lwY.toFixed(1)+'" r="4.5" fill="#1c2330" stroke="#fff" stroke-width="1.5"/>'+
+  '<text x="'+(L-6)+'" y="'+(lwY-(pvIn&&Math.abs(lwY-pvY)<16?-12:-4)).toFixed(1)+'" text-anchor="end" fill="#1c2330" font-size="13" font-weight="700">저점 '+f2(lw[1])+'</text>';
  var ixUp=ch!=null&&sf.y(last)-T>=46,ixSvg='';
  if(ch!=null){var ixX=x(lf[0]),ixY=sf.y(last),ixC=ch>0?CUP:ch<0?CDN:C0,ixS=ch>0?'▲':ch<0?'▼':'';
   ixSvg='<circle cx="'+ixX.toFixed(1)+'" cy="'+ixY.toFixed(1)+'" r="4.5" fill="#1c2330" stroke="#fff" stroke-width="1.5"/>'+
