@@ -833,7 +833,7 @@ function sumHtml(d,live,ib,inm,pv){
  var base=raw(rows[0]);  /* 09:00(또는 그 뒤 첫 기록) 값을 0으로 */
  var pts=rows.map(function(r){return [tm(r.t),raw(r)-base,r]});
  var lp=pts[pts.length-1],cur=lp[1],r=lp[2];
- var END=live?Math.min(420,Math.max(lp[0]+30,90)):420,W=640,H=372,L=92,R=548,T1=14,B1=206,T2=240,B2=334;
+ var END=live?Math.min(420,Math.max(lp[0]+30,90)):420,W=640,H=310,L=92,R=548,T1=14,B1=262,T2=14,B2=262;
  var x=function(m){return L+(R-L)*(m-15)/(END-15)};
  var n0=function(a){return Math.round(a).toLocaleString('ko-KR')},sg=function(a){return (a>0?'+':a<0?'-':'')+n0(Math.abs(a))};
  var f2=function(a){return a.toLocaleString('ko-KR',{minimumFractionDigits:2,maximumFractionDigits:2})};
@@ -842,9 +842,10 @@ function sumHtml(d,live,ib,inm,pv){
  var hm2=function(m){var h=m+525;return ('0'+Math.floor(h/60)).slice(-2)+':'+('0'+h%60).slice(-2)};
  /* 가로 눈금 + 두 칸을 가로지르는 세로선 */
  var step=[15,30,60,90].filter(function(q){return (END-15)/q<=6})[0]||90,grid='';
- for(var m=15;m<=END;m+=step)grid+='<line x1="'+x(m)+'" y1="'+T1+'" x2="'+x(m)+'" y2="'+B2+'" stroke="#e3e6ec"/><text x="'+x(m)+'" y="'+(B2+22)+'" text-anchor="middle">'+hm2(m)+'</text>';
+ for(var m=15;m<=END;m+=step)grid+='<line x1="'+x(m)+'" y1="'+T1+'" x2="'+x(m)+'" y2="'+B2+'" stroke="#e3e6ec"/><text x="'+x(m)+'" y="'+(B2+24)+'" text-anchor="middle">'+hm2(m)+'</text>';
  var ib2=(ib||[]).filter(function(p){return p[0]>=15&&p[0]<=END}),svg='',pcs='',idxOK=ib2.length>=2;
  /* ── 위 칸: 지수(전일 대비). 전일 종가보다 위는 빨강, 아래는 파랑 ── */
+ var idxLayer='',idxDefs='';
  var bs=pv!=null&&pv?pv:(ib2.length?ib2[0][1]:0);
  var body='<rect x="'+L+'" y="'+T1+'" width="'+(R-L)+'" height="'+(B1-T1)+'" fill="#fafbfc" stroke="#e3e6ec"/>';
  if(idxOK){
@@ -853,40 +854,35 @@ function sumHtml(d,live,ib,inm,pv){
   var ipath=ib2.map(function(p,i){return (i?'L':'M')+x(p[0]).toFixed(1)+','+iy(p[1]).toFixed(1)}).join(' '),ilp=ib2[ib2.length-1];
   var iarea=ipath+' L'+x(ilp[0]).toFixed(1)+','+by.toFixed(1)+' L'+x(ib2[0][0]).toFixed(1)+','+by.toFixed(1)+' Z';
   var clip='<clipPath id="'+id+'iu"><rect x="'+L+'" y="'+T1+'" width="'+(R-L)+'" height="'+Math.max(0,by-T1).toFixed(1)+'"/></clipPath><clipPath id="'+id+'id"><rect x="'+L+'" y="'+by.toFixed(1)+'" width="'+(R-L)+'" height="'+Math.max(0,B1-by).toFixed(1)+'"/></clipPath>';
-  var seg=function(c,col){return '<g clip-path="url(#'+id+c+')"><path d="'+iarea+'" fill="'+col+'" opacity=".10"/><path d="'+ipath+'" fill="none" stroke="'+col+'" stroke-width="2.6" stroke-linejoin="round"/></g>'};
+  var seg=function(c,col){return '<g clip-path="url(#'+id+c+')"><path d="'+ipath+'" fill="none" stroke="#1c2330" stroke-width="2.4" stroke-linejoin="round"/></g>'};
   var hiP=ib2[0],loP=ib2[0];ib2.forEach(function(p){if(p[1]>hiP[1])hiP=p;if(p[1]<loP[1])loP=p});
   var guide=function(p,col){return '<line x1="'+x(p[0]).toFixed(1)+'" y1="'+iy(p[1]).toFixed(1)+'" x2="'+x(p[0]).toFixed(1)+'" y2="'+B2+'" stroke="'+col+'" stroke-dasharray="2 4" opacity=".6"/>'};
   var lab=function(p,txt,up,col){var X=Math.max(L+88,Math.min(R-88,x(p[0]))),Y=iy(p[1]);
    return '<circle cx="'+x(p[0]).toFixed(1)+'" cy="'+Y.toFixed(1)+'" r="4.5" fill="'+col+'" stroke="#fff" stroke-width="1.5"/><text x="'+X.toFixed(1)+'" y="'+(up?Y-10:Y+20).toFixed(1)+'" text-anchor="middle" fill="'+col+'" font-size="14" font-weight="700" style="paint-order:stroke" stroke="#fff" stroke-width="4">'+txt+'</text>'};
-  body+=clip+'<line x1="'+L+'" y1="'+by.toFixed(1)+'" x2="'+R+'" y2="'+by.toFixed(1)+'" stroke="#8a92a3" stroke-dasharray="4 4"/>'+
+  idxDefs=clip;idxLayer+='<line x1="'+L+'" y1="'+by.toFixed(1)+'" x2="'+R+'" y2="'+by.toFixed(1)+'" stroke="#8a92a3" stroke-dasharray="4 4"/>'+
    '<text x="'+(L-6)+'" y="'+(T1+12)+'" text-anchor="end">'+f2(ihi)+'</text><text x="'+(L-6)+'" y="'+(B1+4)+'" text-anchor="end">'+f2(ilo)+'</text>'+
-   '<text x="'+(R+6)+'" y="'+(T1+12)+'" fill="'+CUP+'">'+pcn(ihi)+'</text><text x="'+(R+6)+'" y="'+(B1+4)+'" fill="'+CDN+'">'+pcn(ilo)+'</text>'+
-   '<text x="'+(R+6)+'" y="'+(by+5).toFixed(1)+'" fill="#6b7385" font-size="13">전일</text>'+
    '<text x="'+(L+6)+'" y="'+(by-6).toFixed(1)+'" fill="#6b7385" font-size="13">전일 '+f2(bs)+'</text>'+
-   (hiP!==ilp&&hiP[1]>bs?guide(hiP,'#c92a2a'):'')+(loP!==ilp&&loP[1]<bs?guide(loP,'#1864ab'):'')+
    seg('iu',CUP)+seg('id',CDN);
-  if(hiP!==ilp&&hiP[1]>bs)body+=lab(hiP,'고점 '+f2(hiP[1])+' ('+pcn(hiP[1])+')',true,'#c92a2a');
-  if(loP!==ilp&&loP[1]<bs)body+=lab(loP,'저점 '+f2(loP[1])+' ('+pcn(loP[1])+')',false,'#1864ab');
+  if(hiP!==ilp&&hiP[1]>bs)idxLayer+=lab(hiP,'고점 '+f2(hiP[1])+' ('+pcn(hiP[1])+')',true,'#1c2330');
+  if(loP!==ilp&&loP[1]<bs)idxLayer+=lab(loP,'저점 '+f2(loP[1])+' ('+pcn(loP[1])+')',false,'#1c2330');
   var cc=ilp[1]-bs,ccol=clr(cc),iu=iy(ilp[1])-T1>=48;
-  body+='<circle cx="'+x(ilp[0]).toFixed(1)+'" cy="'+iy(ilp[1]).toFixed(1)+'" r="5" fill="'+ccol+'"/>'+
+  idxLayer+='<circle cx="'+x(ilp[0]).toFixed(1)+'" cy="'+iy(ilp[1]).toFixed(1)+'" r="5" fill="'+ccol+'"/>'+
    '<text x="'+(R-6)+'" y="'+(iu?iy(ilp[1])-28:iy(ilp[1])+24).toFixed(1)+'" text-anchor="end" fill="'+ccol+'" font-size="15" font-weight="800" style="paint-order:stroke" stroke="#fff" stroke-width="4">'+f2(ilp[1])+'</text>'+
    '<text x="'+(R-6)+'" y="'+(iu?iy(ilp[1])-10:iy(ilp[1])+42).toFixed(1)+'" text-anchor="end" fill="'+ccol+'" font-size="15" font-weight="800" style="paint-order:stroke" stroke="#fff" stroke-width="4">'+(cc>0?'▲':cc<0?'▼':'')+f2(Math.abs(cc))+' ('+pcn(ilp[1])+')</text>';
  }
- body+='<text x="'+(L+6)+'" y="'+(T1+16)+'" font-size="13" fill="#3D3A35" font-weight="700">'+(inm||'지수')+' · 전일 대비</text>';
- /* ── 아래 칸: 외국인 합산(09:00=0). 오르면 빨강, 내리면 파랑. 눈금은 위아래 대칭 ── */
+ /* ── 같은 칸에 겹침(교차): 외국인 합산은 오른쪽 눈금(0선 가운데, 위아래 대칭), 지수는 왼쪽 눈금 ── */
  var sv=pts.map(function(p){return p[1]}),SM=Math.max(500,Math.ceil(Math.max.apply(0,sv.map(Math.abs))*1.15/100)*100),yz=(T2+B2)/2;
  var sy=function(a){return yz-(B2-T2)/2*a/SM};
  var spath=pts.map(function(p,i){return (i?'L':'M')+x(p[0]).toFixed(1)+','+sy(p[1]).toFixed(1)}).join(' ');
- var sarea=spath+' L'+x(lp[0]).toFixed(1)+','+yz.toFixed(1)+' L'+x(pts[0][0]).toFixed(1)+','+yz.toFixed(1)+' Z';
+ var sarea=spath+' L'+x(lp[0]).toFixed(1)+','+yz+' L'+x(pts[0][0]).toFixed(1)+','+yz+' Z';
  var sclip='<clipPath id="'+id+'su"><rect x="'+L+'" y="'+T2+'" width="'+(R-L)+'" height="'+(yz-T2)+'"/></clipPath><clipPath id="'+id+'sd"><rect x="'+L+'" y="'+yz+'" width="'+(R-L)+'" height="'+(B2-yz)+'"/></clipPath>';
- var sseg=function(c,col){return '<g clip-path="url(#'+id+c+')"><path d="'+sarea+'" fill="'+col+'" opacity=".12"/><path d="'+spath+'" fill="none" stroke="'+col+'" stroke-width="3" stroke-linejoin="round"/></g>'};
- body+='<rect x="'+L+'" y="'+T2+'" width="'+(R-L)+'" height="'+(B2-T2)+'" fill="#fafbfc" stroke="#e3e6ec"/>'+sclip+
-  '<line x1="'+L+'" y1="'+yz+'" x2="'+R+'" y2="'+yz+'" stroke="#8a92a3" stroke-dasharray="4 4"/>'+
-  '<text x="'+(L-6)+'" y="'+(T2+12)+'" text-anchor="end">'+sg(SM)+'</text><text x="'+(L-6)+'" y="'+(B2+4)+'" text-anchor="end">'+sg(-SM)+'</text><text x="'+(L-6)+'" y="'+(yz+5)+'" text-anchor="end">0</text>'+
-  sseg('su',CUP)+sseg('sd',CDN)+
+ var sseg=function(c,col){return '<g clip-path="url(#'+id+c+')"><path d="'+sarea+'" fill="'+col+'" opacity=".13"/><path d="'+spath+'" fill="none" stroke="'+col+'" stroke-width="3.2" stroke-linejoin="round"/></g>'};
+ /* 지수 선은 합산 위에 그린다(검은 선) — 위에서 만든 index 부분은 body 안에서 합산 뒤에 다시 얹는다 */
+  body+=idxDefs+sclip+'<line x1="'+L+'" y1="'+yz+'" x2="'+R+'" y2="'+yz+'" stroke="#8a92a3" stroke-dasharray="4 4"/>'+
+  '<text x="'+(R+6)+'" y="'+(T2+12)+'" fill="'+CUP+'">'+sg(SM)+'</text><text x="'+(R+6)+'" y="'+(B2+4)+'" fill="'+CDN+'">'+sg(-SM)+'</text><text x="'+(R+6)+'" y="'+(yz+5)+'">0</text>'+
+  sseg('su',CUP)+sseg('sd',CDN)+idxLayer+
   '<circle cx="'+x(lp[0]).toFixed(1)+'" cy="'+sy(cur).toFixed(1)+'" r="5" fill="'+clr(cur)+'"/>'+
-  '<text x="'+(R-6)+'" y="'+(cur>=0?sy(cur)-10:sy(cur)+22).toFixed(1)+'" text-anchor="end" fill="'+clr(cur)+'" font-size="15" font-weight="800" style="paint-order:stroke" stroke="#fff" stroke-width="4">'+sg(cur)+'억</text>'+
-  '<text x="'+(L+6)+'" y="'+(T2+16)+'" font-size="13" fill="#3D3A35" font-weight="700">외국인 합산 · 09:00=0 (억원)</text>';
+  '<text x="'+(R+6)+'" y="'+(sy(cur)+(Math.abs(sy(cur)-yz)<14?(cur>=0?-14:22):5)).toFixed(1)+'" fill="'+clr(cur)+'" font-size="15" font-weight="800">'+sg(cur)+'억</text>';
  svg='<svg viewBox="0 0 '+W+' '+H+'" width="100%" role="img" aria-label="외국인의 무게 추" style="font:15px \'Malgun Gothic\',sans-serif;fill:#6b7385;display:block">'+grid+body+'</svg>';
  /* 요약 줄: 외국인 합산 구성 + 최근 30분 지수·합산 변화 */
  var r0=rows[0],f=r['외국인']-r0['외국인'],s=r['외국인·코스피']-r0['외국인·코스피'],o=10*(OP(r,'외국인·콜')+OP(r,'외국인·풋')-OP(r0,'외국인·콜')-OP(r0,'외국인·풋'));
@@ -896,10 +892,11 @@ function sumHtml(d,live,ib,inm,pv){
  var p30=null;pts.forEach(function(p){if(p[0]<=lp[0]-30)p30=p});
  var i30=null;ib2.forEach(function(p){if(p[0]<=lp[0]-30)i30=p});
  var l30=p30?'<p class="lg">최근 30분 · 외국인 합산 '+item(cur-p30[1])+'억'+(i30&&ib2.length?' · '+(inm||'지수')+' <b style="color:'+clr(ib2[ib2.length-1][1]-i30[1])+'">'+((ib2[ib2.length-1][1]-i30[1])/bs*100>0?'+':'')+((ib2[ib2.length-1][1]-i30[1])/bs*100).toFixed(2)+'%</b>':'')+'</p>':'';
+ var lgd='<p class="lg"><b style="color:#1c2330">━ '+(inm||'지수')+'</b>(왼쪽 눈금, 전일 대비 %) &nbsp; <b style="color:#e03131">━</b><b style="color:#1c6dd0">━</b> 외국인 합산(오른쪽 눈금, 억원)</p>';
  return '<div class="sumbox"><h4>⚖️ 외국인의 무게 추 × '+(inm||'지수')+' <small>나만 보는 그래프</small></h4>'+
   '<div class="sumv" style="color:'+clr(cur)+'">'+sg(cur)+'<small>억원 (09:00 대비)</small></div>'+
-  '<p class="lg">현물(코스피) '+item(s)+' + 선물 '+item(f)+' + 옵션 ((콜+풋) × 10) '+item(o)+'</p>'+l30+svg+
-  '<p class="note">위 칸 = '+(inm||'지수')+'(전일 종가 기준 빨강·파랑) · 아래 칸 = 외국인 합산(09:00=0) · 점선 세로선 = 고점·저점 시각 · '+hhmm+' 기준 · 옵션 기록 시작 '+optfrom+'(그 전은 0으로 둠) · 콜·풋은 외국인 순매수(억원), 부호 그대로 더함</p></div>'};
+  '<p class="lg">현물(코스피) '+item(s)+' + 선물 '+item(f)+' + 옵션 ((콜+풋) × 10) '+item(o)+'</p>'+l30+lgd+svg+
+  '<p class="note">왼쪽 눈금·선 = '+(inm||'지수')+'(검은 선, 등락률은 전일 종가 대비) · 오른쪽 눈금·면 = 외국인 합산(09:00=0, 0선 가운데) · '+hhmm+' 기준 · 옵션 기록 시작 '+optfrom+'(그 전은 0으로 둠) · 콜·풋은 외국인 순매수(억원), 부호 그대로 더함</p></div>'};
 
 function futChart(el,d,live){
  var tm=function(t){t=String(t);while(t.length<4)t='0'+t;return (+t.slice(0,2))*60+(+t.slice(2,4))-525};
