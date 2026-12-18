@@ -838,9 +838,14 @@ function sumHtml(d,live,ib,inm){
  /* 지수를 합산과 같은 눈금에 겹친다: 지수 1%가 약 830억(선물 1포인트 = 100억)에 해당. 시작점 = 0 */
  var ib2=(ib||[]).filter(function(p){return p[0]>=15&&p[0]<=END}),ib0=ib2.length?ib2[0][1]:0;
  /* 합산과 지수 모두 시작점(09:00)=가운데 0선, 위·아래 대칭 눈금으로 각자 꽉 차게 그린다(지수가 일자로 눌리지 않게) */
- var v=pts.map(function(p){return p[1]}),M=Math.max(1,Math.max.apply(0,v.map(Math.abs))),lo=-M,hi=M;
- var ID=Math.max(1e-9,Math.max.apply(0,ib2.map(function(p){return Math.abs(p[1]-ib0)})));
- var pd=(hi-lo)*.08;lo-=pd;hi+=pd;var y=function(a){return B-(B-T)*(a-lo)/(hi-lo)};
+ /* 두 선의 시작점(09:00)을 같은 0선에 두되, 0선 높이는 두 선이 모두 크게 보이도록 고른다(위·아래가 비대칭이어도 됨: 하락했다 상승한 날 하락 구간이 보이게) */
+ var v=pts.map(function(p){return p[1]}),iv=ib2.map(function(p){return p[1]-ib0});
+ var ext=function(a){return [Math.max(1e-9,Math.max.apply(0,a.concat([0]))),Math.max(1e-9,-Math.min.apply(0,a.concat([0])))]};
+ var eS=ext(v),eI=iv.length>1?ext(iv):null,PAD=8,bestY=(T+B)/2,bestSc=-1;
+ var fit=function(e,yy){var s1=Math.min((yy-T-PAD)/e[0],(B-yy-PAD)/e[1]);return s1};
+ for(var yy=T+30;yy<=B-30;yy+=1){var a1=fit(eS,yy)*Math.max(eS[0],eS[1]),a2=eI?fit(eI,yy)*Math.max(eI[0],eI[1]):a1,sc0=Math.min(a1,a2);if(sc0>bestSc){bestSc=sc0;bestY=yy}}
+ var scS=fit(eS,bestY),scI=eI?fit(eI,bestY):1;
+ var hi=(bestY-T)/scS,lo=-(B-bestY)/scS,y=function(a){return bestY-a*scS};
  var n0=function(a){return Math.round(a).toLocaleString('ko-KR')},sg=function(a){return (a>0?'+':a<0?'-':'')+n0(Math.abs(a))};
  var CUP='#e03131',CDN='#1c6dd0',C0='#6b7385',clr=function(a){return a>0?CUP:a<0?CDN:C0};
  var id='sm'+(window._smn=(window._smn||0)+1),yz=y(0);
@@ -852,11 +857,11 @@ function sumHtml(d,live,ib,inm){
  var up='<clipPath id="'+id+'u"><rect x="'+L+'" y="'+T+'" width="'+(R-L)+'" height="'+Math.max(0,yz-T).toFixed(1)+'"/></clipPath>',dn='<clipPath id="'+id+'d"><rect x="'+L+'" y="'+yz.toFixed(1)+'" width="'+(R-L)+'" height="'+Math.max(0,B-yz).toFixed(1)+'"/></clipPath>';
  var seg=function(c,col){return '<g clip-path="url(#'+id+c+')"><path d="'+area+'" fill="'+col+'" opacity=".10"/><path d="'+path+'" fill="none" stroke="'+col+'" stroke-width="3" stroke-linejoin="round"/></g>'};
  var ixs='',ixl='';
- if(ib2.length>=2){var iy=function(a){return y((a-ib0)/ID*M)};
+ if(ib2.length>=2){var iy=function(a){return bestY-(a-ib0)*scI};
   var f2=function(a){return a.toLocaleString('ko-KR',{minimumFractionDigits:2,maximumFractionDigits:2})};
   ixs='<path d="'+ib2.map(function(p,i){return (i?'L':'M')+x(p[0]).toFixed(1)+','+iy(p[1]).toFixed(1)}).join(' ')+'" fill="none" stroke="#3D3A35" stroke-width="2.4" stroke-linejoin="round"/>';
   var il=ib2[ib2.length-1];ixs+='<circle cx="'+x(il[0]).toFixed(1)+'" cy="'+iy(il[1]).toFixed(1)+'" r="4.5" fill="#3D3A35"/>';
-  ixl='<text x="'+(R+6)+'" y="'+(T+12)+'" fill="#3D3A35">'+f2(ib0+ID*hi/M)+'</text><text x="'+(R+6)+'" y="'+(B+4)+'" fill="#3D3A35">'+f2(ib0+ID*lo/M)+'</text><text x="'+(R+6)+'" y="'+(yz+5).toFixed(1)+'" fill="#3D3A35" font-weight="700">'+f2(ib0)+'</text>'}
+  ixl='<text x="'+(R+6)+'" y="'+(T+12)+'" fill="#3D3A35">'+f2(ib0+(bestY-T)/scI)+'</text><text x="'+(R+6)+'" y="'+(B+4)+'" fill="#3D3A35">'+f2(ib0-(B-bestY)/scI)+'</text><text x="'+(R+6)+'" y="'+(yz+5).toFixed(1)+'" fill="#3D3A35" font-weight="700">'+f2(ib0)+'</text>'}
  var svg='<svg viewBox="0 0 '+W+' '+H+'" width="100%" role="img" aria-label="외국인의 무게 추" style="font:15px \'Malgun Gothic\',sans-serif;fill:#6b7385;display:block">'+
   '<defs>'+up+dn+'</defs><rect x="'+L+'" y="'+T+'" width="'+(R-L)+'" height="'+(B-T)+'" fill="#fafbfc" stroke="#e3e6ec"/>'+grid+
   '<line x1="'+L+'" y1="'+yz.toFixed(1)+'" x2="'+R+'" y2="'+yz.toFixed(1)+'" stroke="#adb5bd" stroke-dasharray="4 4"/>'+
