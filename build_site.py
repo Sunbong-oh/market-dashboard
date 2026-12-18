@@ -833,7 +833,7 @@ function sumHtml(d,live,ib,inm,pv){
  var base=raw(rows[0]);  /* 09:00(또는 그 뒤 첫 기록) 값을 0으로 */
  var pts=rows.map(function(r){return [tm(r.t),raw(r)-base,r]});
  var lp=pts[pts.length-1],cur=lp[1],r=lp[2];
- var END=live?Math.min(420,Math.max(lp[0]+30,90)):420,W=640,H=230,L=92,R=548,T=14,B=196;
+ var END=live?Math.min(420,Math.max(lp[0]+30,90)):420,W=640,H=310,L=92,R=548,T=14,B=262;
  var x=function(m){return L+(R-L)*(m-15)/(END-15)};  /* 가로축은 09:00부터 */
  /* 지수를 합산과 같은 눈금에 겹친다: 지수 1%가 약 830억(선물 1포인트 = 100억)에 해당. 시작점 = 0 */
  var ib2=(ib||[]).filter(function(p){return p[0]>=15&&p[0]<=END}),ib0=ib2.length?ib2[0][1]:0;
@@ -865,6 +865,14 @@ function sumHtml(d,live,ib,inm,pv){
   if(pvY!=null&&pvY>=T&&pvY<=B){ixs='<line x1="'+L+'" y1="'+pvY.toFixed(1)+'" x2="'+R+'" y2="'+pvY.toFixed(1)+'" stroke="#8a92a3" stroke-dasharray="2 4"/>'+ixs;
    var pty=Math.abs(pvY-bestY)<16?(pvY<bestY?pvY-8:pvY+18):pvY+4;
    ixl+='<text x="'+(R+6)+'" y="'+pty.toFixed(1)+'" fill="#6b7385" font-size="13">전일 '+f2(pv)+'</text>'}
+  var bs=pv!=null&&pv?pv:ib0,pc=function(a){var q=(a-bs)/bs*100;return (q>0?'+':'')+q.toFixed(2)+'%'},hiP=ib2[0],loP=ib2[0],ilp=ib2[ib2.length-1];
+  ib2.forEach(function(p){if(p[1]>hiP[1])hiP=p;if(p[1]<loP[1])loP=p});
+  var lab=function(p,txt,up,col){var X=Math.max(L+82,Math.min(R-82,x(p[0]))),Y=iy(p[1]),yy=up?Y-10:Y+20;
+   return '<circle cx="'+x(p[0]).toFixed(1)+'" cy="'+Y.toFixed(1)+'" r="4.5" fill="'+col+'" stroke="#fff" stroke-width="1.5"/><text x="'+X.toFixed(1)+'" y="'+yy.toFixed(1)+'" text-anchor="middle" fill="'+col+'" font-size="14" font-weight="700" style="paint-order:stroke" stroke="#fff" stroke-width="4">'+txt+'</text>'};
+  if(hiP!==ilp&&hiP[1]>ib2[0][1])ixs+=lab(hiP,'고점 '+f2(hiP[1])+' ('+pc(hiP[1])+')',true,'#c92a2a');
+  if(loP!==ilp&&loP[1]<ib2[0][1])ixs+=lab(loP,'저점 '+f2(loP[1])+' ('+pc(loP[1])+')',false,'#1864ab');
+  var cc=ilp[1]-bs,ccol=cc>0?CUP:cc<0?CDN:C0,iu=iy(ilp[1])-T>=48;
+  ixs+='<text x="'+(R-6)+'" y="'+(iu?iy(ilp[1])-28:iy(ilp[1])+24).toFixed(1)+'" text-anchor="end" fill="'+ccol+'" font-size="15" font-weight="800" style="paint-order:stroke" stroke="#fff" stroke-width="4">'+f2(ilp[1])+'</text><text x="'+(R-6)+'" y="'+(iu?iy(ilp[1])-10:iy(ilp[1])+42).toFixed(1)+'" text-anchor="end" fill="'+ccol+'" font-size="15" font-weight="800" style="paint-order:stroke" stroke="#fff" stroke-width="4">'+(cc>0?'▲':cc<0?'▼':'')+f2(Math.abs(cc))+' ('+pc(ilp[1])+')</text>';
   ixl+='<text x="'+(R+6)+'" y="'+(T+12)+'" fill="#3D3A35">'+f2(ib0+(bestY-T)/scI)+'</text><text x="'+(R+6)+'" y="'+(B+4)+'" fill="#3D3A35">'+f2(ib0-(B-bestY)/scI)+'</text><text x="'+(R+6)+'" y="'+(yz+5).toFixed(1)+'" fill="#3D3A35" font-weight="700">'+f2(ib0)+'</text>'}
  var svg='<svg viewBox="0 0 '+W+' '+H+'" width="100%" role="img" aria-label="외국인의 무게 추" style="font:15px \'Malgun Gothic\',sans-serif;fill:#6b7385;display:block">'+
   '<defs>'+up+dn+'</defs><rect x="'+L+'" y="'+T+'" width="'+(R-L)+'" height="'+(B-T)+'" fill="#fafbfc" stroke="#e3e6ec"/>'+grid+
@@ -929,7 +937,8 @@ function futChart(el,d,live){
  var lw=bars[0];bars.forEach(function(p){if(p[1]<lw[1])lw=p});
  var lwY=sf.y(lw[1]),lwSvg='<line x1="'+L+'" y1="'+lwY.toFixed(1)+'" x2="'+R+'" y2="'+lwY.toFixed(1)+'" stroke="#1c2330" stroke-dasharray="2 4" opacity=".75"/>'+
   '<circle cx="'+x(lw[0]).toFixed(1)+'" cy="'+lwY.toFixed(1)+'" r="4.5" fill="#1c2330" stroke="#fff" stroke-width="1.5"/>'+
-  '<text x="'+(L-6)+'" y="'+(lwY-(pvIn&&Math.abs(lwY-pvY)<16?-12:-4)).toFixed(1)+'" text-anchor="end" fill="#1c2330" font-size="13" font-weight="700">저점 '+f2(lw[1])+'</text>';
+  (function(){var lp0=prev!=null&&prev?(lw[1]-prev)/prev*100:null,tx=Math.max(L+78,Math.min(R-78,x(lw[0]))),below=lwY+26<B,ty=below?lwY+20:lwY-12;
+   return '<text x="'+tx.toFixed(1)+'" y="'+ty.toFixed(1)+'" text-anchor="middle" fill="#1c2330" font-size="14" font-weight="700" style="paint-order:stroke" stroke="#fff" stroke-width="4">저점 '+f2(lw[1])+(lp0!=null?' ('+(lp0>0?'+':'')+lp0.toFixed(2)+'%)':'')+'</text>'})();
  var ixUp=ch!=null&&sf.y(last)-T>=46,ixSvg='';
  if(ch!=null){var ixX=x(lf[0]),ixY=sf.y(last),ixC=ch>0?CUP:ch<0?CDN:C0,ixS=ch>0?'▲':ch<0?'▼':'';
   ixSvg='<circle cx="'+ixX.toFixed(1)+'" cy="'+ixY.toFixed(1)+'" r="4.5" fill="#1c2330" stroke="#fff" stroke-width="1.5"/>'+
