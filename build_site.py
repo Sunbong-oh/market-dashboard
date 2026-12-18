@@ -825,6 +825,8 @@ function futIdx(it){var o={};[['KGG01P','코스피'],['QGG01P','코스닥']].for
  if(pts.length>1&&v.prev_close)o[k[1]]={p:v.prev_close,pts:pts}});return o}
 /* 나만 보는 합산 추이(사용자 지시 2026-12-18): 외국인 현물(코스피+코스닥)+선물+(콜옵션+풋옵션)×10, 억원. 관리 기기(brian-admin)에서만 그린다 */
 function sumHtml(d,live,ib,inm){
+ var adm=false;try{adm=localStorage.getItem('brian-admin')==='1'}catch(e){}
+ if(!adm)return '';  /* 나만 보는 그래프: 관리자 기기에서만 */
  var K=['외국인','외국인·코스피'];var OP=function(r,k){return r[k]==null?0:r[k]};
  var tm=function(t){t=String(t);while(t.length<4)t='0'+t;return (+t.slice(0,2))*60+(+t.slice(2,4))-525};
  var rows=(d.flows||[]).filter(function(r){return K.every(function(k){return r[k]!=null})&&tm(r.t)>=15&&tm(r.t)<=420});  /* 09:00부터 */
