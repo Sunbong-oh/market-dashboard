@@ -2595,7 +2595,7 @@ EARN_CSS = """
 .earn h2 .pvb{display:inline-block;font-size:12px;font-weight:800;color:#fff;background:var(--muted);border-radius:999px;padding:2px 8px;margin-right:6px;vertical-align:2px}
 .earn .vd{font-size:15px;font-weight:800;color:var(--up);margin:4px 0 8px}
 .earn table{width:100%;border-collapse:collapse;font-size:14px}.earn td{padding:6px 4px;border-top:1px solid var(--line);vertical-align:top}
-.earn td:first-child{color:var(--muted);font-weight:700;white-space:nowrap}.earn td.wh{color:var(--text);font-weight:900}.earn td.v{font-weight:800}.earn td.c{overflow-wrap:anywhere}
+.earn td:first-child{color:var(--muted);font-weight:700;white-space:nowrap}.earn td.wh{color:var(--up);font-weight:900}.earn td.v{font-weight:800}.earn td.c{overflow-wrap:anywhere}
 .home{max-width:100%;overflow-x:clip}
 @media(max-width:560px){.earn table,.earn tbody{display:block}.earn tr{display:grid;grid-template-columns:1fr auto;column-gap:10px;padding:6px 0;border-top:1px solid var(--line)}
 .earn td{border-top:0;padding:1px 4px}.earn td.v{text-align:right}.earn td.c{grid-column:1/-1;padding-top:2px}.earn td.c .j{margin-right:6px}.earn td.c .j+br{display:none}}
