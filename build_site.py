@@ -850,11 +850,13 @@ function sumHtml(d,live,ib,inm){
  /* 지수(오른쪽 눈금): 선택한 탭의 지수·선물 분봉을 먹색 선으로 겹친다 */
  var ib2=(ib||[]).filter(function(p){return p[0]>=15&&p[0]<=END}),ixs='',ixl='';
  if(ib2.length>=2){var iv=ib2.map(function(p){return p[1]}),ilo=Math.min.apply(0,iv),ihi=Math.max.apply(0,iv);if(ihi==ilo){ihi+=1;ilo-=1}
-  var ipd=(ihi-ilo)*.08;ilo-=ipd;ihi+=ipd;var iy=function(a){return B-(B-T)*(a-ilo)/(ihi-ilo)};
+  /* 시작점 맞추기: 지수의 09:00 값이 합산의 0선(yz)에 오도록 축을 잡는다 */
+  var ib0=ib2[0][1],up0=Math.max(1e-9,ihi-ib0),dn0=Math.max(1e-9,ib0-ilo),uu=Math.max(up0/(yz-T-6),dn0/(B-yz-6));
+  ihi=ib0+uu*(yz-T);ilo=ib0-uu*(B-yz);var iy=function(a){return B-(B-T)*(a-ilo)/(ihi-ilo)};
   var f2=function(a){return a.toLocaleString('ko-KR',{minimumFractionDigits:2,maximumFractionDigits:2})};
   ixs='<path d="'+ib2.map(function(p,i){return (i?'L':'M')+x(p[0]).toFixed(1)+','+iy(p[1]).toFixed(1)}).join(' ')+'" fill="none" stroke="#3D3A35" stroke-width="2.4" stroke-linejoin="round"/>';
   var il=ib2[ib2.length-1];ixs+='<circle cx="'+x(il[0]).toFixed(1)+'" cy="'+iy(il[1]).toFixed(1)+'" r="4.5" fill="#3D3A35"/>';
-  ixl='<text x="'+(R+6)+'" y="'+(T+12)+'" fill="#3D3A35">'+f2(ihi)+'</text><text x="'+(R+6)+'" y="'+(B+4)+'" fill="#3D3A35">'+f2(ilo)+'</text>'}
+  ixl='<text x="'+(R+6)+'" y="'+(T+12)+'" fill="#3D3A35">'+f2(ihi)+'</text><text x="'+(R+6)+'" y="'+(B+4)+'" fill="#3D3A35">'+f2(ilo)+'</text><text x="'+(R+6)+'" y="'+(yz+5).toFixed(1)+'" fill="#3D3A35" font-weight="700">'+f2(ib0)+'</text>'}
  var svg='<svg viewBox="0 0 '+W+' '+H+'" width="100%" role="img" aria-label="외국인의 무게 추" style="font:15px \'Malgun Gothic\',sans-serif;fill:#6b7385;display:block">'+
   '<defs>'+up+dn+'</defs><rect x="'+L+'" y="'+T+'" width="'+(R-L)+'" height="'+(B-T)+'" fill="#fafbfc" stroke="#e3e6ec"/>'+grid+
   '<line x1="'+L+'" y1="'+yz.toFixed(1)+'" x2="'+R+'" y2="'+yz.toFixed(1)+'" stroke="#adb5bd" stroke-dasharray="4 4"/>'+
