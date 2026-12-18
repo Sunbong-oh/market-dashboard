@@ -6,6 +6,8 @@ earnings-flash.yml 이 main 에 카드가 새로 올라오거나 고쳐질 때 �
   python earnings_notify.py --dry ...                          # 보내지 않고 메시지만 출력
 이미지는 build_site.earn_card + EARN_CSS 를 Playwright(Chromium)로 찍는다. 실패하면 글로 보낸다.
 카드에 "notify": false 가 있거나 발표 후 12시간이 지났으면 보내지 않는다(홈페이지에는 그대로 올라간다).
+이미 올라온 카드를 고친 것(시세 갱신·위스퍼 추가 등)은 텔레그램으로 다시 보내지 않는다
+(2026-12-18 사용자 요청: 같은 실적 알림이 여러 통 온다. 마이크론 카드가 고칠 때마다 세 번 갔다). 파일을 지정한 수동 실행은 보낸다.
 """
 import argparse
 import json
@@ -128,6 +130,9 @@ def main():
             c = json.loads(path.read_text(encoding="utf-8"))
         except Exception as e:
             print("카드 읽기 실패:", path, e, file=sys.stderr)
+            continue
+        if st == "M":
+            print("고친 카드, 텔레그램 건너뜀 (홈페이지만 갱신):", path.name)
             continue
         if c.get("notify") is False:
             print("notify=false, 건너뜀:", path.name)
