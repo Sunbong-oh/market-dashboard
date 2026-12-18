@@ -835,7 +835,10 @@ function sumHtml(d,live,ib,inm){
  var lp=pts[pts.length-1],cur=lp[1],r=lp[2];
  var END=live?Math.min(420,Math.max(lp[0]+30,90)):420,W=640,H=230,L=92,R=548,T=14,B=196;
  var x=function(m){return L+(R-L)*(m-15)/(END-15)};  /* 가로축은 09:00부터 */
- var v=pts.map(function(p){return p[1]}),lo=Math.min(0,Math.min.apply(0,v)),hi=Math.max(0,Math.max.apply(0,v));if(hi==lo){hi+=1;lo-=1}
+ /* 지수를 합산과 같은 눈금에 겹친다: 지수 1%가 약 830억(선물 1포인트 = 100억)에 해당. 시작점 = 0 */
+ var ib2=(ib||[]).filter(function(p){return p[0]>=15&&p[0]<=END}),ib0=ib2.length?ib2[0][1]:0,RT=ib0?83000/ib0:100;
+ var ibv=ib2.map(function(p){return (p[1]-ib0)*RT});
+ var v=pts.map(function(p){return p[1]}).concat(ibv),lo=Math.min(0,Math.min.apply(0,v)),hi=Math.max(0,Math.max.apply(0,v));if(hi==lo){hi+=1;lo-=1}
  var pd=(hi-lo)*.08;lo-=pd;hi+=pd;var y=function(a){return B-(B-T)*(a-lo)/(hi-lo)};
  var n0=function(a){return Math.round(a).toLocaleString('ko-KR')},sg=function(a){return (a>0?'+':a<0?'-':'')+n0(Math.abs(a))};
  var CUP='#e03131',CDN='#1c6dd0',C0='#6b7385',clr=function(a){return a>0?CUP:a<0?CDN:C0};
@@ -847,16 +850,12 @@ function sumHtml(d,live,ib,inm){
  var area=path+' L'+x(lp[0]).toFixed(1)+','+yz.toFixed(1)+' L'+x(pts[0][0]).toFixed(1)+','+yz.toFixed(1)+' Z';
  var up='<clipPath id="'+id+'u"><rect x="'+L+'" y="'+T+'" width="'+(R-L)+'" height="'+Math.max(0,yz-T).toFixed(1)+'"/></clipPath>',dn='<clipPath id="'+id+'d"><rect x="'+L+'" y="'+yz.toFixed(1)+'" width="'+(R-L)+'" height="'+Math.max(0,B-yz).toFixed(1)+'"/></clipPath>';
  var seg=function(c,col){return '<g clip-path="url(#'+id+c+')"><path d="'+area+'" fill="'+col+'" opacity=".10"/><path d="'+path+'" fill="none" stroke="'+col+'" stroke-width="3" stroke-linejoin="round"/></g>'};
- /* 지수(오른쪽 눈금): 선택한 탭의 지수·선물 분봉을 먹색 선으로 겹친다 */
- var ib2=(ib||[]).filter(function(p){return p[0]>=15&&p[0]<=END}),ixs='',ixl='';
- if(ib2.length>=2){var iv=ib2.map(function(p){return p[1]}),ilo=Math.min.apply(0,iv),ihi=Math.max.apply(0,iv);if(ihi==ilo){ihi+=1;ilo-=1}
-  /* 시작점 맞추기: 지수의 09:00 값이 합산의 0선(yz)에 오도록 축을 잡는다 */
-  var ib0=ib2[0][1],up0=Math.max(1e-9,ihi-ib0),dn0=Math.max(1e-9,ib0-ilo),uu=Math.max(up0/(yz-T-6),dn0/(B-yz-6));
-  ihi=ib0+uu*(yz-T);ilo=ib0-uu*(B-yz);var iy=function(a){return B-(B-T)*(a-ilo)/(ihi-ilo)};
+ var ixs='',ixl='';
+ if(ib2.length>=2){var iy=function(a){return y((a-ib0)*RT)};
   var f2=function(a){return a.toLocaleString('ko-KR',{minimumFractionDigits:2,maximumFractionDigits:2})};
   ixs='<path d="'+ib2.map(function(p,i){return (i?'L':'M')+x(p[0]).toFixed(1)+','+iy(p[1]).toFixed(1)}).join(' ')+'" fill="none" stroke="#3D3A35" stroke-width="2.4" stroke-linejoin="round"/>';
   var il=ib2[ib2.length-1];ixs+='<circle cx="'+x(il[0]).toFixed(1)+'" cy="'+iy(il[1]).toFixed(1)+'" r="4.5" fill="#3D3A35"/>';
-  ixl='<text x="'+(R+6)+'" y="'+(T+12)+'" fill="#3D3A35">'+f2(ihi)+'</text><text x="'+(R+6)+'" y="'+(B+4)+'" fill="#3D3A35">'+f2(ilo)+'</text><text x="'+(R+6)+'" y="'+(yz+5).toFixed(1)+'" fill="#3D3A35" font-weight="700">'+f2(ib0)+'</text>'}
+  ixl='<text x="'+(R+6)+'" y="'+(T+12)+'" fill="#3D3A35">'+f2(ib0+hi/RT)+'</text><text x="'+(R+6)+'" y="'+(B+4)+'" fill="#3D3A35">'+f2(ib0+lo/RT)+'</text><text x="'+(R+6)+'" y="'+(yz+5).toFixed(1)+'" fill="#3D3A35" font-weight="700">'+f2(ib0)+'</text>'}
  var svg='<svg viewBox="0 0 '+W+' '+H+'" width="100%" role="img" aria-label="외국인의 무게 추" style="font:15px \'Malgun Gothic\',sans-serif;fill:#6b7385;display:block">'+
   '<defs>'+up+dn+'</defs><rect x="'+L+'" y="'+T+'" width="'+(R-L)+'" height="'+(B-T)+'" fill="#fafbfc" stroke="#e3e6ec"/>'+grid+
   '<line x1="'+L+'" y1="'+yz.toFixed(1)+'" x2="'+R+'" y2="'+yz.toFixed(1)+'" stroke="#adb5bd" stroke-dasharray="4 4"/>'+
@@ -870,7 +869,7 @@ function sumHtml(d,live,ib,inm){
  return '<div class="sumbox"><h4>⚖️ 외국인의 무게 추 × '+(inm||'지수')+' <small>나만 보는 그래프</small></h4>'+
   '<div class="sumv" style="color:'+clr(cur)+'">'+sg(cur)+'<small>억원 (09:00 대비)</small></div>'+
   '<p class="lg">현물(코스피) '+item('',s)+' + 선물 '+item('',f)+' + 옵션 ((콜+풋) × 10) '+item('',o)+'</p>'+svg+
-  '<p class="note"><span style="color:#3D3A35">■ 먹색 선 = '+(inm||'지수')+'(오른쪽 눈금)</span> · 빨강·파랑 면 = 합산(왼쪽 눈금, 09:00=0 기준 증감 억원) · '+hhmm+' 기준 · 옵션 기록 시작 '+optfrom+'(그 전은 0으로 둠) · 콜·풋은 외국인 순매수(억원), 부호 그대로 더함</p></div>'};
+  '<p class="note"><span style="color:#3D3A35">■ 먹색 선 = '+(inm||'지수')+'(오른쪽 눈금, 1% ≈ 830억 눈금)</span> · 빨강·파랑 면 = 합산(왼쪽 눈금, 09:00=0 기준 증감 억원) · '+hhmm+' 기준 · 옵션 기록 시작 '+optfrom+'(그 전은 0으로 둠) · 콜·풋은 외국인 순매수(억원), 부호 그대로 더함</p></div>'};
 function futChart(el,d,live){
  var tm=function(t){t=String(t);while(t.length<4)t='0'+t;return (+t.slice(0,2))*60+(+t.slice(2,4))-525};
  var ok=function(m){return m>=0&&m<=420};
