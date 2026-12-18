@@ -865,10 +865,10 @@ function sumHtml(d,live,ib,inm,pv){
    seg('iu',CUP)+seg('id',CDN);
   if(hiP!==ilp&&hiP[1]>bs)idxLayer+=lab(hiP,'고점 '+f2(hiP[1])+' ('+pcn(hiP[1])+')',true,'#1c2330');
   if(loP!==ilp&&loP[1]<bs)idxLayer+=lab(loP,'저점 '+f2(loP[1])+' ('+pcn(loP[1])+')',false,'#1c2330');
-  var cc=ilp[1]-bs,ccol=clr(cc),iu=iy(ilp[1])-T1>=48;
+  var cc=ilp[1]-bs,ccol=clr(cc),iu=iy(ilp[1])>(T1+B1)/2;
   idxLayer+='<circle cx="'+x(ilp[0]).toFixed(1)+'" cy="'+iy(ilp[1]).toFixed(1)+'" r="5" fill="'+ccol+'"/>'+
-   '<text x="'+(R-6)+'" y="'+(iu?iy(ilp[1])-28:iy(ilp[1])+24).toFixed(1)+'" text-anchor="end" fill="'+ccol+'" font-size="15" font-weight="800" style="paint-order:stroke" stroke="#fff" stroke-width="4">'+f2(ilp[1])+'</text>'+
-   '<text x="'+(R-6)+'" y="'+(iu?iy(ilp[1])-10:iy(ilp[1])+42).toFixed(1)+'" text-anchor="end" fill="'+ccol+'" font-size="15" font-weight="800" style="paint-order:stroke" stroke="#fff" stroke-width="4">'+(cc>0?'▲':cc<0?'▼':'')+f2(Math.abs(cc))+' ('+pcn(ilp[1])+')</text>';
+   '<text x="'+(R-6)+'" y="'+(iu?T1+24:B1-38)+'" text-anchor="end" fill="'+ccol+'" font-size="15" font-weight="800" style="paint-order:stroke" stroke="#fff" stroke-width="4">'+f2(ilp[1])+'</text>'+
+   '<text x="'+(R-6)+'" y="'+(iu?T1+42:B1-20)+'" text-anchor="end" fill="'+ccol+'" font-size="15" font-weight="800" style="paint-order:stroke" stroke="#fff" stroke-width="4">'+(cc>0?'▲':cc<0?'▼':'')+f2(Math.abs(cc))+' ('+pcn(ilp[1])+')</text>';
  }
  /* ── 같은 칸에 겹침(교차): 외국인 합산은 오른쪽 눈금(0선 가운데, 위아래 대칭), 지수는 왼쪽 눈금 ── */
  var sv=pts.map(function(p){return p[1]}),SM=Math.max(500,Math.ceil(Math.max.apply(0,sv.map(Math.abs))*1.15/100)*100),yz=(T2+B2)/2;
@@ -949,11 +949,11 @@ function futChart(el,d,live){
   '<circle cx="'+x(lw[0]).toFixed(1)+'" cy="'+lwY.toFixed(1)+'" r="4.5" fill="#1c2330" stroke="#fff" stroke-width="1.5"/>'+
   (function(){var lp0=prev!=null&&prev?(lw[1]-prev)/prev*100:null,tx=Math.max(L+78,Math.min(R-78,x(lw[0]))),below=lwY+26<B,ty=below?lwY+20:lwY-12;
    return '<text x="'+tx.toFixed(1)+'" y="'+ty.toFixed(1)+'" text-anchor="middle" fill="#1c2330" font-size="14" font-weight="700" style="paint-order:stroke" stroke="#fff" stroke-width="4">저점 '+f2(lw[1])+(lp0!=null?' ('+(lp0>0?'+':'')+lp0.toFixed(2)+'%)':'')+'</text>'})();
- var ixUp=ch!=null&&sf.y(last)-T>=46,ixSvg='';
+ var ixTop=ch!=null&&sf.y(last)>(T+B)/2,ixSvg='';  /* 현재 지수 글씨는 선이 없는 쪽 오른쪽 구석에 둔다(2026-12-18 사용자 지시) */
  if(ch!=null){var ixX=x(lf[0]),ixY=sf.y(last),ixC=ch>0?CUP:ch<0?CDN:C0,ixS=ch>0?'▲':ch<0?'▼':'';
   ixSvg='<circle cx="'+ixX.toFixed(1)+'" cy="'+ixY.toFixed(1)+'" r="4.5" fill="#1c2330" stroke="#fff" stroke-width="1.5"/>'+
-  '<text x="'+(R-6)+'" y="'+(ixUp?(ixY-26).toFixed(1):(ixY+22).toFixed(1))+'" text-anchor="end" fill="'+ixC+'" font-weight="800" font-size="15" style="paint-order:stroke" stroke="#fff" stroke-width="4">'+f2(last)+'</text>'+
-  '<text x="'+(R-6)+'" y="'+(ixUp?(ixY-8).toFixed(1):(ixY+40).toFixed(1))+'" text-anchor="end" fill="'+ixC+'" font-weight="800" font-size="15" style="paint-order:stroke" stroke="#fff" stroke-width="4">'+ixS+f2(Math.abs(ch))+' ('+(pct>0?'+':'')+pct.toFixed(2)+'%)</text>'}
+  '<text x="'+(R-6)+'" y="'+(ixTop?T+24:B-38)+'" text-anchor="end" fill="'+ixC+'" font-weight="800" font-size="15" style="paint-order:stroke" stroke="#fff" stroke-width="4">'+f2(last)+'</text>'+
+  '<text x="'+(R-6)+'" y="'+(ixTop?T+42:B-20)+'" text-anchor="end" fill="'+ixC+'" font-weight="800" font-size="15" style="paint-order:stroke" stroke="#fff" stroke-width="4">'+ixS+f2(Math.abs(ch))+' ('+(pct>0?'+':'')+pct.toFixed(2)+'%)</text>'}
  var fsvg='',flab='',cid='fc'+(window._fcn=(window._fcn||0)+1);
  if(hf){var yz=sg.y(0);
   var z0=sg.lo<0&&sg.hi>0;  /* 외국인 선은 자기 범위로 꽉 차게(0을 억지로 넣지 않음), 0선은 범위 안일 때만 */
