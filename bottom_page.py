@@ -151,8 +151,9 @@ def summary(lv, spx, kr=None, fut=()):
     if pc is not None:
         live = s.get("pc_live")
         lnote = (f' (마지막 날 {_d(live["date"])}은 Cboe 장중 통계 {live["eqetp"]:.2f}로 넣은 잠정값, 한국시간 오전 10시쯤 확정값으로 바뀝니다)' if live else '')
-        out.append(f'풋콜 5일 평균은 지금 {pc:.3f}입니다{lnote}. ' + (f'투매 기준 1.0까지 {1 - pc:.3f} 남았습니다.' if pc < 1
-                   else '투매 기준 1.0을 넘었습니다. 이제 VIX가 장중 고점에서 15% 이상 꺾이는지 봅니다.'))
+        out.append(f'CNN 방식 풋콜 5일 평균은 지금 {pc:.3f}입니다{lnote}. ' + (f'투매 기준 1.0까지 {1 - pc:.3f} 남았습니다.' if pc < 1
+                   else '투매 기준 1.0을 넘었습니다. 이제 VIX가 장중 고점에서 15% 이상 꺾이는지 봅니다.')
+                   + ' <a href="https://www.cnn.com/markets/fear-and-greed" target="_blank" rel="noopener">CNN 공포·탐욕 지수에서 직접 보기 ↗</a>')
     out.append(f'자금시장(금융CP − T-bill)은 {fu["cp_tbill_5d"]:.2f}%p로 {fund}.')
     if kr:
         out.append(kr_opt_text(kr))
@@ -420,7 +421,7 @@ def body(spx, ks, asof, src):
           + (f'<div><span>코스피 PBR (추정)</span><span>{pb["pbr"]:.2f}배</span></div>' if pb else '') +
           f''
           f'<div><span>VIX 장중 고점</span><span>{_f(rows[-1]["vix_high"], "{:.1f}")}</span></div>'
-          f'<div><span>풋콜 5일 (CNN 근사)</span><span>{_f(s["capitulation"].get("latest_pc_eqetp_5d"), "{:.3f}")}</span></div>'
+          f'<div><span>CNN 방식 풋콜 5일</span><span>{_f(s["capitulation"].get("latest_pc_eqetp_5d"), "{:.3f}")}</span></div>'
           f'<div><span>1차 폭락 기준</span><span>{_d(ref.get("date"))}</span></div>'
           f'<div><span>자금시장 스프레드</span><span>{_f(s["funding_filter"]["cp_tbill_5d"])}%p</span></div>'
           f'<div><span>하이일드 OAS</span><span>{_f(s["credit_filter"].get("hy_oas"))}%</span></div></div>')
@@ -452,11 +453,11 @@ def body(spx, ks, asof, src):
 <section class="pg"><h2>최근 흐름</h2>
 {svg(rows, "index_close", "#3D3A35", "S&P500 종가", W=560, H=250, marks=[(ref.get("date"), "1차 폭락"), (new.get("date"), "신저점")] if new else [(ref.get("date"), "1차 폭락")], fmt="{:,.0f}")}
 <div class="two" style="margin-top:12px"><div>{svg(rows, "vix_high", "#C8102E", "VIX 장중 고점", refs=[(peak_vix, f"다이버전스 기준 {peak_vix:.1f}")], fmt="{:.0f}", W=480, H=230)}</div>
-<div>{svg(rows, "pc_eqetp_5d", "#F2A900", "풋콜 5일 평균 (Cboe 주식+ETP, CNN 근사)", refs=[(1.0, "투매 기준 1.0")], fmt="{:.2f}", W=480, H=230)}</div></div>
+<div>{svg(rows, "pc_eqetp_5d", "#F2A900", "CNN 방식 풋콜 5일 평균 (Cboe 주식+ETP)", refs=[(1.0, "투매 기준 1.0")], fmt="{:.2f}", W=480, H=230)}</div></div>
 <p class="note">가격이 신저점을 낼 때 빨간 선(VIX)과 노란 선(풋콜)이 기준선 아래에 머물면 다이버전스입니다. 지금은 두 선이 가격과 함께 올라가고 있습니다.</p>{pf(4)}</section>
 
-<section class="pg"><h2>과거 사례</h2><div class="tw"><table style="min-width:680px"><tr><th>날짜</th><th>지수</th><th>유형</th><th>VIX 장중 고점</th><th>풋콜 5일</th><th>자금 %p</th><th>결과</th></tr>{cases}</table></div>
-<p class="note">· 풋콜 = Cboe 주식+ETP 풋콜비율 5일 평균. 2012년 6월 이전 Cboe '주식' 비율에는 ETP가 포함돼 있어 같은 정의로 이어집니다. CNN 지수는 2012년에 나와 그 전 값은 재구성치입니다.<br>
+<section class="pg"><h2>과거 사례</h2><div class="tw"><table style="min-width:680px"><tr><th>날짜</th><th>지수</th><th>유형</th><th>VIX 장중 고점</th><th>CNN 방식 풋콜 5일</th><th>자금 %p</th><th>결과</th></tr>{cases}</table></div>
+<p class="note">· 풋콜 = CNN 공포·탐욕 지수의 ‘Put and Call Options’ 항목과 같은 방식(Cboe 주식+ETP 풋콜비율 5일 평균)으로 직접 계산한 값입니다. CNN 화면과 소수 둘째 자리 정도 차이가 날 수 있습니다(<a href="https://www.cnn.com/markets/fear-and-greed" target="_blank" rel="noopener">CNN에서 직접 보기 ↗</a>). 2012년 6월 이전 Cboe '주식' 비율에는 ETP가 포함돼 있어 같은 정의로 이어집니다. CNN 지수는 2012년에 나와 그 전 값은 재구성치입니다.<br>
 · 자금 = FRED 금융CP 3개월(AA) − T-bill 3개월 5일 평균. 2020.3.23은 1.12%p였지만 연준이 무제한 유동성을 발표한 날이라 예외입니다.<br>
 · 성공·실패 사례가 각각 몇 개뿐이라, 신호는 '바닥일 확률이 높아졌다'는 뜻으로만 씁니다.</p>{pf(5)}</section>
 
@@ -495,7 +496,7 @@ def home(spx):
             f'<span style="display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;margin-top:8px">'
             f'<b style="font-size:20px;font-weight:900;color:{c}">{t.split(" ", 1)[1]}</b>'
             f'<span style="font-size:13px;color:#6B665D">{_d(asof)} 미국장 마감 기준</span>'
-            f'<span style="font-size:17px;font-weight:500;opacity:.9">풋콜 {_f(pc, "{:.2f}")} · VIX {_f(spx["rows"][-1].get("vix_high"), "{:.1f}")} · 자금 {_f(s["funding_filter"]["cp_tbill_5d"])}%p</span>'
+            f'<span style="font-size:17px;font-weight:500;opacity:.9">CNN 방식 풋콜 {_f(pc, "{:.2f}")} · VIX {_f(spx["rows"][-1].get("vix_high"), "{:.1f}")} · 자금 {_f(s["funding_filter"]["cp_tbill_5d"])}%p</span>'
             f'</span><span style="display:block;margin-top:6px;font-size:15px;font-weight:500;color:#6B665D">{home_line(spx)}{home_opt(spx.get("kr_opt"))}'
             + (f'<br>지금 {fut_text(fut)}' if fut else '') + flip_hint(lv, spx, fut)
             + (f'<br>코스피 PBR 약 {spx["pbr"]["pbr"]:.2f}배' + (f' <b style="color:#2E7D4F">저점 근접({PBR_NEAR}배 이하)</b>' if spx["pbr"]["pbr"] <= PBR_NEAR else f' (저점 근접 기준 {PBR_NEAR}배 = 코스피 약 {spx["kospi_now"] * PBR_NEAR / spx["pbr"]["pbr"]:,.0f})') if spx.get("pbr") else '') + '</span>'
