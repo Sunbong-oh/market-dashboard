@@ -833,63 +833,74 @@ function sumHtml(d,live,ib,inm,pv){
  var base=raw(rows[0]);  /* 09:00(또는 그 뒤 첫 기록) 값을 0으로 */
  var pts=rows.map(function(r){return [tm(r.t),raw(r)-base,r]});
  var lp=pts[pts.length-1],cur=lp[1],r=lp[2];
- var END=live?Math.min(420,Math.max(lp[0]+30,90)):420,W=640,H=310,L=92,R=548,T=14,B=262;
- var x=function(m){return L+(R-L)*(m-15)/(END-15)};  /* 가로축은 09:00부터 */
- /* 지수를 합산과 같은 눈금에 겹친다: 지수 1%가 약 830억(선물 1포인트 = 100억)에 해당. 시작점 = 0 */
- var ib2=(ib||[]).filter(function(p){return p[0]>=15&&p[0]<=END}),ib0=ib2.length?ib2[0][1]:0;
- /* 합산과 지수 모두 시작점(09:00)=가운데 0선, 위·아래 대칭 눈금으로 각자 꽉 차게 그린다(지수가 일자로 눌리지 않게) */
- /* 두 선의 시작점(09:00)을 같은 0선에 두되, 0선 높이는 두 선이 모두 크게 보이도록 고른다(위·아래가 비대칭이어도 됨: 하락했다 상승한 날 하락 구간이 보이게) */
- var v=pts.map(function(p){return p[1]}),iv=ib2.map(function(p){return p[1]-ib0});
- var ext=function(a){return [Math.max(1e-9,Math.max.apply(0,a.concat([0]))),Math.max(1e-9,-Math.min.apply(0,a.concat([0])))]};
- var eS=ext(v),eI=iv.length>1?ext(pv!=null&&ib0?iv.concat([pv-ib0]):iv):null,PAD=8,bestY=(T+B)/2,bestSc=-1;
- var fit=function(e,yy){var s1=Math.min((yy-T-PAD)/e[0],(B-yy-PAD)/e[1]);return s1};
- /* 돈(합산) 눈금은 0선을 가운데에 두고 ±5,000억으로 고정(넘으면 1,000억 단위로 확대) — 사용자 지시 2026-12-18 */
- var MM=Math.max(5000,Math.ceil(Math.max(eS[0],eS[1])/1000)*1000);
- bestY=(T+B)/2;
- var scS=(B-T)/2/MM,scI=eI?fit(eI,bestY):1;
- var hi=MM,lo=-MM,y=function(a){return bestY-a*scS};
+ var END=live?Math.min(420,Math.max(lp[0]+30,90)):420,W=640,H=372,L=92,R=548,T1=14,B1=206,T2=240,B2=334;
+ var x=function(m){return L+(R-L)*(m-15)/(END-15)};
  var n0=function(a){return Math.round(a).toLocaleString('ko-KR')},sg=function(a){return (a>0?'+':a<0?'-':'')+n0(Math.abs(a))};
+ var f2=function(a){return a.toLocaleString('ko-KR',{minimumFractionDigits:2,maximumFractionDigits:2})};
  var CUP='#e03131',CDN='#1c6dd0',C0='#6b7385',clr=function(a){return a>0?CUP:a<0?CDN:C0};
- var id='sm'+(window._smn=(window._smn||0)+1),yz=y(0);
+ var id='sm'+(window._smn=(window._smn||0)+1);
+ var hm2=function(m){var h=m+525;return ('0'+Math.floor(h/60)).slice(-2)+':'+('0'+h%60).slice(-2)};
+ /* 가로 눈금 + 두 칸을 가로지르는 세로선 */
  var step=[15,30,60,90].filter(function(q){return (END-15)/q<=6})[0]||90,grid='';
- for(var m=15;m<=END;m+=step){var hm=m+525,t=('0'+Math.floor(hm/60)).slice(-2)+':'+('0'+hm%60).slice(-2);
-  grid+='<line x1="'+x(m)+'" y1="'+T+'" x2="'+x(m)+'" y2="'+B+'" stroke="#e3e6ec"/><text x="'+x(m)+'" y="'+(B+22)+'" text-anchor="middle">'+t+'</text>'}
- var path=pts.map(function(p,i){return (i?'L':'M')+x(p[0]).toFixed(1)+','+y(p[1]).toFixed(1)}).join(' ');
- var area=path+' L'+x(lp[0]).toFixed(1)+','+yz.toFixed(1)+' L'+x(pts[0][0]).toFixed(1)+','+yz.toFixed(1)+' Z';
- var up='<clipPath id="'+id+'u"><rect x="'+L+'" y="'+T+'" width="'+(R-L)+'" height="'+Math.max(0,yz-T).toFixed(1)+'"/></clipPath>',dn='<clipPath id="'+id+'d"><rect x="'+L+'" y="'+yz.toFixed(1)+'" width="'+(R-L)+'" height="'+Math.max(0,B-yz).toFixed(1)+'"/></clipPath>';
- var seg=function(c,col){return '<g clip-path="url(#'+id+c+')"><path d="'+area+'" fill="'+col+'" opacity=".10"/><path d="'+path+'" fill="none" stroke="'+col+'" stroke-width="3" stroke-linejoin="round"/></g>'};
- var ixs='',ixl='';
- if(ib2.length>=2){var iy=function(a){return bestY-(a-ib0)*scI};
-  var f2=function(a){return a.toLocaleString('ko-KR',{minimumFractionDigits:2,maximumFractionDigits:2})};
-  ixs='<path d="'+ib2.map(function(p,i){return (i?'L':'M')+x(p[0]).toFixed(1)+','+iy(p[1]).toFixed(1)}).join(' ')+'" fill="none" stroke="#3D3A35" stroke-width="2.4" stroke-linejoin="round"/>';
-  var il=ib2[ib2.length-1];ixs+='<circle cx="'+x(il[0]).toFixed(1)+'" cy="'+iy(il[1]).toFixed(1)+'" r="4.5" fill="#3D3A35"/>';
-  var pvY=pv!=null?iy(pv):null;
-  if(pvY!=null&&pvY>=T&&pvY<=B){ixs='<line x1="'+L+'" y1="'+pvY.toFixed(1)+'" x2="'+R+'" y2="'+pvY.toFixed(1)+'" stroke="#8a92a3" stroke-dasharray="2 4"/>'+ixs;
-   var pty=Math.abs(pvY-bestY)<16?(pvY<bestY?pvY-8:pvY+18):pvY+4;
-   ixl+='<text x="'+(R+6)+'" y="'+pty.toFixed(1)+'" fill="#6b7385" font-size="13">전일 '+f2(pv)+'</text>'}
-  var bs=pv!=null&&pv?pv:ib0,pc=function(a){var q=(a-bs)/bs*100;return (q>0?'+':'')+q.toFixed(2)+'%'},hiP=ib2[0],loP=ib2[0],ilp=ib2[ib2.length-1];
-  ib2.forEach(function(p){if(p[1]>hiP[1])hiP=p;if(p[1]<loP[1])loP=p});
-  var lab=function(p,txt,up,col){var X=Math.max(L+82,Math.min(R-82,x(p[0]))),Y=iy(p[1]),yy=up?Y-10:Y+20;
-   return '<circle cx="'+x(p[0]).toFixed(1)+'" cy="'+Y.toFixed(1)+'" r="4.5" fill="'+col+'" stroke="#fff" stroke-width="1.5"/><text x="'+X.toFixed(1)+'" y="'+yy.toFixed(1)+'" text-anchor="middle" fill="'+col+'" font-size="14" font-weight="700" style="paint-order:stroke" stroke="#fff" stroke-width="4">'+txt+'</text>'};
-  if(hiP!==ilp&&hiP[1]>ib2[0][1])ixs+=lab(hiP,'고점 '+f2(hiP[1])+' ('+pc(hiP[1])+')',true,'#c92a2a');
-  if(loP!==ilp&&loP[1]<ib2[0][1])ixs+=lab(loP,'저점 '+f2(loP[1])+' ('+pc(loP[1])+')',false,'#1864ab');
-  var cc=ilp[1]-bs,ccol=cc>0?CUP:cc<0?CDN:C0,iu=iy(ilp[1])-T>=48;
-  ixs+='<text x="'+(R-6)+'" y="'+(iu?iy(ilp[1])-28:iy(ilp[1])+24).toFixed(1)+'" text-anchor="end" fill="'+ccol+'" font-size="15" font-weight="800" style="paint-order:stroke" stroke="#fff" stroke-width="4">'+f2(ilp[1])+'</text><text x="'+(R-6)+'" y="'+(iu?iy(ilp[1])-10:iy(ilp[1])+42).toFixed(1)+'" text-anchor="end" fill="'+ccol+'" font-size="15" font-weight="800" style="paint-order:stroke" stroke="#fff" stroke-width="4">'+(cc>0?'▲':cc<0?'▼':'')+f2(Math.abs(cc))+' ('+pc(ilp[1])+')</text>';
-  ixl+='<text x="'+(R+6)+'" y="'+(T+12)+'" fill="#3D3A35">'+f2(ib0+(bestY-T)/scI)+'</text><text x="'+(R+6)+'" y="'+(B+4)+'" fill="#3D3A35">'+f2(ib0-(B-bestY)/scI)+'</text><text x="'+(R+6)+'" y="'+(yz+5).toFixed(1)+'" fill="#3D3A35" font-weight="700">'+f2(ib0)+'</text>'}
- var svg='<svg viewBox="0 0 '+W+' '+H+'" width="100%" role="img" aria-label="외국인의 무게 추" style="font:15px \'Malgun Gothic\',sans-serif;fill:#6b7385;display:block">'+
-  '<defs>'+up+dn+'</defs><rect x="'+L+'" y="'+T+'" width="'+(R-L)+'" height="'+(B-T)+'" fill="#fafbfc" stroke="#e3e6ec"/>'+grid+
-  '<line x1="'+L+'" y1="'+yz.toFixed(1)+'" x2="'+R+'" y2="'+yz.toFixed(1)+'" stroke="#adb5bd" stroke-dasharray="4 4"/>'+
-  '<text x="'+(L-6)+'" y="'+(T+12)+'" text-anchor="end">'+sg(hi)+'</text><text x="'+(L-6)+'" y="'+(B+4)+'" text-anchor="end">'+sg(lo)+'</text>'+
-  '<text x="'+(L-6)+'" y="'+(yz+5).toFixed(1)+'" text-anchor="end">0</text>'+seg('u',CUP)+seg('d',CDN)+ixs+ixl+
-  '<circle cx="'+x(lp[0]).toFixed(1)+'" cy="'+y(cur).toFixed(1)+'" r="5" fill="'+clr(cur)+'"/></svg>';
+ for(var m=15;m<=END;m+=step)grid+='<line x1="'+x(m)+'" y1="'+T1+'" x2="'+x(m)+'" y2="'+B2+'" stroke="#e3e6ec"/><text x="'+x(m)+'" y="'+(B2+22)+'" text-anchor="middle">'+hm2(m)+'</text>';
+ var ib2=(ib||[]).filter(function(p){return p[0]>=15&&p[0]<=END}),svg='',pcs='',idxOK=ib2.length>=2;
+ /* ── 위 칸: 지수(전일 대비). 전일 종가보다 위는 빨강, 아래는 파랑 ── */
+ var bs=pv!=null&&pv?pv:(ib2.length?ib2[0][1]:0);
+ var body='<rect x="'+L+'" y="'+T1+'" width="'+(R-L)+'" height="'+(B1-T1)+'" fill="#fafbfc" stroke="#e3e6ec"/>';
+ if(idxOK){
+  var vals=ib2.map(function(p){return p[1]}).concat([bs]),ilo=Math.min.apply(0,vals),ihi=Math.max.apply(0,vals),ip=(ihi-ilo)*.16||1;ilo-=ip;ihi+=ip;
+  var iy=function(a){return B1-(B1-T1)*(a-ilo)/(ihi-ilo)},by=iy(bs),pcn=function(a){var q=(a-bs)/bs*100;return (q>0?'+':'')+q.toFixed(2)+'%'};
+  var ipath=ib2.map(function(p,i){return (i?'L':'M')+x(p[0]).toFixed(1)+','+iy(p[1]).toFixed(1)}).join(' '),ilp=ib2[ib2.length-1];
+  var iarea=ipath+' L'+x(ilp[0]).toFixed(1)+','+by.toFixed(1)+' L'+x(ib2[0][0]).toFixed(1)+','+by.toFixed(1)+' Z';
+  var clip='<clipPath id="'+id+'iu"><rect x="'+L+'" y="'+T1+'" width="'+(R-L)+'" height="'+Math.max(0,by-T1).toFixed(1)+'"/></clipPath><clipPath id="'+id+'id"><rect x="'+L+'" y="'+by.toFixed(1)+'" width="'+(R-L)+'" height="'+Math.max(0,B1-by).toFixed(1)+'"/></clipPath>';
+  var seg=function(c,col){return '<g clip-path="url(#'+id+c+')"><path d="'+iarea+'" fill="'+col+'" opacity=".10"/><path d="'+ipath+'" fill="none" stroke="'+col+'" stroke-width="2.6" stroke-linejoin="round"/></g>'};
+  var hiP=ib2[0],loP=ib2[0];ib2.forEach(function(p){if(p[1]>hiP[1])hiP=p;if(p[1]<loP[1])loP=p});
+  var guide=function(p,col){return '<line x1="'+x(p[0]).toFixed(1)+'" y1="'+iy(p[1]).toFixed(1)+'" x2="'+x(p[0]).toFixed(1)+'" y2="'+B2+'" stroke="'+col+'" stroke-dasharray="2 4" opacity=".6"/>'};
+  var lab=function(p,txt,up,col){var X=Math.max(L+88,Math.min(R-88,x(p[0]))),Y=iy(p[1]);
+   return '<circle cx="'+x(p[0]).toFixed(1)+'" cy="'+Y.toFixed(1)+'" r="4.5" fill="'+col+'" stroke="#fff" stroke-width="1.5"/><text x="'+X.toFixed(1)+'" y="'+(up?Y-10:Y+20).toFixed(1)+'" text-anchor="middle" fill="'+col+'" font-size="14" font-weight="700" style="paint-order:stroke" stroke="#fff" stroke-width="4">'+txt+'</text>'};
+  body+=clip+'<line x1="'+L+'" y1="'+by.toFixed(1)+'" x2="'+R+'" y2="'+by.toFixed(1)+'" stroke="#8a92a3" stroke-dasharray="4 4"/>'+
+   '<text x="'+(L-6)+'" y="'+(T1+12)+'" text-anchor="end">'+f2(ihi)+'</text><text x="'+(L-6)+'" y="'+(B1+4)+'" text-anchor="end">'+f2(ilo)+'</text>'+
+   '<text x="'+(R+6)+'" y="'+(T1+12)+'" fill="'+CUP+'">'+pcn(ihi)+'</text><text x="'+(R+6)+'" y="'+(B1+4)+'" fill="'+CDN+'">'+pcn(ilo)+'</text>'+
+   '<text x="'+(R+6)+'" y="'+(by+5).toFixed(1)+'" fill="#6b7385" font-size="13">전일</text>'+
+   '<text x="'+(L+6)+'" y="'+(by-6).toFixed(1)+'" fill="#6b7385" font-size="13">전일 '+f2(bs)+'</text>'+
+   (hiP!==ilp&&hiP[1]>bs?guide(hiP,'#c92a2a'):'')+(loP!==ilp&&loP[1]<bs?guide(loP,'#1864ab'):'')+
+   seg('iu',CUP)+seg('id',CDN);
+  if(hiP!==ilp&&hiP[1]>bs)body+=lab(hiP,'고점 '+f2(hiP[1])+' ('+pcn(hiP[1])+')',true,'#c92a2a');
+  if(loP!==ilp&&loP[1]<bs)body+=lab(loP,'저점 '+f2(loP[1])+' ('+pcn(loP[1])+')',false,'#1864ab');
+  var cc=ilp[1]-bs,ccol=clr(cc),iu=iy(ilp[1])-T1>=48;
+  body+='<circle cx="'+x(ilp[0]).toFixed(1)+'" cy="'+iy(ilp[1]).toFixed(1)+'" r="5" fill="'+ccol+'"/>'+
+   '<text x="'+(R-6)+'" y="'+(iu?iy(ilp[1])-28:iy(ilp[1])+24).toFixed(1)+'" text-anchor="end" fill="'+ccol+'" font-size="15" font-weight="800" style="paint-order:stroke" stroke="#fff" stroke-width="4">'+f2(ilp[1])+'</text>'+
+   '<text x="'+(R-6)+'" y="'+(iu?iy(ilp[1])-10:iy(ilp[1])+42).toFixed(1)+'" text-anchor="end" fill="'+ccol+'" font-size="15" font-weight="800" style="paint-order:stroke" stroke="#fff" stroke-width="4">'+(cc>0?'▲':cc<0?'▼':'')+f2(Math.abs(cc))+' ('+pcn(ilp[1])+')</text>';
+ }
+ body+='<text x="'+(L+6)+'" y="'+(T1+16)+'" font-size="13" fill="#3D3A35" font-weight="700">'+(inm||'지수')+' · 전일 대비</text>';
+ /* ── 아래 칸: 외국인 합산(09:00=0). 오르면 빨강, 내리면 파랑. 눈금은 위아래 대칭 ── */
+ var sv=pts.map(function(p){return p[1]}),SM=Math.max(500,Math.ceil(Math.max.apply(0,sv.map(Math.abs))*1.15/100)*100),yz=(T2+B2)/2;
+ var sy=function(a){return yz-(B2-T2)/2*a/SM};
+ var spath=pts.map(function(p,i){return (i?'L':'M')+x(p[0]).toFixed(1)+','+sy(p[1]).toFixed(1)}).join(' ');
+ var sarea=spath+' L'+x(lp[0]).toFixed(1)+','+yz.toFixed(1)+' L'+x(pts[0][0]).toFixed(1)+','+yz.toFixed(1)+' Z';
+ var sclip='<clipPath id="'+id+'su"><rect x="'+L+'" y="'+T2+'" width="'+(R-L)+'" height="'+(yz-T2)+'"/></clipPath><clipPath id="'+id+'sd"><rect x="'+L+'" y="'+yz+'" width="'+(R-L)+'" height="'+(B2-yz)+'"/></clipPath>';
+ var sseg=function(c,col){return '<g clip-path="url(#'+id+c+')"><path d="'+sarea+'" fill="'+col+'" opacity=".12"/><path d="'+spath+'" fill="none" stroke="'+col+'" stroke-width="3" stroke-linejoin="round"/></g>'};
+ body+='<rect x="'+L+'" y="'+T2+'" width="'+(R-L)+'" height="'+(B2-T2)+'" fill="#fafbfc" stroke="#e3e6ec"/>'+sclip+
+  '<line x1="'+L+'" y1="'+yz+'" x2="'+R+'" y2="'+yz+'" stroke="#8a92a3" stroke-dasharray="4 4"/>'+
+  '<text x="'+(L-6)+'" y="'+(T2+12)+'" text-anchor="end">'+sg(SM)+'</text><text x="'+(L-6)+'" y="'+(B2+4)+'" text-anchor="end">'+sg(-SM)+'</text><text x="'+(L-6)+'" y="'+(yz+5)+'" text-anchor="end">0</text>'+
+  sseg('su',CUP)+sseg('sd',CDN)+
+  '<circle cx="'+x(lp[0]).toFixed(1)+'" cy="'+sy(cur).toFixed(1)+'" r="5" fill="'+clr(cur)+'"/>'+
+  '<text x="'+(R-6)+'" y="'+(cur>=0?sy(cur)-10:sy(cur)+22).toFixed(1)+'" text-anchor="end" fill="'+clr(cur)+'" font-size="15" font-weight="800" style="paint-order:stroke" stroke="#fff" stroke-width="4">'+sg(cur)+'억</text>'+
+  '<text x="'+(L+6)+'" y="'+(T2+16)+'" font-size="13" fill="#3D3A35" font-weight="700">외국인 합산 · 09:00=0 (억원)</text>';
+ svg='<svg viewBox="0 0 '+W+' '+H+'" width="100%" role="img" aria-label="외국인의 무게 추" style="font:15px \'Malgun Gothic\',sans-serif;fill:#6b7385;display:block">'+grid+body+'</svg>';
+ /* 요약 줄: 외국인 합산 구성 + 최근 30분 지수·합산 변화 */
  var r0=rows[0],f=r['외국인']-r0['외국인'],s=r['외국인·코스피']-r0['외국인·코스피'],o=10*(OP(r,'외국인·콜')+OP(r,'외국인·풋')-OP(r0,'외국인·콜')-OP(r0,'외국인·풋'));
  var of=rows.filter(function(q){return q['외국인·콜']!=null&&q['외국인·풋']!=null})[0],oq=of?tm(of.t)+525:null,optfrom=oq==null?'없음':Math.floor(oq/60)+':'+('0'+oq%60).slice(-2);
- var hh=lp[0]+525,hhmm=Math.floor(hh/60)+':'+('0'+hh%60).slice(-2),f0=pts[0][0]+525,from=Math.floor(f0/60)+':'+('0'+f0%60).slice(-2);
- var item=function(k,a){return '<span style="white-space:nowrap">'+k+' <b style="color:'+clr(a)+'">'+sg(a)+'</b></span>'};
+ var hh=lp[0]+525,hhmm=Math.floor(hh/60)+':'+('0'+hh%60).slice(-2);
+ var item=function(a){return '<b style="color:'+clr(a)+'">'+sg(a)+'</b>'};
+ var p30=null;pts.forEach(function(p){if(p[0]<=lp[0]-30)p30=p});
+ var i30=null;ib2.forEach(function(p){if(p[0]<=lp[0]-30)i30=p});
+ var l30=p30?'<p class="lg">최근 30분 · 외국인 합산 '+item(cur-p30[1])+'억'+(i30&&ib2.length?' · '+(inm||'지수')+' <b style="color:'+clr(ib2[ib2.length-1][1]-i30[1])+'">'+((ib2[ib2.length-1][1]-i30[1])/bs*100>0?'+':'')+((ib2[ib2.length-1][1]-i30[1])/bs*100).toFixed(2)+'%</b>':'')+'</p>':'';
  return '<div class="sumbox"><h4>⚖️ 외국인의 무게 추 × '+(inm||'지수')+' <small>나만 보는 그래프</small></h4>'+
   '<div class="sumv" style="color:'+clr(cur)+'">'+sg(cur)+'<small>억원 (09:00 대비)</small></div>'+
-  '<p class="lg">현물(코스피) '+item('',s)+' + 선물 '+item('',f)+' + 옵션 ((콜+풋) × 10) '+item('',o)+'</p>'+svg+
-  '<p class="note"><span style="color:#3D3A35">■ 먹색 선 = '+(inm||'지수')+'(오른쪽 눈금, 09:00=가운데선, 지수는 따로 확대)</span> · 빨강·파랑 면 = 합산(왼쪽 눈금, 09:00=0 기준 증감 억원) · '+hhmm+' 기준 · 옵션 기록 시작 '+optfrom+'(그 전은 0으로 둠) · 콜·풋은 외국인 순매수(억원), 부호 그대로 더함</p></div>'};
+  '<p class="lg">현물(코스피) '+item(s)+' + 선물 '+item(f)+' + 옵션 ((콜+풋) × 10) '+item(o)+'</p>'+l30+svg+
+  '<p class="note">위 칸 = '+(inm||'지수')+'(전일 종가 기준 빨강·파랑) · 아래 칸 = 외국인 합산(09:00=0) · 점선 세로선 = 고점·저점 시각 · '+hhmm+' 기준 · 옵션 기록 시작 '+optfrom+'(그 전은 0으로 둠) · 콜·풋은 외국인 순매수(억원), 부호 그대로 더함</p></div>'};
+
 function futChart(el,d,live){
  var tm=function(t){t=String(t);while(t.length<4)t='0'+t;return (+t.slice(0,2))*60+(+t.slice(2,4))-525};
  var ok=function(m){return m>=0&&m<=420};
