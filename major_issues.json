@@ -1,47 +1,47 @@
 {
- "date": "2026-12-18",
- "updated": "2026-12-18 06:08 KST",
+ "date": "2026-12-19",
+ "updated": "2026-12-19 06:08 KST",
  "items": [
   {
-   "time": "12/17 뉴욕장",
+   "time": "12/18 뉴욕장",
    "tag": "시장",
-   "title": "반도체 이틀째 폭등 — 나스닥 +4.14%, 필라델피아 반도체 +8.65%",
-   "body": "러트닉 상무장관이 상원 청문회에서 '젠슨 황 엔비디아 CEO가 국가안보를 위태롭게 했다고 보지 않는다'고 말해 최악의 시나리오(경영진 형사 기소) 걱정이 줄었고, 베선트 재무장관이 중국에 팔 수 있는 칩의 한도가 앞으로 올라갈 것이라고 해 반도체주가 이틀째 크게 올랐습니다. 엔비디아가 11.75% 뛰며 S&P500 상승을 이끌었고, 마이크로소프트·알파벳·메타 같은 대형 기술주도 4% 안팎 올랐습니다. 나스닥은 4.14%, S&P500은 3.19%(올해 두 번째로 큰 하루 상승 폭), 다우는 2.21% 올랐습니다. 변동성지수(VIX)는 14% 넘게 내려 20.40이 됐습니다.",
+   "title": "사이버보안·빅테크 끌고 사흘째 상승 — 나스닥 +1.92%, 한 주 약 4.6%",
+   "body": "인공지능(AI)을 이용한 해킹 피해가 잇따르며 사이버보안주가 크게 올랐고, 마이크로소프트·애플·테슬라 같은 대형주도 2~5% 올라 지수를 끌어올렸습니다. 마이크론이 실적 발표 뒤 6% 넘게 빠지며 반도체는 쉬었지만(필라델피아 반도체 +0.14%), 시장 전체 상승을 막지는 못했습니다. 나스닥은 1.92%, S&P500은 1.46%, 다우는 1.23% 올랐고, 세 지수 모두 올해 수익률이 다시 플러스가 됐습니다. 옵션·선물이 한꺼번에 만기되는 '쿼드러플 위칭' 날이었지만 변동성지수(VIX)는 14% 내린 17.53으로 안정됐습니다.",
    "reactions": [
     {
      "label": "나스닥",
-     "pct": 4.14,
-     "text": "+4.14% · 24,420.18"
+     "pct": 1.92,
+     "text": "+1.92% · 24,888.18"
     },
     {
      "label": "S&P500",
-     "pct": 3.19,
-     "text": "+3.19% · 7,196.60"
+     "pct": 1.46,
+     "text": "+1.46% · 7,301.33"
     },
     {
      "label": "다우",
-     "pct": 2.21,
-     "text": "+2.21% · 48,973.79"
+     "pct": 1.23,
+     "text": "+1.23% · 49,574.63"
     },
     {
      "label": "필라델피아 반도체",
-     "pct": 8.65,
-     "text": "+8.65% · 10,180.03"
+     "pct": 0.14,
+     "text": "+0.14% · 10,194.41"
     },
     {
      "label": "VIX",
-     "pct": -14.18,
-     "text": "-14.18% · 20.40"
+     "pct": -13.98,
+     "text": "-13.98% · 17.53"
     }
    ],
    "sources": [
     {
      "name": "CNBC(라이브)",
-     "url": "https://www.cnbc.com/2026/12/16/stock-market-today-live-updates.html"
+     "url": "https://www.cnbc.com/2026/12/17/stock-market-today-live-updates.html"
     },
     {
-     "name": "Reuters",
-     "url": "https://www.reuters.com/world/china/nvidia-shares-jump-as-lutnick-defends-china-chip-controls-2026-12-17/"
+     "name": "모틀리풀(장중)",
+     "url": "https://www.fool.com/coverage/stock-market-today/2026/12/18/stock-market-midday-dec-18-market-rise-makes-santa-rally-seem-possible-blackberry-soars-14/"
     },
     {
      "name": "야후 파이낸스 종가",
@@ -50,312 +50,313 @@
    ]
   },
   {
-   "time": "12/17 뉴욕장",
+   "time": "12/18 뉴욕장",
    "tag": "AI·반도체",
-   "title": "엔비디아 +11.75% — 러트닉 \"젠슨 황 기소 사유 없다\", 베선트 \"中 수출 한도 오른다\"",
-   "body": "하워드 러트닉 상무장관은 상원 은행위원회 청문회에서 젠슨 황 CEO가 고객사 메가스피드의 칩 밀반출 의혹을 알았다거나 기소돼야 한다고 보지 않는다고 말했습니다. 스콧 베선트 재무장관도 지금은 H200이 중국에 팔 수 있는 가장 앞선 칩이지만, 엔비디아·AMD가 새 세대 칩을 내놓으면 그 한도가 올라갈 것이라고 했습니다. 이에 엔비디아는 137.77달러로 11.75% 뛰어 시가총액이 하루에 3,000억달러 넘게 늘었습니다. 다만 청문회에서는 여야 상원의원 모두 칩 밀반출 문제를 강하게 따져 물어, 논란이 끝난 것은 아닙니다.",
+   "title": "마이크론 -6.22% — 사상 최대 실적에도 '다음 분기 전망 기대에 겨우 부합'",
+   "body": "마이크론은 분기 매출이 사상 최대인 636억달러를 기록하고 자사주 매입을 360억달러 늘린다고 밝혔지만, 다음 분기 매출 전망(665억~695억달러)이 시장 예상을 1% 안쪽으로만 웃돌아 실망 매물이 나왔습니다. 새 공장 가동 비용이 이익률을 누르고, 낸드(저장용 메모리)는 수출 규제 영향을 받을 수 있다는 점도 부담이었습니다. 실적 발표 전 5거래일 동안 20% 오른 데 따른 차익 실현도 겹쳐 6.22% 내린 806.37달러로 마감했습니다. 샌디스크(-4.38%)·웨스턴디지털(-3.93%)·시게이트(-2.73%) 같은 메모리·저장장치주도 함께 내렸습니다.",
    "reactions": [
     {
+     "label": "마이크론",
+     "pct": -6.22,
+     "text": "-6.22% · 806.37달러"
+    },
+    {
+     "label": "샌디스크",
+     "pct": -4.38,
+     "text": "-4.38%"
+    },
+    {
+     "label": "웨스턴디지털",
+     "pct": -3.93,
+     "text": "-3.93%"
+    },
+    {
+     "label": "시게이트",
+     "pct": -2.73,
+     "text": "-2.73%"
+    },
+    {
      "label": "엔비디아",
-     "pct": 11.75,
-     "text": "+11.75% · 137.77달러"
-    },
-    {
-     "label": "AMD",
-     "pct": 11.6,
-     "text": "+11.60% · 507.18달러"
-    },
-    {
-     "label": "인텔",
-     "pct": 9.21,
-     "text": "+9.21%"
-    },
-    {
-     "label": "브로드컴",
-     "pct": 7.87,
-     "text": "+7.87%"
+     "pct": 2.5,
+     "text": "+2.50% · 141.22달러"
     }
    ],
    "sources": [
     {
-     "name": "Reuters(엔비디아·러트닉)",
-     "url": "https://www.reuters.com/world/china/nvidia-shares-jump-as-lutnick-defends-china-chip-controls-2026-12-17/"
+     "name": "모틀리풀",
+     "url": "https://www.fool.com/investing/2026/12/18/why-micron-stock-is-down-today/"
     },
     {
-     "name": "Reuters(베선트)",
-     "url": "https://www.reuters.com/legal/government/nvidias-h200-is-most-advanced-chip-us-will-sell-china-limit-will-rise-bessent-2026-12-17/"
+     "name": "Axios",
+     "url": "https://www.axios.com/2026/12/18/micron-ai-stocks-buyback"
     },
     {
      "name": "야후 파이낸스",
-     "url": "https://finance.yahoo.com/markets/article/nvidia-and-other-chipmaker-stocks-gain-as-investors-eye-lutnick-hearing-micron-earnings-133646597.html"
+     "url": "https://finance.yahoo.com/markets/stocks/article/micron-stock-falls-despite-handily-topping-estimates-amid-high-expectations-212103405.html"
     }
    ]
   },
   {
-   "time": "12/17 뉴욕장",
-   "tag": "AI·기술주",
-   "title": "암 +12.77%·마벨 +11.02%·델 +8.37% — 빅테크도 4% 안팎 동반 상승",
-   "body": "엔비디아 규제 걱정이 줄자 지난달 크게 빠졌던 AI 관련주로 매수가 번졌습니다. 칩 설계회사 암은 12.77%, 맞춤형 AI 칩을 만드는 마벨은 11.02%, AI 서버를 만드는 델은 8.37%, 슈퍼마이크로는 10.42% 올랐습니다. 마이크로소프트(+4.00%)·알파벳(+5.23%)·메타(+3.82%)·아마존(+3.65%)도 함께 올랐고, 앤트로픽은 대형 은행들의 '매수' 의견에 5거래일 연속 올라 4.64% 상승했습니다. 그래도 S&P500은 사상 최고치보다 약 8% 낮은 수준입니다.",
+   "time": "12/18 뉴욕장",
+   "tag": "급등 업종",
+   "title": "AI 해킹 잇따르자 사이버보안주 급등 — 크라우드스트라이크 +5.82%, 아이온큐 +11.32%",
+   "body": "최근 몇 달 사이 은행·보험사·카드사가 AI를 이용한 사이버 공격에 잇따라 피해를 입었고, 미 국무부도 해킹 위험 때문에 일부 시스템을 내렸다는 소식이 전해지며 보안 기업 수요가 커질 것이라는 기대가 퍼졌습니다. 크라우드스트라이크(+5.82%)·지스케일러(+5.78%)·포티넷(+5.76%)·팔로알토네트웍스(+4.61%)가 함께 올랐습니다. 양자 시대에 대비한 보안 기술 기대로 아이온큐는 11.32%, IBM은 2.53% 올랐습니다. 이틀간 거래가 막혔던 찰스슈왑의 거래 프로그램 '씽크오어스윔'도 이날 다시 열렸습니다.",
    "reactions": [
     {
-     "label": "암(ARM)",
-     "pct": 12.77,
-     "text": "+12.77% · 192.60달러"
+     "label": "크라우드스트라이크",
+     "pct": 5.82,
+     "text": "+5.82% · 255.14달러"
     },
     {
-     "label": "마벨",
-     "pct": 11.02,
-     "text": "+11.02%"
+     "label": "지스케일러",
+     "pct": 5.78,
+     "text": "+5.78%"
     },
     {
-     "label": "델",
-     "pct": 8.37,
-     "text": "+8.37%"
+     "label": "포티넷",
+     "pct": 5.76,
+     "text": "+5.76%"
     },
     {
-     "label": "알파벳",
-     "pct": 5.23,
-     "text": "+5.23%"
+     "label": "팔로알토",
+     "pct": 4.61,
+     "text": "+4.61%"
     },
     {
-     "label": "마이크로소프트",
-     "pct": 4.0,
-     "text": "+4.00%"
+     "label": "아이온큐",
+     "pct": 11.32,
+     "text": "+11.32%"
     }
    ],
    "sources": [
     {
      "name": "CNBC(라이브)",
-     "url": "https://www.cnbc.com/2026/12/16/stock-market-today-live-updates.html"
+     "url": "https://www.cnbc.com/2026/12/17/stock-market-today-live-updates.html"
     },
     {
-     "name": "Eurasia Business News",
-     "url": "https://eurasiabusinessnews.com/2026/12/17/stock-market-today-december-17-2026-nasdaq-jumps-almost-4-as-chip-rally-powers-wall-street/"
+     "name": "모틀리풀(장중)",
+     "url": "https://www.fool.com/coverage/stock-market-today/2026/12/18/stock-market-midday-dec-18-market-rise-makes-santa-rally-seem-possible-blackberry-soars-14/"
     },
     {
      "name": "야후 파이낸스 종가",
-     "url": "https://finance.yahoo.com/quote/ARM/"
+     "url": "https://finance.yahoo.com/quote/CRWD/"
     }
    ]
   },
   {
-   "time": "12/17 22:30",
+   "time": "12/19 00:00",
    "tag": "경제지표",
-   "title": "실업수당 청구 18.1만 건, 57년 만의 최저 타이 — 주택 착공·필라델피아 제조업은 부진",
+   "title": "12월 미시간대 소비자심리 56.4 — 예상 웃돌고, 1년 기대인플레 3.5%로 낮아져",
    "rows": [
     {
-     "label": "신규 실업수당 청구(주간)",
-     "actual": "181K",
-     "forecast": "195K",
-     "previous": "195K"
+     "label": "소비자심리지수(확정)",
+     "actual": "56.4",
+     "forecast": "55.7",
+     "previous": "51.5"
     },
     {
-     "label": "11월 주택 착공(연율)",
-     "actual": "1.19M",
-     "forecast": "1.25M",
-     "previous": "—"
+     "label": "1년 기대인플레이션",
+     "actual": "3.5%",
+     "forecast": "—",
+     "previous": "3.7%"
     },
     {
-     "label": "11월 건축 허가(연율)",
-     "actual": "1.19M",
-     "forecast": "1.30M",
-     "previous": "—"
-    },
-    {
-     "label": "12월 필라델피아연은 제조업지수",
-     "actual": "2.3",
-     "forecast": "10",
-     "previous": "6.3"
+     "label": "5년 기대인플레이션",
+     "actual": "3.2%",
+     "forecast": "—",
+     "previous": "3.3%"
     }
    ],
-   "note": "고용은 1969년 9월 이후 가장 강했지만 단독주택 착공은 6년 반 만의 최저(로이터)로 고금리가 주택시장을 누르고 있습니다. 실업수당은 숫자가 적을수록 좋은 지표입니다.",
+   "note": "심리지수는 한 달 새 9.5% 올랐지만 여전히 낮은 수준입니다. 1년 기대인플레이션은 이란 전쟁 전인 2월 이후 가장 낮아 연준 부담을 조금 덜어 주는 숫자입니다. 이전 값은 11월 확정치.",
    "reactions": [
     {
      "label": "미 10년물",
      "pct": null,
-     "text": "4.97% (+0.08%p)"
+     "text": "4.98% (+0.01%p)"
     },
     {
-     "label": "레나(주택건설)",
-     "pct": -5.62,
-     "text": "-5.62%"
+     "label": "S&P500",
+     "pct": 1.46,
+     "text": "+1.46%"
     }
    ],
    "sources": [
     {
-     "name": "CNBC(지표 정리)",
-     "url": "https://www.cnbc.com/2026/12/16/stock-market-today-live-updates.html"
+     "name": "CNBC(지표)",
+     "url": "https://www.cnbc.com/2026/12/17/stock-market-today-live-updates.html"
     },
     {
-     "name": "Reuters(실업수당·주택)",
-     "url": "https://www.reuters.com/business/us-weekly-jobless-claims-back-more-than-57-year-lows-2026-12-17/"
-    },
-    {
-     "name": "Nasdaq(Barchart)",
-     "url": "https://www.nasdaq.com/articles/stocks-surge-ai-optimism-lifts-chipmakers"
+     "name": "미시간대 12월 예비치 정리",
+     "url": "https://www.facebook.com/SimplyForexOptions/posts/simple-forex-consumer-sentiment-results4-december-2026-1732-sastuniversity-of-mi/1781584330639125/"
     }
    ]
   },
   {
-   "time": "12/17 뉴욕장",
-   "tag": "유가·원자재",
-   "title": "국제유가 이틀째 4% 급등 — 중동 유조선 공격, 브렌트 89.66달러",
-   "body": "중동에서 유조선 공격이 이어지며 공급 차질 걱정이 다시 커졌습니다. 브렌트유는 4.04% 오른 배럴당 89.66달러, 서부텍사스유(WTI)는 4.05% 오른 81.51달러로 마감했습니다. 전날 3% 안팎 오른 데 이어 이틀 동안 이번 주 4개월 최저에서 크게 되올랐습니다. 금 선물도 2.38% 올라 3,725.5달러였고, 에너지 업종 ETF는 2.62% 올랐습니다.",
+   "time": "12/18 뉴욕장",
+   "tag": "빅테크·AI",
+   "title": "테슬라 +4.60%·마이크로소프트 +2.95%·애플 +2.75% — 앤트로픽 +12.78% 나스닥100 편입",
+   "body": "이틀 연속 반도체가 시장을 이끈 데 이어, 이날은 대형 기술주가 고르게 오르며 바통을 이어받았습니다. 테슬라 4.60%, 마이크로소프트 2.95%, 애플 2.75%, 엔비디아 2.50%, 아마존 1.91% 올랐습니다. 구글은 일부 코딩 작업 비용을 20~30% 줄인다는 새 AI 모델 '제미나이 헬리움'을 내놨고 알파벳은 0.92% 올랐습니다. 앤트로픽은 이날 장 마감 뒤 나스닥100 지수에 빠르게 편입될 예정이라는 소식에 12.78% 뛰었습니다.",
    "reactions": [
     {
-     "label": "브렌트유",
-     "pct": 4.04,
-     "text": "89.66달러 (정산가)"
+     "label": "테슬라",
+     "pct": 4.6,
+     "text": "+4.60% · 393.33달러"
     },
     {
+     "label": "마이크로소프트",
+     "pct": 2.95,
+     "text": "+2.95%"
+    },
+    {
+     "label": "애플",
+     "pct": 2.75,
+     "text": "+2.75%"
+    },
+    {
+     "label": "앤트로픽",
+     "pct": 12.78,
+     "text": "+12.78% · 155.07달러"
+    },
+    {
+     "label": "알파벳",
+     "pct": 0.92,
+     "text": "+0.92%"
+    }
+   ],
+   "sources": [
+    {
+     "name": "CNBC(라이브)",
+     "url": "https://www.cnbc.com/2026/12/17/stock-market-today-live-updates.html"
+    },
+    {
+     "name": "모틀리풀(장중)",
+     "url": "https://www.fool.com/coverage/stock-market-today/2026/12/18/stock-market-midday-dec-18-market-rise-makes-santa-rally-seem-possible-blackberry-soars-14/"
+    },
+    {
+     "name": "야후 파이낸스 종가",
+     "url": "https://finance.yahoo.com/quote/ANT/"
+    }
+   ]
+  },
+  {
+   "time": "12/18 뉴욕장",
+   "tag": "급등락 종목",
+   "title": "나이키 -6.53% 중국 매출 -29% — 올리브가든 모회사 다든 +5.90%",
+   "body": "나이키는 분기 매출이 11% 줄어든 110억달러에 그쳤고, 중화권 매출이 29% 급감하며 조던·스포츠웨어 부문도 계속 줄었다는 점이 실망을 불렀습니다. 주가는 6.53% 내린 31.79달러로, 올해 들어 거의 절반이 사라졌습니다. 반면 올리브가든을 운영하는 다든 레스토랑은 매장 매출이 좋았고 우버이츠와 손잡는다는 소식에 5.90% 올라 경기소비재 업종을 끌어올렸습니다. 노보 노디스크는 4.23% 내렸습니다.",
+   "reactions": [
+    {
+     "label": "나이키",
+     "pct": -6.53,
+     "text": "-6.53% · 31.79달러"
+    },
+    {
+     "label": "다든 레스토랑",
+     "pct": 5.9,
+     "text": "+5.90%"
+    },
+    {
+     "label": "블랙베리",
+     "pct": 8.67,
+     "text": "+8.67%"
+    },
+    {
+     "label": "노보 노디스크",
+     "pct": -4.23,
+     "text": "-4.23%"
+    }
+   ],
+   "sources": [
+    {
+     "name": "Nasdaq(모틀리풀)",
+     "url": "https://www.nasdaq.com/articles/why-nike-stock-sinking-today"
+    },
+    {
+     "name": "Quartz",
+     "url": "https://qz.com/takeaways-from-nikes-quarter"
+    },
+    {
+     "name": "CNBC(라이브)",
+     "url": "https://www.cnbc.com/2026/12/17/stock-market-today-live-updates.html"
+    }
+   ]
+  },
+  {
+   "time": "12/18 뉴욕장",
+   "tag": "주간 정리",
+   "title": "S&P500 이틀간 2025년 4월 이후 최대 상승 — 그래도 나스닥은 고점 대비 -11%",
+   "body": "이번 주 화요일에는 다우와 나스닥이 올해 상승분을 모두 잃고 엔비디아가 연중 최저가를 찍었지만, 수·목요일 반도체 급반등으로 S&P500은 이틀 동안 2025년 4월 이후 가장 크게 올랐습니다. 금요일까지 사흘 연속 오르며 한 주 동안 나스닥은 약 4.6%, S&P500은 3% 넘게 올랐습니다. 다만 나스닥은 여전히 사상 최고치보다 11% 넘게 낮은 '조정' 구간이고, BTIG는 이틀간 15% 넘게 오른 반도체 반등이 바닥이라고 단정하기 어렵다고 경고했습니다. 이날 쿼드러플 위칭 만기 규모는 7조6천억달러로 추정됐습니다.",
+   "reactions": [
+    {
+     "label": "나스닥 주간",
+     "pct": null,
+     "text": "약 +4.6%"
+    },
+    {
+     "label": "S&P500 주간",
+     "pct": null,
+     "text": "+3% 이상"
+    },
+    {
+     "label": "나스닥 고점 대비",
+     "pct": null,
+     "text": "-11% 이상(조정 구간)"
+    }
+   ],
+   "sources": [
+    {
+     "name": "CNBC(라이브)",
+     "url": "https://www.cnbc.com/2026/12/17/stock-market-today-live-updates.html"
+    },
+    {
+     "name": "모틀리풀(장중)",
+     "url": "https://www.fool.com/coverage/stock-market-today/2026/12/18/stock-market-midday-dec-18-market-rise-makes-santa-rally-seem-possible-blackberry-soars-14/"
+    }
+   ]
+  },
+  {
+   "time": "12/19 06:00",
+   "tag": "원자재·금리·코인",
+   "title": "금 -1.80%·유가 -0.67% 숨 고르기 — 10년물 4.98%, 비트코인 +1.67%",
+   "body": "이틀 동안 중동 유조선 공격으로 8% 가까이 올랐던 유가는 이날 서부텍사스유(WTI) 기준 0.67% 내려 80.96달러로 쉬어 갔지만, 에너지 업종 ETF는 이번 주 유가 급등 덕에 2.35% 더 올랐습니다. 금 선물은 1.80% 내린 3,667.4달러, 달러인덱스는 0.36% 오른 106.43이었습니다. 10년물 국채금리는 4.98%로 거의 그대로였고, 비트코인은 1.67% 올라 4만5천달러대를 지켰습니다.",
+   "reactions": [
+    {
      "label": "WTI",
-     "pct": 4.05,
-     "text": "81.51달러 (정산가)"
+     "pct": -0.67,
+     "text": "80.96달러"
     },
     {
      "label": "금 선물",
-     "pct": 2.38,
-     "text": "3,725.5달러"
-    },
-    {
-     "label": "에너지 ETF(XLE)",
-     "pct": 2.62,
-     "text": "+2.62%"
-    }
-   ],
-   "sources": [
-    {
-     "name": "Reuters(유가)",
-     "url": "https://www.reuters.com/business/energy/oil-prices-rise-middle-east-tanker-attacks-revive-supply-concerns-2026-12-17/"
-    },
-    {
-     "name": "EnergyNow",
-     "url": "https://energynow.com/2026/12/oil-prices-extend-gains-as-middle-east-tanker-attacks-and-u-s-crude-inventory-decline-renew-supply-concerns/"
-    },
-    {
-     "name": "FXEmpire",
-     "url": "https://www.fxempire.com/forecasts/article/natural-gas-wti-oil-brent-oil-forecasts-oil-soars-as-iran-attacks-another-vessel-in-hormuz-1653308"
-    }
-   ]
-  },
-  {
-   "time": "12/17 뉴욕장",
-   "tag": "금리·달러",
-   "title": "강한 고용에 10년물 4.97%로 상승 — 달러는 -0.55% 숨 고르기",
-   "body": "실업수당 청구가 57년 만의 최저 수준으로 나오며 고용이 여전히 강하다는 신호가 나오자, 연준이 추가로 금리를 올릴 수 있다는 생각에 국채금리가 올랐습니다. 10년물은 0.08%포인트 오른 4.97%, 5년물은 4.80%로 마감했습니다. 반면 위험자산 선호가 살아나며 21개월 최고였던 달러인덱스는 0.55% 내린 106.03이 됐습니다. 금융 업종 ETF는 2.03% 올랐습니다.",
-   "reactions": [
-    {
-     "label": "미 10년물",
-     "pct": null,
-     "text": "4.97% (+0.08%p)"
-    },
-    {
-     "label": "미 5년물",
-     "pct": null,
-     "text": "4.80% (+0.08%p)"
+     "pct": -1.8,
+     "text": "3,667.4달러"
     },
     {
      "label": "달러인덱스",
-     "pct": -0.55,
-     "text": "106.03"
+     "pct": 0.36,
+     "text": "106.43"
     },
     {
-     "label": "금융 ETF(XLF)",
-     "pct": 2.03,
-     "text": "+2.03%"
+     "label": "에너지 ETF(XLE)",
+     "pct": 2.35,
+     "text": "+2.35%"
+    },
+    {
+     "label": "비트코인",
+     "pct": 1.67,
+     "text": "약 45,520달러"
     }
    ],
    "sources": [
+    {
+     "name": "CNBC(라이브)",
+     "url": "https://www.cnbc.com/2026/12/17/stock-market-today-live-updates.html"
+    },
+    {
+     "name": "야후 파이낸스(WTI)",
+     "url": "https://finance.yahoo.com/quote/CL%3DF/"
+    },
     {
      "name": "야후 파이낸스(10년물)",
      "url": "https://finance.yahoo.com/quote/%5ETNX/"
-    },
-    {
-     "name": "Reuters(실업수당)",
-     "url": "https://www.reuters.com/business/us-weekly-jobless-claims-back-more-than-57-year-lows-2026-12-17/"
-    },
-    {
-     "name": "Bitcoin Magazine(지표·연준 해석)",
-     "url": "https://bitcoinmagazine.com/news/us-jobless-claims-fall-to-181000"
-    }
-   ]
-  },
-  {
-   "time": "12/18 06:00",
-   "tag": "급등락 종목",
-   "title": "마이크론 정규장 +7.24% 뒤 실적 발표 — 시간외 약 -2.6%, 레나 -5.62%",
-   "body": "마이크론은 실적 발표를 앞두고 정규장에서 7.24% 올라 859.81달러로 마감했지만, 장 마감 뒤 실적이 나온 뒤 시간외에서 약 837달러(-2.6% 안팎)로 밀렸습니다(06시 기준, 실적 숫자는 '실적 속보' 칸 참고). 웰스파고는 발표 전에 메모리는 결국 경기를 타는 상품이라며 투자의견을 '비중 확대'에서 '중립'으로, 목표주가를 1,400달러에서 860달러로 낮췄습니다. 주택건설사 레나는 실적과 전망이 기대에 못 미쳐 5.62% 내렸고, 전날 20% 뛰었던 재빌은 7.25% 더 올랐습니다.",
-   "reactions": [
-    {
-     "label": "마이크론(정규장)",
-     "pct": 7.24,
-     "text": "+7.24% · 859.81달러"
-    },
-    {
-     "label": "마이크론(시간외)",
-     "pct": -2.58,
-     "text": "약 837.6달러 (06시 기준)"
-    },
-    {
-     "label": "레나",
-     "pct": -5.62,
-     "text": "-5.62% · 66.00달러"
-    },
-    {
-     "label": "재빌",
-     "pct": 7.25,
-     "text": "+7.25% · 308.26달러"
-    }
-   ],
-   "sources": [
-    {
-     "name": "CNBC(라이브)",
-     "url": "https://www.cnbc.com/2026/12/16/stock-market-today-live-updates.html"
-    },
-    {
-     "name": "야후 파이낸스(마이크론)",
-     "url": "https://finance.yahoo.com/quote/MU/"
-    },
-    {
-     "name": "야후 파이낸스",
-     "url": "https://finance.yahoo.com/markets/article/nvidia-and-other-chipmaker-stocks-gain-as-investors-eye-lutnick-hearing-micron-earnings-133646597.html"
-    }
-   ]
-  },
-  {
-   "time": "12/18 06:00",
-   "tag": "코인",
-   "title": "비트코인 +4.94% 4만6천달러 회복 — 스트래티지 +9.64%·코인베이스 +7.28%",
-   "body": "주식시장 전체에 위험자산을 사려는 분위기가 살아나며 비트코인도 4.94% 올라 4만6천달러대를 되찾았습니다. 비트코인을 많이 가진 스트래티지는 9.64%, 코인베이스는 7.28% 올랐습니다. 다만 울프리서치는 비트코인이 12월 5일 저점(4만800달러)을 다시 시험할 수 있고, 3만~3만2천달러까지 내려갈 가능성도 있다고 경고했습니다.",
-   "reactions": [
-    {
-     "label": "비트코인",
-     "pct": 4.94,
-     "text": "약 46,160달러"
-    },
-    {
-     "label": "스트래티지",
-     "pct": 9.64,
-     "text": "+9.64%"
-    },
-    {
-     "label": "코인베이스",
-     "pct": 7.28,
-     "text": "+7.28%"
-    }
-   ],
-   "sources": [
-    {
-     "name": "Bitcoin Magazine",
-     "url": "https://bitcoinmagazine.com/news/us-jobless-claims-fall-to-181000"
-    },
-    {
-     "name": "CNBC(라이브)",
-     "url": "https://www.cnbc.com/2026/12/16/stock-market-today-live-updates.html"
-    },
-    {
-     "name": "야후 파이낸스(비트코인)",
-     "url": "https://finance.yahoo.com/quote/BTC-USD/"
     }
    ]
   }
