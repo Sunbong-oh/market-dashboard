@@ -824,7 +824,7 @@ FUT_JS = r"""<script>
 function futIdx(it){var o={};[['KGG01P','코스피'],['QGG01P','코스닥']].forEach(function(k){var v=it&&it[k[0]],pts=((v&&v.points)||[]).filter(function(p){return p.c!=null}).map(function(p){return [p.t,p.c]});
  if(pts.length>1&&v.prev_close)o[k[1]]={p:v.prev_close,pts:pts}});return o}
 /* 나만 보는 합산 추이(사용자 지시 2026-12-18): 외국인 현물(코스피+코스닥)+선물+(콜옵션+풋옵션)×10, 억원. 관리 기기(brian-admin)에서만 그린다 */
-function sumHtml(d,live,ib,inm){
+function sumHtml(d,live,ib,inm,pv){
  var K=['외국인','외국인·코스피'];var OP=function(r,k){return r[k]==null?0:r[k]};
  var tm=function(t){t=String(t);while(t.length<4)t='0'+t;return (+t.slice(0,2))*60+(+t.slice(2,4))-525};
  var rows=(d.flows||[]).filter(function(r){return K.every(function(k){return r[k]!=null})&&tm(r.t)>=15&&tm(r.t)<=420});  /* 09:00부터 */
@@ -841,7 +841,7 @@ function sumHtml(d,live,ib,inm){
  /* 두 선의 시작점(09:00)을 같은 0선에 두되, 0선 높이는 두 선이 모두 크게 보이도록 고른다(위·아래가 비대칭이어도 됨: 하락했다 상승한 날 하락 구간이 보이게) */
  var v=pts.map(function(p){return p[1]}),iv=ib2.map(function(p){return p[1]-ib0});
  var ext=function(a){return [Math.max(1e-9,Math.max.apply(0,a.concat([0]))),Math.max(1e-9,-Math.min.apply(0,a.concat([0])))]};
- var eS=ext(v),eI=iv.length>1?ext(iv):null,PAD=8,bestY=(T+B)/2,bestSc=-1;
+ var eS=ext(v),eI=iv.length>1?ext(pv!=null&&ib0?iv.concat([pv-ib0]):iv):null,PAD=8,bestY=(T+B)/2,bestSc=-1;
  var fit=function(e,yy){var s1=Math.min((yy-T-PAD)/e[0],(B-yy-PAD)/e[1]);return s1};
  for(var yy=T+30;yy<=B-30;yy+=1){var a1=fit(eS,yy)*Math.max(eS[0],eS[1]),a2=eI?fit(eI,yy)*Math.max(eI[0],eI[1]):a1,sc0=Math.min(a1,a2);if(sc0>bestSc){bestSc=sc0;bestY=yy}}
  var scS=fit(eS,bestY),scI=eI?fit(eI,bestY):1;
@@ -861,7 +861,11 @@ function sumHtml(d,live,ib,inm){
   var f2=function(a){return a.toLocaleString('ko-KR',{minimumFractionDigits:2,maximumFractionDigits:2})};
   ixs='<path d="'+ib2.map(function(p,i){return (i?'L':'M')+x(p[0]).toFixed(1)+','+iy(p[1]).toFixed(1)}).join(' ')+'" fill="none" stroke="#3D3A35" stroke-width="2.4" stroke-linejoin="round"/>';
   var il=ib2[ib2.length-1];ixs+='<circle cx="'+x(il[0]).toFixed(1)+'" cy="'+iy(il[1]).toFixed(1)+'" r="4.5" fill="#3D3A35"/>';
-  ixl='<text x="'+(R+6)+'" y="'+(T+12)+'" fill="#3D3A35">'+f2(ib0+(bestY-T)/scI)+'</text><text x="'+(R+6)+'" y="'+(B+4)+'" fill="#3D3A35">'+f2(ib0-(B-bestY)/scI)+'</text><text x="'+(R+6)+'" y="'+(yz+5).toFixed(1)+'" fill="#3D3A35" font-weight="700">'+f2(ib0)+'</text>'}
+  var pvY=pv!=null?iy(pv):null;
+  if(pvY!=null&&pvY>=T&&pvY<=B){ixs='<line x1="'+L+'" y1="'+pvY.toFixed(1)+'" x2="'+R+'" y2="'+pvY.toFixed(1)+'" stroke="#8a92a3" stroke-dasharray="2 4"/>'+ixs;
+   var pty=Math.abs(pvY-bestY)<16?(pvY<bestY?pvY-8:pvY+18):pvY+4;
+   ixl+='<text x="'+(R+6)+'" y="'+pty.toFixed(1)+'" fill="#6b7385" font-size="13">전일 '+f2(pv)+'</text>'}
+  ixl+='<text x="'+(R+6)+'" y="'+(T+12)+'" fill="#3D3A35">'+f2(ib0+(bestY-T)/scI)+'</text><text x="'+(R+6)+'" y="'+(B+4)+'" fill="#3D3A35">'+f2(ib0-(B-bestY)/scI)+'</text><text x="'+(R+6)+'" y="'+(yz+5).toFixed(1)+'" fill="#3D3A35" font-weight="700">'+f2(ib0)+'</text>'}
  var svg='<svg viewBox="0 0 '+W+' '+H+'" width="100%" role="img" aria-label="외국인의 무게 추" style="font:15px \'Malgun Gothic\',sans-serif;fill:#6b7385;display:block">'+
   '<defs>'+up+dn+'</defs><rect x="'+L+'" y="'+T+'" width="'+(R-L)+'" height="'+(B-T)+'" fill="#fafbfc" stroke="#e3e6ec"/>'+grid+
   '<line x1="'+L+'" y1="'+yz.toFixed(1)+'" x2="'+R+'" y2="'+yz.toFixed(1)+'" stroke="#adb5bd" stroke-dasharray="4 4"/>'+
@@ -921,6 +925,11 @@ function futChart(el,d,live){
  var pvY=prev!=null?sf.y(prev):null,pvIn=pvY!=null&&pvY>=T&&pvY<=B;
  var pvSvg=pvIn?'<line x1="'+L+'" y1="'+pvY.toFixed(1)+'" x2="'+R+'" y2="'+pvY.toFixed(1)+'" stroke="#adb5bd" stroke-dasharray="4 4" opacity=".8"/>':'';
  if(pvIn&&pvY-T>=20&&B-pvY>=16)pvSvg+='<text x="'+(L-6)+'" y="'+(pvY+4).toFixed(1)+'" text-anchor="end" fill="#6b7385" font-size="13">전일 '+f2(prev)+'</text>';
+ /* 지수 저점 표기(사용자 지시 2026-12-18): 오늘 지수의 가장 낮은 값에 점선과 점, 왼쪽에 '저점' 값 */
+ var lw=bars[0];bars.forEach(function(p){if(p[1]<lw[1])lw=p});
+ var lwY=sf.y(lw[1]),lwSvg='<line x1="'+L+'" y1="'+lwY.toFixed(1)+'" x2="'+R+'" y2="'+lwY.toFixed(1)+'" stroke="#1c6dd0" stroke-dasharray="2 4" opacity=".7"/>'+
+  '<circle cx="'+x(lw[0]).toFixed(1)+'" cy="'+lwY.toFixed(1)+'" r="4" fill="#fff" stroke="#1c6dd0" stroke-width="2"/>'+
+  '<text x="'+(L-6)+'" y="'+(lwY-(pvIn&&Math.abs(lwY-pvY)<16?-12:-4)).toFixed(1)+'" text-anchor="end" fill="#1c6dd0" font-size="13">저점 '+f2(lw[1])+'</text>';
  var ixUp=ch!=null&&sf.y(last)-T>=46,ixSvg='';
  if(ch!=null){var ixX=x(lf[0]),ixY=sf.y(last),ixC=ch>0?CUP:ch<0?CDN:C0,ixS=ch>0?'▲':ch<0?'▼':'';
   ixSvg='<circle cx="'+ixX.toFixed(1)+'" cy="'+ixY.toFixed(1)+'" r="4.5" fill="#1c2330" stroke="#fff" stroke-width="1.5"/>'+
@@ -942,7 +951,7 @@ function futChart(el,d,live){
  var fword=fg!=null&&fg<0?'순매도':'순매수',ng=S==='코스피'?'와':'과';  /* '코스피와', 'KOSPI200 선물과' (받침에 맞춰) */
  var svg='<svg viewBox="0 0 '+W+' '+H+'" width="100%" role="img" aria-label="'+NM+ng+' '+FN+' '+fword+' 누적 교차 차트" style="font:15px \'Malgun Gothic\',sans-serif;fill:#6b7385;display:block">'+
   '<defs><clipPath id="'+cid+'"><rect x="'+L+'" y="0" width="0" height="'+H+'"/></clipPath></defs><rect x="'+L+'" y="'+T+'" width="'+(R-L)+'" height="'+(B-T)+'" fill="#fafbfc" stroke="#e3e6ec"/>'+grid+
-  '<text x="'+(L-6)+'" y="'+(T+12)+'" text-anchor="end">'+f2(sf.hi)+'</text><text x="'+(L-6)+'" y="'+(B+4)+'" text-anchor="end">'+f2(sf.lo)+'</text>'+pvSvg+
+  '<text x="'+(L-6)+'" y="'+(T+12)+'" text-anchor="end">'+f2(sf.hi)+'</text><text x="'+(L-6)+'" y="'+(B+4)+'" text-anchor="end">'+f2(sf.lo)+'</text>'+pvSvg+lwSvg+
   '<g class="fg1"><path d="'+path(bars,sf.y)+'" fill="none" stroke="#1c2330" stroke-width="1.4" stroke-linejoin="round" opacity=".7"/>'+fsvg+ixSvg+'</g>'+flab+
   '<circle class="fdk" r="4.5" fill="#1c2330" display="none"/><circle class="fdr" r="5" fill="#e03131" display="none"/></svg>';
  var back=hf?fl.filter(function(p){return p[0]<=fl[fl.length-1][0]-30}):[],d30=!fin0&&back.length&&fl[fl.length-1][0]-30-back[back.length-1][0]<=5?fg-back[back.length-1][1]:null;  /* 30분 전 기록이 5분 넘게 비어 있으면(수집이 끊긴 날) 건너뛴 값을 '30분 변화'로 보이지 않게 */
@@ -983,7 +992,7 @@ function futChart(el,d,live){
    var hm=Math.floor(m)+525;if(tt)tt.textContent=Math.floor(hm/60)+':'+('0'+hm%60).slice(-2);
    if(k<1)requestAnimationFrame(tick);else fin()};
   requestAnimationFrame(tick)};
- try{var sh=sumHtml(d,live,bars,NM);if(sh)el.insertAdjacentHTML('beforeend',sh)}catch(e){}
+ try{var sh=sumHtml(d,live,bars,NM,prev);if(sh)el.insertAdjacentHTML('beforeend',sh)}catch(e){}
  if(!el._auto){el._auto=1;setTimeout(function(){el._play&&el._play()},400)}  /* 처음 그릴 때 한 번 자동 재생 */
  return true}
 </script>"""
