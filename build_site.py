@@ -825,24 +825,22 @@ function futIdx(it){var o={};[['KGG01P','코스피'],['QGG01P','코스닥']].for
  if(pts.length>1&&v.prev_close)o[k[1]]={p:v.prev_close,pts:pts}});return o}
 /* 나만 보는 합산 추이(사용자 지시 2026-12-18): 외국인 현물(코스피+코스닥)+선물+(콜옵션+풋옵션)×10, 억원. 관리 기기(brian-admin)에서만 그린다 */
 function sumHtml(d,live,ib,inm){
- var adm=false;try{adm=localStorage.getItem('brian-admin')==='1'}catch(e){}
- if(!adm)return '';
- var K=['외국인','외국인·코스피','외국인·코스닥'];var OP=function(r,k){return r[k]==null?0:r[k]};
+ var K=['외국인','외국인·코스피'];var OP=function(r,k){return r[k]==null?0:r[k]};
  var tm=function(t){t=String(t);while(t.length<4)t='0'+t;return (+t.slice(0,2))*60+(+t.slice(2,4))-525};
  var rows=(d.flows||[]).filter(function(r){return K.every(function(k){return r[k]!=null})&&tm(r.t)>=15&&tm(r.t)<=420});  /* 09:00부터 */
  if(rows.length<2)return '';
- var raw=function(r){return r['외국인']+r['외국인·코스피']+r['외국인·코스닥']+10*(OP(r,'외국인·콜')+OP(r,'외국인·풋'))};
+ var raw=function(r){return r['외국인']+r['외국인·코스피']+10*(OP(r,'외국인·콜')+OP(r,'외국인·풋'))};
  var base=raw(rows[0]);  /* 09:00(또는 그 뒤 첫 기록) 값을 0으로 */
  var pts=rows.map(function(r){return [tm(r.t),raw(r)-base,r]});
  var lp=pts[pts.length-1],cur=lp[1],r=lp[2];
  var END=live?Math.min(420,Math.max(lp[0]+30,90)):420,W=640,H=230,L=92,R=548,T=14,B=196;
- var x=function(m){return L+(R-L)*m/END};
+ var x=function(m){return L+(R-L)*(m-15)/(END-15)};  /* 가로축은 09:00부터 */
  var v=pts.map(function(p){return p[1]}),lo=Math.min(0,Math.min.apply(0,v)),hi=Math.max(0,Math.max.apply(0,v));if(hi==lo){hi+=1;lo-=1}
  var pd=(hi-lo)*.08;lo-=pd;hi+=pd;var y=function(a){return B-(B-T)*(a-lo)/(hi-lo)};
  var n0=function(a){return Math.round(a).toLocaleString('ko-KR')},sg=function(a){return (a>0?'+':a<0?'-':'')+n0(Math.abs(a))};
  var CUP='#e03131',CDN='#1c6dd0',C0='#6b7385',clr=function(a){return a>0?CUP:a<0?CDN:C0};
  var id='sm'+(window._smn=(window._smn||0)+1),yz=y(0);
- var step=[15,30,60,90].filter(function(q){return END/q<=6})[0]||90,grid='';
+ var step=[15,30,60,90].filter(function(q){return (END-15)/q<=6})[0]||90,grid='';
  for(var m=15;m<=END;m+=step){var hm=m+525,t=('0'+Math.floor(hm/60)).slice(-2)+':'+('0'+hm%60).slice(-2);
   grid+='<line x1="'+x(m)+'" y1="'+T+'" x2="'+x(m)+'" y2="'+B+'" stroke="#e3e6ec"/><text x="'+x(m)+'" y="'+(B+22)+'" text-anchor="middle">'+t+'</text>'}
  var path=pts.map(function(p,i){return (i?'L':'M')+x(p[0]).toFixed(1)+','+y(p[1]).toFixed(1)}).join(' ');
@@ -850,26 +848,26 @@ function sumHtml(d,live,ib,inm){
  var up='<clipPath id="'+id+'u"><rect x="'+L+'" y="'+T+'" width="'+(R-L)+'" height="'+Math.max(0,yz-T).toFixed(1)+'"/></clipPath>',dn='<clipPath id="'+id+'d"><rect x="'+L+'" y="'+yz.toFixed(1)+'" width="'+(R-L)+'" height="'+Math.max(0,B-yz).toFixed(1)+'"/></clipPath>';
  var seg=function(c,col){return '<g clip-path="url(#'+id+c+')"><path d="'+area+'" fill="'+col+'" opacity=".10"/><path d="'+path+'" fill="none" stroke="'+col+'" stroke-width="3" stroke-linejoin="round"/></g>'};
  /* 지수(오른쪽 눈금): 선택한 탭의 지수·선물 분봉을 먹색 선으로 겹친다 */
- var ib2=(ib||[]).filter(function(p){return p[0]>=0&&p[0]<=END}),ixs='',ixl='';
+ var ib2=(ib||[]).filter(function(p){return p[0]>=15&&p[0]<=END}),ixs='',ixl='';
  if(ib2.length>=2){var iv=ib2.map(function(p){return p[1]}),ilo=Math.min.apply(0,iv),ihi=Math.max.apply(0,iv);if(ihi==ilo){ihi+=1;ilo-=1}
   var ipd=(ihi-ilo)*.08;ilo-=ipd;ihi+=ipd;var iy=function(a){return B-(B-T)*(a-ilo)/(ihi-ilo)};
   var f2=function(a){return a.toLocaleString('ko-KR',{minimumFractionDigits:2,maximumFractionDigits:2})};
   ixs='<path d="'+ib2.map(function(p,i){return (i?'L':'M')+x(p[0]).toFixed(1)+','+iy(p[1]).toFixed(1)}).join(' ')+'" fill="none" stroke="#3D3A35" stroke-width="2.4" stroke-linejoin="round"/>';
   var il=ib2[ib2.length-1];ixs+='<circle cx="'+x(il[0]).toFixed(1)+'" cy="'+iy(il[1]).toFixed(1)+'" r="4.5" fill="#3D3A35"/>';
   ixl='<text x="'+(R+6)+'" y="'+(T+12)+'" fill="#3D3A35">'+f2(ihi)+'</text><text x="'+(R+6)+'" y="'+(B+4)+'" fill="#3D3A35">'+f2(ilo)+'</text>'}
- var svg='<svg viewBox="0 0 '+W+' '+H+'" width="100%" role="img" aria-label="외국인 합산 추이" style="font:15px \'Malgun Gothic\',sans-serif;fill:#6b7385;display:block">'+
+ var svg='<svg viewBox="0 0 '+W+' '+H+'" width="100%" role="img" aria-label="외국인의 무게 추" style="font:15px \'Malgun Gothic\',sans-serif;fill:#6b7385;display:block">'+
   '<defs>'+up+dn+'</defs><rect x="'+L+'" y="'+T+'" width="'+(R-L)+'" height="'+(B-T)+'" fill="#fafbfc" stroke="#e3e6ec"/>'+grid+
   '<line x1="'+L+'" y1="'+yz.toFixed(1)+'" x2="'+R+'" y2="'+yz.toFixed(1)+'" stroke="#adb5bd" stroke-dasharray="4 4"/>'+
   '<text x="'+(L-6)+'" y="'+(T+12)+'" text-anchor="end">'+sg(hi)+'</text><text x="'+(L-6)+'" y="'+(B+4)+'" text-anchor="end">'+sg(lo)+'</text>'+
   '<text x="'+(L-6)+'" y="'+(yz+5).toFixed(1)+'" text-anchor="end">0</text>'+seg('u',CUP)+seg('d',CDN)+ixs+ixl+
   '<circle cx="'+x(lp[0]).toFixed(1)+'" cy="'+y(cur).toFixed(1)+'" r="5" fill="'+clr(cur)+'"/></svg>';
- var r0=rows[0],f=r['외국인']-r0['외국인'],s=r['외국인·코스피']+r['외국인·코스닥']-r0['외국인·코스피']-r0['외국인·코스닥'],o=10*(OP(r,'외국인·콜')+OP(r,'외국인·풋')-OP(r0,'외국인·콜')-OP(r0,'외국인·풋'));
+ var r0=rows[0],f=r['외국인']-r0['외국인'],s=r['외국인·코스피']-r0['외국인·코스피'],o=10*(OP(r,'외국인·콜')+OP(r,'외국인·풋')-OP(r0,'외국인·콜')-OP(r0,'외국인·풋'));
  var of=rows.filter(function(q){return q['외국인·콜']!=null&&q['외국인·풋']!=null})[0],oq=of?tm(of.t)+525:null,optfrom=oq==null?'없음':Math.floor(oq/60)+':'+('0'+oq%60).slice(-2);
  var hh=lp[0]+525,hhmm=Math.floor(hh/60)+':'+('0'+hh%60).slice(-2),f0=pts[0][0]+525,from=Math.floor(f0/60)+':'+('0'+f0%60).slice(-2);
  var item=function(k,a){return '<span style="white-space:nowrap">'+k+' <b style="color:'+clr(a)+'">'+sg(a)+'</b></span>'};
- return '<div class="sumbox"><h4>🔒 외국인 합산 × '+(inm||'지수')+' 교차 <small>나만 보는 그래프</small></h4>'+
+ return '<div class="sumbox"><h4>⚖️ 외국인의 무게 추 × '+(inm||'지수')+' <small>나만 보는 그래프</small></h4>'+
   '<div class="sumv" style="color:'+clr(cur)+'">'+sg(cur)+'<small>억원 (09:00 대비)</small></div>'+
-  '<p class="lg">현물(코스피+코스닥) '+item('',s)+' + 선물 '+item('',f)+' + 옵션 ((콜+풋) × 10) '+item('',o)+'</p>'+svg+
+  '<p class="lg">현물(코스피) '+item('',s)+' + 선물 '+item('',f)+' + 옵션 ((콜+풋) × 10) '+item('',o)+'</p>'+svg+
   '<p class="note"><span style="color:#3D3A35">■ 먹색 선 = '+(inm||'지수')+'(오른쪽 눈금)</span> · 빨강·파랑 면 = 합산(왼쪽 눈금, 09:00=0 기준 증감 억원) · '+hhmm+' 기준 · 옵션 기록 시작 '+optfrom+'(그 전은 0으로 둠) · 콜·풋은 외국인 순매수(억원), 부호 그대로 더함</p></div>'};
 function futChart(el,d,live){
  var tm=function(t){t=String(t);while(t.length<4)t='0'+t;return (+t.slice(0,2))*60+(+t.slice(2,4))-525};
