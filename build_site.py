@@ -843,9 +843,11 @@ function sumHtml(d,live,ib,inm,pv){
  var ext=function(a){return [Math.max(1e-9,Math.max.apply(0,a.concat([0]))),Math.max(1e-9,-Math.min.apply(0,a.concat([0])))]};
  var eS=ext(v),eI=iv.length>1?ext(pv!=null&&ib0?iv.concat([pv-ib0]):iv):null,PAD=8,bestY=(T+B)/2,bestSc=-1;
  var fit=function(e,yy){var s1=Math.min((yy-T-PAD)/e[0],(B-yy-PAD)/e[1]);return s1};
- for(var yy=T+30;yy<=B-30;yy+=1){var a1=fit(eS,yy)*Math.max(eS[0],eS[1]),a2=eI?fit(eI,yy)*Math.max(eI[0],eI[1]):a1,sc0=Math.min(a1,a2);if(sc0>bestSc){bestSc=sc0;bestY=yy}}
- var scS=fit(eS,bestY),scI=eI?fit(eI,bestY):1;
- var hi=(bestY-T)/scS,lo=-(B-bestY)/scS,y=function(a){return bestY-a*scS};
+ /* 돈(합산) 눈금은 0선을 가운데에 두고 ±5,000억으로 고정(넘으면 1,000억 단위로 확대) — 사용자 지시 2026-12-18 */
+ var MM=Math.max(5000,Math.ceil(Math.max(eS[0],eS[1])/1000)*1000);
+ bestY=(T+B)/2;
+ var scS=(B-T)/2/MM,scI=eI?fit(eI,bestY):1;
+ var hi=MM,lo=-MM,y=function(a){return bestY-a*scS};
  var n0=function(a){return Math.round(a).toLocaleString('ko-KR')},sg=function(a){return (a>0?'+':a<0?'-':'')+n0(Math.abs(a))};
  var CUP='#e03131',CDN='#1c6dd0',C0='#6b7385',clr=function(a){return a>0?CUP:a<0?CDN:C0};
  var id='sm'+(window._smn=(window._smn||0)+1),yz=y(0);
