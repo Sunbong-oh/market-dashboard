@@ -44,6 +44,8 @@
 !/quiz/
 !/play_page.py
 !/risk_page.py
+!/chart_page.py
+!/chart_scan.py
 !/naver_live.py
 !/risk_earn_bt.py
 !/kb_overseas.py

@@ -41,6 +41,12 @@ GitHub Pages 주식 홈페이지(https://sunbong-oh.github.io/market-dashboard/)
   · 보는 사람 브라우저 시각 기준이고 /strong/ 목록엔 남는다. 한국 종목 항목엔 `posted`(올린 시각 KST "YYYY-MM-DD HH:MM")를 꼭 넣는다(없으면 등록일 다음 평일 09:00). 코드 `kr_until`·`strong_gone`.
 - 확인: `python -c "import build_site as b; b.build_strong()"` 가 오류 없이 도는지.
 
+## 차트탐색 (/chart/) — 8일선이 60일선 돌파·정배열로 가는 종목 (사용자 지시 2026-12-21)
+- 메뉴 '차트탐색'. 평일 16:20(예비 18:20) KST `chart-scan.yml` → `chart_scan.py` 가 코스피·코스닥 시총 500억↑(ETF·ETN·우선주·스팩 제외, kb flow-live map.json) 네이버 일봉으로 계산 → chart-scan 브랜치 `scan.json`(날짜별 기록 40일) → site.yml 이 `_chart/` 로 받아 `chart_page.py` 가 그린다.
+- 조건: 최근 5거래일 안 8일선이 60일선 상향 돌파 + 오늘 8일선>60일선·종가>60일선·8일선 3일 전보다 위. 단계 완성(종가>8>20>60>120)/진행(8>20>60)/초기. 기준값은 chart_scan.py 상수만 고친다.
+- 프로젝트 규칙대로 4개 분기 연속 영업적자(study-fin q/)·PBR 25배↑(study-fin fin/ px, KB)는 빼고 '뺀 종목'에 따로 보인다.
+- 수동 실행: Actions 에서 chart-scan 실행. 시험: `CHART_SCAN_FILE=<scan.json> python -c "import build_site as b, chart_page; from pathlib import Path; chart_page.build(Path('_site'), b.page)"`
+
 ## Brian's memo (/memo/) — 생각거리
 - 종목 리포트가 아닌 시장 점검·생각거리 글. 파일: `memo/<YYYY-MM-DD>_<짧은영문>.html`(+ 내려받을 .ppt·.pdf) + `memo/index.json` 에 한 줄.
 - index.json 항목: date, title, sub, headline, tags, file, downloads[[버튼 이름, 파일]]. 코드는 build_site.py `build_memo()`.
