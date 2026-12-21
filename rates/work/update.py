@@ -62,17 +62,38 @@ def naver_idx(cat, code, pages=2):
             r = json.loads(get(f'https://m.stock.naver.com/front-api/marketIndex/prices?category={cat}&reutersCode={code}&pageSize=60&page={p}'))['result']
         except (ValueError, KeyError, TypeError):
             break
+        if not isinstance(r, list):  # 로그인 요구 등으로 목록이 아닌 답이 오면 멈춘다 (2026-12-17 WTI)
+            log.append(f'네이버 {code} 실패'); break
         for x in r:
             o[x['localTradedAt'][:10]] = float(str(x['closePrice']).replace(',', ''))
     return sorted(o.items())
 
 
+def yahoo_daily(t, rng='6mo'):
+    """야후 일봉 종가 [(날짜, 값)] (오래된 것부터). 네이버가 막힌 WTI 대신 쓴다."""
+    try:
+        r = json.loads(get(f'https://query1.finance.yahoo.com/v8/finance/chart/{t}?range={rng}&interval=1d'))['chart']['result'][0]
+        q = r['indicators']['quote'][0]['close']
+        return [(dt.datetime.fromtimestamp(a, dt.timezone.utc).date().isoformat(), round(v, 2)) for a, v in zip(r['timestamp'], q) if v]
+    except (ValueError, KeyError, TypeError, IndexError):
+        log.append(f'야후 {t} 실패'); return []
+
+
+def safe(name, fn, *a, default=None):
+    """자료 하나가 실패해도 전체가 멈추지 않게 한다(예전 값으로 계속). 2026-12-21 WTI 막힘으로 금리표까지 멈춘 뒤."""
+    try:
+        return fn(*a)
+    except Exception as e:  # noqa: BLE001
+        log.append(f'{name} 실패(예전 값 사용): {type(e).__name__} {str(e)[:120]}')
+        return default
+
+
 for s in FRED:
-    fred(s)
+    safe(f'FRED {s}', fred, s)
 for c in ['KOSPI', 'KOSDAQ']:
-    naver_kr(c, f'd/{c}.txt')
+    safe(f'네이버 {c}', naver_kr, c, f'd/{c}.txt')
 for c in ['.IXIC', '.N225', '.SSEC', '.TWII', '.HSI', '.BSESN']:
-    naver_world(c)
+    safe(f'네이버 {c}', naver_world, c)
 
 
 def L(s):
@@ -91,8 +112,10 @@ def widx(c):
 # ---------------- 2) 작은 차트(3개월) · 주간 수준
 MINI = json.load(open('b/mini.json'))
 cut3 = (TODAY - dt.timedelta(days=92)).isoformat()
-nv = {'us10': naver_idx('bond', 'US10YT%3DRR'), 'us2': naver_idx('bond', 'US2YT%3DRR'),
-      'wti': naver_idx('energy', 'CLcv1'), 'krw': naver_idx('exchange', 'FX_USDKRW')}
+nv = {'us10': safe('네이버 미10년', naver_idx, 'bond', 'US10YT%3DRR', default=[]),
+      'us2': safe('네이버 미2년', naver_idx, 'bond', 'US2YT%3DRR', default=[]),
+      'wti': safe('네이버 WTI', naver_idx, 'energy', 'CLcv1', default=[]) or safe('야후 WTI', yahoo_daily, 'CL=F', default=[]),
+      'krw': safe('네이버 원달러', naver_idx, 'exchange', 'FX_USDKRW', default=[])}
 
 
 def yoy(m):
@@ -158,7 +181,7 @@ def weekly_levels():
     return {k: out[k] for k in order}
 
 
-LV = weekly_levels()
+LV = safe('주간 수준(비교 차트)', weekly_levels)
 
 # ---------------- 3) 주간 회귀 재추정
 env = dict(os.environ, RATES_START=f'{START:%Y%m%d}', RATES_END=f'{TODAY:%Y%m%d}')
@@ -182,7 +205,8 @@ def put(name, obj):
 put('R', R4['st'])
 put('IX', {k: {kk: v[kk] for kk in ('b', 'se', 't', 'r2', 'name')} for k, v in R4['idx'].items()})
 put('MC', {k: {kk: v[kk] for kk in ('b', 'se', 't', 'r2')} for k, v in R4['mac'].items()})
-put('LV', LV)
+if LV:
+    put('LV', LV)
 open('b/tpl.html', 'w').write(tpl)
 
 # ---------------- 3-2) 다음 FOMC 금리 확률 (CME FedWatch 와 같은 방식, 추정)
@@ -268,7 +292,7 @@ def fedwatch():
     return FW
 
 
-FWR = fedwatch()
+FWR = safe('FOMC 금리 확률', fedwatch)
 
 # ---------------- 4) 빌드 + 최신 값 문구
 for s in ['build2.py', 'mkstandalone.py']:
