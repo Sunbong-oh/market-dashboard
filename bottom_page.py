@@ -146,7 +146,7 @@ def summary(lv, spx, kr=None, fut=()):
     fu = s["funding_filter"]
     fund = {"ok": "정상이라 금융 시스템이 막혔다는 신호는 없습니다",
             "caution": "주의 구간이라 신호가 나와도 한 번 더 확인합니다",
-            "fail": "1%p를 넘어 금융 시스템이 막혀 있다는 뜻입니다"}[fu["state"]]
+            "fail": "1%p를 넘어 금융 시스템이 막혀 있다는 뜻입니다"}.get(fu["state"], "자료가 아직 없어 확인하지 못했습니다")  # FRED 값이 비는 날 state=None
     out = []
     if pc is not None:
         live = s.get("pc_live")
@@ -154,7 +154,8 @@ def summary(lv, spx, kr=None, fut=()):
         out.append(f'CNN 방식 풋콜 5일 평균은 지금 {pc:.3f}입니다{lnote}. ' + (f'투매 기준 1.0까지 {1 - pc:.3f} 남았습니다.' if pc < 1
                    else '투매 기준 1.0을 넘었습니다. 이제 VIX가 장중 고점에서 15% 이상 꺾이는지 봅니다.')
                    + ' <a href="https://www.cnn.com/markets/fear-and-greed" target="_blank" rel="noopener">CNN 공포·탐욕 지수에서 직접 보기 ↗</a>')
-    out.append(f'자금시장(금융CP − T-bill)은 {fu["cp_tbill_5d"]:.2f}%p로 {fund}.')
+    out.append(f'자금시장(금융CP − T-bill)은 {fu["cp_tbill_5d"]:.2f}%p로 {fund}.' if fu["cp_tbill_5d"] is not None
+               else f'자금시장(금융CP − T-bill)은 {fund}.')
     if kr:
         out.append(kr_opt_text(kr))
     lvl = (new or ref).get("close")
@@ -365,7 +366,7 @@ def check_table(name, j):
          f'{_f(new.get("close"), "{:,.1f}")} ({_d(new.get("date"))})' if new else "아직 없음", f'{_f(ref.get("close"), "{:,.1f}")} ({_d(ref.get("date"))}) 아래'),
         (mark(broke and vix_ok), "② 다이버전스 · VIX 장중 고점이 더 낮음", _f(new.get("vix_high"), "{:.1f}") if new else "-", f'{_f(ref.get("vix_high"), "{:.1f}")} 미만'),
         (mark(broke and pc_ok), "② 다이버전스 · 풋콜 5일 평균 고점이 더 낮음", _f(new.get("pc5"), "{:.3f}") if new else "-", f'{_f(ref.get("pc5"), "{:.3f}")} 미만'),
-        ("✅" if fu["state"] == "ok" else "⚠️" if fu["state"] == "caution" else "❌", "③ 자금시장: 금융CP − T-bill 5일 평균", f'{_f(fu["cp_tbill_5d"])}%p', "0.5%p 미만"),
+        ("✅" if fu["state"] == "ok" else "⚠️" if fu["state"] == "caution" else "❔" if fu["state"] is None else "❌", "③ 자금시장: 금융CP − T-bill 5일 평균", f'{_f(fu["cp_tbill_5d"])}%p', "0.5%p 미만"),
         ("ℹ️", "참고: 하이일드 OAS / Baa−10년", f'{_f(cr.get("hy_oas"))}% / {_f(cr.get("baa10y"))}%p', "4.0% 미만이면 평온"),
     ]
     kr = s.get("kr_foreign_put_sell")
