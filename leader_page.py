@@ -37,11 +37,11 @@ CSS = """.ld-rule{background:#FBE7B0;color:#3D3A35;border-left:5px solid #F2A900
 .ld-ch{position:relative;margin:6px 0 0}
 .ld-dot{position:absolute;width:11px;height:11px;border-radius:50%;transform:translate(-50%,-50%);box-sizing:border-box;border:2px solid #F2A900;pointer-events:auto}
 .ld-dot.gc{background:#F2A900;box-shadow:0 0 0 1.5px #3D3A35}
-.ld-dot.dc{background:var(--card);border-width:3px}
+.ld-dot.dc{background:var(--card);border-color:#d63c3c;border-width:3px}
 .ld-xs{font-size:12px;color:var(--muted);margin:4px 0 2px;line-height:1.5}
 .ld-xs b{font-weight:800;color:var(--text)}
 .ld-lg .gc,.ld-lg .dc{display:inline-block;width:9px;height:9px;border-radius:50%;vertical-align:-1px;margin-right:3px;box-sizing:border-box;border:2px solid #F2A900}
-.ld-lg .gc{background:#F2A900;box-shadow:0 0 0 1px #3D3A35}.ld-lg .dc{background:transparent;border-width:2.5px}
+.ld-lg .gc{background:#F2A900;box-shadow:0 0 0 1px #3D3A35}.ld-lg .dc{background:transparent;border-color:#d63c3c;border-width:2.5px}
 .ld-x{position:relative;height:15px;margin:0 0 4px;font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums;border-top:1px solid var(--line)}
 .ld-x span{position:absolute;top:1px;transform:translateX(-50%);white-space:nowrap}.ld-x span.l{transform:none}.ld-x span.r{transform:translateX(-100%)}
 .ld-x i{position:absolute;top:-4px;width:1px;height:4px;background:var(--muted)}
@@ -106,7 +106,7 @@ function svg(r){var c=r.cl||[],n=c.length;if(n<5)return '';var W=300,H=140,ser=[
  var last=X.slice(-3).reverse().map(function(x){return '<b>'+D[x.i].slice(2,4)+'.'+D[x.i].slice(4,6)+'.'+D[x.i].slice(6,8)+'</b> 4-'+x.k+'주 '+(x.g?'골든':'데드')+'크로스'}).join(' · ');
  return '<div class="ld-ch"><svg viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="none" role="img" aria-label="'+esc(r.n)+' 주봉 종가와 이동평균, '+ymd(D[0])+'~'+ymd(r.d1)+'">'+o+'</svg>'+dots+'</div>'+xaxis(r)+
   '<div class="ld-lg"><span><i style="background:#3D3A35"></i>주봉 종가</span><span><i style="background:#F2A900;height:4px"></i>4주</span><span><i style="background:#2f9e44"></i>13주</span><span><i style="background:#1c6dd0"></i>26주</span><span><i style="background:#9a948a"></i>52주</span>'+
-  '<span><em class="gc"></em>골든크로스</span><span><em class="dc"></em>데드크로스</span><span>최근 '+n+'주</span></div>'+
+  '<span><em class="gc"></em>골든크로스</span><span><em class="dc"></em>데드크로스(탈락 신호)</span><span>최근 '+n+'주</span></div>'+
   (last?'<div class="ld-xs">최근 크로스(4주선 기준): '+last+'</div>':'')}
 function opLine(r){var y=J.year,o=r.op||{},ks=Object.keys(o).sort();if(!ks.length)return '<div class="ld-op">영업이익 컨센서스 없음'+(r.ct?'':' (수집 대기)')+'</div>';
  return '<div class="ld-op">영업이익(억원, '+esc(r.src||'')+(r.ct?' · '+r.ct.slice(5).replace('-','/')+' 조회':'')+'): '+ks.map(function(k){return k.slice(2)+(+k>=y?'E ':'년 ')+won(o[k])}).join(' → ')+'</div>'}
@@ -120,7 +120,9 @@ function card(r){var w=isW(r.c);
  tags+=r.bull?'<span class="ld-b k">정배열 '+r.bw+'주째</span>':'<span class="ld-b n">정배열 아님</span>';
  if(r.gr)tags+='<span class="ld-b '+(GR[r.gr]||'n')+'">'+r.gr+'</span>';
  (r.new||[]).forEach(function(x){tags+='<span class="ld-b '+(x==='정배열 완성'?'g':'r')+'">이번 주 '+x+'</span>'});
- if(r.rk)tags+='<span class="ld-b n">업종 '+r.rk+'위</span>';
+ if(r.nw)tags+='<span class="ld-b g">🆕 새 정배열</span>';
+ if(r.rk)tags+='<span class="ld-b '+(r.rk<=J.rule.top?'y':'n')+'">업종 '+r.rk+'위</span>';
+ if(r.tk)tags+='<span class="ld-b '+(r.tk<=J.rule.top?'y':'n')+'">테마 '+esc(r.tn2)+' '+r.tk+'위</span>';
  var y1=String(J.year+1).slice(2);
  return '<div class="ld-c l'+r.lv+'"><div class="ld-h"><div><a class="ld-n" href="https://m.stock.naver.com/domestic/stock/'+r.c+'/total" target="_blank" rel="noopener">'+esc(r.n)+'</a>'+
   '<div class="ld-m">'+r.c+' · '+esc(r.s)+(r.cap?' · 시총 '+cap(r.cap):'')+'</div></div>'+
@@ -138,15 +140,20 @@ function vWatch(){var L=watchCodes().map(function(c){return ROWS[c]}).filter(Boo
  return '<div class="ld-sec">관심 종목 탈락 신호<small>위험한 순 · '+L.length+'종목</small></div>'+grid(L,'관심 종목이 없습니다. 종목 검색에서 더하세요.')+
   (miss.length?'<p class="ld-note">데이터 없음: '+miss.join(', ')+' (다음 실행부터 보입니다)</p>':'')+
   '<p class="ld-note">기본 목록은 텔레그램 알림과 같은 leader_watch.json 입니다. 여기서 더하거나 뺀 종목은 <b>이 브라우저에만</b> 저장되고 텔레그램 목록은 바뀌지 않습니다.</p>'}
-function vCand(){var F=J.rows.filter(function(r){return r.fresh});var o='',G=[['후보','정배열 + 내년 델타 플러스 + 업종 Top '+J.rule.top],['섹터 대기','델타 플러스, 업종은 Top '+J.rule.top+' 밖'],['델타 경고','내년 이익 증가율이 꺾임'],['실적 미확인','컨센서스 없음']];
- G.forEach(function(g){var L=F.filter(function(r){return r.gr===g[0]}).sort(function(a,b){return (b.dn||-999)-(a.dn||-999)});
+function cmpC(a,b){return (b.nw?1:0)-(a.nw?1:0)||(b.dn==null?-999:b.dn)-(a.dn==null?-999:a.dn)}
+function vCand(){var F=J.rows.filter(function(r){return r.fresh});var o='',G=[['후보','정배열 + 내년 델타 플러스 + 업종·테마 Top '+J.rule.top],['섹터 대기','델타 플러스, 업종·테마 모두 Top '+J.rule.top+' 밖'],['델타 경고','내년 이익 증가율이 꺾임'],['실적 미확인','컨센서스 없음']];
+ G.forEach(function(g){var L=F.filter(function(r){return r.gr===g[0]}).sort(g[0]==='후보'?function(a,b){return (b.dn==null?-999:b.dn)-(a.dn==null?-999:a.dn)}:cmpC);
   o+='<div class="ld-sec">'+g[0]+'<small>'+g[1]+' · '+L.length+'종목</small></div>'+grid(L,'해당 종목 없음')});
- return '<div class="ld-rule">최근 <b>'+J.rule.new_weeks+'주 안에 정배열(주봉 4&gt;13&gt;26&gt;52주선)이 완성</b>된 시총 '+won(J.rule.min_cap)+'억원 이상 종목입니다. 정배열 후 1년 안의 종목이 주도주 후보가 될 수 있습니다.</div>'+o}
-function vSector(){var R=J.ranks||[];return '<div class="ld-sec">업종 순위<small>종목별 52주 수익률 중앙값 · 종목 '+J.rule.min_sector+'개 이상 업종</small></div>'+
+ return '<div class="ld-rule"><b>정배열(주봉 4&gt;13&gt;26&gt;52주선) 후 1년 안</b>인 시총 '+won(J.rule.min_cap)+'억원 이상 종목입니다(PDF: 주도주의 공세는 정배열 형성 이후 1년 차에 가속). '+
+  '🆕 = 최근 '+J.rule.new_weeks+'주 안에 정배열이 된 종목. 섹터는 네이버 업종 또는 테마(예: 보안주(정보)) 중 하나가 Top '+J.rule.top+'이면 통과입니다.</div>'+o}
+function vSector(){var R=J.ranks||[],T=J.tranks||[];return '<div class="ld-sec">테마 순위<small>종목별 52주 수익률 중앙값 · 종목 '+(J.rule.min_theme||5)+'개 이상 테마 · 상위 30</small></div>'+
+ (T.length?'<table class="ld-t"><thead><tr><th>순위</th><th>테마</th><th>52주 중앙값</th><th>정배열</th></tr></thead><tbody>'+
+ T.slice(0,30).map(function(s){return '<tr class="'+(s.rank<=J.rule.top?'ld-top':'')+'"><td>'+s.rank+'</td><td>'+esc(s.s)+'</td><td>'+pc(s.med)+'</td><td>'+s.bull+'/'+s.n+'</td></tr>'}).join('')+'</tbody></table>':'<div class="ld-empty">테마 순위 없음</div>')+
+ '<div class="ld-sec">업종 순위<small>종목별 52주 수익률 중앙값 · 종목 '+J.rule.min_sector+'개 이상 업종</small></div>'+
  '<table class="ld-t"><thead><tr><th>순위</th><th>업종</th><th>52주 중앙값</th><th>정배열</th><th>지난주</th></tr></thead><tbody>'+
  R.map(function(s){var ch=s.prev?s.prev-s.rank:null;return '<tr class="'+(s.rank<=J.rule.top?'ld-top':'')+'"><td>'+s.rank+'</td><td>'+esc(s.s)+'</td><td>'+pc(s.med)+'</td><td>'+s.bull+'/'+s.n+'</td><td>'+
   (ch==null?'<span class="ld-m">-</span>':ch>0?'<span class="up">▲'+ch+'</span>':ch<0?'<span class="down">▼'+(-ch)+'</span>':'-')+'</td></tr>'}).join('')+'</tbody></table>'+
- '<p class="ld-note">PDF의 업종 순위표(한스델타 자체 분류)를 네이버 업종으로 근사한 값입니다. 굵은 줄이 Top '+J.rule.top+'.</p>'}
+ '<p class="ld-note">PDF의 업종 순위표(한스델타 자체 분류)를 네이버 업종·테마로 근사한 값입니다. 네이버 업종은 넓어서 보안주가 소프트웨어·IT서비스·통신장비 등으로 흩어지므로 테마 순위를 함께 봅니다. 굵은 줄이 Top '+J.rule.top+'.</p>'}
 var Q='';
 function vSearch(){return '<input id="ld-q" class="ld-q" placeholder="종목 이름이나 코드 (예: 안랩, 053800)" value="'+esc(Q)+'" autocomplete="off"><div id="ld-r"></div>'}
 function doSearch(){var q=Q.trim().toLowerCase(),box=$('ld-r');if(!box)return;if(!q){box.innerHTML='<div class="ld-empty">시총 '+won(J.rule.min_cap)+'억원 이상 '+J.rows.length.toLocaleString()+'종목과 관심 종목을 찾을 수 있습니다.</div>';return}
@@ -158,7 +165,7 @@ function draw(){var v={watch:vWatch,cand:vCand,sector:vSector,search:vSearch}[ta
 function summary(){var F=J.rows.filter(function(r){return r.fresh}),W=watchCodes().map(function(c){return ROWS[c]}).filter(Boolean);
  var warn=W.filter(function(r){return r.lv>=1}).length;
  $('ld-sum').innerHTML='<div><span>기준 주봉</span><b>'+md(J.date)+'</b><small>'+(J.partial?'이번 주 진행 중(그날 종가)':'주봉 확정')+'</small></div>'+
-  '<div><span>주도주 후보</span><b>'+F.filter(function(r){return r.gr==='후보'}).length+'</b><small>새 정배열 '+F.length+'종목 중</small></div>'+
+  '<div><span>주도주 후보</span><b>'+F.filter(function(r){return r.gr==='후보'}).length+'</b><small>정배열 1년 안 '+F.length+'종목 중</small></div>'+
   '<div><span>관심 종목 경고</span><b>'+warn+'</b><small>탈락 신호 있음 / '+W.length+'종목</small></div>'+
   '<div><span>계산</span><b style="font-size:16px">'+esc(J.made.slice(5).replace('-','/'))+'</b><small>평일 16:20 KST 갱신</small></div>'}
 fetch(URL_+'?t='+Math.floor(Date.now()/300000),{cache:'no-store'}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json()}).then(function(j){J=j;
@@ -172,7 +179,7 @@ def build(out, page):
     d = out / "leader"
     d.mkdir(parents=True, exist_ok=True)
     body = (f'<style>{CSS}</style>'
-            '<div class="ld-rule">📌 <b>주도주 = 정배열(주봉 4&gt;13&gt;26&gt;52주선) + 내년 실적 델타 플러스 + 업종 순위 Top 10</b>, 정배열 후 1년 안. '
+            '<div class="ld-rule">📌 <b>주도주 = 정배열(주봉 4&gt;13&gt;26&gt;52주선) + 내년 실적 델타 플러스 + 업종·테마 순위 Top 10</b>, 정배열 후 1년 안. '
             '<b>탈락</b> = 내년 델타 음전환·정배열 2년(104주) 경과(공세종말점 접근) → 4-13주 데드크로스(경고) → 4-26주 데드크로스(확정). '
             '모두 첨부 PDF 기준입니다.</div>'
             '<div class="ld-sum" id="ld-sum"></div>'
@@ -180,7 +187,7 @@ def build(out, page):
             '<button data-t="sector">업종 순위</button><button data-t="search">종목 검색</button></div>'
             '<div id="ld-v"><div class="ld-empty">불러오는 중…</div></div>'
             '<p class="ld-note">· 실적 델타 = 올해 대비 내년 영업이익 증가율 − 올해 증가율(%p). 2025년까지 회사 공시, 2026년부터 FnGuide 컨센서스(WiseReport).<br>'
-            '· 주봉·업종·시가총액 = 네이버 증권. 평일 16:20 KST 계산(월~목은 이번 주 주봉이 그날 종가로 진행 중), 텔레그램 요약은 금요일만.<br>'
+            '· 주봉·업종·테마·시가총액 = 네이버 증권. 평일 16:20 KST 계산(월~목은 이번 주 주봉이 그날 종가로 진행 중), 텔레그램 요약은 금요일만.<br>'
             '· 판정 틀: 한규범 「주도주 사이클로 읽는 2027년 투자전략」(2026.12.15)의 네 가지 신호(시간·실적 델타·4-26주 데드크로스·섹터 순위)만 씁니다. 업종 순위는 한스델타 분류 대신 네이버 업종으로 근사.<br>'
             '· 규칙으로 고른 자동 점검 목록이며 매수·매도 권유가 아닙니다. 투자 결과의 책임은 투자자 본인에게 있습니다.</p>'
             f'<script>{JS.replace("__URL__", DATA_URL)}</script>')
