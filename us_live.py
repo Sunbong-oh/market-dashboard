@@ -1,6 +1,6 @@
 """미국 데일리 주요지표 실시간 시세 (us-live.yml).
 
-미국 장 전후(한국 17:00 ~ 다음 날 09:05, 월~금 미국 거래일) 1분마다 야후 시세를 받아
+미국 거래일 한 바퀴(한국 11:00 ~ 다음 날 10:00, 월~금 미국 거래일) 1분마다 야후 시세를 받아
 us-live 브랜치의 quotes.json 으로 올린다. 데일리 페이지(US_LIVE_JS)가 이 파일을 읽어 카드의 가격·등락을 바꾼다.
 한 번 실행은 최대 5시간 40분(Actions 6시간 제한) — 끝나면 out/relay 를 남겨 워크플로가 다음 실행을 띄운다(늘 떠 있음).
 평일 08:40·21:00에 해외주식 리포트를 모아 us-reports 브랜치에 저장하고, 국내 목표주가 리포트가 올라올 때마다 사이트 빌드를 요청한다.
@@ -26,12 +26,16 @@ ROOT = Path(__file__).resolve().parent
 MAX_RUN = timedelta(hours=5, minutes=40)
 UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/129.0 Safari/537.36",
       "Accept": "application/json"}
+NAVER_WS = "https://polling.finance.naver.com/api/realtime/worldstock/stock/"
+OVER_NAMES = {"OVERNIGHT": "주간거래", "PRE_MARKET": "프리마켓", "AFTER_MARKET": "애프터마켓"}
 SYMS = list(dict.fromkeys([sym for _, sym, *_ in ITEMS if not sym.endswith("-USD")] + [sym for _, sym in INDEX_STRIP]))  # 비트코인은 바이낸스로 따로
 
 
 def in_window(now: datetime) -> bool:
+    """미국 거래일 한 바퀴: 한국 11:00(야간 거래소 '주간거래' 시작) ~ 다음 날 10:00(애프터마켓 끝).
+    예전엔 17:00~09:05 였다 → 09:05~10:00 시간외와 11:00~18:00 주간거래 시세가 홈에 안 올라 증권사 앱과 달랐다(2026-12-22)."""
     hm = now.strftime("%H%M")
-    return (hm >= "1700" and now.weekday() <= 4) or (hm <= "0905" and 1 <= now.weekday() <= 5)
+    return (hm >= "1100" and now.weekday() <= 4) or (hm <= "1000" and 1 <= now.weekday() <= 5)
 
 
 def quote(sym: str) -> dict | None:
@@ -57,6 +61,26 @@ def quote(sym: str) -> dict | None:
     except Exception as e:
         print("  시세 실패:", sym, type(e).__name__, e, flush=True)
         return None
+
+
+def naver_overnight(syms: list[str]) -> dict[str, dict]:
+    """네이버 해외주식의 야간 거래소(주간거래) 가격. 야후엔 없고 증권사 앱엔 나오는 가격이다.
+    나스닥 종목은 'SKHY.O', 뉴욕 종목은 'LLY' 처럼 코드가 달라 둘 다 물어 먼저 나온 것을 쓴다."""
+    out: dict[str, dict] = {}
+    try:
+        codes = ",".join(c for s in syms for c in (s + ".O", s))
+        r = json.loads(urllib.request.urlopen(urllib.request.Request(NAVER_WS + codes, headers=UA), timeout=15).read())
+        for x in r.get("datas") or []:
+            sym, o = x.get("symbolCode"), x.get("overMarketPriceInfo") or {}
+            name = OVER_NAMES.get(o.get("tradingSessionType"))
+            if sym not in syms or sym in out or o.get("overMarketStatus") != "OPEN" or not name or not o.get("overPrice"):
+                continue
+            t = o.get("localTradedAt")
+            xt = datetime.fromisoformat(t).astimezone(KST).strftime("%H:%M") if t else ""
+            out[sym] = {"x": round(float(str(o["overPrice"]).replace(",", "")), 4), "xs": name, "xt": xt}
+    except Exception as e:
+        print("  네이버 주간거래 실패:", type(e).__name__, e, flush=True)
+    return out
 
 
 def headline(now: datetime) -> dict | None:
@@ -181,6 +205,10 @@ def main() -> None:
             except Exception as e:
                 print("  실적 속보 카드 주가 갱신 실패:", type(e).__name__, e, flush=True)
         data = {k: v for k, v in ((s, quote(s)) for s in SYMS) if v}
+        # 개별 종목은 야간 거래소(주간거래)가 열려 있으면 그 가격을 시간외 줄에 올린다(야후엔 없음)
+        for sym, ov in naver_overnight([s for s in data if not s.startswith("^") and "=" not in s and "." not in s and "-" not in s]).items():
+            if ov["xs"] == "주간거래":
+                data[sym].update(ov)
         if now.minute % 5 == 0 or hl is None:  # 헤드라인은 5분마다
             hl = headline(now) or hl
         if data:
