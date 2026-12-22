@@ -45,6 +45,7 @@
 !/play_page.py
 !/risk_page.py
 !/chart_page.py
+!/leader_page.py
 !/chart_scan.py
 !/naver_live.py
 !/risk_earn_bt.py

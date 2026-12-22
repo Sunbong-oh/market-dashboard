@@ -42,10 +42,18 @@ GitHub Pages 주식 홈페이지(https://sunbong-oh.github.io/market-dashboard/)
 - 확인: `python -c "import build_site as b; b.build_strong()"` 가 오류 없이 도는지.
 
 ## 차트탐색 (/chart/) — 8일선이 60일선 돌파·정배열로 가는 종목 (사용자 지시 2026-12-21)
+- **2026-12-22 사용자 지시로 메뉴에서 뺐다**(주도주 판단은 /leader/ 의 PDF 기준만). 페이지(/chart/)와 chart-scan.yml 은 남아 있다.
 - 메뉴 '차트탐색'. 평일 16:20(예비 18:20) KST `chart-scan.yml` → `chart_scan.py` 가 코스피·코스닥 시총 500억↑(ETF·ETN·우선주·스팩 제외, kb flow-live map.json) 네이버 일봉으로 계산 → chart-scan 브랜치 `scan.json`(날짜별 기록 40일) → site.yml 이 `_chart/` 로 받아 `chart_page.py` 가 그린다.
 - 조건: 최근 5거래일 안 8일선이 60일선 상향 돌파 + 오늘 8일선>60일선·종가>60일선·8일선 3일 전보다 위. 단계 완성(종가>8>20>60>120)/진행(8>20>60)/초기. 기준값은 chart_scan.py 상수만 고친다.
 - 프로젝트 규칙대로 4개 분기 연속 영업적자(study-fin q/)·PBR 25배↑(study-fin fin/ px, KB)는 빼고 '뺀 종목'에 따로 보인다.
 - 수동 실행: Actions 에서 chart-scan 실행. 시험: `CHART_SCAN_FILE=<scan.json> python -c "import build_site as b, chart_page; from pathlib import Path; chart_page.build(Path('_site'), b.page)"`
+
+## 주도주 (/leader/) — 주도주 사이클 후보·관심 종목 손절 단계 (사용자 지시 2026-12-22)
+- 판정은 첨부 PDF(한규범 「주도주 사이클로 읽는 2027년 투자전략」) 기준만: 후보 = 주봉 정배열 + 내년 실적 델타 플러스 + 업종 Top 10(정배열 후 1년 안), 탈락 = 델타 음전환·정배열 2년 → 4-13주 DC 경고 → 4-26주 DC 확정. 8일선·60일선 돌파, 4주선 이탈 같은 다른 규칙은 넣지 않는다(사용자 지시 2026-12-22).
+- 메뉴 '주도주'. 계산은 **kb-market-report** 저장소 `leader_screen.py`(leader-screen.yml, 평일 16:20 KST, 텔레그램은 금요일만)가 하고 그 저장소 leader-live 브랜치 `latest.json` 에 덮어쓴다.
+- `leader_page.py` 는 껍데기만 만들고 보는 사람 브라우저가 raw 주소로 latest.json 을 바로 읽는다 → 홈페이지를 다시 만들지 않아도 매일 최신. 판정 규칙·숫자를 바꾸려면 kb-market-report 쪽을 고친다.
+- 관심 종목 기본값 = kb-market-report `leader_watch.json`(텔레그램과 같은 목록). 페이지에서 더하고 뺀 종목은 그 브라우저 localStorage(`leaderWatch`)에만 저장된다.
+- 시험: `python -c "import build_site as b, leader_page; from pathlib import Path; leader_page.build(Path('_site'), b.page)"`
 
 ## Brian's memo (/memo/) — 생각거리
 - 종목 리포트가 아닌 시장 점검·생각거리 글. 파일: `memo/<YYYY-MM-DD>_<짧은영문>.html`(+ 내려받을 .ppt·.pdf) + `memo/index.json` 에 한 줄.
