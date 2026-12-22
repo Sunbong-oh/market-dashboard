@@ -1,4 +1,5 @@
-"""주도주 (/leader/) — 주도주 사이클 네 가지 신호로 본 후보·관심 종목 손절 단계 (사용자 요청 2026-12-22).
+"""주도주 (/leader/) — 주도주 사이클 네 가지 신호로 본 후보·관심 종목 탈락 신호 (사용자 요청 2026-12-22).
+판정은 첨부 PDF(한규범 「주도주 사이클로 읽는 2027년 투자전략」) 기준만 쓴다. 4주선 이탈·8일/60일선 같은 다른 규칙은 넣지 않는다.
 
 계산은 kb-market-report 저장소 leader_screen.py(leader-screen.yml, 평일 16:20 KST)가 하고
 leader-live 브랜치 latest.json 에 덮어쓴다. 이 페이지는 껍데기만 만들고, 여는 사람 브라우저가
@@ -23,7 +24,7 @@ CSS = """.ld-rule{background:#FBE7B0;color:#3D3A35;border-left:5px solid #F2A900
 .ld-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:10px}
 @media (max-width:420px){.ld-g{grid-template-columns:minmax(0,1fr)}}
 .ld-c{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 13px;min-width:0;border-top:4px solid var(--line)}
-.ld-c.l-1{border-top-color:#2f9e44}.ld-c.l0{border-top-color:#adb5bd}.ld-c.l1{border-top-color:#F2A900}.ld-c.l2{border-top-color:#f76707}.ld-c.l3{border-top-color:#d63c3c}
+.ld-c.l-1{border-top-color:#2f9e44}.ld-c.l1{border-top-color:#F2A900}.ld-c.l2{border-top-color:#f76707}.ld-c.l3{border-top-color:#d63c3c}
 .ld-h{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
 .ld-n{font-size:17px;font-weight:900;color:var(--text);text-decoration:none;word-break:keep-all}
 .ld-m{font-size:12px;color:var(--muted);margin-top:1px}
@@ -68,7 +69,7 @@ window.ldToggle=function(c){var m=mine(),base=(J.watch||[]).map(function(w){retu
  if(isW(c)){m.add=m.add.filter(function(x){return x!==c});if(base.indexOf(c)>=0&&m.del.indexOf(c)<0)m.del.push(c)}
  else{m.del=m.del.filter(function(x){return x!==c});if(base.indexOf(c)<0&&m.add.indexOf(c)<0)m.add.push(c)}
  saveMine(m);draw()};
-var LV={'-1':['정상','g'],'0':['0단계 신규매수 중단','n'],'1':['1단계 4주선 이탈','y'],'2':['2단계 4-13 DC','o'],'3':['3단계 4-26 DC','r']};
+var LV={'-1':['정상','g'],'1':['공세종말점 접근','y'],'2':['경고 4-13주 DC','o'],'3':['확정 4-26주 DC','r']};
 var GR={'후보':'k','섹터 대기':'g','델타 경고':'r','실적 미확인':'n'};
 function ma(a,n){return a.map(function(v,i){if(i<n-1)return null;var s=0;for(var k=i-n+1;k<=i;k++)s+=a[k];return s/n})}
 function svg(r){var c=r.cl||[],n=c.length;if(n<5)return '';var W=300,H=140,ser=[[c,'#3D3A35',1.6],[ma(c,4),'#F2A900',2.4],[ma(c,13),'#2f9e44',1.4],[ma(c,26),'#1c6dd0',1.6],[ma(c,52),'#9a948a',1.4,1]],all=[];
@@ -83,7 +84,7 @@ function opLine(r){var y=J.year,o=r.op||{},ks=Object.keys(o).sort();if(!ks.lengt
 function card(r){var w=isW(r.c);
  if(r.short)return '<div class="ld-c l0"><div class="ld-h"><div><a class="ld-n" href="https://m.stock.naver.com/domestic/stock/'+r.c+'/total" target="_blank" rel="noopener">'+esc(r.n)+'</a><div class="ld-m">'+r.c+' · '+esc(r.s||'')+'</div></div>'+
   '<div class="ld-p"><b>'+won(r.close)+'</b><div>'+md(r.d1)+'</div></div></div><div class="ld-msg">상장 '+r.weeks+'주 · 52주선이 없어 정배열 판정 불가</div>'+
-  '<div class="ld-m">4주선 '+won(r.m4)+(r.m13?' · 13주선 '+won(r.m13):'')+' · '+(r.below4?'<b class="down">4주선 아래</b>':'4주선 위')+'</div>'+svg(r)+
+  '<div class="ld-m">4주선 '+won(r.m4)+(r.m13?' · 13주선 '+won(r.m13):'')+'</div>'+svg(r)+
   '<div class="ld-act"><button class="'+(w?'':'add')+'" onclick="ldToggle(\''+r.c+'\')">'+(w?'관심 해제':'+ 관심 추가')+'</button></div></div>';
  var lv=LV[String(r.lv)]||['-','n'],tags='';
  tags+='<span class="ld-b '+lv[1]+'">'+lv[0]+'</span>';
@@ -105,7 +106,7 @@ function grid(L,empty){return L.length?'<div class="ld-g">'+L.map(card).join('')
 function vWatch(){var L=watchCodes().map(function(c){return ROWS[c]}).filter(Boolean);
  L.sort(function(a,b){return (b.lv==null?-2:b.lv)-(a.lv==null?-2:a.lv)});
  var miss=watchCodes().filter(function(c){return !ROWS[c]});
- return '<div class="ld-sec">관심 종목 손절 단계<small>위험한 순 · '+L.length+'종목</small></div>'+grid(L,'관심 종목이 없습니다. 종목 검색에서 더하세요.')+
+ return '<div class="ld-sec">관심 종목 탈락 신호<small>위험한 순 · '+L.length+'종목</small></div>'+grid(L,'관심 종목이 없습니다. 종목 검색에서 더하세요.')+
   (miss.length?'<p class="ld-note">데이터 없음: '+miss.join(', ')+' (다음 실행부터 보입니다)</p>':'')+
   '<p class="ld-note">기본 목록은 텔레그램 알림과 같은 leader_watch.json 입니다. 여기서 더하거나 뺀 종목은 <b>이 브라우저에만</b> 저장되고 텔레그램 목록은 바뀌지 않습니다.</p>'}
 function vCand(){var F=J.rows.filter(function(r){return r.fresh});var o='',G=[['후보','정배열 + 내년 델타 플러스 + 업종 Top '+J.rule.top],['섹터 대기','델타 플러스, 업종은 Top '+J.rule.top+' 밖'],['델타 경고','내년 이익 증가율이 꺾임'],['실적 미확인','컨센서스 없음']];
@@ -129,7 +130,7 @@ function summary(){var F=J.rows.filter(function(r){return r.fresh}),W=watchCodes
  var warn=W.filter(function(r){return r.lv>=1}).length;
  $('ld-sum').innerHTML='<div><span>기준 주봉</span><b>'+md(J.date)+'</b><small>'+(J.partial?'이번 주 진행 중(그날 종가)':'주봉 확정')+'</small></div>'+
   '<div><span>주도주 후보</span><b>'+F.filter(function(r){return r.gr==='후보'}).length+'</b><small>새 정배열 '+F.length+'종목 중</small></div>'+
-  '<div><span>관심 종목 경고</span><b>'+warn+'</b><small>1단계 이상 / '+W.length+'종목</small></div>'+
+  '<div><span>관심 종목 경고</span><b>'+warn+'</b><small>탈락 신호 있음 / '+W.length+'종목</small></div>'+
   '<div><span>계산</span><b style="font-size:16px">'+esc(J.made.slice(5).replace('-','/'))+'</b><small>평일 16:20 KST 갱신</small></div>'}
 fetch(URL_+'?t='+Math.floor(Date.now()/300000),{cache:'no-store'}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json()}).then(function(j){J=j;
  j.rows.forEach(function(r){ROWS[r.c]=r});(j.short||[]).forEach(function(r){r.short=1;ROWS[r.c]=r});
@@ -143,16 +144,16 @@ def build(out, page):
     d.mkdir(parents=True, exist_ok=True)
     body = (f'<style>{CSS}</style>'
             '<div class="ld-rule">📌 <b>주도주 = 정배열(주봉 4&gt;13&gt;26&gt;52주선) + 내년 실적 델타 플러스 + 업종 순위 Top 10</b>, 정배열 후 1년 안. '
-            '<b>손절</b> = 4주선 이탈(1단계 조기 경보) → 4-13주 데드크로스(2단계) → 4-26주 데드크로스(3단계 확정). '
-            '내년 델타가 마이너스이거나 정배열 52주가 넘으면 0단계(신규 매수 중단).</div>'
+            '<b>탈락</b> = 내년 델타 음전환·정배열 2년(104주) 경과(공세종말점 접근) → 4-13주 데드크로스(경고) → 4-26주 데드크로스(확정). '
+            '모두 첨부 PDF 기준입니다.</div>'
             '<div class="ld-sum" id="ld-sum"></div>'
             '<div class="ld-tab"><button data-t="watch">관심 종목</button><button data-t="cand">주도주 후보</button>'
             '<button data-t="sector">업종 순위</button><button data-t="search">종목 검색</button></div>'
             '<div id="ld-v"><div class="ld-empty">불러오는 중…</div></div>'
             '<p class="ld-note">· 실적 델타 = 올해 대비 내년 영업이익 증가율 − 올해 증가율(%p). 2025년까지 회사 공시, 2026년부터 FnGuide 컨센서스(WiseReport).<br>'
             '· 주봉·업종·시가총액 = 네이버 증권. 평일 16:20 KST 계산(월~목은 이번 주 주봉이 그날 종가로 진행 중), 텔레그램 요약은 금요일만.<br>'
-            '· 판정 틀: 한규범 「주도주 사이클로 읽는 2027년 투자전략」(2026.12.15). 1단계(4주선 이탈)·0단계는 PDF가 아닌 추가 규칙입니다. 업종 순위는 네이버 업종으로 근사.<br>'
+            '· 판정 틀: 한규범 「주도주 사이클로 읽는 2027년 투자전략」(2026.12.15)의 네 가지 신호(시간·실적 델타·4-26주 데드크로스·섹터 순위)만 씁니다. 업종 순위는 한스델타 분류 대신 네이버 업종으로 근사.<br>'
             '· 규칙으로 고른 자동 점검 목록이며 매수·매도 권유가 아닙니다. 투자 결과의 책임은 투자자 본인에게 있습니다.</p>'
             f'<script>{JS.replace("__URL__", DATA_URL)}</script>')
     d.joinpath("index.html").write_text(page("🚀 주도주", body, "../", "leader/", "LEADER CYCLE",
-                                             "주도주 후보와 관심 종목 손절 단계 · 평일 장 마감 뒤 갱신"), encoding="utf-8")
+                                             "주도주 후보와 관심 종목 탈락 신호 · 평일 장 마감 뒤 갱신"), encoding="utf-8")
