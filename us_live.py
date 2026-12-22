@@ -19,7 +19,7 @@ import urllib.request
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
-from dashboard import INDEX_STRIP, ITEMS, fetch_news, headline_title, pick_headline
+from dashboard import INDEX_STRIP, ITEMS, NIGHT_RAW, NIGHT_SYM, fetch_json, fetch_news, fetch_night_page, headline_title, pick_headline
 
 KST = timezone(timedelta(hours=9))
 ROOT = Path(__file__).resolve().parent
@@ -38,8 +38,44 @@ def in_window(now: datetime) -> bool:
     return (hm >= "1100" and now.weekday() <= 4) or (hm <= "1000" and 1 <= now.weekday() <= 5)
 
 
+def night_quote(now: datetime) -> dict | None:
+    """코스피200 야간선물(차트로그 페이지). 야간장(18:00~06:00) 앞뒤에만 받는다. p=현재(마지막) 야간 시세, pc=어제 정규장 종가.
+    _open·_hm·_sd 는 분 시세를 쌓기 위한 임시 값(올리기 전에 뗀다)."""
+    hm = now.strftime("%H%M")
+    if not (hm >= "1755" or hm <= "0615"):
+        return None
+    pg = fetch_night_page()
+    if not pg:
+        return None
+    return {"p": pg["price"], "pc": round(pg["price"] - pg["change"], 2), "t": int(pg["ts"].timestamp()),
+            "_open": pg["open"], "_hm": pg["ts"].strftime("%H:%M"), "_sd": pg["sd"]}
+
+
+def night_load() -> dict:
+    """실행이 바뀌어도(5시간 40분마다 이어달리기) 같은 야간장 분 시세를 이어 쌓도록 us-live 브랜치의 night.json 을 읽는다."""
+    try:
+        j = fetch_json(NIGHT_RAW + f"?t={int(time.time())}")
+        if isinstance(j.get("pts"), list):
+            return {"date": j.get("date"), "pts": j["pts"]}
+    except Exception:
+        pass
+    return {"date": None, "pts": []}
+
+
+def night_add(night: dict, nq: dict) -> None:
+    o, hm, sd = nq.pop("_open", False), nq.pop("_hm", ""), nq.pop("_sd", "")
+    if not o or not sd:
+        return
+    if night["date"] != sd:
+        night["date"], night["pts"] = sd, []
+    if not night["pts"] or night["pts"][-1][0] != hm:
+        night["pts"].append([hm, nq["p"]])
+
+
 def quote(sym: str) -> dict | None:
     """정규장 가격(p)·전일 종가(pc). 개별 종목은 장전·시간외 거래가 있으면 x(가격)·xs(세션)·xt(시각)도."""
+    if sym == NIGHT_SYM:  # 야간선물은 night_quote()
+        return None
     url = f"https://query1.finance.yahoo.com/v8/finance/chart/{urllib.parse.quote(sym)}?range=1d&interval=1m&includePrePost=true"
     try:
         r = json.loads(urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=15).read())["chart"]["result"][0]
@@ -116,8 +152,11 @@ def push_branch(branch: str, files: dict[str, bytes], msg: str) -> bool:
         return r.returncode == 0
 
 
-def push(data: dict) -> None:
-    push_branch("us-live", {"quotes.json": json.dumps(data, ensure_ascii=False).encode()}, f"미국 시세 {data['time']}")
+def push(data: dict, night: dict | None = None) -> None:
+    files = {"quotes.json": json.dumps(data, ensure_ascii=False).encode()}
+    if night and night.get("pts"):  # 브랜치를 통째로 덮어쓰므로 매번 같이 올린다
+        files["night.json"] = json.dumps(night, ensure_ascii=False).encode()
+    push_branch("us-live", files, f"미국 시세 {data['time']}")
 
 
 def site_build(why: str, hm: str) -> None:
@@ -175,6 +214,7 @@ def main() -> None:
     """늘 떠 있는다(이어달리기): 미국 장 전후 창에서는 1분마다 시세, 평일 아침엔 목표주가 리포트 반영 빌드."""
     start = datetime.now(KST)
     hl = None
+    night = night_load()
     while True:
         now = datetime.now(KST)
         if now - start >= MAX_RUN:
@@ -204,15 +244,22 @@ def main() -> None:
                     print(now.strftime("%H:%M"), "실적 속보 카드 주가 갱신", flush=True)
             except Exception as e:
                 print("  실적 속보 카드 주가 갱신 실패:", type(e).__name__, e, flush=True)
-        data = {k: v for k, v in ((s, quote(s)) for s in SYMS) if v}
+        data = {k: v for k, v in ((s, night_quote(now) if s == NIGHT_SYM else quote(s)) for s in SYMS) if v}
+        if NIGHT_SYM in data:
+            try:
+                night_add(night, data[NIGHT_SYM])
+            except Exception as e:
+                print("  야간선물 분 시세 실패:", type(e).__name__, e, flush=True)
+                for k in ("_open", "_hm", "_sd"):
+                    data[NIGHT_SYM].pop(k, None)
         # 개별 종목은 야간 거래소(주간거래)가 열려 있으면 그 가격을 시간외 줄에 올린다(야후엔 없음)
-        for sym, ov in naver_overnight([s for s in data if not s.startswith("^") and "=" not in s and "." not in s and "-" not in s]).items():
+        for sym, ov in naver_overnight([s for s in data if not s.startswith("^") and "=" not in s and "." not in s and "-" not in s and s != NIGHT_SYM]).items():
             if ov["xs"] == "주간거래":
                 data[sym].update(ov)
         if now.minute % 5 == 0 or hl is None:  # 헤드라인은 5분마다
             hl = headline(now) or hl
         if data:
-            push({"time": now.strftime("%Y-%m-%d %H:%M"), "data": data, "hl": hl})
+            push({"time": now.strftime("%Y-%m-%d %H:%M"), "data": data, "hl": hl}, night)
             print(now.strftime("%H:%M"), len(data), "종목", flush=True)
         time.sleep(max(5, 60 - (datetime.now(KST) - now).total_seconds()))
 

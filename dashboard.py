@@ -31,8 +31,14 @@ KST = timezone(timedelta(hours=9))
 # 서머타임 여부와 관계없이 모두 같은 미국 날짜로 떨어지도록 UTC-4로 고정한다.
 US_DAY_TZ = timezone(timedelta(hours=-4))
 
+# 코스피200 야간선물(KRX 야간장 18:00~06:00): 야후에 없어 차트로그(한국투자증권·KRX 자료 인용) 페이지에서 받는다. 카드 식별용 가짜 티커.
+NIGHT_SYM = "K200NF"
+NIGHT_URL = "https://chartlog.net/stats/market-index/kospi-night-futures/"
+NIGHT_RAW = "https://raw.githubusercontent.com/Sunbong-oh/market-dashboard/us-live/night.json"  # us_live.py 가 1분마다 쌓는 야간장 분 시세
+
 # (표시명, 야후 티커, 종류, 접두/접미, Investing.com 링크)
 ITEMS = [
+    ("코스피200 야간선물", NIGHT_SYM, "price", "", NIGHT_URL),
     ("미국 10년물 금리", "^TNX", "yield", "", "https://www.investing.com/rates-bonds/u.s.-10-year-bond-yield"),
     ("VIX 변동성지수", "^VIX", "vix", "", "https://www.investing.com/indices/volatility-s-p-500"),
     ("WTI 원유", "CL=F", "price", "$", "https://www.investing.com/commodities/crude-oil"),
@@ -84,8 +90,63 @@ def fetch_weekly(sym):
         return None
 
 
+def parse_night_page(html):
+    """차트로그 야간선물 페이지(서버가 그려 준 HTML 안의 JSON)에서 현재 시세와 일별 종가를 뽑는다. 못 읽으면 None.
+    price/change = 현재(또는 마지막) 야간 시세와 '어제 정규장 종가' 대비 변화, rows = [(세션 시작일, 야간 종가, 정규장 종가 대비)]."""
+    h = html.replace('\\"', '"')
+    m = re.search(r'"initialData":(\{[^{}]*\}),"isMarketOpen":(true|false)', h)
+    if not m:
+        return None
+    cur = json.loads(m.group(1))
+    rows = {}
+    for d, c, _r, v in re.findall(r'\{"date":"(\d{4}-\d\d-\d\d)","close_price":(-?[\d.]+),"change_rate":(-?[\d.]+),"change_value":(-?[\d.]+)[^{}]*\}', h):
+        rows[d] = (d, float(c), float(v))
+    ts = datetime.strptime(cur["timestamp"], "%Y%m%d %H:%M:%S").replace(tzinfo=KST)
+    return dict(price=float(cur["price"]), change=float(cur["change_value"]), ts=ts, open=m.group(2) == "true",
+                sd=(ts - timedelta(hours=18)).strftime("%Y-%m-%d"), rows=[rows[k] for k in sorted(rows)])
+
+
+def fetch_night_page():
+    try:
+        req = urllib.request.Request(NIGHT_URL, headers={"User-Agent": UA, "Accept": "text/html"})
+        return parse_night_page(urllib.request.urlopen(req, timeout=20).read().decode("utf-8", "replace"))
+    except Exception as e:
+        print("야간선물 실패:", type(e).__name__, e, file=sys.stderr)
+        return None
+
+
+def fetch_night(item):
+    """야간선물 카드 재료. 전일 대비는 야간 종가끼리가 아니라 '어제 정규장 종가' 대비(증권사·차트로그와 같게) → pc 로 따로 넘긴다."""
+    name, sym, kind, unit, link = item
+    pg = fetch_night_page()
+    if not pg or len(pg["rows"]) < 8:
+        return dict(name=name, sym=sym, kind=kind, unit=unit, link=link, ok=False, err="차트로그 응답 없음")
+    rows = pg["rows"]
+    pts = [(int(datetime.strptime(d, "%Y-%m-%d").replace(hour=12, tzinfo=timezone.utc).timestamp()), c) for d, c, _ in rows]
+    weeks = {}
+    for d, c, _ in rows:
+        weeks[datetime.strptime(d, "%Y-%m-%d").isocalendar()[:2]] = c
+    wk = list(weeks.values())[-52:]
+    intra = None
+    try:  # 같은 세션의 분 시세(us-live 가 쌓은 것). 없으면 일·주 차트만
+        j = fetch_json(NIGHT_RAW + f"?t={int(datetime.now().timestamp())}")
+        if j.get("date") == rows[-1][0] and len(j.get("pts") or []) >= 5:
+            intra = [p for _, p in j["pts"]]
+    except Exception:
+        pass
+    return dict(name=name, sym=sym, kind=kind, unit=unit, link=link, pts=pts, meta={}, intra=intra,
+                wk=wk if len(wk) >= 8 else None, pc=round(rows[-1][1] - rows[-1][2], 2), ok=True)
+
+
+def prev_of(q):
+    """전일 대비 기준 가격: 야간선물은 어제 정규장 종가(pc), 나머지는 직전 일봉 종가."""
+    return q["pc"] if q.get("pc") is not None else q["pts"][-2][1]
+
+
 def fetch_quote(item):
     name, sym, kind, unit, link = item
+    if sym == NIGHT_SYM:
+        return fetch_night(item)
     try:
         j = fetch_json(f"https://query1.finance.yahoo.com/v8/finance/chart/{sym}?range=6mo&interval=1d")
         res = j["chart"]["result"][0]
@@ -578,7 +639,7 @@ def card(q):
                 f'<span class="sym">{escape(q["sym"])}</span></header>'
                 f'<p class="err">데이터를 가져오지 못했습니다<br><small>{escape(q["err"])}</small></p></article>')
     pts = q["pts"]
-    last, prev = pts[-1][1], pts[-2][1]
+    last, prev = pts[-1][1], prev_of(q)
     is_yield = q["kind"] == "yield"
     d1 = last - prev
     d1p = (last / prev - 1) * 100
@@ -868,7 +929,7 @@ BRIEF_JSON = OUT.with_name("briefing.json")
 def save_briefing_data(now, session_day, quotes, cnn, news, earnings, kr, closed=None):
     """briefing.py(출근길 음성 브리핑)가 읽을 재료를 briefing.json으로 남긴다. 실패해도 데일리에는 영향 없음."""
     try:
-        qs = [dict(name=q["name"], sym=q["sym"], kind=q["kind"], last=q["pts"][-1][1], prev=q["pts"][-2][1],
+        qs = [dict(name=q["name"], sym=q["sym"], kind=q["kind"], last=q["pts"][-1][1], prev=prev_of(q),
                    w1=pct_back(q["pts"], 7))
               for q in quotes if q["ok"]]
         pc, sig, _ = _putcall(cnn)
@@ -917,7 +978,7 @@ def build_summary(quotes, cnn, now):
         if not q["ok"]:
             lines.append(f"• {q['name']}: 수집 실패")
             continue
-        last, prev = q["pts"][-1][1], q["pts"][-2][1]
+        last, prev = q["pts"][-1][1], prev_of(q)
         arrow = "🔺" if last > prev else "🔻" if last < prev else "➖"
         if q["kind"] == "yield":
             lines.append(f"• {q['name']}: {last:.3f}% {arrow} {(last - prev) * 100:+.1f}bp")
