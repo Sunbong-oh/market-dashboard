@@ -33,7 +33,15 @@ CSS = """.ld-rule{background:#FBE7B0;color:#3D3A35;border-left:5px solid #F2A900
 .ld-b.g{background:#F2A900;color:#3D3A35}.ld-b.y{background:#FBE7B0;color:#3D3A35}.ld-b.k{background:#3D3A35;color:#fff}
 .ld-b.r{background:#d63c3c;color:#fff}.ld-b.o{background:#f76707;color:#fff}.ld-b.n{background:var(--line);color:var(--text)}
 .ld-msg{font-size:13.5px;font-weight:800;margin:6px 0 2px}
-.ld-c svg{display:block;width:100%;height:140px;margin:6px 0 0}
+.ld-c svg{display:block;width:100%;height:140px}
+.ld-ch{position:relative;margin:6px 0 0}
+.ld-dot{position:absolute;width:11px;height:11px;border-radius:50%;transform:translate(-50%,-50%);box-sizing:border-box;border:2px solid #F2A900;pointer-events:auto}
+.ld-dot.gc{background:#F2A900;box-shadow:0 0 0 1.5px #3D3A35}
+.ld-dot.dc{background:var(--card);border-width:3px}
+.ld-xs{font-size:12px;color:var(--muted);margin:4px 0 2px;line-height:1.5}
+.ld-xs b{font-weight:800;color:var(--text)}
+.ld-lg .gc,.ld-lg .dc{display:inline-block;width:9px;height:9px;border-radius:50%;vertical-align:-1px;margin-right:3px;box-sizing:border-box;border:2px solid #F2A900}
+.ld-lg .gc{background:#F2A900;box-shadow:0 0 0 1px #3D3A35}.ld-lg .dc{background:transparent;border-width:2.5px}
 .ld-x{position:relative;height:15px;margin:0 0 4px;font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums;border-top:1px solid var(--line)}
 .ld-x span{position:absolute;top:1px;transform:translateX(-50%);white-space:nowrap}.ld-x span.l{transform:none}.ld-x span.r{transform:translateX(-100%)}
 .ld-x i{position:absolute;top:-4px;width:1px;height:4px;background:var(--muted)}
@@ -83,13 +91,23 @@ function xaxis(r){var D=dates(r),n=D.length,o='',last=-99;  // 양 끝 날짜 �
  for(var i=1;i<n;i++){var x=i/(n-1)*100;if(D[i].slice(4,6)!==D[i-1].slice(4,6)&&x>=22&&x<=78&&x-last>=16){
   o+='<i style="left:'+x.toFixed(1)+'%"></i><span style="left:'+x.toFixed(1)+'%">'+D[i].slice(2,4)+'.'+D[i].slice(4,6)+'</span>';last=x}}
  return '<div class="ld-x" aria-hidden="true"><span class="l" style="left:0">'+ymd(D[0]).slice(2)+'</span>'+o+'<span class="r" style="left:100%">'+ymd(D[n-1]).slice(2)+'</span></div>'}
+function crosses(c){  // 4주선이 13주선·26주선을 위로 뚫으면 골든크로스, 아래로 뚫으면 데드크로스 (원자료의 4-13·4-26주 기준)
+ var m4=ma(c,4),out=[];[[13,ma(c,13)],[26,ma(c,26)]].forEach(function(q){var m=q[1];
+  for(var i=1;i<c.length;i++){if(m4[i]==null||m[i]==null||m4[i-1]==null||m[i-1]==null)continue;
+   var a=m4[i-1]-m[i-1],b=m4[i]-m[i];if(a<=0&&b>0)out.push({i:i,k:q[0],g:1,v:m4[i]});else if(a>=0&&b<0)out.push({i:i,k:q[0],g:0,v:m4[i]})}});
+ return out.sort(function(x,y){return x.i-y.i})}
 function svg(r){var c=r.cl||[],n=c.length;if(n<5)return '';var W=300,H=140,ser=[[c,'#3D3A35',1.6],[ma(c,4),'#F2A900',2.4],[ma(c,13),'#2f9e44',1.4],[ma(c,26),'#1c6dd0',1.6],[ma(c,52),'#9a948a',1.4,1]],all=[];
  ser.forEach(function(s){s[0].forEach(function(v){if(v!=null)all.push(v)})});var lo=Math.min.apply(0,all),hi=Math.max.apply(0,all);if(hi===lo){hi+=1;lo-=1}
  function X(i){return (i/(n-1)*W).toFixed(1)}function Y(v){return (H-6-(v-lo)/(hi-lo)*(H-12)).toFixed(1)}
  var o='';ser.forEach(function(s){var p=[];s[0].forEach(function(v,i){if(v!=null)p.push(X(i)+','+Y(v))});
   if(p.length>1)o+='<polyline points="'+p.join(' ')+'" fill="none" stroke="'+s[1]+'" stroke-width="'+s[2]+'"'+(s[3]?' stroke-dasharray="4 3"':'')+' vector-effect="non-scaling-stroke" stroke-linejoin="round"/>'});
- return '<svg viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="none" role="img" aria-label="'+esc(r.n)+' 주봉 종가와 이동평균, '+ymd(dates(r)[0])+'~'+ymd(r.d1)+'">'+o+'</svg>'+xaxis(r)+
-  '<div class="ld-lg"><span><i style="background:#3D3A35"></i>주봉 종가</span><span><i style="background:#F2A900;height:4px"></i>4주</span><span><i style="background:#2f9e44"></i>13주</span><span><i style="background:#1c6dd0"></i>26주</span><span><i style="background:#9a948a"></i>52주</span><span>최근 '+n+'주</span></div>'}
+ var D=dates(r),X=crosses(c),dots=X.map(function(x){var nm='4-'+x.k+'주 '+(x.g?'골든':'데드')+'크로스';
+  return '<b class="ld-dot '+(x.g?'gc':'dc')+'" style="left:'+(x.i/(n-1)*100).toFixed(2)+'%;top:'+(Y(x.v)/H*100).toFixed(2)+'%" title="'+ymd(D[x.i])+' '+nm+'"></b>'}).join('');
+ var last=X.slice(-3).reverse().map(function(x){return '<b>'+D[x.i].slice(2,4)+'.'+D[x.i].slice(4,6)+'.'+D[x.i].slice(6,8)+'</b> 4-'+x.k+'주 '+(x.g?'골든':'데드')+'크로스'}).join(' · ');
+ return '<div class="ld-ch"><svg viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="none" role="img" aria-label="'+esc(r.n)+' 주봉 종가와 이동평균, '+ymd(D[0])+'~'+ymd(r.d1)+'">'+o+'</svg>'+dots+'</div>'+xaxis(r)+
+  '<div class="ld-lg"><span><i style="background:#3D3A35"></i>주봉 종가</span><span><i style="background:#F2A900;height:4px"></i>4주</span><span><i style="background:#2f9e44"></i>13주</span><span><i style="background:#1c6dd0"></i>26주</span><span><i style="background:#9a948a"></i>52주</span>'+
+  '<span><em class="gc"></em>골든크로스</span><span><em class="dc"></em>데드크로스</span><span>최근 '+n+'주</span></div>'+
+  (last?'<div class="ld-xs">최근 크로스(4주선 기준): '+last+'</div>':'')}
 function opLine(r){var y=J.year,o=r.op||{},ks=Object.keys(o).sort();if(!ks.length)return '<div class="ld-op">영업이익 컨센서스 없음'+(r.ct?'':' (수집 대기)')+'</div>';
  return '<div class="ld-op">영업이익(억원, '+esc(r.src||'')+(r.ct?' · '+r.ct.slice(5).replace('-','/')+' 조회':'')+'): '+ks.map(function(k){return k.slice(2)+(+k>=y?'E ':'년 ')+won(o[k])}).join(' → ')+'</div>'}
 function card(r){var w=isW(r.c);
