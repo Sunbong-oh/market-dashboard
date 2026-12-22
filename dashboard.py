@@ -101,8 +101,13 @@ def parse_night_page(html):
     for d, c, _r, v in re.findall(r'\{"date":"(\d{4}-\d\d-\d\d)","close_price":(-?[\d.]+),"change_rate":(-?[\d.]+),"change_value":(-?[\d.]+)[^{}]*\}', h):
         rows[d] = (d, float(c), float(v))
     ts = datetime.strptime(cur["timestamp"], "%Y%m%d %H:%M:%S").replace(tzinfo=KST)
-    return dict(price=float(cur["price"]), change=float(cur["change_value"]), ts=ts, open=m.group(2) == "true",
-                sd=(ts - timedelta(hours=18)).strftime("%Y-%m-%d"), rows=[rows[k] for k in sorted(rows)])
+    sd = (ts - timedelta(hours=18)).date()
+    end = datetime(sd.year, sd.month, sd.day, tzinfo=KST) + timedelta(days=1, hours=6)  # 야간장 끝 = 다음 날 06:00
+    # 차트로그 시세가 도중에 멈추는 날이 있다(2026-12-22 밤 22:54 에 멈춰 775.40 이 '마감'으로 나갔는데 증권사 앱은 784.05).
+    # 마지막 체결이 장 끝 30분 전보다 이르고 10분 넘게 지났으면 멈춘 것으로 본다.
+    stale = ts < end - timedelta(minutes=30) and datetime.now(KST) - ts > timedelta(minutes=10)
+    return dict(price=float(cur["price"]), change=float(cur["change_value"]), ts=ts, open=m.group(2) == "true", stale=stale,
+                sd=sd.strftime("%Y-%m-%d"), rows=[rows[k] for k in sorted(rows)])
 
 
 def fetch_night_page():
@@ -121,6 +126,9 @@ def fetch_night(item):
     if not pg or len(pg["rows"]) < 8:
         return dict(name=name, sym=sym, kind=kind, unit=unit, link=link, ok=False, err="차트로그 응답 없음")
     rows = pg["rows"]
+    stale = pg["stale"]
+    if stale and rows[-1][0] == pg["sd"]:
+        rows = rows[:-1]  # 멈춘 세션의 중간 값은 마감이 아니다 → 끝난 세션들만으로 일·주 차트
     pts = [(int(datetime.strptime(d, "%Y-%m-%d").replace(hour=12, tzinfo=timezone.utc).timestamp()), c) for d, c, _ in rows]
     weeks = {}
     for d, c, _ in rows:
@@ -129,12 +137,12 @@ def fetch_night(item):
     intra = None
     try:  # 같은 세션의 분 시세(us-live 가 쌓은 것). 없으면 일·주 차트만
         j = fetch_json(NIGHT_RAW + f"?t={int(datetime.now().timestamp())}")
-        if j.get("date") == rows[-1][0] and len(j.get("pts") or []) >= 5:
+        if not stale and j.get("date") == rows[-1][0] and len(j.get("pts") or []) >= 5:
             intra = [p for _, p in j["pts"]]
     except Exception:
         pass
     return dict(name=name, sym=sym, kind=kind, unit=unit, link=link, pts=pts, meta={}, intra=intra,
-                wk=wk if len(wk) >= 8 else None, pc=round(rows[-1][1] - rows[-1][2], 2), ok=True)
+                wk=wk if len(wk) >= 8 else None, pc=round(rows[-1][1] - rows[-1][2], 2), stale=stale, ok=True)
 
 
 def prev_of(q):
@@ -657,6 +665,9 @@ def card(q):
                f'{fnum(abs(d1))} ({"+" if d1p > 0 else ""}{d1p:.2f}%)</span>')
         chips = "".join(chg_chip(l, pct_back(pts, n)) for l, n in (("1주", 7), ("1개월", 30), ("3개월", 91)))
 
+    if q.get("stale"):  # 야간선물 시세가 멈춤: 틀린 값을 보이지 않는다(08:10 이후 KB 값이 오면 실시간 스크립트가 채운다)
+        main = '<small></small>–'
+        sub = '<span class="flat">야간 시세 수신 지연</span>'
     badge = ""
     if q["kind"] == "vix":
         badge = f'<span class="badge">{vix_label(last)}</span>'
