@@ -33,7 +33,10 @@ CSS = """.ld-rule{background:#FBE7B0;color:#3D3A35;border-left:5px solid #F2A900
 .ld-b.g{background:#F2A900;color:#3D3A35}.ld-b.y{background:#FBE7B0;color:#3D3A35}.ld-b.k{background:#3D3A35;color:#fff}
 .ld-b.r{background:#d63c3c;color:#fff}.ld-b.o{background:#f76707;color:#fff}.ld-b.n{background:var(--line);color:var(--text)}
 .ld-msg{font-size:13.5px;font-weight:800;margin:6px 0 2px}
-.ld-c svg{display:block;width:100%;height:140px;margin:6px 0 2px}
+.ld-c svg{display:block;width:100%;height:140px;margin:6px 0 0}
+.ld-x{position:relative;height:15px;margin:0 0 4px;font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums;border-top:1px solid var(--line)}
+.ld-x span{position:absolute;top:1px;transform:translateX(-50%);white-space:nowrap}.ld-x span.l{transform:none}.ld-x span.r{transform:translateX(-100%)}
+.ld-x i{position:absolute;top:-4px;width:1px;height:4px;background:var(--muted)}
 .ld-lg{display:flex;flex-wrap:wrap;gap:8px;font-size:11.5px;color:var(--muted);font-weight:700}
 .ld-lg i{display:inline-block;width:14px;height:3px;border-radius:2px;vertical-align:middle;margin-right:3px}
 .ld-k{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px 8px;margin-top:8px;font-size:12.5px;font-variant-numeric:tabular-nums}
@@ -72,15 +75,23 @@ window.ldToggle=function(c){var m=mine(),base=(J.watch||[]).map(function(w){retu
 var LV={'-1':['정상','g'],'1':['공세종말점 접근','y'],'2':['경고 4-13주 DC','o'],'3':['확정 4-26주 DC','r']};
 var GR={'후보':'k','섹터 대기':'g','델타 경고':'r','실적 미확인':'n'};
 function ma(a,n){return a.map(function(v,i){if(i<n-1)return null;var s=0;for(var k=i-n+1;k<=i;k++)s+=a[k];return s/n})}
+function dates(r){var n=(r.cl||[]).length,w=J.wk||[];
+ if(w.length>=n&&w[w.length-1]===r.d1)return w.slice(w.length-n);
+ var o=[],d=new Date(+r.d1.slice(0,4),+r.d1.slice(4,6)-1,+r.d1.slice(6,8));  // 기준 주와 다르면(거래정지 등) 마지막 날에서 7일씩 거꾸로
+ for(var i=n-1;i>=0;i--){var x=new Date(d.getTime()-(n-1-i)*7*864e5);o[i]=''+x.getFullYear()+('0'+(x.getMonth()+1)).slice(-2)+('0'+x.getDate()).slice(-2)}return o}
+function xaxis(r){var D=dates(r),n=D.length,o='',last=-99;  // 양 끝 날짜 글자와 겹치지 않게 가운데 20~80% 안, 16% 이상 띄워 월 표시
+ for(var i=1;i<n;i++){var x=i/(n-1)*100;if(D[i].slice(4,6)!==D[i-1].slice(4,6)&&x>=22&&x<=78&&x-last>=16){
+  o+='<i style="left:'+x.toFixed(1)+'%"></i><span style="left:'+x.toFixed(1)+'%">'+D[i].slice(2,4)+'.'+D[i].slice(4,6)+'</span>';last=x}}
+ return '<div class="ld-x" aria-hidden="true"><span class="l" style="left:0">'+ymd(D[0]).slice(2)+'</span>'+o+'<span class="r" style="left:100%">'+ymd(D[n-1]).slice(2)+'</span></div>'}
 function svg(r){var c=r.cl||[],n=c.length;if(n<5)return '';var W=300,H=140,ser=[[c,'#3D3A35',1.6],[ma(c,4),'#F2A900',2.4],[ma(c,13),'#2f9e44',1.4],[ma(c,26),'#1c6dd0',1.6],[ma(c,52),'#9a948a',1.4,1]],all=[];
  ser.forEach(function(s){s[0].forEach(function(v){if(v!=null)all.push(v)})});var lo=Math.min.apply(0,all),hi=Math.max.apply(0,all);if(hi===lo){hi+=1;lo-=1}
  function X(i){return (i/(n-1)*W).toFixed(1)}function Y(v){return (H-6-(v-lo)/(hi-lo)*(H-12)).toFixed(1)}
  var o='';ser.forEach(function(s){var p=[];s[0].forEach(function(v,i){if(v!=null)p.push(X(i)+','+Y(v))});
   if(p.length>1)o+='<polyline points="'+p.join(' ')+'" fill="none" stroke="'+s[1]+'" stroke-width="'+s[2]+'"'+(s[3]?' stroke-dasharray="4 3"':'')+' vector-effect="non-scaling-stroke" stroke-linejoin="round"/>'});
- return '<svg viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="none" role="img" aria-label="'+esc(r.n)+' 주봉 종가와 이동평균">'+o+'</svg>'+
+ return '<svg viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="none" role="img" aria-label="'+esc(r.n)+' 주봉 종가와 이동평균, '+ymd(dates(r)[0])+'~'+ymd(r.d1)+'">'+o+'</svg>'+xaxis(r)+
   '<div class="ld-lg"><span><i style="background:#3D3A35"></i>주봉 종가</span><span><i style="background:#F2A900;height:4px"></i>4주</span><span><i style="background:#2f9e44"></i>13주</span><span><i style="background:#1c6dd0"></i>26주</span><span><i style="background:#9a948a"></i>52주</span><span>최근 '+n+'주</span></div>'}
 function opLine(r){var y=J.year,o=r.op||{},ks=Object.keys(o).sort();if(!ks.length)return '<div class="ld-op">영업이익 컨센서스 없음'+(r.ct?'':' (수집 대기)')+'</div>';
- return '<div class="ld-op">영업이익(억원, '+esc(r.src||'')+(r.ct?' · '+r.ct.slice(5).replace('-','/')+' 조회':'')+'): '+ks.map(function(k){return k.slice(2)+(+k>=y?'E ':' ')+won(o[k])}).join(' → ')+'</div>'}
+ return '<div class="ld-op">영업이익(억원, '+esc(r.src||'')+(r.ct?' · '+r.ct.slice(5).replace('-','/')+' 조회':'')+'): '+ks.map(function(k){return k.slice(2)+(+k>=y?'E ':'년 ')+won(o[k])}).join(' → ')+'</div>'}
 function card(r){var w=isW(r.c);
  if(r.short)return '<div class="ld-c l0"><div class="ld-h"><div><a class="ld-n" href="https://m.stock.naver.com/domestic/stock/'+r.c+'/total" target="_blank" rel="noopener">'+esc(r.n)+'</a><div class="ld-m">'+r.c+' · '+esc(r.s||'')+'</div></div>'+
   '<div class="ld-p"><b>'+won(r.close)+'</b><div>'+md(r.d1)+'</div></div></div><div class="ld-msg">상장 '+r.weeks+'주 · 52주선이 없어 정배열 판정 불가</div>'+
