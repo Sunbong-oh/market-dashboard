@@ -38,7 +38,6 @@ NIGHT_RAW = "https://raw.githubusercontent.com/Sunbong-oh/market-dashboard/us-li
 
 # (표시명, 야후 티커, 종류, 접두/접미, Investing.com 링크)
 ITEMS = [
-    ("코스피200 야간선물", NIGHT_SYM, "price", "", NIGHT_URL),
     ("미국 10년물 금리", "^TNX", "yield", "", "https://www.investing.com/rates-bonds/u.s.-10-year-bond-yield"),
     ("VIX 변동성지수", "^VIX", "vix", "", "https://www.investing.com/indices/volatility-s-p-500"),
     ("WTI 원유", "CL=F", "price", "$", "https://www.investing.com/commodities/crude-oil"),
@@ -46,7 +45,7 @@ ITEMS = [
     ("금 (Gold)", "GC=F", "price", "$", "https://www.investing.com/commodities/gold"),
     ("비트코인", "BTC-USD", "price", "$", "https://www.investing.com/crypto/bitcoin"),
     ("달러 인덱스", "DX-Y.NYB", "price", "", "https://www.investing.com/indices/usdollar"),
-    ("마이크론", "MU", "price", "$", "https://www.investing.com/equities/micron-tech"),
+    ("코스피200 야간선물", NIGHT_SYM, "price", "", NIGHT_URL),
     ("SK하이닉스 ADR", "SKHY", "price", "$", "https://finance.yahoo.com/quote/SKHY"),
     ("팔로알토", "PANW", "price", "$", "https://www.investing.com/equities/palo-alto-networks"),
     ("스페이스X", "SPCX", "price", "$", "https://finance.yahoo.com/quote/SPCX"),
