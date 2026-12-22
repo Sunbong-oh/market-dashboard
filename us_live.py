@@ -42,13 +42,37 @@ def night_quote(now: datetime) -> dict | None:
     """코스피200 야간선물(차트로그 페이지). 야간장(18:00~06:00) 앞뒤에만 받는다. p=현재(마지막) 야간 시세, pc=어제 정규장 종가.
     _open·_hm·_sd 는 분 시세를 쌓기 위한 임시 값(올리기 전에 뗀다)."""
     hm = now.strftime("%H%M")
+    if "0810" <= hm <= "1000":
+        return kb_night(now)
     if not (hm >= "1755" or hm <= "0615"):
         return None
     pg = fetch_night_page()
-    if not pg:
+    if not pg or pg["stale"]:  # 차트로그 시세가 멈췄으면 틀린 값을 올리지 않는다
         return None
     return {"p": pg["price"], "pc": round(pg["price"] - pg["change"], 2), "t": int(pg["ts"].timestamp()),
             "_open": pg["open"], "_hm": pg["ts"].strftime("%H:%M"), "_sd": pg["sd"]}
+
+
+KB_SNAP = "https://raw.githubusercontent.com/Sunbong-oh/kb-market-report/flow-live/snapshot.json"
+
+
+def kb_night(now: datetime) -> dict | None:
+    """08:10 이후 회사 PC 수집이 켜지면 KB 선물 시세로 야간 마감을 채운다(차트로그가 멈춘 날의 보정, 증권사 앱과 같은 값).
+    08:45 전에는 KB 선물 시세가 곧 야간장 마지막 가격이고, 08:45 뒤에는 수집 작업이 따로 적어 둔 night 값을 쓴다."""
+    try:
+        snap = fetch_json(KB_SNAP + f"?t={int(time.time())}")
+        if snap.get("date") != now.strftime("%Y%m%d"):
+            return None
+        fut = (snap.get("data") or {}).get("/api/futures?minutes=1") or {}
+        nt = fut.get("night")
+        if nt and nt.get("price") is not None and nt.get("change") is not None:
+            return {"p": nt["price"], "pc": round(nt["price"] - nt["change"], 2), "t": int(now.timestamp())}
+        f = fut.get("futures") or {}
+        if now.strftime("%H%M") < "0845" and f.get("price") is not None and f.get("change") is not None:
+            return {"p": f["price"], "pc": round(f["price"] - f["change"], 2), "t": int(now.timestamp())}
+    except Exception as e:
+        print("  KB 야간선물 실패:", type(e).__name__, e, flush=True)
+    return None
 
 
 def night_load() -> dict:
