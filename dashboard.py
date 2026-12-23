@@ -45,7 +45,7 @@ ITEMS = [
     ("금 (Gold)", "GC=F", "price", "$", "https://www.investing.com/commodities/gold"),
     ("비트코인", "BTC-USD", "price", "$", "https://www.investing.com/crypto/bitcoin"),
     ("달러 인덱스", "DX-Y.NYB", "price", "", "https://www.investing.com/indices/usdollar"),
-    ("코스피200 야간선물", NIGHT_SYM, "price", "", NIGHT_URL),
+    ("앤트로픽", "ANT", "price", "$", "https://finance.yahoo.com/quote/ANT"),
     ("SK하이닉스 ADR", "SKHY", "price", "$", "https://finance.yahoo.com/quote/SKHY"),
     ("팔로알토", "PANW", "price", "$", "https://www.investing.com/equities/palo-alto-networks"),
     ("스페이스X", "SPCX", "price", "$", "https://finance.yahoo.com/quote/SPCX"),
