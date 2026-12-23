@@ -168,6 +168,17 @@ def fetch_quote(item):
         us_day = lambda t: datetime.fromtimestamp(t, tz).date()
         if pts and rt and m.get("regularMarketPrice") and us_day(rt) > us_day(pts[-1][0]):
             pts.append((rt, m["regularMarketPrice"]))
+        # 야후 일봉에 바로 전 거래일 종가가 비는 날이 있다(2026-12-24: 12/22 막대가 None).
+        # 그대로 두면 전일 대비가 이틀치로 계산되니, 1일 차트의 chartPreviousClose(=전 거래일 종가)로 채운다.
+        gap = [t for t, c in zip(ts, closes) if c is None and len(pts) >= 2 and pts[-2][0] < t < pts[-1][0]]
+        if gap:
+            try:
+                pc = fetch_json(f"https://query1.finance.yahoo.com/v8/finance/chart/{sym}?range=1d&interval=1d")[
+                    "chart"]["result"][0]["meta"].get("chartPreviousClose")
+                if pc:
+                    pts.insert(len(pts) - 1, (gap[-1], pc))
+            except Exception:
+                pass
         if len(pts) < 2:
             raise ValueError("데이터 부족")
         return dict(name=name, sym=sym, kind=kind, unit=unit, link=link,
