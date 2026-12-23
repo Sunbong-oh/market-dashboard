@@ -1,131 +1,119 @@
 {
- "date": "2026-12-23",
- "updated": "2026-12-23 06:08 KST",
+ "date": "2026-12-24",
+ "updated": "2026-12-24 06:08 KST",
  "items": [
   {
-   "time": "12/22 뉴욕장",
+   "time": "12/23 뉴욕장",
    "tag": "시장",
-   "title": "美 의회 반도체 수출통제법 통과 — 필라델피아 반도체 -4.57%, 나스닥 -1.08%",
-   "body": "미국 상원에 이어 하원도 중국으로의 첨단 AI 칩·장비 수출을 크게 죄는 법안을 통과시키자, 중국 매출 비중이 큰 반도체주에 매도가 쏟아졌습니다. 필라델피아 반도체지수는 4.57% 급락했고, 나스닥은 1.08% 내려 나흘 연속 상승을 멈췄습니다. S&P500은 0.42% 내렸지만 다우는 0.04% 내리는 데 그쳤고, 에너지(+1.46%)·필수소비재(+0.76%) 같은 방어 업종은 올랐습니다. 12월 소비자신뢰지수가 예상보다 크게 낮게 나온 것도 투자 심리를 눌렀습니다.",
+   "title": "반도체 하루 만에 반등·美中 휴전 연장 — 나스닥 +1.14%, 다우 5만 넘어",
+   "body": "트럼프 대통령이 의회의 반도체 수출통제 법안에 대해 '대규모 무역전쟁을 부를 수 있다'며 부정적인 뜻을 밝히자 전날 급락했던 반도체주가 반등했고, 장 막판 미국과 중국의 무역 휴전을 6개월 연장한다는 발표가 나오며 오름폭이 커졌습니다. 나스닥은 1.14%, S&P500은 0.82%, 다우는 0.65% 올라 다우가 50,106으로 마감했습니다. 필라델피아 반도체지수는 1.75% 올랐습니다. 근원 PCE 물가가 3년 만의 최고로 나왔지만 시장은 크게 신경 쓰지 않았고, 변동성지수(VIX)는 15.84로 내려갔습니다.",
    "reactions": [
     {
      "label": "나스닥",
-     "pct": -1.08,
-     "text": "-1.08% · 24,745.98"
+     "pct": 1.14,
+     "text": "+1.14% · 25,028.96"
     },
     {
      "label": "S&P500",
-     "pct": -0.42,
-     "text": "-0.42% · 7,318.07"
+     "pct": 0.82,
+     "text": "+0.82% · 7,378.44"
     },
     {
      "label": "다우",
-     "pct": -0.04,
-     "text": "-0.04% · 49,781.23"
+     "pct": 0.65,
+     "text": "+0.65% · 50,106.46"
     },
     {
      "label": "필라델피아 반도체",
-     "pct": -4.57,
-     "text": "-4.57% · 9,662.63"
+     "pct": 1.75,
+     "text": "+1.75% · 9,831.26"
     },
     {
      "label": "VIX",
-     "pct": 1.71,
-     "text": "+1.71% · 17.29"
+     "pct": -8.39,
+     "text": "-8.39% · 15.84"
     }
    ],
    "sources": [
     {
      "name": "CNBC(라이브)",
-     "url": "https://www.cnbc.com/2026/12/21/stock-market-today-live-updates.html"
-    },
-    {
-     "name": "Forbes",
-     "url": "https://www.forbes.com/sites/zacharyfolk/2026/12/22/nvidia-down-in-premarket-after-congress-passes-export-control-bill/"
+     "url": "https://www.cnbc.com/2026/12/22/stock-market-today-live-updates.html"
     },
     {
      "name": "야후 파이낸스 종가",
-     "url": "https://finance.yahoo.com/quote/%5ESOX/"
+     "url": "https://finance.yahoo.com/quote/%5EIXIC/"
     }
    ]
   },
   {
-   "time": "12/22 뉴욕장",
+   "time": "12/23 뉴욕장",
    "tag": "정책·미중",
-   "title": "'수출통제 현대화법' 상원 만장일치·하원 331대0 통과 — 트럼프 서명만 남아",
-   "body": "상원은 20일(일) 밤 만장일치로, 하원은 21일(월) 331대 0으로 '수출통제 현대화법'을 통과시켜 법안이 트럼프 대통령 책상에 올라갔습니다. 법안은 최고급 데이터센터용 칩의 중국 수출 허가를 거부하도록 하고, 칩이 어디로 가는지 추적해 밀반출을 막게 하며, 동맹국에도 칩 제조 장비의 대중 수출을 더 막도록 압박하는 내용입니다. 그동안 행정부가 정하던 수출 허가에 의회가 관여할 수 있게 된다는 점도 부담입니다. 중국 상무부는 미국이 밀어붙이면 대응 조치를 하겠다고 밝혔습니다. 대통령은 법안을 받은 뒤 일요일을 빼고 10일 안에 서명하거나 거부해야 합니다.",
+   "title": "트럼프 \"칩 수출통제법은 대규모 무역전쟁 부를 것\" — 거부권 여부 주목",
+   "body": "트럼프 대통령은 월스트리트저널(WSJ) 인터뷰에서 의회가 통과시킨 AI 칩 수출통제 법안이 '대규모 무역전쟁, 그보다 더 나쁜 일을 부를 것'이라며 '반도체 시장이 무너지고 있다'고 말했습니다. 또 '우리도 칩을 만드는데 이 주식들을 크게 끌어내릴 수 있다'고 해, 시장은 대통령이 거부권을 쓸지 지켜보고 있습니다. 장 막판에는 미국 정부가 1월 10일 끝나는 중국과의 무역 휴전을 6개월 연장한다고 발표했다고 CNBC가 전했습니다. 다만 중국은 희토류 수출 제한을 검토 중이라는 로이터 보도도 나와 긴장은 남아 있습니다.",
    "reactions": [
     {
-     "label": "상원",
+     "label": "무역 휴전",
      "pct": null,
-     "text": "만장일치 통과(12/20)"
+     "text": "6개월 연장 발표(CNBC)"
     },
     {
-     "label": "하원",
-     "pct": null,
-     "text": "331대 0 통과(12/21)"
+     "label": "엔비디아",
+     "pct": 4.36,
+     "text": "+4.36%"
     },
     {
-     "label": "반도체 ETF(SMH)",
-     "pct": -4.74,
-     "text": "-4.74%"
+     "label": "반도체지수",
+     "pct": 1.75,
+     "text": "+1.75%"
     }
    ],
    "sources": [
     {
-     "name": "Forbes",
-     "url": "https://www.forbes.com/sites/zacharyfolk/2026/12/22/nvidia-down-in-premarket-after-congress-passes-export-control-bill/"
+     "name": "CNBC(라이브·WSJ 인용)",
+     "url": "https://www.cnbc.com/2026/12/22/stock-market-today-live-updates.html"
     },
     {
-     "name": "Mugglehead",
-     "url": "https://mugglehead.com/chip-stocks-export-controls-modernization-act-house-vote/"
-    },
-    {
-     "name": "Nacionale(로이터 인용)",
-     "url": "https://www.nacionale.com/en/articles/why-is-nvidia-stock-down-today-december-22-chip-export-bill-trump-amd-lam"
+     "name": "Newsquawk(휴전 1/10 만료)",
+     "url": "https://www.newsquawk.com/headlines/daily-us-opening-news---23rd-december-2026"
     }
    ]
   },
   {
-   "time": "12/22 뉴욕장",
+   "time": "12/23 뉴욕장",
    "tag": "AI·반도체",
-   "title": "엔비디아 -4.60% S&P 신용등급 'AA-'로 강등 — AMD -5.80%·마벨 -7.64%",
-   "body": "엔비디아는 수출통제법에 더해, 신용평가사 S&P글로벌이 '수출 통제 위반 가능성과 진행 중인 조사가 신용에 위험'이라며 장기 신용등급을 AA에서 AA-로 한 단계 낮추고 전망도 '부정적'으로 둬 4.60% 내렸습니다. S&P는 '경영진 감독의 결함'도 지적했습니다. AMD는 5.80%, 마벨은 7.64%, 암은 5.11%, 인텔은 3.94%, 마이크론은 3.26%, 브로드컴은 2.71% 내렸습니다. 아이셰어즈 반도체 ETF가 하루 5% 넘게 움직인 것은 올해 들어 38번째입니다.",
+   "title": "엔비디아 +4.36% — '스페이스X가 엔비디아 칩 2,500억달러 구매' 보도, 앤트로픽 +10.92%",
+   "body": "전날 4.6% 급락했던 엔비디아는 트럼프 대통령 발언과 함께, 스페이스X가 엔비디아 칩을 2,500억달러어치 살 계획이라는 뉴욕타임스 보도(엔비디아 예상 매출 7,000억달러의 약 3분의 1)가 나오며 4.36% 올라 140.81달러로 마감했습니다. 브로드컴(+2.75%)·AMD(+2.52%)도 반등했고, 전날 12% 넘게 빠진 코히런트는 5.33%, 코어위브는 6.64% 올랐습니다. 앤트로픽은 10.92% 뛰어 152.91달러로 이틀간의 하락을 대부분 되찾았습니다. 반면 마이크론은 0.37% 내렸습니다.",
    "reactions": [
     {
      "label": "엔비디아",
-     "pct": -4.6,
-     "text": "-4.60% · 134.93달러"
+     "pct": 4.36,
+     "text": "+4.36% · 140.81달러"
     },
     {
-     "label": "AMD",
-     "pct": -5.8,
-     "text": "-5.80%"
+     "label": "앤트로픽",
+     "pct": 10.92,
+     "text": "+10.92% · 152.91달러"
     },
     {
-     "label": "마벨",
-     "pct": -7.64,
-     "text": "-7.64%"
+     "label": "코어위브",
+     "pct": 6.64,
+     "text": "+6.64%"
     },
     {
-     "label": "암(ARM)",
-     "pct": -5.11,
-     "text": "-5.11%"
+     "label": "코히런트",
+     "pct": 5.33,
+     "text": "+5.33%"
     },
     {
      "label": "브로드컴",
-     "pct": -2.71,
-     "text": "-2.71%"
+     "pct": 2.75,
+     "text": "+2.75%"
     }
    ],
    "sources": [
     {
-     "name": "CNBC(라이브·S&P 강등)",
-     "url": "https://www.cnbc.com/2026/12/21/stock-market-today-live-updates.html"
-    },
-    {
-     "name": "Forbes",
-     "url": "https://www.forbes.com/sites/zacharyfolk/2026/12/22/nvidia-down-in-premarket-after-congress-passes-export-control-bill/"
+     "name": "CNBC(라이브·NYT 인용)",
+     "url": "https://www.cnbc.com/2026/12/22/stock-market-today-live-updates.html"
     },
     {
      "name": "야후 파이낸스 종가",
@@ -134,93 +122,79 @@
    ]
   },
   {
-   "time": "12/22 뉴욕장",
-   "tag": "급락 업종",
-   "title": "코히런트 -12.67%·램리서치 -5.78% — 中 기업의 美 데이터센터 이용 '구멍'도 막는다",
-   "body": "미국 정부가 중국 기업이 미국에 있는 AI 데이터센터를 빌려 쓰는 '우회로'를 막겠다고 나서면서 데이터센터 관련주가 크게 밀렸습니다. 러트닉 상무장관은 지난주 상원 청문회에서 이 구멍을 막겠다고 밝힌 바 있습니다. 광통신 부품을 만드는 코히런트는 12.67%, 반도체 장비업체 램리서치는 5.78% 내렸고, AI 클라우드 업체 네비우스(-6.38%)·코어위브(-4.72%)도 약세였습니다. 법안은 상무부가 150일 안에 칩 제조 장비 규제를 정하도록 했습니다.",
-   "reactions": [
-    {
-     "label": "코히런트",
-     "pct": -12.67,
-     "text": "-12.67%"
-    },
-    {
-     "label": "램리서치",
-     "pct": -5.78,
-     "text": "-5.78%"
-    },
-    {
-     "label": "네비우스",
-     "pct": -6.38,
-     "text": "-6.38%"
-    },
-    {
-     "label": "코어위브",
-     "pct": -4.72,
-     "text": "-4.72%"
-    }
-   ],
-   "sources": [
-    {
-     "name": "CNBC(장전 특징주)",
-     "url": "https://www.cnbc.com/2026/12/21/stock-market-today-live-updates.html"
-    },
-    {
-     "name": "Mugglehead",
-     "url": "https://mugglehead.com/chip-stocks-export-controls-modernization-act-house-vote/"
-    },
-    {
-     "name": "야후 파이낸스 종가",
-     "url": "https://finance.yahoo.com/quote/COHR/"
-    }
-   ]
-  },
-  {
-   "time": "12/23 00:00",
+   "time": "12/23 22:30",
    "tag": "경제지표",
-   "title": "12월 소비자신뢰지수 92.2 — 예상 103.3에 크게 못 미쳐 4월 이후 최저",
+   "title": "11월 근원 PCE 3.4% 3년 만의 최고 — 신규주택판매는 4년여 만의 최저",
    "rows": [
     {
-     "label": "컨퍼런스보드 소비자신뢰지수",
-     "actual": "92.2",
-     "forecast": "103.3",
-     "previous": "102.4"
+     "label": "PCE 물가 전년 대비",
+     "actual": "3.8%",
+     "forecast": "3.7%",
+     "previous": "3.8%"
+    },
+    {
+     "label": "근원 PCE 전년 대비",
+     "actual": "3.4%",
+     "forecast": "3.4%",
+     "previous": "3.3%"
+    },
+    {
+     "label": "근원 PCE 전월 대비",
+     "actual": "0.3%",
+     "forecast": "0.2%",
+     "previous": "0.3%"
+    },
+    {
+     "label": "3분기 GDP(확정, 연율)",
+     "actual": "4.3%",
+     "forecast": "—",
+     "previous": "—"
+    },
+    {
+     "label": "11월 신규주택판매(연율)",
+     "actual": "562K",
+     "forecast": "650K",
+     "previous": "632K"
     }
    ],
-   "note": "높은 물가와 관세 부담이 가계를 누르며 한 달 새 10포인트 넘게 떨어졌습니다. 신용카드 자료로도 연말 소비가 '급감은 아니지만' 둔화했다는 분석(울프리서치)이 나왔습니다. 미국 23일(수, 한국시간 23일 밤)에는 연준이 중시하는 PCE 물가가 나옵니다.",
+   "note": "연준이 가장 중시하는 물가가 예상보다 높게 나와 1월 금리 인상 전망을 바꿀 재료는 되지 못했습니다. 신규주택판매는 2022년 9월 이후 가장 적었습니다.",
    "reactions": [
     {
-     "label": "경기소비재 ETF(XLY)",
-     "pct": 0.46,
-     "text": "+0.46%"
+     "label": "미 10년물",
+     "pct": null,
+     "text": "5.03% (+0.02%p)"
     },
     {
      "label": "S&P500",
-     "pct": -0.42,
-     "text": "-0.42%"
+     "pct": 0.82,
+     "text": "+0.82%"
     }
    ],
    "sources": [
     {
      "name": "CNBC(지표)",
-     "url": "https://www.cnbc.com/2026/12/21/stock-market-today-live-updates.html"
+     "url": "https://www.cnbc.com/2026/12/22/stock-market-today-live-updates.html"
     },
     {
-     "name": "SupplyChainBrain",
-     "url": "https://www.supplychainbrain.com/general-scm/business-strategy-alignment/article/15881276/us-consumer-confidence-slips-in-december"
+     "name": "인베스팅닷컴(PCE)",
+     "url": "https://ng.investing.com/economic-calendar/-906"
+    },
+    {
+     "name": "Prime Terminal(근원 PCE 예상)",
+     "url": "https://prime-terminal.com/news/2026/12/core-pce-november-2026-preview"
     }
    ]
   },
   {
-   "time": "12/22 뉴욕장",
+   "time": "12/23 뉴욕장",
    "tag": "금리·연준",
-   "title": "10년물 5%대 유지·2년물 4.85% — 1월 0.25%p 인상 전망 굳어",
-   "body": "국채금리는 23일 발표될 개인소비지출(PCE) 물가를 앞두고 거의 움직이지 않았습니다. 10년물은 5.01%, 2년물은 4.85% 안팎을 지켰습니다. 시장은 연준이 1월 회의에서 기준금리를 0.25%포인트 올려 4.25~4.50%로 만들 것으로 널리 보고 있습니다. BTIG는 1년 기대인플레이션이 여러 해 만의 높은 수준이라 연준이 인상 경로를 바꾸지 않을 것이라며, S&P500이 7,400을 넘기 어렵다고 봤습니다.",
+   "title": "10년물 5.03%·2년물 4.85% — '1월 인상 전망 바꿀 재료 없었다'",
+   "body": "근원 PCE가 3년 만의 최고로 나오고 3분기 성장률이 4.3%로 강하게 확정되면서, 연준이 1월에 또 금리를 올릴 것이라는 전망이 이어졌습니다. 연준은 9월과 12월에 금리를 올려 기준금리가 4.00~4.25%입니다. 10년물 국채금리는 5.03%, 2년물은 4.85% 안팎으로 거의 움직이지 않았습니다. 이토로는 'PCE·GDP 지표가 1월 금리 동결 기대를 뒷받침하지 못했다'면서도 산타 랠리 가능성이 사라진 것은 아니라고 봤습니다.",
    "reactions": [
     {
      "label": "미 10년물",
      "pct": null,
-     "text": "5.01%"
+     "text": "5.03%"
     },
     {
      "label": "미 2년물",
@@ -228,15 +202,20 @@
      "text": "약 4.85%"
     },
     {
+     "label": "기준금리",
+     "pct": null,
+     "text": "4.00~4.25%"
+    },
+    {
      "label": "달러인덱스",
-     "pct": -0.04,
-     "text": "106.12"
+     "pct": 0.2,
+     "text": "106.34"
     }
    ],
    "sources": [
     {
      "name": "CNBC(라이브)",
-     "url": "https://www.cnbc.com/2026/12/21/stock-market-today-live-updates.html"
+     "url": "https://www.cnbc.com/2026/12/22/stock-market-today-live-updates.html"
     },
     {
      "name": "야후 파이낸스(10년물)",
@@ -245,35 +224,69 @@
    ]
   },
   {
-   "time": "12/23 06:00",
-   "tag": "AI·코인",
-   "title": "앤트로픽 -7.17% 이틀째 약세 — 비트코인 +5.03%, 스트래티지 +6.09%",
-   "body": "나스닥100 편입 뒤 이틀째 앤트로픽은 반도체 약세와 함께 7.17% 내려 137.85달러가 됐습니다. 반면 비트코인은 5.03% 올라 4만7천달러대를 되찾았고, 비트코인을 많이 가진 스트래티지는 6.09% 올랐습니다. 이달 사상 최고치를 쓴 사이버보안 ETF들은 12월 들어 15% 이상 올라, 같은 기간 0.4% 내린 S&P500을 크게 앞서고 있습니다.",
+   "time": "12/23 뉴욕장",
+   "tag": "원자재",
+   "title": "국제유가 -3.5% 12월 11일 이후 최대 하락 — 中 희토류 수출 제한 검토에 희토류주 강세",
+   "body": "2월물 서부텍사스유(WTI)는 3.50% 내린 81.39달러, 브렌트유도 3.51% 내려 둘 다 12월 11일 이후 하루 하락 폭이 가장 컸습니다. 브렌트는 엿새 만에 처음 내렸습니다. 한편 중국이 희토류 수출 제한(금지 가능성 포함)을 검토한다는 로이터 보도에 USA레어어스(+4.3%) 같은 희토류 관련주가 올랐고, 금속·광산 ETF(XME)는 1.67% 올라 5월 이후 처음 6거래일 연속 상승했습니다. 금 선물은 0.8% 올랐습니다.",
    "reactions": [
     {
-     "label": "앤트로픽",
-     "pct": -7.17,
-     "text": "-7.17% · 137.85달러"
+     "label": "WTI(2월물)",
+     "pct": -3.5,
+     "text": "81.39달러"
     },
     {
-     "label": "비트코인",
-     "pct": 5.03,
-     "text": "약 47,250달러"
+     "label": "브렌트(2월물)",
+     "pct": -3.51,
+     "text": "12/11 이후 최대 하락"
     },
     {
-     "label": "스트래티지",
-     "pct": 6.09,
-     "text": "+6.09%"
+     "label": "금속·광산 ETF(XME)",
+     "pct": 1.67,
+     "text": "6일 연속 상승"
+    },
+    {
+     "label": "금 선물",
+     "pct": 0.8,
+     "text": "3,636.3달러"
     }
    ],
    "sources": [
     {
      "name": "CNBC(라이브)",
-     "url": "https://www.cnbc.com/2026/12/21/stock-market-today-live-updates.html"
+     "url": "https://www.cnbc.com/2026/12/22/stock-market-today-live-updates.html"
     },
     {
-     "name": "야후 파이낸스 종가",
-     "url": "https://finance.yahoo.com/quote/ANT/"
+     "name": "야후 파이낸스(WTI)",
+     "url": "https://finance.yahoo.com/quote/CL%3DF/"
+    }
+   ]
+  },
+  {
+   "time": "12/24 06:00",
+   "tag": "일정·기타",
+   "title": "오늘(24일) 오후 1시 조기 폐장·25일 휴장 — 사이버보안 ETF 또 사상 최고",
+   "body": "미국 증시는 크리스마스 이브인 24일(목) 동부시간 오후 1시(한국시간 25일 새벽 3시)에 일찍 끝나고 25일(금)은 쉽니다. 연말 5거래일과 새해 첫 2거래일의 '산타 랠리' 구간도 24일부터 시작됩니다. S&P500은 최근 6거래일 중 5일 올라 그사이 6% 상승했습니다. 사이버보안 ETF(CIBR·HACK)는 이날도 장중 사상 최고치를 새로 썼고, 아리스타·포티넷·시스코·루브릭이 52주 신고가를 기록했습니다.",
+   "reactions": [
+    {
+     "label": "24일(목)",
+     "pct": null,
+     "text": "오후 1시(ET) 조기 폐장"
+    },
+    {
+     "label": "25일(금)",
+     "pct": null,
+     "text": "휴장"
+    },
+    {
+     "label": "비트코인",
+     "pct": -2.06,
+     "text": "약 47,000달러"
+    }
+   ],
+   "sources": [
+    {
+     "name": "CNBC(라이브)",
+     "url": "https://www.cnbc.com/2026/12/22/stock-market-today-live-updates.html"
     },
     {
      "name": "야후 파이낸스(비트코인)",
