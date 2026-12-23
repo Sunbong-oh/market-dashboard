@@ -20,6 +20,10 @@ CSS = """.ld-rule{background:#FBE7B0;color:#3D3A35;border-left:5px solid #F2A900
 .ld-tab button{font:700 14px/1.2 inherit;padding:8px 13px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--text);cursor:pointer}
 .ld-tab button.on{background:#3D3A35;color:#fff;border-color:#3D3A35}
 .ld-sec{font-size:17px;font-weight:900;margin:18px 0 8px;padding-left:10px;border-left:5px solid #F2A900}
+.ld-rs{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;margin:8px 0 0;padding:6px 10px;border-radius:10px;background:#FAF8F3;border:1px solid #efe6cf;font-size:12.5px;color:var(--muted)}
+.ld-rs b{font-weight:900;font-variant-numeric:tabular-nums}
+.ld-srt{display:flex;gap:6px;margin:-2px 0 8px}.ld-srt button{font:inherit;font-size:12.5px;font-weight:700;padding:5px 11px;border-radius:999px;border:1px solid var(--line,#ddd);background:var(--card);color:var(--text);cursor:pointer}
+.ld-srt button.on{background:#3D3A35;border-color:#3D3A35;color:#fff}
 .ld-sec small{font-size:12.5px;color:var(--muted);font-weight:600;margin-left:6px}
 .ld-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:10px}
 @media (max-width:420px){.ld-g{grid-template-columns:minmax(0,1fr)}}
@@ -108,12 +112,15 @@ function svg(r){var c=r.cl||[],n=c.length;if(n<5)return '';var W=300,H=140,ser=[
   '<div class="ld-lg"><span><i style="background:#3D3A35"></i>주봉 종가</span><span><i style="background:#F2A900;height:4px"></i>4주</span><span><i style="background:#2f9e44"></i>13주</span><span><i style="background:#1c6dd0"></i>26주</span><span><i style="background:#9a948a"></i>52주</span>'+
   '<span><em class="gc"></em>골든크로스</span><span><em class="dc"></em>데드크로스(탈락 신호)</span><span>최근 '+n+'주</span></div>'+
   (last?'<div class="ld-xs">최근 크로스(4주선 기준): '+last+'</div>':'')}
+function mkN(r){return r.mk==='KQ'?'코스닥':'코스피'}
+function rsLine(r){if(r.rs4==null&&r.rs13==null)return '';  // 참고 정보: 시장 대비 상대강도 (판정에는 쓰지 않음)
+ return '<div class="ld-rs">'+mkN(r)+' 대비 <span>4주 <b>'+pc(r.rs4,1)+'</b></span><span>13주 <b>'+pc(r.rs13,1)+'</b></span></div>'}
 function opLine(r){var y=J.year,o=r.op||{},ks=Object.keys(o).sort();if(!ks.length)return '<div class="ld-op">영업이익 컨센서스 없음'+(r.ct?'':' (수집 대기)')+'</div>';
  return '<div class="ld-op">영업이익(억원, '+esc(r.src||'')+(r.ct?' · '+r.ct.slice(5).replace('-','/')+' 조회':'')+'): '+ks.map(function(k){return k.slice(2)+(+k>=y?'E ':'년 ')+won(o[k])}).join(' → ')+'</div>'}
 function card(r){var w=isW(r.c);
  if(r.short)return '<div class="ld-c l0"><div class="ld-h"><div><a class="ld-n" href="https://m.stock.naver.com/domestic/stock/'+r.c+'/total" target="_blank" rel="noopener">'+esc(r.n)+'</a><div class="ld-m">'+r.c+' · '+esc(r.s||'')+'</div></div>'+
   '<div class="ld-p"><b>'+won(r.close)+'</b><div>'+md(r.d1)+'</div></div></div><div class="ld-msg">상장 '+r.weeks+'주 · 52주선이 없어 정배열 판정 불가</div>'+
-  '<div class="ld-m">4주선 '+won(r.m4)+(r.m13?' · 13주선 '+won(r.m13):'')+'</div>'+svg(r)+
+  '<div class="ld-m">4주선 '+won(r.m4)+(r.m13?' · 13주선 '+won(r.m13):'')+'</div>'+rsLine(r)+svg(r)+
   '<div class="ld-act"><button class="'+(w?'':'add')+'" onclick="ldToggle(\''+r.c+'\')">'+(w?'관심 해제':'+ 관심 추가')+'</button></div></div>';
  var lv=LV[String(r.lv)]||['-','n'],tags='';
  tags+='<span class="ld-b '+lv[1]+'">'+lv[0]+'</span>';
@@ -127,18 +134,23 @@ function card(r){var w=isW(r.c);
  return '<div class="ld-c l'+r.lv+'"><div class="ld-h"><div><a class="ld-n" href="https://m.stock.naver.com/domestic/stock/'+r.c+'/total" target="_blank" rel="noopener">'+esc(r.n)+'</a>'+
   '<div class="ld-m">'+r.c+' · '+esc(r.s)+(r.cap?' · 시총 '+cap(r.cap):'')+'</div></div>'+
   '<div class="ld-p"><b>'+won(r.px)+'</b><div>'+md(r.d1)+' 주봉</div></div></div>'+
-  '<div style="margin-top:6px">'+tags+'</div><div class="ld-msg">'+esc(r.msg)+'</div>'+svg(r)+
+  '<div style="margin-top:6px">'+tags+'</div><div class="ld-msg">'+esc(r.msg)+'</div>'+rsLine(r)+svg(r)+
   '<div class="ld-k"><div><span>'+y1+'E 실적 델타</span><b>'+(r.tn?'<span class="up">흑자 전환</span>':pc(r.dn,1))+'</b></div><div><span>'+y1+'E 이익 증가율</span><b>'+pc(r.gn)+'</b></div><div><span>올해 증가율</span><b>'+pc(r.gc)+'</b></div>'+
   '<div><span>4주선</span><b>'+won(r.m4)+'</b></div><div><span>13주선</span><b>'+won(r.m13)+'</b></div><div><span>26주선</span><b>'+won(r.m26)+'</b></div>'+
   '<div><span>52주선</span><b>'+won(r.m52)+'</b></div><div><span>52주 수익률</span><b>'+pc(r.r52)+'</b></div><div><span>종가 고점 대비</span><b>'+pc(r.hi?(r.px/r.hi-1)*100:null)+'</b></div></div>'+
   opLine(r)+(r.bull?'<div class="ld-op">정배열 시작 '+ymd(r.bs)+' · 4주선/13주선 '+(r.st!=null?r.st.toFixed(2)+'배':'-')+'</div>':'')+
   '<div class="ld-act"><button class="'+(w?'':'add')+'" onclick="ldToggle(\''+r.c+'\')">'+(w?'관심 해제':'+ 관심 추가')+'</button></div></div>'}
 function grid(L,empty){return L.length?'<div class="ld-g">'+L.map(card).join('')+'</div>':'<div class="ld-empty">'+empty+'</div>'}
+var WS='lv';window.ldSort=function(k){WS=k;draw()};
 function vWatch(){var L=watchCodes().map(function(c){return ROWS[c]}).filter(Boolean);
- L.sort(function(a,b){return (b.lv==null?-2:b.lv)-(a.lv==null?-2:a.lv)});
+ var nn=function(v){return v==null?-9999:v};
+ L.sort(WS==='rs13'?function(a,b){return nn(b.rs13)-nn(a.rs13)}:WS==='rs4'?function(a,b){return nn(b.rs4)-nn(a.rs4)}:function(a,b){return (b.lv==null?-2:b.lv)-(a.lv==null?-2:a.lv)});
  var miss=watchCodes().filter(function(c){return !ROWS[c]});
- return '<div class="ld-sec">관심 종목 탈락 신호<small>위험한 순 · '+L.length+'종목</small></div>'+grid(L,'관심 종목이 없습니다. 종목 검색에서 더하세요.')+
+ var sb=function(k,l){return '<button class="'+(WS===k?'on':'')+'" onclick="ldSort(\''+k+'\')">'+l+'</button>'};
+ return '<div class="ld-sec">관심 종목 탈락 신호<small>'+(WS==='lv'?'위험한 순':'시장 대비 상대강도 높은 순')+' · '+L.length+'종목</small></div>'+
+  '<div class="ld-srt">'+sb('lv','위험한 순')+sb('rs4','상대강도 4주')+sb('rs13','상대강도 13주')+'</div>'+grid(L,'관심 종목이 없습니다. 종목 검색에서 더하세요.')+
   (miss.length?'<p class="ld-note">데이터 없음: '+miss.join(', ')+' (다음 실행부터 보입니다)</p>':'')+
+  '<p class="ld-note">상대강도 = 최근 4주·13주 종목 수익률 − 같은 기간 코스피(코스닥 종목은 코스닥) 수익률(%p). 시장보다 강하게 오르는지 보는 참고 정보이고, 주도주 판정(PDF 기준)에는 쓰지 않습니다.</p>'+
   '<p class="ld-note">기본 목록은 텔레그램 알림과 같은 leader_watch.json 입니다. 여기서 더하거나 뺀 종목은 <b>이 브라우저에만</b> 저장되고 텔레그램 목록은 바뀌지 않습니다.</p>'}
 function cmpC(a,b){return (b.nw?1:0)-(a.nw?1:0)||(b.dn==null?-999:b.dn)-(a.dn==null?-999:a.dn)}
 function vCand(){var F=J.rows.filter(function(r){return r.fresh});var o='',G=[['후보','정배열 + 내년 델타 플러스 + 업종·테마 Top '+J.rule.top],['섹터 대기','델타 플러스, 업종·테마 모두 Top '+J.rule.top+' 밖'],['델타 경고','내년 이익 증가율이 꺾임'],['실적 미확인','컨센서스 없음']];

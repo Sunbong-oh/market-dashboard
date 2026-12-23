@@ -53,6 +53,7 @@ GitHub Pages 주식 홈페이지(https://sunbong-oh.github.io/market-dashboard/)
 - 메뉴 '주도주'. 계산은 **kb-market-report** 저장소 `leader_screen.py`(leader-screen.yml, 평일 16:20 KST, 텔레그램은 금요일만)가 하고 그 저장소 leader-live 브랜치 `latest.json` 에 덮어쓴다.
 - `leader_page.py` 는 껍데기만 만들고 보는 사람 브라우저가 raw 주소로 latest.json 을 바로 읽는다 → 홈페이지를 다시 만들지 않아도 매일 최신. 판정 규칙·숫자를 바꾸려면 kb-market-report 쪽을 고친다.
 - 관심 종목 기본값 = kb-market-report `leader_watch.json`(텔레그램과 같은 목록). 페이지에서 더하고 뺀 종목은 그 브라우저 localStorage(`leaderWatch`)에만 저장된다.
+- 관심 종목 카드에 시장 대비 상대강도(4·13주 종목 수익률 − 코스피/코스닥 수익률, %p)를 참고 정보로 보여 주고 그 순서로 정렬할 수 있다. 판정에는 쓰지 않는다 (사용자 요청 2026-12-23: 관심 종목은 시장 대비 강하게 올라오는 종목).
 - 차트 원: 골든크로스(4주선이 13·26주선 상향 돌파) = 노란 원, 데드크로스(하향 돌파, 탈락 신호) = 빨간 원 (사용자 지시 2026-12-22).
 - 시험: `python -c "import build_site as b, leader_page; from pathlib import Path; leader_page.build(Path('_site'), b.page)"`
 
