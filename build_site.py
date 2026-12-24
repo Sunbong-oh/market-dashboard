@@ -1689,7 +1689,8 @@ def strong_items():
     except (OSError, ValueError):
         return []
     items = [x for x in items if DATE_RE.match(x.get("date", "")) and x.get("file") and (US_STRONG / x["file"]).is_file()]
-    return sorted(items, key=lambda x: (x["date"], x.get("changePct") or 0), reverse=True)
+    # pin: 같은 날 맨 위에 두는 항목(예: 2026-12-25 로봇섹터 종목 리스트, 사용자 지시 "목록 맨 위")
+    return sorted(items, key=lambda x: (x["date"], bool(x.get("pin")), x.get("changePct") or 0), reverse=True)
 
 
 def strong_card(it, href):
