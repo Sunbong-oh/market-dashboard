@@ -1170,7 +1170,17 @@ LIVE_HOME_JS = """<script>
  function pre(){var k=kst();return !!day&&k.wd>0&&k.wd<6&&k.d>day&&(k.hm<'08:10'||(!got&&k.hm<='16:10'))}
  function early(){var k=kst();return !!day&&k.wd>0&&k.wd<6&&k.d>day&&k.hm<'08:10'}  /* 08:10 전: 전 거래일 장마감 자료를 보여 줄 시간 */
  function md(d){var dt=new Date(Date.UTC(+d.slice(0,4),+d.slice(4,6)-1,+d.slice(6,8)));return (+d.slice(4,6))+'/'+(+d.slice(6,8))+'('+WD[dt.getUTCDay()]+')'}
- function paint(){if(!fr)return;
+ /* 휴가 고지(2026-12-24 요청): 12/28(월)~12/30(수) 회사 PC가 꺼져 수집이 없다 → 그 전에는 미리 안내, 그 사이에는 '준비 중' 대신 휴가 안내.
+    다음 개장일부터는 안내가 저절로 사라진다(날짜 조건만 있다) */
+ var VAC0='20261228',VAC1='20261230',vnote=null;
+ function inVac(){var k=kst();return k.d>=VAC0&&k.d<=VAC1&&k.wd>0&&k.wd<6}
+ function vacPaint(){var k=kst(),on=k.d<=VAC1&&(k.d<VAC0||inVac());
+  if(!on){if(vnote){vnote.remove();vnote=null}return}
+  if(!vnote){vnote=document.createElement('div');vnote.className='panel';vnote.style.cssText='background:#FBE7B0;color:#3D3A35;border:1px solid #F2A900;padding:12px 14px;line-height:1.7;font-size:14px;margin-bottom:10px';sec.querySelector('.sec-h').insertAdjacentElement('afterend',vnote)}
+  vnote.innerHTML=inVac()?'🏖️ <b>휴가 중 · 오늘은 외국인 선물 차트(장중 수급)를 제공하지 않아요.</b><br>회사 PC가 꺼져 있어 수집이 없어요. 12/30(수)까지 쉬고 다음 개장일부터 다시 보여 드려요.'
+   :'🏖️ <b>안내 · 다음 주 월~수(12/28~12/30)는 휴가로 외국인 선물 차트(장중 수급)를 제공하지 않아요.</b><br>회사 PC가 꺼져 있어 수집이 없어요. 다음 개장일부터 다시 보여 드려요.'}
+ function paint(){if(!fr)return;vacPaint();
+  if(inVac()){if(note){note.remove();note=null}fr.style.display='none';if(h)h.textContent='📊 장중 수급 · 휴가 중';return}
   if(early()){  /* 전일 장마감 수급을 그 자리에서 보여 준다. 오해하지 않게 제목에 '전일'과 날짜를 붙인다 */
    if(note){note.remove();note=null}
    fr.style.display='';if(h)h.textContent='📊 전일 장마감 수급 · '+md(day)}
@@ -1180,6 +1190,7 @@ LIVE_HOME_JS = """<script>
    fr.style.display='none';if(h)h.textContent='📊 '+md(k.d)+' 준비 중'}
   else if(note){note.remove();note=null;fr.style.display='';if(h)h.textContent='📊 장마감 수급'}}
  addEventListener('message',function(e){var m=e.data;if(!m||!m.liveClose)return;
+  if(inVac())return;
   if(!got){got=true;paint()}
   if(pre())return;
   var hm=kst().hm;
