@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>12/24 중국 로봇섹터 강세종목 리스트</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+/* Layout: 세로로 이어지는 A4 리서치 지면, 표지 우측 KEY DATA 패널, 지면마다 상단 노란 띠와 하단 출처·쪽번호 */
+:root {
+  --kb: #F2A900; --kb-soft: #FBE7B0; --ink: #3D3A35; --ink-2: #6B665D;
+  --paper: #FFFFFF; --ground: #FAF8F3; --rule: #E6E0D2; --tint: #F4EFE3;
+  --good: #2F7D4F; --warn: #B7791F; --bad: #B23A3A;
+  --sans: "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  color-scheme: light;
+}
+body { background: var(--ground); color: var(--ink); font-family: var(--sans); font-size: 14px; line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 24px; }
+.page { max-width: 920px; margin: 0 auto 28px; background: var(--paper); box-shadow: 0 1px 3px rgba(61,58,53,.12); display: flex; flex-direction: column; }
+.ph { display: flex; justify-content: space-between; align-items: center; gap: 12px; border-top: 6px solid var(--kb); padding: 12px 32px 10px; border-bottom: 1px solid var(--rule); font-size: 12px; color: var(--ink-2); flex-wrap: wrap; }
+.ph b { color: var(--ink); font-weight: 700; }
+.pb { padding: 24px 32px 28px; display: flex; flex-direction: column; gap: 22px; flex: 1; }
+.pf { display: flex; justify-content: space-between; gap: 16px; padding: 10px 32px 14px; border-top: 1px solid var(--rule); font-size: 11px; color: var(--ink-2); }
+.pf .pn { font-weight: 700; color: var(--ink); white-space: nowrap; }
+h1 { font-size: 30px; line-height: 1.3; font-weight: 900; margin: 0; text-wrap: balance; letter-spacing: -0.5px; }
+h2 { font-size: 19px; margin: 0; font-weight: 700; display: flex; align-items: center; gap: 10px; text-wrap: balance; }
+h2::before { content: ""; width: 5px; height: 20px; background: var(--kb); flex: none; }
+h3 { font-size: 15px; margin: 0 0 6px; font-weight: 700; }
+p { margin: 0; }
+.lead { font-size: 15px; font-weight: 500; }
+.eyebrow { font-size: 12px; letter-spacing: .08em; color: var(--ink-2); font-weight: 700; }
+.sec { display: flex; flex-direction: column; gap: 12px; }
+.cover { display: grid; grid-template-columns: minmax(0,1fr) 300px; gap: 24px; }
+.keydata { background: var(--ink); color: #FAF8F3; padding: 18px 18px 14px; align-self: start; }
+.keydata h3 { color: var(--kb); font-size: 13px; letter-spacing: .12em; margin-bottom: 10px; }
+.keydata dl { margin: 0; display: grid; grid-template-columns: auto auto; row-gap: 7px; column-gap: 10px; font-size: 12.5px; }
+.keydata dt { color: #CFC8B8; }
+.keydata dd { margin: 0; text-align: right; font-weight: 700; font-variant-numeric: tabular-nums; }
+.keydata .krw { display: block; font-size: 11px; font-weight: 500; color: #E9D9A8; }
+.keydata dd.up, .pricebar .up { color: #E0483E; }
+.pricebar { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 12px; background: var(--tint); padding: 8px 12px; font-size: 12.5px; color: var(--ink-2); }
+.pricebar b { font-size: 18px; color: var(--ink); font-variant-numeric: tabular-nums; }
+.pricebar b.up { font-size: 15px; color: #C8372D; }
+.keydata .src { margin-top: 12px; font-size: 10.5px; color: #CFC8B8; line-height: 1.5; }
+.typebox { background: var(--tint); border-left: 5px solid var(--kb); padding: 12px 16px; }
+.typebox b { font-size: 16px; }
+ul.pts { margin: 0; padding-left: 0; list-style: none; display: flex; flex-direction: column; gap: 9px; }
+ul.pts li { padding-left: 18px; position: relative; }
+ul.pts li::before { content: ""; position: absolute; left: 2px; top: .62em; width: 7px; height: 7px; background: var(--kb); }
+.grid2 { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 20px; }
+.grid3 { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 14px; }
+.box { border: 1px solid var(--rule); padding: 14px 16px; }
+.box .big { font-size: 24px; font-weight: 900; font-variant-numeric: tabular-nums; }
+.box .cap { font-size: 12px; color: var(--ink-2); }
+.tw { overflow-x: auto; }
+table.t { border-collapse: collapse; width: 100%; font-size: 12.5px; }
+table.t th, table.t td { padding: 6px 8px; border-bottom: 1px solid var(--rule); text-align: left; vertical-align: top; }
+table.t thead th { background: var(--ink); color: #FAF8F3; font-weight: 500; white-space: nowrap; }
+table.t tbody th { font-weight: 500; white-space: nowrap; background: var(--tint); }
+table.num td { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+table.num thead th { text-align: right; } table.num thead th:first-child { text-align: left; }
+table.sm { font-size: 11.5px; } table.sm th, table.sm td { padding: 5px 6px; }
+td.est, th.est { background: #FFF7E0; } thead th.est { background: #8A6A1E; } th.est span { font-size: 10px; }
+.chart { width: 100%; height: auto; display: block; }
+.chart .ax { font-size: 11px; fill: var(--ink-2); font-family: var(--sans); }
+.chart .xl { font-size: 11.5px; fill: var(--ink); font-family: var(--sans); font-weight: 500; }
+.chart .bv { font-size: 10.5px; fill: var(--ink); font-family: var(--sans); font-weight: 700; }
+.chart .mv { font-size: 10.5px; fill: var(--ink); font-family: var(--sans); }
+.legend { display: flex; gap: 18px; flex-wrap: wrap; font-size: 12px; color: var(--ink-2); }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.sw { width: 14px; height: 10px; display: inline-block; }
+.photos { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+.photos.p3 { grid-template-columns: repeat(3, 1fr); }
+.photos figure { margin: 0; background: #fff; border: 1px solid var(--rule); }
+.photos img { width: 100%; aspect-ratio: 5/4; object-fit: cover; display: block; }
+.photos figcaption { font-size: 11.5px; padding: 6px 8px; line-height: 1.45; color: var(--ink-2); }
+.photos figcaption b { color: var(--ink); display: block; font-size: 12px; }
+@media (max-width: 640px) { .photos, .photos.p3 { grid-template-columns: repeat(2, 1fr); } }
+.figt { font-size: 13px; font-weight: 700; }
+.note { font-size: 11.5px; color: var(--ink-2); }
+.mixrow { display: grid; grid-template-columns: 70px minmax(0,1fr); align-items: center; gap: 10px; }
+.mixlab { font-size: 12px; font-weight: 700; }
+.mixbar { display: flex; height: 24px; }
+.mixbar i { font-style: normal; font-size: 11px; color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 700; }
+.c0 { background: #F2A900; } .c1 { background: #3D3A35; } .c2 { background: #C98B00; } .c3 { background: #8C877C; } .c4 { background: #D9C79A; } .c5 { background: #BDB6A6; }
+.mixbar .c0, .mixbar .c4, .mixbar .c5 { color: var(--ink); }
+.legend i { width: 12px; height: 12px; display: inline-block; }
+.struct { display: grid; grid-template-columns: minmax(0,1.25fr) minmax(0,1fr); gap: 14px; }
+.core { background: var(--ink); color: #FAF8F3; padding: 16px; display: flex; flex-direction: column; gap: 10px; }
+.core h3 { color: var(--kb); }
+.core .kv { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 8px; }
+.core .kv div { background: rgba(250,248,243,.08); padding: 8px; }
+.core .kv b { display: block; font-size: 18px; font-variant-numeric: tabular-nums; }
+.core .kv span { font-size: 11px; color: #CFC8B8; }
+.newb { display: flex; flex-direction: column; gap: 8px; }
+.newb div { border: 1px solid var(--rule); padding: 8px 12px; font-size: 12.5px; }
+.newb b { display: block; font-size: 13px; }
+.newb .end { background: var(--tint); }
+.pill { display: inline-block; padding: 1px 9px; font-size: 11.5px; font-weight: 700; white-space: nowrap; }
+.ok { background: #E3F1E8; color: var(--good); } .chk { background: #FCF0D6; color: var(--warn); } .ng { background: #F6E1E1; color: var(--bad); }
+.disc { font-size: 11.5px; color: var(--ink-2); line-height: 1.7; display: flex; flex-direction: column; gap: 8px; }
+.callout { background: #FFF7E0; border: 1px solid var(--kb-soft); padding: 12px 16px; font-size: 13px; }
+@media (max-width: 720px) {
+  .cover, .grid2, .struct { grid-template-columns: minmax(0,1fr); }
+  .grid3 { grid-template-columns: minmax(0,1fr); }
+  .ph, .pb, .pf { padding-left: 16px; padding-right: 16px; }
+  h1 { font-size: 24px; }
+  .pf { flex-direction: column; gap: 4px; }
+}
+
+.chg-up { color: #C8372D; font-weight: 700; } .chg-dn { color: #2B5FB3; font-weight: 700; }
+.tl { display: flex; flex-direction: column; gap: 0; border-left: 3px solid var(--kb); margin-left: 6px; }
+.tl div { padding: 6px 0 8px 16px; position: relative; font-size: 13px; }
+.tl div::before { content: ""; position: absolute; left: -8px; top: 11px; width: 11px; height: 11px; background: var(--ink); border: 2px solid var(--kb); }
+.tl b { display: block; font-size: 12px; color: var(--ink-2); }
+.photos.p2 { grid-template-columns: repeat(2, 1fr); }
+.pricebar b.dn { font-size: 15px; color: #2B5FB3; }
+
+.cn { font-size: 11px; color: var(--ink-2); font-weight: 400; }
+table.t tbody th small, table.t td small { display: block; font-size: 10.5px; color: var(--ink-2); font-weight: 400; }
+td.biz { white-space: normal !important; text-align: left !important; min-width: 120px; }
+td.cc { text-align: center !important; }
+tr.low th, tr.low td { opacity: .72; }
+a.rp { font-size: 10.5px; background: var(--kb); color: var(--ink); text-decoration: none; padding: 0 6px; font-weight: 700; margin-left: 2px; }
+.lim { font-size: 12px; }
+@media (max-width: 560px) {
+  table.rb thead { display: none; }
+  table.rb, table.rb tbody, table.rb tr { display: block; width: 100%; }
+  table.rb tr { display: grid; grid-template-columns: minmax(0,1fr) auto; column-gap: 8px; border-bottom: 1px solid var(--rule); padding: 6px 0; }
+  table.rb th, table.rb td { border: 0 !important; padding: 2px 6px !important; background: none !important; }
+  table.rb th { grid-column: 1; white-space: normal !important; }
+  table.rb td.biz { grid-column: 1; min-width: 0; font-size: 11.5px; }
+  table.rb td:nth-child(3) { grid-column: 2; grid-row: 1; text-align: right; }
+  table.rb td:nth-child(4) { grid-column: 2; grid-row: 2; text-align: right; }
+  table.rb td:nth-child(5) { grid-column: 1; text-align: left !important; font-size: 11px; color: var(--ink-2); }
+  table.rb td:nth-child(5) small { display: inline; }
+  table.rb td:nth-child(5)::before { content: "거래대금 "; }
+  table.rb td.cc { grid-column: 2; grid-row: 3; text-align: right !important; }
+}
+</style>
+
+</head><body>
+
+<section class="page">
+  <div class="ph"><span><b>해외주식 Sector List</b> · 중국(A주·홍콩) · 로봇섹터</span><span>2026년 12월 25일</span></div>
+  <div class="pb">
+    <div class="cover">
+      <div class="sec">
+        <span class="eyebrow">CHINA ROBOTICS · 12/24 STRONG LIST</span>
+        <h1>로봇섹터: 12/24 중국 휴머노이드 부품주 일제 강세 — 13종목 리스트</h1>
+        <p class="note">기준일 2026-12-25 (KST, 12/24 중국·홍콩장 종가 기준) · 리포트 없이 종목 리스트만 정리 · 홍콩은 크리스마스이브 오전 반일장</p>
+        <div class="sec" style="gap:8px">
+          <h2>한눈에 보기</h2>
+          <ul class="pts">
+            <li><b>휴머노이드 부품주가 무더기 상한가.</b> 쓰링즈취 +20.0%(창업판 상한가), 인룬·상환전동기 +10%(메인보드 상한가), 뤼더셰보 +13.5%. 13종목 중 11종목이 +5% 넘게 올랐다.</li>
+            <li><b>지수보다 크게 강했다.</b> 같은 날 상하이종합 +0.14%, 선전성분 +0.39%, 창업판 +0.48%, 과창판50 +1.35%.</li>
+            <li><b>재료는 미국발 '피지컬 AI' 소식.</b> Figure의 휴머노이드 400대 강화학습 시설 공개, 엔비디아 전신 제어 기술 발표(21财经·财联社 보도). 개별 회사 공시는 아니다.</li>
+            <li><b>국내 개인 거래:</b> A주 9종목은 후강퉁·선강퉁, 유비테크·삼화 H주는 홍콩 직접 매매로 살 수 있다. 쓰링즈취(창업판)·뤼더셰보(과창판)는 목록엔 있지만 기관 전문투자자만 매수할 수 있어 국내 개인은 살 수 없다.</li>
+          </ul>
+        </div>
+      </div>
+      <aside class="keydata">
+        <h3>KEY DATA</h3>
+        <dl>
+          <dt>기준</dt><dd>12/24 종가</dd>
+          <dt>리스트 종목 수</dt><dd>13 (A주 11 · 홍콩 2)</dd>
+          <dt>+5% 이상</dt><dd>11종목</dd>
+          <dt>상한가</dt><dd>3종목</dd>
+          <dt>최고 상승</dt><dd class="up">쓰링즈취 +20.0%</dd>
+          <dt>국내 개인 매수 가능</dt><dd>11종목</dd>
+          <dt>상하이종합</dt><dd class="up">+0.14%</dd>
+          <dt>선전성분</dt><dd class="up">+0.39%</dd>
+          <dt>창업판</dt><dd class="up">+0.48%</dd>
+          <dt>과창판50</dt><dd class="up">+1.35%</dd>
+        </dl>
+        <p class="src">주가·지수: 텐센트 시세 12/24 마감값(2026-12-24 KST 조회, KB증권 오픈API 미연결로 대체). 국내 거래: HKEX 후강퉁·선강퉁 적격 종목 목록 12/24판.</p>
+      </aside>
+    </div>
+    <div class="sec">
+      <p class="figt">표 1. 12/24 중국 로봇섹터 종목 (등락률 순)</p>
+      <div class="tw"><table class="t num sm rb"><thead><tr><th>종목 (코드 · 시장)</th><th>사업</th><th>12/24 종가</th><th>12/24 등락</th><th>거래대금</th><th>국내 거래</th></tr></thead><tbody>
+      <tr><th>쓰링즈취 <span class="cn">斯菱智驱</span><small>301550 · 선전 창업판</small></th><td class="biz">베어링·하모닉 감속기</td><td>¥138.92</td><td class="chg-up">+20.00%</td><td>25.1<small>억 위안</small></td><td class="cc"><span class="pill chk">개인 불가</span></td></tr><tr><th>뤼더셰보 <span class="cn">绿的谐波</span> <a class="rp" href="2026-12-01_688017.html">리포트</a><small>688017 · 상하이 과창판</small></th><td class="biz">하모닉 감속기</td><td>¥333.60</td><td class="chg-up">+13.53%</td><td>55.5<small>억 위안</small></td><td class="cc"><span class="pill chk">개인 불가</span></td></tr><tr><th>인룬 <span class="cn">银轮股份</span><small>002126 · 선전 메인보드</small></th><td class="biz">열관리·로봇 부품</td><td>¥27.73</td><td class="chg-up">+10.00%</td><td>10.1<small>억 위안</small></td><td class="cc"><span class="pill ok">가능 · 선강퉁</span></td></tr><tr><th>상환전동기 <span class="cn">双环传动</span> <a class="rp" href="2026-12-17_002472.html">리포트</a><small>002472 · 선전 메인보드</small></th><td class="biz">정밀 기어·RV 감속기</td><td>¥56.90</td><td class="chg-up">+9.99%</td><td>27.7<small>억 위안</small></td><td class="cc"><span class="pill ok">가능 · 선강퉁</span></td></tr><tr><th>우저우신춘 <span class="cn">五洲新春</span><small>603667 · 상하이 메인보드</small></th><td class="biz">베어링·롤러 스크루</td><td>¥65.43</td><td class="chg-up">+8.44%</td><td>35.0<small>억 위안</small></td><td class="cc"><span class="pill ok">가능 · 후강퉁</span></td></tr><tr><th>유비테크 <span class="cn">优必选</span> <a class="rp" href="2026-12-25_9880.html">리포트</a><small>9880.HK · 홍콩</small></th><td class="biz">휴머노이드 완제품</td><td>HK$79.10</td><td class="chg-up">+7.84%</td><td>8.2<small>억 HK$</small></td><td class="cc"><span class="pill ok">가능 · 홍콩</span></td></tr><tr><th>완샹첸차오 <span class="cn">万向钱潮</span><small>000559 · 선전 메인보드</small></th><td class="biz">자동차 부품·로봇 부품</td><td>¥12.49</td><td class="chg-up">+7.67%</td><td>21.8<small>억 위안</small></td><td class="cc"><span class="pill ok">가능 · 선강퉁</span></td></tr><tr><th>헝리 <span class="cn">恒立液压</span><small>601100 · 상하이 메인보드</small></th><td class="biz">유압·스크루</td><td>¥119.51</td><td class="chg-up">+7.14%</td><td>20.1<small>억 위안</small></td><td class="cc"><span class="pill ok">가능 · 후강퉁</span></td></tr><tr><th>삼화 H주 <span class="cn">三花智控</span> <a class="rp" href="2026-12-25_002050.html">리포트</a><small>2050.HK · 홍콩</small></th><td class="biz">냉매 밸브·로봇 액추에이터(홍콩 상장분)</td><td>HK$23.46</td><td class="chg-up">+6.35%</td><td>3.1<small>억 HK$</small></td><td class="cc"><span class="pill ok">가능 · 홍콩</span></td></tr><tr><th>탁보그룹 <span class="cn">拓普集团</span> <a class="rp" href="2026-12-25_601689.html">리포트</a><small>601689 · 상하이 메인보드</small></th><td class="biz">로봇 액추에이터·차체 부품</td><td>¥53.55</td><td class="chg-up">+5.62%</td><td>29.7<small>억 위안</small></td><td class="cc"><span class="pill ok">가능 · 후강퉁</span></td></tr><tr><th>삼화 <span class="cn">三花智控</span> <a class="rp" href="2026-12-25_002050.html">리포트</a><small>002050 · 선전 메인보드</small></th><td class="biz">냉매 밸브·열관리·로봇 액추에이터</td><td>¥36.04</td><td class="chg-up">+5.01%</td><td>42.9<small>억 위안</small></td><td class="cc"><span class="pill ok">가능 · 선강퉁</span></td></tr><tr class="low"><th>샹양베어링 <span class="cn">襄阳轴承</span><small>000678 · 선전 메인보드</small></th><td class="biz">베어링</td><td>¥19.53</td><td class="chg-up">+1.35%</td><td>23.4<small>억 위안</small></td><td class="cc"><span class="pill ok">가능 · 선강퉁</span></td></tr><tr class="low"><th>둔안환경 <span class="cn">盾安环境</span><small>002011 · 선전 메인보드</small></th><td class="biz">냉매 밸브(비교용, 로봇 테마 아님)</td><td>¥12.93</td><td class="chg-up">+0.70%</td><td>2.1<small>억 위안</small></td><td class="cc"><span class="pill ok">가능 · 선강퉁</span></td></tr>
+      </tbody></table></div>
+      <p class="note">상승 빨강. 가격제한폭: 메인보드(00·60) ±10%, 창업판(300·301)·과창판(688) ±20%. 유비테크·삼화 H주는 홍콩 종가(홍콩달러). 샹양베어링·둔안환경은 +5% 미만이라 흐리게 표시했다(둔안환경은 같은 냉매 밸브 회사로 비교용, 로봇 테마 아님). '리포트' 표시는 이 메뉴에 따로 올린 종목 리포트로 연결된다. '개인 불가' = 후강퉁·선강퉁 목록에는 있지만 창업판·과창판이라 기관 전문투자자만 매수 가능.</p>
+    </div>
+  </div>
+  <div class="pf"><span>자료: 텐센트 시세(qt.gtimg.cn) 12/24 마감값(2026-12-24 KST 조회, KB증권 오픈API 미연결로 대체, 앞서 쓴 Yahoo Finance 일봉 종가와 일치) · 국내 거래 가능 여부: HKEX 후강퉁·선강퉁 적격 종목 목록(2026-12-24판)</span><span class="pn">1</span></div>
+</section>
+
+<section class="page">
+  <div class="ph"><span><b>해외주식 Sector List</b> · 중국 로봇섹터</span><span>2026년 12월 25일</span></div>
+  <div class="pb">
+    <div class="sec">
+      <h2>고지사항</h2>
+      <div class="disc">
+        <p>본 자료는 투자 판단의 참고용으로 작성된 종목 리스트이며, 특정 종목의 매수·매도를 권유하지 않습니다. 투자 결정과 그 결과에 대한 책임은 투자자 본인에게 있습니다.</p>
+        <p>주가·등락률·거래대금은 KB증권 오픈API에 연결되지 않아 텐센트 시세(qt.gtimg.cn) 12/24 마감값을 대체 출처로 썼고, Yahoo Finance 일봉 종가와 대조했습니다. 강세 배경은 21财经·财联社 보도를 옮긴 것으로 회사가 확인한 내용이 아닙니다.</p>
+        <p>국내 거래 가능 여부는 HKEX 후강퉁·선강퉁 적격 종목 목록(2026-12-24판) 기준이며, 적격 종목은 바뀔 수 있으니 주문 전 KB증권 해외주식 매매 화면에서 다시 확인하시기 바랍니다. 중국·홍콩 주식은 환율 변동에 따라 원화 기준 수익률이 달라질 수 있습니다.</p>
+      </div>
+    </div>
+  </div>
+  <div class="pf"><span>자료: 텐센트 시세(qt.gtimg.cn) 12/24 마감값(2026-12-24 KST 조회, KB증권 오픈API 미연결로 대체, 앞서 쓴 Yahoo Finance 일봉 종가와 일치) · 국내 거래 가능 여부: HKEX 후강퉁·선강퉁 적격 종목 목록(2026-12-24판)</span><span class="pn">2</span></div>
+</section>
+</body></html>
