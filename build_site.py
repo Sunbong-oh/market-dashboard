@@ -1855,16 +1855,30 @@ def kr_until(it):
     return f"{d}T09:00:00+09:00"
 
 
+def _weekend_gone(gone):
+    """주말 규칙: 금·토·일에 내릴 예정이거나 월요일 09:00에 내릴 예정이면 다음 월요일 08:00에 내린다.
+    금요일 전일 강세종목을 주말 내내 띄우고 월요일 08:00에 내리기 위해서다(사용자 지시 2026-12-25).
+    월~목에 내리는 시각은 그대로 둔다."""
+    d = datetime.strptime(gone[:19], "%Y-%m-%dT%H:%M:%S")
+    wd = d.weekday()
+    if wd >= 4:  # 금(4)·토(5)·일(6) → 다음 월요일 08:00
+        return f"{d.date() + timedelta(days=7 - wd)}T08:00:00+09:00"
+    if wd == 0 and (d.hour, d.minute) == (9, 0):  # 월요일 09:00(한국 금·토·일 게시분 등) → 08:00
+        return f"{d.date()}T08:00:00+09:00"
+    return gone
+
+
 def strong_gone(it):
-    """홈에서 내리는 시각: 한국시장 종목은 kr_until(전날 장 뒤 올린 것은 다음 날 09:00), 아시아(일본·중국·홍콩)는 등록일 09:00, 미국은 등록일 22:30 KST
-    (그날 밤 미국장이 열리기 전에 '전일' 리포트를 내린다. 그 뒤 새 리포트가 없으면 칸이 빈다)."""
+    """홈에서 내리는 시각: 한국시장 종목은 kr_until(전날 장 뒤 올린 것은 다음 평일 09:00), 아시아(일본·중국·홍콩)는 등록일 09:00, 미국은 등록일 22:30 KST
+    (그날 밤 미국장이 열리기 전에 '전일' 리포트를 내린다. 그 뒤 새 리포트가 없으면 칸이 빈다).
+    단, 금·토·일에 내릴 것과 월요일 09:00에 내릴 것은 _weekend_gone으로 월요일 08:00에 내린다(주말 내내 금요일분 유지)."""
     if it.get("until"):  # 사용자가 따로 정한 내릴 시각(예: 주말 내내 보이게, 2026-11-29 앤스로픽 → 월 09:00)
         return it["until"]
     if "한국" in (it.get("region") or ""):
-        return kr_until(it)
+        return _weekend_gone(kr_until(it))
     if it.get("region"):  # 일본·중국·홍콩 등 아시아: 등록일 09:00(아시아 장 시작)에 내린다
-        return f"{it['date']}T09:00:00+09:00"
-    return f"{it['date']}T22:30:00+09:00"
+        return _weekend_gone(f"{it['date']}T09:00:00+09:00")
+    return _weekend_gone(f"{it['date']}T22:30:00+09:00")
 
 
 def strong_home(items):
@@ -1881,7 +1895,9 @@ def strong_home(items):
     span = lambda its: (f'<span data-gone="{max(strong_gone(it) for it in its)}">{strong_market(its)}</span>' if its and strong_market(its) else "")
     mk = span(rest) + span(kr)
     # 미국 종목은 등록일 17:00(KST)까지 홈 맨 위, 그 뒤 해외주식 리포트 아래(#strong-low)로. 한국 종목이 남아 있으면 그때까지 맨 위에.
-    until = max([f"{day}T17:00:00+09:00"] + [kr_until(it) for it in kr] + [it["until"] for it in today if it.get("until")])
+    # 주말 규칙으로 월요일 08:00까지 남는 종목이 있으면 그때까지 맨 위에 둔다(주말 내내 금요일분 유지).
+    until = max([f"{day}T17:00:00+09:00"] + [strong_gone(it) for it in kr] + [it["until"] for it in today if it.get("until")]
+                + [strong_gone(it) for it in today if strong_gone(it)[11:19] == "08:00:00"])
     return (f'<section class="sec" id="strong" data-until="{until}"'
             + (f' data-title-us="{_strong_title(rest)}" data-title-kr="{_strong_title(kr)}"' if kr and rest else "") + f'><style>{STRONG_CSS}</style>'
             f'<div class="sec-h st-h"><h2>{_strong_title(today)}</h2>{mk}'
