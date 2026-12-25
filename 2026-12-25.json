@@ -1,0 +1,77 @@
+{
+ "day": "2026-12-25",
+ "since": "2026-12-24",
+ "made": "2026-12-25 21:00",
+ "price_note": "현재가·목표주가: Yahoo Finance (목표주가 = 애널리스트 평균 컨센서스)",
+ "n": 3,
+ "n_stocks": 0,
+ "items": [
+  {
+   "date": "2026-12-24",
+   "time": "11:07",
+   "broker": "키움증권",
+   "writer": "김유미",
+   "company": "",
+   "exchange": "",
+   "ticker": "",
+   "title": "Weekly Macro : 연말 금융시장 동향과 주요 경제지표 점검",
+   "headline": "연말 금융시장 동향과 주요 경제지표 점검",
+   "summary": [
+    "다음 주 미국 FOMC 의사록을 통해 2027년 연준의 추가 긴축 가능성과 인플레이션 시각 점검 전망",
+    "국내 산업활동동향·소비자물가·수출입동향으로 반도체 중심 성장세와 내수 회복, 물가 압력 확인 전망",
+    "원/달러 환율은 연말 수출기업 달러 매도와 무역흑자로 하락 압력, 연말연초 휴장·거래량 감소에 따른 변동성 유의"
+   ],
+   "opinion": "",
+   "opinion_change": "",
+   "kind": "",
+   "pages": 1,
+   "pdf": "https://rreport.einfomax.co.kr/report/eqmlcqlcimizzzlgcgxeggz.pdf",
+   "id": "179807803935558"
+  },
+  {
+   "date": "2026-12-24",
+   "time": "08:08",
+   "broker": "키움증권",
+   "writer": "리테일파생팀",
+   "company": "",
+   "exchange": "",
+   "ticker": "",
+   "title": "Global Market Insight",
+   "headline": "Global Market Insight",
+   "summary": [
+    "뉴욕증시는 트럼프 대통령이 대중국 반도체 수출 규제 강화 법안에 부정적 입장을 보이자 매수세가 유입되며 주요 지수 일제 상승 마감",
+    "엔비디아(NVDA, +4.36%), 벤징가는 이란 군용 드론에서 동사 칩이 발견되며 반도체 밀반출에 따른 국가안보 리스크가 주목받는다고 보도",
+    "스페이스X(SPCX, +3.03%), 바론스는 동사가 기계식 팔로 1단 부스터와 2단 우주선을 모두 포획해 회수하는 데 성공했다고 보도"
+   ],
+   "opinion": "",
+   "opinion_change": "",
+   "kind": "",
+   "pages": 2,
+   "pdf": "https://rreport.einfomax.co.kr/report/eqmlcxqglemlceqgcgxeggz.pdf",
+   "id": "179806728198017"
+  },
+  {
+   "date": "2026-12-24",
+   "time": "08:02",
+   "broker": "DB증권",
+   "writer": "이정호",
+   "company": "",
+   "exchange": "",
+   "ticker": "",
+   "title": "DB Morning Express",
+   "headline": "DB Morning Express",
+   "summary": [
+    "미국 증시는 예상을 상회한 PCE 물가와 중국의 희토류 수출통제 검토 보도에 혼조 출발했으나 유가 급락과 미-중 무역휴전 6개월 연장에 상승 마감",
+    "유럽 증시는 큰 폭의 유가 하락에 상승 마감하며 월 초 매파적 연준이 촉발한 하락분을 대부분 만회",
+    "WTI 유가는 트럼프 대통령의 이란 추가 공격 없다는 발언에 전일대비 배럴당 $3.12(-3.70%) 하락한 $81.22에 마감"
+   ],
+   "opinion": "",
+   "opinion_change": "",
+   "kind": "",
+   "pages": 1,
+   "pdf": "https://rreport.einfomax.co.kr/report/eqmlcxxmzqkxxxegcgxeggz.pdf",
+   "id": "179806695746661"
+  }
+ ],
+ "source": "연합인포맥스 글로벌모니터 (국내 증권사 미국주식 리포트)"
+}

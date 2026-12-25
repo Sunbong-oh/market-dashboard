@@ -1,0 +1,153 @@
+{
+ "day": "2026-12-24",
+ "since": "2026-12-23",
+ "made": "2026-12-25 21:00",
+ "price_note": "현재가·목표주가: Yahoo Finance (목표주가 = 애널리스트 평균 컨센서스)",
+ "n": 6,
+ "n_stocks": 1,
+ "items": [
+  {
+   "date": "2026-12-24",
+   "time": "11:07",
+   "broker": "키움증권",
+   "writer": "김유미",
+   "company": "",
+   "exchange": "",
+   "ticker": "",
+   "title": "Weekly Macro : 연말 금융시장 동향과 주요 경제지표 점검",
+   "headline": "연말 금융시장 동향과 주요 경제지표 점검",
+   "summary": [
+    "다음 주 미국 FOMC 의사록을 통해 2027년 연준의 추가 긴축 가능성과 인플레이션 시각 점검 전망",
+    "국내 산업활동동향·소비자물가·수출입동향으로 반도체 중심 성장세와 내수 회복, 물가 압력 확인 전망",
+    "원/달러 환율은 연말 수출기업 달러 매도와 무역흑자로 하락 압력, 연말연초 휴장·거래량 감소에 따른 변동성 유의"
+   ],
+   "opinion": "",
+   "opinion_change": "",
+   "kind": "",
+   "pages": 1,
+   "pdf": "https://rreport.einfomax.co.kr/report/eqmlcqlcimizzzlgcgxeggz.pdf",
+   "id": "179807803935558"
+  },
+  {
+   "date": "2026-12-24",
+   "time": "08:08",
+   "broker": "키움증권",
+   "writer": "리테일파생팀",
+   "company": "",
+   "exchange": "",
+   "ticker": "",
+   "title": "Global Market Insight",
+   "headline": "Global Market Insight",
+   "summary": [
+    "뉴욕증시는 트럼프 대통령이 대중국 반도체 수출 규제 강화 법안에 부정적 입장을 보이자 매수세가 유입되며 주요 지수 일제 상승 마감",
+    "엔비디아(NVDA, +4.36%), 벤징가는 이란 군용 드론에서 동사 칩이 발견되며 반도체 밀반출에 따른 국가안보 리스크가 주목받는다고 보도",
+    "스페이스X(SPCX, +3.03%), 바론스는 동사가 기계식 팔로 1단 부스터와 2단 우주선을 모두 포획해 회수하는 데 성공했다고 보도"
+   ],
+   "opinion": "",
+   "opinion_change": "",
+   "kind": "",
+   "pages": 2,
+   "pdf": "https://rreport.einfomax.co.kr/report/eqmlcxqglemlceqgcgxeggz.pdf",
+   "id": "179806728198017"
+  },
+  {
+   "date": "2026-12-24",
+   "time": "08:02",
+   "broker": "DB증권",
+   "writer": "이정호",
+   "company": "",
+   "exchange": "",
+   "ticker": "",
+   "title": "DB Morning Express",
+   "headline": "DB Morning Express",
+   "summary": [
+    "미국 증시는 예상을 상회한 PCE 물가와 중국의 희토류 수출통제 검토 보도에 혼조 출발했으나 유가 급락과 미-중 무역휴전 6개월 연장에 상승 마감",
+    "유럽 증시는 큰 폭의 유가 하락에 상승 마감하며 월 초 매파적 연준이 촉발한 하락분을 대부분 만회",
+    "WTI 유가는 트럼프 대통령의 이란 추가 공격 없다는 발언에 전일대비 배럴당 $3.12(-3.70%) 하락한 $81.22에 마감"
+   ],
+   "opinion": "",
+   "opinion_change": "",
+   "kind": "",
+   "pages": 1,
+   "pdf": "https://rreport.einfomax.co.kr/report/eqmlcxxmzqkxxxegcgxeggz.pdf",
+   "id": "179806695746661"
+  },
+  {
+   "date": "2026-12-23",
+   "time": "08:07",
+   "broker": "키움증권",
+   "writer": "리테일파생팀",
+   "company": "",
+   "exchange": "",
+   "ticker": "",
+   "title": "Global Market Insight",
+   "headline": "Global Market Insight",
+   "summary": [
+    "뉴욕증시는 미 의회의 대중국 반도체 수출규제 강화 법안 통과와 엔비디아 신용등급 강등 속에 주요 지수 일제 하락 마감",
+    "알파벳C(GOOG, +0.05%), 알파는 동사의 AI 해석 가능성 연구를 이끈 닐 난다가 개발 속도와 안전성 우려로 퇴사했다고 보도",
+    "엔비디아(NVDA, -4.60%), CNBC는 젠슨 황 CEO가 임직원에게 연말 서한을 보내 신뢰를 되찾기 위해 노력하겠다고 밝혔다고 보도"
+   ],
+   "opinion": "",
+   "opinion_change": "",
+   "kind": "",
+   "pages": 2,
+   "pdf": "https://rreport.einfomax.co.kr/report/eqmqmlclkzkmzglgcgxeggz.pdf",
+   "id": "179798084549528"
+  },
+  {
+   "date": "2026-12-23",
+   "time": "07:39",
+   "broker": "DB증권",
+   "writer": "이정호",
+   "company": "",
+   "exchange": "",
+   "ticker": "",
+   "title": "DB Morning Express",
+   "headline": "DB Morning Express",
+   "summary": [
+    "미국 증시는 대중국 반도체 수출통제 법안 통과와 중국의 맞대응, 유가 상승, 소비자신뢰지수 급락에 하락 마감",
+    "유럽 증시는 미국발 반도체 규제 여파로 기술주는 하락했으나 자동차·금융 업종 저가 매수세에 상승 마감",
+    "WTI 유가는 호르무즈 해협 인근 유조선 공격에 전일대비 배럴당 $2.86(3.50%) 상승한 $84.53에 마감"
+   ],
+   "opinion": "",
+   "opinion_change": "",
+   "kind": "",
+   "pages": 1,
+   "pdf": "https://rreport.einfomax.co.kr/report/eqmqmqmemmzqilzgcgxeggz.pdf",
+   "id": "179797919957385"
+  },
+  {
+   "date": "2026-12-23",
+   "time": "06:58",
+   "broker": "키움증권",
+   "writer": "박상준",
+   "company": "몬덜리즈 인터내셔널",
+   "exchange": "NAS",
+   "ticker": "MDLZ",
+   "title": "[몬덜리즈 인터내셔널 (NAS:MDLZ)] 원가 환경 개선 긍정적",
+   "headline": "원가 환경 개선 긍정적",
+   "summary": [
+    "OREO, Chips Ahoy!, Trident 등을 보유한 글로벌 제과 업체",
+    "3분기 실적은 원가 하락 효과 반영되며, 시장 기대치 소폭 상회",
+    "중장기적으로는 판매량 성장에 집중할 계획"
+   ],
+   "opinion": "",
+   "opinion_change": "",
+   "kind": "",
+   "pages": 4,
+   "pdf": "https://rreport.einfomax.co.kr/report/eqmqmqxqecmxkizgcgxeggz.pdf",
+   "id": "179797671096435",
+   "quote": {
+    "price": 63.89,
+    "chg_pct": 0.98,
+    "target": 71.61,
+    "upside": 12.1,
+    "analysts": 23,
+    "currency": "USD",
+    "sector": "Consumer Defensive",
+    "industry": "Confectioners"
+   }
+  }
+ ],
+ "source": "연합인포맥스 글로벌모니터 (국내 증권사 미국주식 리포트)"
+}
