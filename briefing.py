@@ -350,7 +350,10 @@ def build_script(data):
         read = {m["sym"] for m in movers or []}
         say(f"{GAP}전일 강세종목입니다.{P}{strong_intro(picks, now.date())}")
         for e in picks:
-            say(strong_sentence(e, e["ticker"] in read and e.get("date") == f"{now:%Y-%m-%d}", now.date()))
+            try:
+                say(strong_sentence(e, e["ticker"] in read and e.get("date") == f"{now:%Y-%m-%d}", now.date()))
+            except Exception as ex:  # 한 종목 자료가 이상해도 음성 전체가 멈추지 않게
+                print("강세종목 문장 건너뜀:", e.get("ticker"), type(ex).__name__, ex, file=sys.stderr)
         say("리포트 전문은 투자노트 홈페이지 강세종목 메뉴에서 보실 수 있습니다.")
 
     # 7) 52주 신고가(종목명만)
@@ -774,7 +777,10 @@ def strong_sentence(e, already=False, today=None):
         unit = CURRENCY.get(e.get("currency", "$"), "달러")
         if "일본" in (e.get("region") or ""):  # 일본 종목도 "¥" 를 쓰므로 위안이 아니라 엔으로 읽는다
             unit = "엔"
-        s = f"{where}{name}, {pct(c, 1)} {updown(c)}고, 종가는 {num(e['price'], 0 if unit == '엔' else 2)}{unit}입니다."
+        if e.get("price") is None:  # 섹터 묶음 리포트(예: '로봇섹터 13종목')는 가격·등락률이 없다(2026-12-25 음성 실패)
+            s = f"{where}{name}." if not e.get("changePct") else f"{where}{name}, {pct(c, 1)} {updown(c)}습니다."
+        else:
+            s = f"{where}{name}, {pct(c, 1)} {updown(c)}고, 종가는 {num(e['price'], 0 if unit == '엔' else 2)}{unit}입니다."
     late = today is not None and e.get("date") != f"{today}"
     if late:  # 지난 리포트: 언제 올린 글이고 언제 장의 숫자인지 먼저 밝힌다
         posted = date.fromisoformat(e["date"])
