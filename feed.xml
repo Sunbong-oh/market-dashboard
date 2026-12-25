@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd" xmlns:atom="http://www.w3.org/2005/Atom">
+ <channel>
+  <title>출근길 미국 증시 브리핑</title>
+  <link>https://sunbong-oh.github.io/market-dashboard/</link>
+  <atom:link href="https://sunbong-oh.github.io/market-dashboard/podcast/feed.xml" rel="self" type="application/rss+xml"/>
+  <language>ko-kr</language>
+  <description>평일 아침 7시, 나스닥·주요 지표·AI 기업 급등락·전일 강세종목·52주 신고가를 음성으로 짚어 드립니다. 투자 판단의 참고용입니다.</description>
+  <itunes:author>market-dashboard</itunes:author>
+  <itunes:explicit>false</itunes:explicit>
+  <itunes:image href="https://raw.githubusercontent.com/Sunbong-oh/market-dashboard/main/assets/pod-morning.png"/>
+  <image><url>https://raw.githubusercontent.com/Sunbong-oh/market-dashboard/main/assets/pod-morning.png</url><title>출근길 미국 증시 브리핑</title><link>https://sunbong-oh.github.io/market-dashboard/</link></image>
+  <itunes:block>Yes</itunes:block>
+  <lastBuildDate>Sat, 26 Dec 2026 06:11:58 +0900</lastBuildDate>
+  <item>
+   <title>12/26(토) 미국 증시 브리핑</title>
+   <description> 어제 12월 25일 미국 증시는 휴장일로 쉬었습니다. 지난밤에는 정규장 거래가 없어 새로 전할 지수 등락은 없습니다.</description>
+   <pubDate>Sat, 26 Dec 2026 06:11:58 +0900</pubDate>
+   <guid isPermaLink="false">58d77ac0-d7f7-5d05-a273-f14657292903</guid>
+   <enclosure url="https://sunbong-oh.github.io/market-dashboard/podcast/episodes/2026-12-26-0611.mp3" length="278352" type="audio/mpeg"/>
+   <itunes:duration>46</itunes:duration>
+  </item>
+  <item>
+   <title>12/24(목) 미국 증시 브리핑 (06:49 업데이트)</title>
+   <description> 먼저 나스닥입니다. 나스닥은 1.14% 상승, 2만 5000에 마감했습니다.</description>
+   <pubDate>Thu, 24 Dec 2026 06:49:18 +0900</pubDate>
+   <guid isPermaLink="false">a2fb9e6c-0aad-5f69-9fd9-3d475f1cd8fd</guid>
+   <enclosure url="https://sunbong-oh.github.io/market-dashboard/podcast/episodes/2026-12-24-0649.mp3" length="2537568" type="audio/mpeg"/>
+   <itunes:duration>423</itunes:duration>
+  </item>
+  <item>
+   <title>12/23(수) 미국 증시 브리핑 (06:49 업데이트)</title>
+   <description> 먼저 나스닥입니다. 나스닥은 1.08% 하락, 2만 4700에 마감했습니다.</description>
+   <pubDate>Wed, 23 Dec 2026 06:49:21 +0900</pubDate>
+   <guid isPermaLink="false">fecca899-d894-5fb0-9805-4840ecefa0f1</guid>
+   <enclosure url="https://sunbong-oh.github.io/market-dashboard/podcast/episodes/2026-12-23-0649.mp3" length="2688480" type="audio/mpeg"/>
+   <itunes:duration>448</itunes:duration>
+  </item>
+  <item>
+   <title>12/22(화) 미국 증시 브리핑 (06:11 업데이트)</title>
+   <description> 먼저 나스닥입니다. 나스닥은 0.52% 상승, 2만 5000에 마감했습니다.</description>
+   <pubDate>Tue, 22 Dec 2026 06:11:08 +0900</pubDate>
+   <guid isPermaLink="false">aa9f70be-2104-5a82-b578-1e4b2f3cf266</guid>
+   <enclosure url="https://sunbong-oh.github.io/market-dashboard/podcast/episodes/2026-12-22-0611.mp3" length="2138256" type="audio/mpeg"/>
+   <itunes:duration>356</itunes:duration>
+  </item>
+  <item>
+   <title>12/19(토) 미국 증시 브리핑 (06:32 업데이트)</title>
+   <description> 먼저 나스닥입니다. 나스닥은 1.92% 상승, 2만 4900에 마감했습니다.</description>
+   <pubDate>Sat, 19 Dec 2026 06:32:37 +0900</pubDate>
+   <guid isPermaLink="false">06fb24d5-4973-52ae-9c62-88995f7cbca9</guid>
+   <enclosure url="https://sunbong-oh.github.io/market-dashboard/podcast/episodes/2026-12-19-0632.mp3" length="3809952" type="audio/mpeg"/>
+   <itunes:duration>635</itunes:duration>
+  </item>
+  <item>
+   <title>12/18(금) 미국 증시 브리핑 (06:33 업데이트)</title>
+   <description> 먼저 나스닥입니다. 나스닥은 4.14% 상승, 2만 4400에 마감했습니다.</description>
+   <pubDate>Fri, 18 Dec 2026 06:33:17 +0900</pubDate>
+   <guid isPermaLink="false">7db1356e-25d9-5913-9a02-962280e6da8c</guid>
+   <enclosure url="https://sunbong-oh.github.io/market-dashboard/podcast/episodes/2026-12-18-0633.mp3" length="3192768" type="audio/mpeg"/>
+   <itunes:duration>532</itunes:duration>
+  </item>
+  <item>
+   <title>12/17(목) 미국 증시 브리핑 (08:14 업데이트)</title>
+   <description> 먼저 나스닥입니다. 나스닥은 1.48% 상승, 2만 3400에 마감했습니다.</description>
+   <pubDate>Thu, 17 Dec 2026 08:14:17 +0900</pubDate>
+   <guid isPermaLink="false">44c5974a-a8ac-5368-847c-dce547e1d170</guid>
+   <enclosure url="https://sunbong-oh.github.io/market-dashboard/podcast/episodes/2026-12-17-0814.mp3" length="3153024" type="audio/mpeg"/>
+   <itunes:duration>526</itunes:duration>
+  </item>
+  <item>
+   <title>12/16(수) 미국 증시 브리핑 (06:11 업데이트)</title>
+   <description> 먼저 나스닥입니다. 나스닥은 0.87% 하락, 2만 3100에 마감했습니다.</description>
+   <pubDate>Wed, 16 Dec 2026 06:11:31 +0900</pubDate>
+   <guid isPermaLink="false">9504af49-bc9f-50e5-8c1a-00d419ea8dfc</guid>
+   <enclosure url="https://sunbong-oh.github.io/market-dashboard/podcast/episodes/2026-12-16-0611.mp3" length="3122928" type="audio/mpeg"/>
+   <itunes:duration>520</itunes:duration>
+  </item>
+  <item>
+   <title>12/15(화) 미국 증시 브리핑 (07:35 업데이트)</title>
+   <description> 먼저 나스닥입니다. 나스닥은 1.18% 하락, 2만 3300에 마감했습니다.</description>
+   <pubDate>Tue, 15 Dec 2026 07:35:40 +0900</pubDate>
+   <guid isPermaLink="false">57a73c68-b12a-5897-b364-b38543d68a8c</guid>
+   <enclosure url="https://sunbong-oh.github.io/market-dashboard/podcast/episodes/2026-12-15-0735.mp3" length="2993616" type="audio/mpeg"/>
+   <itunes:duration>499</itunes:duration>
+  </item>
+  <item>
+   <title>12/12(토) 미국 증시 브리핑 (12:19 업데이트)</title>
+   <description> 먼저 나스닥입니다. 나스닥은 1.09% 상승, 2만 3600에 마감했습니다.</description>
+   <pubDate>Sat, 12 Dec 2026 12:19:07 +0900</pubDate>
+   <guid isPermaLink="false">ddff853a-80aa-54e8-8303-b230ae5bc3a1</guid>
+   <enclosure url="https://sunbong-oh.github.io/market-dashboard/podcast/episodes/2026-12-12-1219.mp3" length="2217744" type="audio/mpeg"/>
+   <itunes:duration>370</itunes:duration>
+  </item>
+  <item>
+   <title>12/11(금) 미국 증시 브리핑</title>
+   <description> 먼저 나스닥입니다. 나스닥은 3.03% 하락, 2만 3300에 마감했습니다.</description>
+   <pubDate>Fri, 11 Dec 2026 06:58:10 +0900</pubDate>
+   <guid isPermaLink="false">eb417859-678b-5c73-8b89-02348cf5c95e</guid>
+   <enclosure url="https://sunbong-oh.github.io/market-dashboard/podcast/episodes/2026-12-11-0658.mp3" length="2295504" type="audio/mpeg"/>
+   <itunes:duration>383</itunes:duration>
+  </item>
+  <item>
+   <title>12/10(목) 미국 증시 브리핑</title>
+   <description> 먼저 나스닥입니다. 나스닥은 0.16% 상승, 2만 4100에 마감했습니다.</description>
+   <pubDate>Thu, 10 Dec 2026 06:58:11 +0900</pubDate>
+   <guid isPermaLink="false">02aca70b-0758-5a76-8a1b-1efce4d4877a</guid>
+   <enclosure url="https://sunbong-oh.github.io/market-dashboard/podcast/episodes/2026-12-10-0658.mp3" length="2605104" type="audio/mpeg"/>
+   <itunes:duration>434</itunes:duration>
+  </item>
+  <item>
+   <title>12/9(수) 미국 증시 브리핑</title>
+   <description> 먼저 나스닥입니다. 나스닥은 0.84% 상승, 2만 4000에 마감했습니다.</description>
+   <pubDate>Wed, 09 Dec 2026 06:57:47 +0900</pubDate>
+   <guid isPermaLink="false">f9596964-a888-50ed-9622-6eabe9a598eb</guid>
+   <enclosure url="https://sunbong-oh.github.io/market-dashboard/podcast/episodes/2026-12-09-0657.mp3" length="2032704" type="audio/mpeg"/>
+   <itunes:duration>339</itunes:duration>
+  </item>
+  <item>
+   <title>12/8(화) 미국 증시 브리핑</title>
+   <description> 먼저 나스닥입니다. 나스닥은 1.49% 하락, 2만 3800에 마감했습니다.</description>
+   <pubDate>Tue, 08 Dec 2026 06:58:20 +0900</pubDate>
+   <guid isPermaLink="false">eaa95669-85b9-53ad-82d6-6cc20cb3d68f</guid>
+   <enclosure url="https://sunbong-oh.github.io/market-dashboard/podcast/episodes/2026-12-08-0658.mp3" length="1979424" type="audio/mpeg"/>
+   <itunes:duration>330</itunes:duration>
+  </item>
+ </channel>
+</rss>
