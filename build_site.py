@@ -1868,36 +1868,58 @@ def _weekend_gone(gone):
     return gone
 
 
-def strong_gone(it):
+def _strong_key(it):
+    return it.get("region") or "🇺🇸 미국시장"
+
+
+def _strong_basis(it):
+    """강세 기준 거래일. market.day가 있으면 그날, 없으면 등록일."""
+    return (it.get("market") or {}).get("day") or it["date"]
+
+
+def strong_gone(it, items=None):
     """홈에서 내리는 시각: 한국시장 종목은 kr_until(전날 장 뒤 올린 것은 다음 평일 09:00), 아시아(일본·중국·홍콩)는 등록일 09:00, 미국은 등록일 22:30 KST
     (그날 밤 미국장이 열리기 전에 '전일' 리포트를 내린다. 그 뒤 새 리포트가 없으면 칸이 빈다).
-    단, 금·토·일에 내릴 것과 월요일 09:00에 내릴 것은 _weekend_gone으로 월요일 08:00에 내린다(주말 내내 금요일분 유지)."""
+    단, 금·토·일에 내릴 것과 월요일 09:00에 내릴 것은 _weekend_gone으로 월요일 08:00에 내린다(주말 내내 금요일분 유지).
+    주말 연장은 시장별 가장 최근 기준일 항목에만 한다(사용자 지시 2026-12-26): 같은 시장에 더 최신 기준일 항목이 있으면
+    옛 항목은 원래 시각에 내린다. 한국 제외 아시아는 기준일이 금요일보다 앞이면 연장하지 않는다. 금요일에 그 시장이
+    다시 열려 목요일분이 낡기 때문이다(예: 중국 목요일 종가 기준 금요일 등록분은 금요일 09:00에 내리고, 금요일
+    종가 기준 토요일 등록분이 주말 내내 남는다). 한국 목요일분은 금요일 휴장이면 가장 최근 기준일이라 주말 내내 남는다."""
     if it.get("until"):  # 사용자가 따로 정한 내릴 시각(예: 주말 내내 보이게, 2026-11-29 앤스로픽 → 월 09:00)
         return it["until"]
     if "한국" in (it.get("region") or ""):
-        return _weekend_gone(kr_until(it))
-    if it.get("region"):  # 일본·중국·홍콩 등 아시아: 등록일 09:00(아시아 장 시작)에 내린다
-        return _weekend_gone(f"{it['date']}T09:00:00+09:00")
-    return _weekend_gone(f"{it['date']}T22:30:00+09:00")
+        base = kr_until(it)
+    elif it.get("region"):  # 일본·중국·홍콩 등 아시아: 등록일 09:00(아시아 장 시작)에 내린다
+        base = f"{it['date']}T09:00:00+09:00"
+    else:
+        base = f"{it['date']}T22:30:00+09:00"
+    if items is not None:
+        key, basis = _strong_key(it), _strong_basis(it)
+        if basis < max(_strong_basis(x) for x in items if _strong_key(x) == key):
+            return base
+        if it.get("region") and "한국" not in key and datetime.strptime(basis, "%Y-%m-%d").weekday() < 4:
+            return base
+    return _weekend_gone(base)
 
 
 def strong_home(items):
     now = datetime.now(timezone(timedelta(hours=9))).strftime("%Y-%m-%dT%H:%M:%S+09:00")
     # 아직 내릴 시각이 안 된 것만 (하루가 지나도 새 리포트가 없으면 칸째로 빠진다). 보는 사람 브라우저도 시각이 되면 뺀다.
-    today = [it for it in items if strong_gone(it) > now]
+    gone = {id(it): strong_gone(it, items) for it in items}
+    today = [it for it in items if gone[id(it)] > now]
     if not today:
         return ""
     day = max(it["date"] for it in today)
     kr = [it for it in today if "한국" in (it.get("region") or "")]
     rest = [it for it in today if it not in kr]
     tag = lambda html, u: html.replace("<a ", f'<a data-gone="{u}" ', 1)
-    cards = "".join(tag(strong_card(it, "strong/" + it["file"]), strong_gone(it)) for it in today)
-    span = lambda its: (f'<span data-gone="{max(strong_gone(it) for it in its)}">{strong_market(its)}</span>' if its and strong_market(its) else "")
+    cards = "".join(tag(strong_card(it, "strong/" + it["file"]), gone[id(it)]) for it in today)
+    span = lambda its: (f'<span data-gone="{max(gone[id(it)] for it in its)}">{strong_market(its)}</span>' if its and strong_market(its) else "")
     mk = span(rest) + span(kr)
     # 미국 종목은 등록일 17:00(KST)까지 홈 맨 위, 그 뒤 해외주식 리포트 아래(#strong-low)로. 한국 종목이 남아 있으면 그때까지 맨 위에.
     # 주말 규칙으로 월요일 08:00까지 남는 종목이 있으면 그때까지 맨 위에 둔다(주말 내내 금요일분 유지).
-    until = max([f"{day}T17:00:00+09:00"] + [strong_gone(it) for it in kr] + [it["until"] for it in today if it.get("until")]
-                + [strong_gone(it) for it in today if strong_gone(it)[11:19] == "08:00:00"])
+    until = max([f"{day}T17:00:00+09:00"] + [gone[id(it)] for it in kr] + [it["until"] for it in today if it.get("until")]
+                + [gone[id(it)] for it in today if gone[id(it)][11:19] == "08:00:00"])
     return (f'<section class="sec" id="strong" data-until="{until}"'
             + (f' data-title-us="{_strong_title(rest)}" data-title-kr="{_strong_title(kr)}"' if kr and rest else "") + f'><style>{STRONG_CSS}</style>'
             f'<div class="sec-h st-h"><h2>{_strong_title(today)}</h2>{mk}'
