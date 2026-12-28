@@ -1170,27 +1170,52 @@ LIVE_HOME_JS = """<script>
  function pre(){var k=kst();return !!day&&k.wd>0&&k.wd<6&&k.d>day&&(k.hm<'08:10'||(!got&&k.hm<='16:10'))}
  function early(){var k=kst();return !!day&&k.wd>0&&k.wd<6&&k.d>day&&k.hm<'08:10'}  /* 08:10 전: 전 거래일 장마감 자료를 보여 줄 시간 */
  function md(d){var dt=new Date(Date.UTC(+d.slice(0,4),+d.slice(4,6)-1,+d.slice(6,8)));return (+d.slice(4,6))+'/'+(+d.slice(6,8))+'('+WD[dt.getUTCDay()]+')'}
- /* 휴가 고지(2026-12-24 요청): 12/28(월)~12/30(수) 회사 PC가 꺼져 수집이 없다 → 그 전에는 미리 안내, 그 사이에는 '준비 중' 대신 휴가 안내.
+ /* 휴가 고지(2026-12-24 요청, 2026-12-28 보완): 12/28(월)~12/30(수) 회사 PC가 꺼져 KB 수집이 없다.
+    그래도 칸을 전부 닫지 않는다 — 전일 장마감 자료는 날짜를 밝혀 그대로 보여 주고, 네이버 오늘 자료가 있으면
+    네이버 대체 장중 수급을 띄운다(사용자 지시 2026-12-28: 장중수급 자체는 제공 가능하니 전부 닫지 말 것).
     다음 개장일부터는 안내가 저절로 사라진다(날짜 조건만 있다) */
  var VAC0='20261228',VAC1='20261230',vnote=null;
  function inVac(){var k=kst();return k.d>=VAC0&&k.d<=VAC1&&k.wd>0&&k.wd<6}
  function vacPaint(){var k=kst(),on=k.d<=VAC1&&(k.d<VAC0||inVac());
   if(!on){if(vnote){vnote.remove();vnote=null}return}
   if(!vnote){vnote=document.createElement('div');vnote.className='panel';vnote.style.cssText='background:#FBE7B0;color:#3D3A35;border:1px solid #F2A900;padding:12px 14px;line-height:1.7;font-size:14px;margin-bottom:10px';sec.querySelector('.sec-h').insertAdjacentElement('afterend',vnote)}
-  vnote.innerHTML=inVac()?'🏖️ <b>휴가 중 · 오늘은 외국인 선물 차트(장중 수급)를 제공하지 않아요.</b><br>회사 PC가 꺼져 있어 수집이 없어요. 12/30(수)까지 쉬고 다음 개장일부터 다시 보여 드려요.'
-   :'🏖️ <b>안내 · 다음 주 월~수(12/28~12/30)는 휴가로 외국인 선물 차트(장중 수급)를 제공하지 않아요.</b><br>회사 PC가 꺼져 있어 수집이 없어요. 다음 개장일부터 다시 보여 드려요.'}
- function paint(){if(!fr)return;vacPaint();
-  if(inVac()){if(note){note.remove();note=null}fr.style.display='none';if(h)h.textContent='📊 장중 수급 · 휴가 중';return}
-  if(early()){  /* 전일 장마감 수급을 그 자리에서 보여 준다. 오해하지 않게 제목에 '전일'과 날짜를 붙인다 */
+  vnote.innerHTML=inVac()?'🏖️ <b>휴가 중 · 회사 PC가 꺼져 있어 KB 실시간 수급(외국인 선물 차트)은 제공하지 않아요.</b><br>대신 네이버 기준 장중 수급(오늘 자료가 있을 때)과 전일 장마감 자료를 아래에 보여 드려요. 12/30(수)까지 쉬고 다음 개장일부터 KB로 다시 보여 드려요.'
+   :'🏖️ <b>안내 · 다음 주 월~수(12/28~12/30)는 휴가로 KB 실시간 수급(외국인 선물 차트)을 제공하지 않아요.</b><br>그 기간에는 네이버 기준 장중 수급과 전일 장마감 자료를 보여 드려요.'}
+ /* 네이버 대체 장중 수급: KB 오늘 자료(got)가 없을 때만, 네이버 자료가 오늘 것일 때만 띄운다.
+    자료는 kb-market-report naver-flow(GitHub 서버)가 naver-live/naver.json 에 1분마다 올린다.
+    금융투자·콜/풋옵션 투자자별은 네이버가 안 줘서 빠졌음을 적는다 */
+ var NV_SRC=['https://raw.githubusercontent.com/Sunbong-oh/kb-market-report/naver-live/naver.json',
+             'https://api.github.com/repos/Sunbong-oh/kb-market-report/contents/naver.json?ref=naver-live'],
+     nvBox=null,nvAt=0;
+ function nvGet(i,cb){i=i||0;if(i>=NV_SRC.length)return cb(null);var x=new XMLHttpRequest();
+  x.open('GET',NV_SRC[i]+(i?'':'?t='+Date.now()));if(i)x.setRequestHeader('Accept','application/vnd.github.raw');
+  x.onload=function(){if(x.status!==200)return nvGet(i+1,cb);try{cb(JSON.parse(x.responseText))}catch(e){nvGet(i+1,cb)}};
+  x.onerror=function(){nvGet(i+1,cb)};x.send()}
+ function nvRows(o,keys,scale){return keys.filter(function(k){return o&&o[k]!=null}).map(function(k){var v=o[k],w=Math.min(1,Math.abs(v)/scale)*50;
+  return '<div style="display:grid;grid-template-columns:64px 1fr 104px;align-items:center;gap:8px;padding:4px 0;font-size:14px;font-weight:700"><span>'+k+'</span>'+
+   '<div style="position:relative;height:14px;background:#f1f3f6;border-radius:7px"><i style="position:absolute;top:0;bottom:0;border-radius:4px;'+(v>=0?'left:50%;background:#e03131':'right:50%;background:#2f6fdb')+';width:'+w.toFixed(1)+'%"></i></div>'+
+   '<span style="text-align:right;font-size:16px;font-weight:800;color:'+(v>0?'#e03131':v<0?'#2f6fdb':'inherit')+'">'+(v>0?'+':v<0?'-':'')+Math.round(Math.abs(v)).toLocaleString('ko-KR')+'</span></div>'}).join('')}
+ function nvPaint(j){var k=kst(),I=j&&j.inv||{},ok=!got&&k.wd>0&&k.wd<6&&k.hm>='08:30'&&k.hm<='17:20'&&j&&j.inv_date===k.d&&Object.keys(I).length;
+  if(!ok){if(nvBox){nvBox.remove();nvBox=null}return}
+  if(!nvBox){nvBox=document.createElement('div');nvBox.className='panel';nvBox.style.cssText='padding:14px 16px;margin-bottom:10px;line-height:1.6';
+   fr.insertAdjacentElement('beforebegin',nvBox)}
+  var K=['외국인','기관계','개인'],P=j.prog||{},pmax=Math.max(1000,Math.abs(P['합계']||0),Math.abs(P['차익']||0),Math.abs(P['비차익']||0));
+  nvBox.innerHTML='<b style="font-size:16px">🟢 오늘 장중 수급 · 네이버 기준</b> <span style="color:var(--muted);font-size:13px">'+(j.time||'')+' 기준 · 억원 · KB 수집이 없어 네이버 증권 자료로 대신 보여 드려요</span>'+
+   '<div style="font-weight:800;margin-top:10px">코스피 현물</div>'+nvRows(I['코스피'],K,20000)+
+   '<div style="font-weight:800;margin-top:8px">코스닥 현물</div>'+nvRows(I['코스닥'],K,5000)+
+   '<div style="font-weight:800;margin-top:8px">선물 (KOSPI200)</div>'+nvRows(I['선물'],K,30000)+
+   (P['합계']!=null?'<div style="font-weight:800;margin-top:8px">프로그램 매매 (코스피)</div>'+nvRows(P,['차익','비차익','합계'],pmax):'')+
+   '<div style="color:var(--muted);font-size:12.5px;margin-top:8px">※ 금융투자 · 콜/풋옵션 투자자별은 네이버가 제공하지 않아 빠져 있어요. 네이버 값은 몇 분 늦게 바뀔 수 있어요.</div>'}
+ function nvTick(){var k=kst();if(got||k.wd<1||k.wd>5||k.hm<'08:30'||k.hm>'17:20'){nvPaint(null);return}
+  if(Date.now()-nvAt<55000)return;nvAt=Date.now();nvGet(0,nvPaint)}
+ function paint(){if(!fr)return;vacPaint();nvTick();
+  if(got){if(note){note.remove();note=null}fr.style.display='';return}
+  var k=kst();
+  if(day&&k.d>day&&k.wd>0&&k.wd<6){ /* 오늘 KB 자료가 아직 없음(휴가·PC 꺼짐·개장 전): 전일 장마감 자료를 날짜 밝혀 그대로 보여 준다 */
    if(note){note.remove();note=null}
    fr.style.display='';if(h)h.textContent='📊 전일 장마감 수급 · '+md(day)}
-  else if(pre()){var k=kst();
-   if(!note){note=document.createElement('div');note.className='panel';note.style.cssText='text-align:center;padding:22px 14px;line-height:1.7;font-size:15px';fr.insertAdjacentElement('beforebegin',note)}
-   note.innerHTML='<b style="font-size:17px">⏳ '+md(k.d)+' 오늘 수급 준비 중</b><br>선물은 08:45, 정규장은 09:00 에 열려요. 오늘 수집이 시작되면 이 자리가 저절로 오늘 화면으로 바뀌어요(휴장일이면 계속 이 안내예요).'+'<br><span style="color:var(--muted)">어제 '+md(day)+' 장마감 자료는 오른쪽 위 날짜 링크에서 볼 수 있어요.</span>';
-   fr.style.display='none';if(h)h.textContent='📊 '+md(k.d)+' 준비 중'}
   else if(note){note.remove();note=null;fr.style.display='';if(h)h.textContent='📊 장마감 수급'}}
  addEventListener('message',function(e){var m=e.data;if(!m||!m.liveClose)return;
-  if(inVac())return;
   if(!got){got=true;paint()}
   if(pre())return;
   var hm=kst().hm;
