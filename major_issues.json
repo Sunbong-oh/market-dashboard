@@ -1,197 +1,352 @@
 {
- "date": "2026-12-26",
- "updated": "2026-12-26 06:07 KST",
+ "date": "2026-12-29",
+ "updated": "2026-12-29 06:09 KST",
  "items": [
   {
-   "time": "12/25 뉴욕",
+   "time": "12/28 뉴욕장",
    "tag": "시장",
-   "title": "미국 증시 25일 크리스마스 휴장 — 직전 24일 S&P500 +0.71%로 2주 연속 상승",
-   "body": "미국 증시는 25일(금) 크리스마스로 쉬었고, 28일(월)에 다시 엽니다. 직전 거래일인 24일에는 오후 1시 조기 폐장 속에 다우가 0.86% 오른 50,539.15, S&P500이 0.71% 오른 7,430.93, 나스닥이 0.63% 오른 25,187.15로 마쳤습니다. 다우와 S&P500은 이번 주 약 2% 올라 2주 연속 올랐고, S&P500은 사상 최고치까지 약 5% 남았습니다. 반도체 수출통제법 여파로 필라델피아 반도체지수는 24일 0.90% 내렸습니다.",
+   "title": "나스닥 -0.38%·S&P500 -0.16% — 쿠바 공습·칩 수출통제법에 약보합, 반도체지수는 +0.84%",
+   "body": "크리스마스 연휴 뒤 첫 거래일인 28일(월) 미국 증시는 소폭 내렸습니다. 미국이 쿠바 아바나의 군사시설을 '정밀 타격'했다는 소식과, 트럼프 대통령이 대중국 AI칩 수출통제법을 서명 없이 법으로 두겠다고 밝힌 것이 장 초반 투자심리를 눌렀습니다. S&P500은 장중 0.7%까지 밀렸지만 '추가 공습 계획은 없다'는 발언 뒤 낙폭을 줄였고, 다우 -0.11%, S&P500 -0.16%, 나스닥 -0.38%로 마쳤습니다. 메타·알파벳·테슬라·오라클 등 대형 기술주가 1~2% 내려 지수를 끌어내렸고, 반대로 필라델피아 반도체지수는 장 초반 하락을 되돌려 0.84% 올랐습니다. 연휴 주간이라 거래가 얇아 변동이 커질 수 있다는 지적이 나왔습니다.",
    "reactions": [
     {
-     "label": "다우(12/24)",
-     "pct": 0.86,
-     "text": "50,539.15"
+     "label": "다우",
+     "pct": -0.11,
+     "text": "50,481.92"
     },
     {
-     "label": "S&P500(12/24)",
-     "pct": 0.71,
-     "text": "7,430.93"
+     "label": "S&P500",
+     "pct": -0.16,
+     "text": "7,418.97"
     },
     {
-     "label": "나스닥(12/24)",
-     "pct": 0.63,
-     "text": "25,187.15"
+     "label": "나스닥",
+     "pct": -0.38,
+     "text": "25,090.63"
     },
     {
-     "label": "필라델피아 반도체(12/24)",
-     "pct": -0.9,
-     "text": "9,743.25"
+     "label": "필라델피아 반도체",
+     "pct": 0.84,
+     "text": "9,825.07"
+    },
+    {
+     "label": "VIX",
+     "pct": 5.47,
+     "text": "15.63"
     }
    ],
    "sources": [
     {
-     "name": "CNBC(12/24 마감)",
-     "url": "https://www.cnbc.com/2026/12/23/stock-market-today-live-updates.html"
+     "name": "CNBC 마감 라이브",
+     "url": "https://www.cnbc.com/2026/12/27/stock-market-today-live-updates.html"
+    },
+    {
+     "name": "로이터(디트로이트뉴스 게재)",
+     "url": "https://www.detroitnews.com/story/business/2026/12/28/wall-street-drops-on-china-bill-jitters-cuba-strikes-chipmakers-fall/93396183007/"
+    },
+    {
+     "name": "WSJ 마켓 라이브",
+     "url": "https://www.wsj.com/livecoverage/stock-market-today-dow-sp-500-nasdaq-12-28-2026"
     },
     {
      "name": "야후 파이낸스 종가",
-     "url": "https://finance.yahoo.com/quote/%5EGSPC/"
+     "url": "https://finance.yahoo.com/quote/%5EIXIC/"
     }
    ]
   },
   {
-   "time": "12/25",
+   "time": "12/27~28",
    "tag": "정책·미중",
-   "title": "트럼프 \"칩 수출통제법 서명\" — 중국 \"단호한 대응 조치\" 경고",
-   "body": "트럼프 대통령은 24일 NBC 인터뷰에 이어 마러라고에서도 반도체 수출통제법에 서명하겠다고 다시 밝히며 '저녁에 법안을 읽고 서명하겠다'고 말했습니다. 이에 워싱턴 주재 중국대사관은 '미국은 무역과 기술 문제를 정치화·무기화하지 말고 입법을 멈추라, 그렇지 않으면 단호한 대응 조치를 하겠다'고 경고했습니다. 트럼프 대통령은 '중국과 나는 좋은 관계'라며 보복 위험을 낮춰 봤습니다. 로이터는 중국이 법안이 시행되면 희토류 수출 전면 금지를 포함한 강한 제한을 검토 중이라고 앞서 보도했습니다.",
+   "title": "트럼프 \"칩 수출통제법 서명 안 하지만 법으로 두겠다\" — 엔비디아 장전 -3%→보합 마감",
+   "body": "트럼프 대통령은 27일(일) 밤 트루스소셜에서 의회를 통과한 '수출통제 현대화법'에 대해 \"필요 없고 중국과의 관계를 크게 해친다\"며 서명하지 않겠다고 밝혔습니다. 다만 거부권도 쓰지 않아, 법안을 받은 뒤 10일이 지나면 자동으로 법이 됩니다. 이 법은 수출 칩에 위치 확인 기술을 넣게 하고, 엔비디아의 고급 블랙웰 칩의 중국 판매를 막으며, 중국 판매 승인 때 의회에 알리도록 합니다. 이 소식에 엔비디아는 장전 3% 가까이 내렸다가 보합(+0.01%)으로 마쳤고, 마이크론은 1.81% 내렸습니다. 중국이 희토류 수출 제한으로 맞설 수 있다는 관측에 USA 레어어스가 13% 올랐습니다.",
    "reactions": [
     {
-     "label": "중국대사관",
-     "pct": null,
-     "text": "'단호한 대응 조치' 경고"
+     "label": "엔비디아",
+     "pct": 0.01,
+     "text": "141.85달러, 장전 -3% 회복"
     },
     {
-     "label": "희토류",
-     "pct": null,
-     "text": "수출 금지 포함 제한 검토(로이터)"
+     "label": "마이크론",
+     "pct": -1.81,
+     "text": "746.26달러"
+    },
+    {
+     "label": "브로드컴",
+     "pct": 1.44,
+     "text": "404.12달러"
+    },
+    {
+     "label": "USA 레어어스",
+     "pct": 13.13,
+     "text": "희토류 수혜 기대"
     }
    ],
    "sources": [
     {
-     "name": "Reuters",
-     "url": "https://www.reuters.com/world/trump-sign-chip-export-controls-into-law-soon-nbc-news-reports-2026-12-24/"
+     "name": "CNBC(트럼프 수출통제법)",
+     "url": "https://www.cnbc.com/2026/12/27/trump-chip-export-control-bill.html"
     },
     {
-     "name": "Al Jazeera(AFP·로이터)",
-     "url": "https://www.aljazeera.com/news/2026/12/25/china-accuses-us-of-weaponising-trade-as-trump-to-sign-chip-export-bill"
+     "name": "로이터(디트로이트뉴스 게재)",
+     "url": "https://www.detroitnews.com/story/business/2026/12/28/wall-street-drops-on-china-bill-jitters-cuba-strikes-chipmakers-fall/93396183007/"
+    },
+    {
+     "name": "WSJ 마켓 라이브",
+     "url": "https://www.wsj.com/livecoverage/stock-market-today-dow-sp-500-nasdaq-12-28-2026"
     }
    ]
   },
   {
-   "time": "12/25",
-   "tag": "반도체",
-   "title": "수출통제법 시행되면 AMD·브로드컴·ASML 매출 위험 — 일본·네덜란드와도 마찰 가능",
-   "body": "법안은 의회가 첨단 칩 수출에 더 큰 권한을 갖고, 기업이 칩의 행방을 추적해 밀반출을 막으며, 동맹국도 칩 제조 장비의 대중 수출을 더 막도록 하는 내용입니다. 로이터는 이 때문에 AMD·브로드컴·ASML 같은 기업의 매출이 줄 수 있고, 반도체 장비 강국인 일본·네덜란드와의 관계도 껄끄러워질 수 있다고 전했습니다. 무어인사이츠는 '해외 판매가 분명히 막히고 미국 내 데이터센터 성장이 더 중요해질 것'이라고 봤습니다. 28일 미국 증시가 다시 열리면 반도체주가 이 소식을 먼저 반영하게 됩니다.",
+   "time": "12/28 새벽",
+   "tag": "지정학",
+   "title": "미국, 쿠바 아바나 군사시설 '정밀 타격' — 크루즈주 -2%대, 증시 영향은 제한적",
+   "body": "트럼프 대통령은 28일 미국이 쿠바의 미사일·드론 프로그램을 겨냥해 '정밀 타격'을 했다고 밝혔습니다. 미 남부사령부가 F-35 전투기로 공중·해상 공격 드론을 파괴했고, 아바나 항의 군사시설과 해군 조선소도 부서졌다고 미국 관리들이 전했습니다. 트럼프는 \"본토에 대한 직접적 위협\"이었다고 설명했고, 추가 공습은 예상하지 않는다고 말했습니다. 시장은 장 초반 흔들렸지만 보복이나 확전이 없으면 큰 부담은 아니라는 평가 속에 낙폭을 줄였습니다. 카리브해 노선이 많은 로열캐리비안은 2.28% 내렸습니다.",
    "reactions": [
     {
-     "label": "AMD(12/24)",
-     "pct": -1.34,
-     "text": "481.10달러"
+     "label": "로열캐리비안",
+     "pct": -2.28,
+     "text": "302.40달러"
     },
     {
-     "label": "브로드컴(12/24)",
-     "pct": -0.32,
-     "text": "398.38달러"
+     "label": "다우 장중 저점",
+     "pct": null,
+     "text": "약 -0.5% → -0.11% 마감"
     },
     {
-     "label": "엔비디아(12/24)",
-     "pct": 0.72,
-     "text": "141.83달러"
+     "label": "VIX",
+     "pct": 5.47,
+     "text": "15.63"
     }
    ],
    "sources": [
     {
-     "name": "Reuters",
-     "url": "https://www.reuters.com/world/trump-sign-chip-export-controls-into-law-soon-nbc-news-reports-2026-12-24/"
+     "name": "CNBC 마감 라이브(쿠바 공습)",
+     "url": "https://www.cnbc.com/2026/12/27/stock-market-today-live-updates.html"
     },
     {
-     "name": "CNBC(12/24)",
-     "url": "https://www.cnbc.com/2026/12/23/stock-market-today-live-updates.html"
+     "name": "로이터(디트로이트뉴스 게재)",
+     "url": "https://www.detroitnews.com/story/business/2026/12/28/wall-street-drops-on-china-bill-jitters-cuba-strikes-chipmakers-fall/93396183007/"
+    },
+    {
+     "name": "WSJ 마켓 라이브",
+     "url": "https://www.wsj.com/livecoverage/stock-market-today-dow-sp-500-nasdaq-12-28-2026"
     }
    ]
   },
   {
-   "time": "12/26 06:00",
-   "tag": "코인",
-   "title": "비트코인 휴장 중에도 4만9천달러대 — 21일 저점 대비 약 10% 반등",
-   "body": "주식시장이 쉰 25일에도 24시간 거래되는 비트코인은 0.4% 올라 4만9천달러대를 지켰고, 이더리움도 0.9% 올랐습니다. 비트코인은 21일 4만5천달러 아래로 밀렸다가 이후 약 10% 되올랐습니다. 다만 올해 들어서는 약 50% 내려 사상 첫 2년 연속 하락을 앞두고 있다는 점은 그대로입니다.",
+   "time": "12/28 뉴욕",
+   "tag": "원자재",
+   "title": "천연가스 하루 -14% 올해 2월 이후 최대 낙폭 — 금 -1.1%, 유가도 하락 마감",
+   "body": "미국 천연가스 선물(1월물)은 1월 날씨가 더 따뜻할 것이라는 예보로 난방 수요 기대가 줄며 약 14% 떨어진 MMBtu당 2.96달러 안팎을 기록했습니다. 올해 2월 이후 하루 최대 낙폭으로, 엑스팬드 에너지 등 가스 생산업체 주가가 2~4% 내렸습니다. 국제유가는 쿠바 공습 직후 브렌트유가 배럴당 82달러 위로 뛰었다가 상승분을 반납했고, 서부텍사스유(WTI)는 0.88% 내린 80.22달러로 마쳤습니다. 안전자산인 금도 달러 강세 속에 1.11% 내렸습니다.",
    "reactions": [
+    {
+     "label": "천연가스(1월물)",
+     "pct": null,
+     "text": "약 -14%, 2.96달러"
+    },
+    {
+     "label": "WTI",
+     "pct": -0.88,
+     "text": "80.22달러"
+    },
+    {
+     "label": "브렌트유",
+     "pct": -0.02,
+     "text": "88.20달러"
+    },
+    {
+     "label": "금",
+     "pct": -1.11,
+     "text": "3,606.3달러"
+    }
+   ],
+   "sources": [
+    {
+     "name": "CNBC 마감 라이브(천연가스)",
+     "url": "https://www.cnbc.com/2026/12/27/stock-market-today-live-updates.html"
+    },
+    {
+     "name": "WSJ(천연가스·유가)",
+     "url": "https://www.wsj.com/livecoverage/stock-market-today-dow-sp-500-nasdaq-12-28-2026"
+    },
+    {
+     "name": "야후 파이낸스(CL=F·GC=F)",
+     "url": "https://finance.yahoo.com/quote/CL%3DF/"
+    }
+   ]
+  },
+  {
+   "time": "12/28",
+   "tag": "AI·반도체",
+   "title": "싱가포르, 엔비디아 옛 고객사 메가스피드 기소 — 서버 576대 1억6,184만달러 범죄수익 혐의",
+   "body": "싱가포르 당국은 28일 엔비디아 칩 밀반출 의혹의 중심에 있는 데이터센터 업체 메가스피드를 기소했습니다. 2024년 다른 회사와 공모해 사기로 얻은 것으로 의심되는 서버 576대(1억6,184만달러어치)를 넘겼다는 혐의로, 델 H800 서버 512대와 아수스 H800 서버 64대가 포함됐습니다. 유죄면 혐의마다 100만 싱가포르달러 또는 범죄수익의 2배 중 큰 금액의 벌금을 물 수 있습니다. 젠슨 황 CEO 관련 논란이 이어지며 장 초반 미국과 아시아 반도체주가 함께 약세를 보였고, AI 인프라주 코어위브는 장전 5% 내렸다가 1.30% 오른 채 마쳤습니다.",
+   "reactions": [
+    {
+     "label": "엔비디아",
+     "pct": 0.01,
+     "text": "141.85달러"
+    },
+    {
+     "label": "코어위브",
+     "pct": 1.3,
+     "text": "장전 -5%에서 반등"
+    },
+    {
+     "label": "인텔",
+     "pct": 2.4,
+     "text": "58.44달러"
+    }
+   ],
+   "sources": [
+    {
+     "name": "CNBC 라이브(메가스피드 기소)",
+     "url": "https://www.cnbc.com/2026/12/27/stock-market-today-live-updates.html"
+    },
+    {
+     "name": "WSJ 마켓 라이브",
+     "url": "https://www.wsj.com/livecoverage/stock-market-today-dow-sp-500-nasdaq-12-28-2026"
+    }
+   ]
+  },
+  {
+   "time": "12/28 뉴욕장",
+   "tag": "급등락",
+   "title": "테슬라·오라클 -2%, 메타 -1.1% — 모더나 -6.4%·코인베이스 -3.6%, 경기방어주로 이동",
+   "body": "기술주에서 돈이 빠지며 테슬라(-1.95%)와 오라클(-1.96%)이 2% 가까이 내렸고, 메타(-1.06%)·알파벳(-0.94%)·마이크로소프트(-0.62%)도 약세였습니다. 올해 680% 넘게 오른 모더나는 연말 차익 실현에 6.4% 떨어졌습니다. 코인베이스는 해커가 플랫폼 버그를 이용해 회사 자금을 빼갔다고 공시한 뒤 3.6% 내렸고, 로빈후드도 3.7% 내렸습니다. 반대로 달러트리·허쉬 등 필수소비재가 강세를 보이며 필수소비재 ETF(XLP)는 0.29% 올랐습니다.",
+   "reactions": [
+    {
+     "label": "테슬라",
+     "pct": -1.95,
+     "text": "385.83달러"
+    },
+    {
+     "label": "오라클",
+     "pct": -1.96,
+     "text": "117.69달러"
+    },
+    {
+     "label": "모더나",
+     "pct": -6.39,
+     "text": "234.82달러"
+    },
+    {
+     "label": "코인베이스",
+     "pct": -3.58,
+     "text": "98.08달러"
+    },
+    {
+     "label": "필수소비재 ETF",
+     "pct": 0.29,
+     "text": "XLP"
+    }
+   ],
+   "sources": [
+    {
+     "name": "CNBC 마감 라이브(장중 특징주)",
+     "url": "https://www.cnbc.com/2026/12/27/stock-market-today-live-updates.html"
+    },
+    {
+     "name": "로이터(디트로이트뉴스 게재)",
+     "url": "https://www.detroitnews.com/story/business/2026/12/28/wall-street-drops-on-china-bill-jitters-cuba-strikes-chipmakers-fall/93396183007/"
+    },
+    {
+     "name": "야후 파이낸스 종가",
+     "url": "https://finance.yahoo.com/quote/MRNA/"
+    }
+   ]
+  },
+  {
+   "time": "12/28 뉴욕 10:30",
+   "tag": "경제지표",
+   "title": "댈러스 연은 12월 제조업 생산지수 20.2로 급등 — 업황지수는 -1.9로 마이너스 전환",
+   "rows": [
+    {
+     "label": "생산지수",
+     "actual": "20.2",
+     "forecast": "-",
+     "previous": "4.4"
+    },
+    {
+     "label": "신규주문",
+     "actual": "5.1",
+     "forecast": "-",
+     "previous": "-1.0"
+    },
+    {
+     "label": "고용",
+     "actual": "8.0",
+     "forecast": "-",
+     "previous": "11.6"
+    },
+    {
+     "label": "일반 업황지수",
+     "actual": "-1.9",
+     "forecast": "-",
+     "previous": "6.8"
+    }
+   ],
+   "note": "CNBC는 생산지수가 예상(7.5)을 크게 웃돌았다고 보도. 원자재 구매가격지수는 45.8로 11월(41.7)보다 올라 물가 부담이 이어짐.",
+   "reactions": [
+    {
+     "label": "생산지수",
+     "pct": null,
+     "text": "4.4 → 20.2"
+    },
+    {
+     "label": "미국 10년물",
+     "pct": null,
+     "text": "5.036%, +0.8bp"
+    }
+   ],
+   "sources": [
+    {
+     "name": "댈러스 연은 결과표",
+     "url": "https://www.dallasfed.org/research/surveys/tmos/2026/2612/2612summ"
+    },
+    {
+     "name": "CNBC 마감 라이브",
+     "url": "https://www.cnbc.com/2026/12/27/stock-market-today-live-updates.html"
+    }
+   ]
+  },
+  {
+   "time": "12/27 밤",
+   "tag": "금리·연준",
+   "title": "트럼프 \"연준이 미국의 가장 위험한 적\" — 10년물 5.04% 유지, 달러지수 +0.36%",
+   "body": "트럼프 대통령은 27일 밤 트루스소셜에 \"중국도 러시아도 아닌 연방준비제도가 우리나라의 가장 크고 위험한 적\"이라고 쓰며 금리 인하를 다시 요구했습니다. 연준은 이달 9일 금리를 0.25%포인트 올렸고, 이달 나온 물가 지표가 높게 나와 내년에도 금리가 더 오를 수 있다는 걱정이 남아 있습니다. 시장은 대통령의 공격에 크게 반응하지 않아, 미국 10년물 국채금리는 5.036%로 거의 변하지 않았습니다. 쿠바 공습 뒤 안전자산 수요로 달러지수는 0.36% 올랐고, 엔·달러 환율은 162엔대로 올랐습니다. 비트코인은 장중 3~4% 밀렸다가 1% 안팎 하락으로 줄였습니다.",
+   "reactions": [
+    {
+     "label": "미국 10년물",
+     "pct": null,
+     "text": "5.036%, +0.8bp"
+    },
+    {
+     "label": "달러지수",
+     "pct": 0.36,
+     "text": "106.45"
+    },
+    {
+     "label": "엔·달러",
+     "pct": 0.57,
+     "text": "162.72엔"
+    },
     {
      "label": "비트코인",
-     "pct": 0.41,
-     "text": "약 49,400달러"
-    },
-    {
-     "label": "이더리움",
-     "pct": 0.87,
-     "text": "약 1,570달러"
+     "pct": -1.07,
+     "text": "약 48,700달러"
     }
    ],
    "sources": [
     {
-     "name": "야후 파이낸스(비트코인)",
-     "url": "https://finance.yahoo.com/quote/BTC-USD/"
+     "name": "CNBC 마감 라이브(트럼프·연준)",
+     "url": "https://www.cnbc.com/2026/12/27/stock-market-today-live-updates.html"
     },
     {
-     "name": "CNBC(12/24 코인)",
-     "url": "https://www.cnbc.com/2026/12/23/stock-market-today-live-updates.html"
-    }
-   ]
-  },
-  {
-   "time": "12/26 06:00",
-   "tag": "일정",
-   "title": "28일(월) 미국 증시 재개 — 메가스피드 싱가포르 기소, 산타 랠리 구간 이어져",
-   "body": "미국 증시는 28일(월) 다시 엽니다. 이날 싱가포르는 엔비디아와 협력해 온 클라우드 업체 메가스피드를 범죄수익 관련 혐의로 기소할 예정이라는 보도가 나와 엔비디아 관련 소식에 관심이 쏠립니다. 24일 시작된 '산타 랠리' 구간(연말 5거래일+새해 2거래일)은 새해 첫 이틀까지 이어집니다. S&P500은 1969년 이후 이 구간에 평균 1.2% 올랐지만 최근 3년은 연속으로 오르지 못했습니다.",
-   "reactions": [
-    {
-     "label": "28일(월)",
-     "pct": null,
-     "text": "미국 증시 재개"
+     "name": "마켓워치(트럼프·연준)",
+     "url": "https://www.marketwatch.com/story/trump-calls-the-fed-americas-biggest-enemy-heres-why-and-why-he-cant-stop-rate-hikes-4ae8f598"
     },
     {
-     "label": "산타 랠리 평균",
-     "pct": null,
-     "text": "+1.2%(1969년 이후)"
-    }
-   ],
-   "sources": [
-    {
-     "name": "CNBC(12/24)",
-     "url": "https://www.cnbc.com/2026/12/23/stock-market-today-live-updates.html"
-    },
-    {
-     "name": "Reuters",
-     "url": "https://www.reuters.com/world/trump-sign-chip-export-controls-into-law-soon-nbc-news-reports-2026-12-24/"
-    }
-   ]
-  },
-  {
-   "time": "12/24 뉴욕장",
-   "tag": "주간 정리",
-   "title": "이번 주 에너지 +3.9%·통신 +3.8% 강세, 정보기술 +0.6% 최하위",
-   "body": "성탄절이 낀 이번 주 S&P500은 약 2% 올랐습니다. 업종별로는 에너지(+3.9%)·통신(+3.8%)·산업재(+2.7%)가 앞섰고, 반도체 수출통제법 소식에 흔들린 정보기술은 0.6% 오르는 데 그쳐 11개 업종 가운데 가장 약했습니다. 사이버보안 ETF들은 이번 주 여러 차례 사상 최고치를 썼고, 글로벌X 사이버보안 ETF(BUG)는 올해 두 배 넘게 올랐습니다. 10년물 국채금리는 5.03%로 한 주를 마쳤습니다.",
-   "reactions": [
-    {
-     "label": "에너지 주간",
-     "pct": null,
-     "text": "+3.9%"
-    },
-    {
-     "label": "통신 주간",
-     "pct": null,
-     "text": "+3.8%"
-    },
-    {
-     "label": "정보기술 주간",
-     "pct": null,
-     "text": "+0.6%"
-    },
-    {
-     "label": "미 10년물",
-     "pct": null,
-     "text": "5.03%"
-    }
-   ],
-   "sources": [
-    {
-     "name": "CNBC(12/24)",
-     "url": "https://www.cnbc.com/2026/12/23/stock-market-today-live-updates.html"
-    },
-    {
-     "name": "야후 파이낸스(10년물)",
-     "url": "https://finance.yahoo.com/quote/%5ETNX/"
+     "name": "로이터(디트로이트뉴스 게재)",
+     "url": "https://www.detroitnews.com/story/business/2026/12/28/wall-street-drops-on-china-bill-jitters-cuba-strikes-chipmakers-fall/93396183007/"
     }
    ]
   }
