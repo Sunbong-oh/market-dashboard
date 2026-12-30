@@ -1,51 +1,47 @@
 {
- "date": "2026-12-30",
- "updated": "2026-12-30 06:08 KST",
+ "date": "2026-12-31",
+ "updated": "2026-12-31 06:08 KST",
  "items": [
   {
-   "time": "12/29 뉴욕장",
+   "time": "12/30 뉴욕장",
    "tag": "시장",
-   "title": "나스닥 -0.61%·S&P500 -0.34% 이틀째 하락 — 10년물 5.1% 터치·AI 반도체 약세, 필라델피아 반도체 -1.94%",
-   "body": "29일(화) 미국 증시는 이틀 연속 내렸습니다. 미국 10년물 국채금리가 장중 5.10%까지 올라 이달 4일 이후 가장 높아진 데다, 대중국 칩 수출통제법 발효를 앞두고 반도체주가 약했고, 구글 제미나이 AI 코드 도난 소식에 알파벳도 내렸습니다. 다우는 0.05% 내린 50,455.94, S&P500은 0.34% 내린 7,393.40, 나스닥은 0.61% 내린 24,936.33으로 마쳤습니다. S&P500 11개 업종 가운데 에너지 등 2개만 올랐고, 산타랠리 기대는 약해졌다는 평가가 나왔습니다. 미국 증시는 새해 첫날인 1월 1일(금) 쉽니다.",
+   "title": "다우 -0.98% 5만선 아래로, S&P500 -0.84%·나스닥 -0.83% 사흘째 하락 — 매파 의사록·기술주 약세",
+   "body": "30일(수) 미국 증시는 사흘 연속 내렸습니다. 장 초반 소폭 올랐지만 엔비디아·메타 등 대형 기술주가 밀렸고, 오후 2시 공개된 연준 12월 의사록에서 '거의 모든 위원이 추가 금리 인상이 적절하다'고 본 것으로 나오자 낙폭이 커졌습니다. 다우는 0.98% 내린 49,962.51로 5만선을 내줬고, S&P500은 0.84% 내린 7,331.44, 나스닥은 0.83% 내린 24,729.82로 마쳤습니다. S&P500은 12월 상승분을 모두 반납해 이달 들어 0.5% 하락으로 돌아섰고, 이대로 끝나면 2011년 9월 이후 처음으로 4개월 연속 하락입니다. 변동성 지수(VIX)는 8% 넘게 올랐습니다.",
    "reactions": [
     {
      "label": "다우",
-     "pct": -0.05,
-     "text": "50,455.94"
+     "pct": -0.98,
+     "text": "49,962.51"
     },
     {
      "label": "S&P500",
-     "pct": -0.34,
-     "text": "7,393.40"
+     "pct": -0.84,
+     "text": "7,331.44"
     },
     {
      "label": "나스닥",
-     "pct": -0.61,
-     "text": "24,936.33"
+     "pct": -0.83,
+     "text": "24,729.82"
     },
     {
      "label": "필라델피아 반도체",
-     "pct": -1.94,
-     "text": "9,634.80"
+     "pct": -1.49,
+     "text": "9,491.35"
     },
     {
      "label": "VIX",
-     "pct": 0.84,
-     "text": "15.56"
+     "pct": 8.17,
+     "text": "16.82"
     }
    ],
    "sources": [
     {
      "name": "CNBC 마감 라이브",
-     "url": "https://www.cnbc.com/2026/12/28/stock-market-today-live-updates.html"
+     "url": "https://www.cnbc.com/2026/12/29/stock-market-today-live-updates.html"
     },
     {
      "name": "로이터(LSE 게재)",
-     "url": "https://www.lse.co.uk/news/us-stocks-wall-st-eases-as-ai-worries-rising-yields-spur-caution-sqx8vvqzb91pf4k.html"
-    },
-    {
-     "name": "AP(WJBF 게재)",
-     "url": "https://www.wjbf.com/business/ap-business/ap-asian-shares-advance-despite-losses-in-u-s-technology-stocks-after-strikes-on-cuba/"
+     "url": "https://www.lse.co.uk/news/global-markets-world-shares-stay-down-after-fed-minutes-oil-drops-as-us-inventories-rise-amlrb9t4t4od5ha.html"
     },
     {
      "name": "야후 파이낸스 종가",
@@ -54,254 +50,293 @@
    ]
   },
   {
-   "time": "12/29 뉴욕",
+   "time": "12/31 04:00",
    "tag": "금리·연준",
-   "title": "미국 10년물 장중 5.10% — 12월 4일 이후 최고, 30일 연준 의사록 앞두고 긴장",
-   "body": "미국 장기 국채금리가 다시 올랐습니다. 10년물 금리는 장중 5.10%까지 올라 이달 4일 이후 가장 높았고, 전날보다 약 3bp 오른 5.06%대에서 마쳤습니다. 연준은 올해 두 차례 0.25%포인트씩 금리를 올렸고, 30일(수) 공개되는 12월 회의 의사록에서 추가 인상 신호가 나올지 시장이 주목하고 있습니다. 금리가 오르면 미래 이익을 당겨 와 평가받는 기술주에 부담이 커져, 빚을 내 짓는 AI 인프라 투자에 대한 의문도 함께 커졌다는 분석입니다. 3Fourteen 리서치는 연준의 '매파 정점'이 아직 최소 한 분기 남았다고 봤습니다.",
+   "title": "연준 12월 의사록 \"거의 모두 추가 인상 적절\" — 일부는 0.5%p 인상도 거론",
+   "body": "연준이 30일 공개한 12월 8~9일 회의 의사록에 따르면 '거의 모든 참석자'가 물가 위험이 높고 위쪽으로 기울어 있다고 봤고, 앞으로 추가 금리 인상이 적절할 것이라고 판단했습니다. 두 명은 이번 회의에서 0.5%포인트 인상도 일리가 있다고 봤지만 0.25%포인트에 동의했습니다. 연준은 이날 회의에서 만장일치로 금리를 0.25%포인트 올렸고, 위원 전망 중간값은 내년 두 차례 추가 인상, 19명 중 8명은 세 차례 인상이었습니다. 의사록이 예상대로 매파적이어서 10년물 금리는 오히려 1bp 남짓 내린 5.05%대에 머물렀지만, 주식은 오후에 낙폭을 키웠습니다.",
    "reactions": [
     {
      "label": "미국 10년물",
      "pct": null,
-     "text": "5.064%, +2.8bp (장중 5.10%)"
+     "text": "5.056%, -0.8bp"
     },
     {
-     "label": "미국 13주물",
+     "label": "미국 2년물",
      "pct": null,
-     "text": "4.325%"
+     "text": "약 4.85%"
     },
     {
-     "label": "나스닥",
-     "pct": -0.61,
-     "text": "금리 부담"
+     "label": "S&P500",
+     "pct": -0.84,
+     "text": "의사록 뒤 낙폭 확대"
     }
    ],
    "sources": [
     {
+     "name": "CNBC(연준 의사록)",
+     "url": "https://www.cnbc.com/2026/12/29/stock-market-today-live-updates.html"
+    },
+    {
      "name": "로이터(LSE 게재)",
-     "url": "https://www.lse.co.uk/news/us-stocks-wall-st-eases-as-ai-worries-rising-yields-spur-caution-sqx8vvqzb91pf4k.html"
+     "url": "https://www.lse.co.uk/news/global-markets-world-shares-stay-down-after-fed-minutes-oil-drops-as-us-inventories-rise-amlrb9t4t4od5ha.html"
     },
     {
-     "name": "AP(WJBF 게재)",
-     "url": "https://www.wjbf.com/business/ap-business/ap-asian-shares-advance-despite-losses-in-u-s-technology-stocks-after-strikes-on-cuba/"
-    },
-    {
-     "name": "CNBC 마감 라이브(금리)",
-     "url": "https://www.cnbc.com/2026/12/28/stock-market-today-live-updates.html"
+     "name": "다우존스 헤드라인(모닝스타)",
+     "url": "https://morningstar.com/news/dow-jones/202612303927/dow-jones-top-markets-headlines-at-3-pm-et-fed-officials-worried-this-month-that-inflation-progress-has-stalled-stocks"
     }
    ]
   },
   {
-   "time": "12/29 뉴욕장",
-   "tag": "AI·반도체",
-   "title": "마이크론 -4.5%·아스테라랩스 -5.3% — 칩 수출통제법 발효 앞두고 반도체 이틀째 약세",
-   "body": "트럼프 대통령이 서명 없이 법으로 두기로 한 대중국 첨단 칩 수출통제법이 발효를 앞두면서 반도체주가 이틀째 밀렸습니다. 마이크론이 4.54%, AI 데이터센터 연결칩 업체 아스테라랩스가 5.31% 내렸고, 엔비디아(-1.23%)·브로드컴(-1.52%)·AMD(-1.48%)·인텔(-1.61%)도 약세였습니다. 엔비디아는 젠슨 황 CEO 관련 논란 이후 10월 고점 대비 약 25% 내려 있습니다. 반도체 하락에 S&P500 정보기술 업종은 0.7% 내렸습니다.",
+   "time": "12/30 뉴욕 09:45·10:30",
+   "tag": "경제지표",
+   "title": "시카고 PMI 53.9로 예상 밑돌아(8월 이후 최저) — 원유 재고 500만배럴 깜짝 증가",
+   "rows": [
+    {
+     "label": "시카고 PMI(12월)",
+     "actual": "53.9",
+     "forecast": "56.2~56.6",
+     "previous": "57.4"
+    },
+    {
+     "label": "EIA 원유 재고(주간)",
+     "actual": "+496만배럴",
+     "forecast": "-90만~-210만배럴",
+     "previous": "+83만배럴"
+    },
+    {
+     "label": "EIA 휘발유 재고",
+     "actual": "-46만배럴",
+     "forecast": "+330만배럴",
+     "previous": "+88만배럴"
+    }
+   ],
+   "note": "시카고 PMI는 50을 넘어 확장은 이어졌지만 3.5포인트 떨어졌고, 원유 재고가 줄 것이란 예상과 달리 늘어 유가를 끌어내림.",
    "reactions": [
     {
-     "label": "마이크론",
-     "pct": -4.54,
-     "text": "712.35달러"
+     "label": "시카고 PMI",
+     "pct": null,
+     "text": "57.4 → 53.9"
     },
     {
-     "label": "아스테라랩스",
-     "pct": -5.31,
-     "text": "197.75달러"
-    },
-    {
-     "label": "엔비디아",
-     "pct": -1.23,
-     "text": "140.11달러"
-    },
-    {
-     "label": "브로드컴",
-     "pct": -1.52,
-     "text": "397.98달러"
-    },
-    {
-     "label": "필라델피아 반도체",
-     "pct": -1.94,
-     "text": "9,634.80"
+     "label": "WTI",
+     "pct": -3.27,
+     "text": "76.35달러"
     }
    ],
    "sources": [
     {
-     "name": "AP(WJBF 게재)",
-     "url": "https://www.wjbf.com/business/ap-business/ap-asian-shares-advance-despite-losses-in-u-s-technology-stocks-after-strikes-on-cuba/"
+     "name": "인베스팅닷컴 경제 캘린더",
+     "url": "https://www.investing.com/economic-calendar/"
     },
     {
-     "name": "로이터(LSE 게재)",
-     "url": "https://www.lse.co.uk/news/us-stocks-wall-st-eases-as-ai-worries-rising-yields-spur-caution-sqx8vvqzb91pf4k.html"
+     "name": "다우존스 헤드라인(모닝스타)",
+     "url": "https://morningstar.com/news/dow-jones/202612303927/dow-jones-top-markets-headlines-at-3-pm-et-fed-officials-worried-this-month-that-inflation-progress-has-stalled-stocks"
     },
     {
-     "name": "CNBC 마감 라이브(반도체)",
-     "url": "https://www.cnbc.com/2026/12/28/stock-market-today-live-updates.html"
+     "name": "AP(GSM 게재)",
+     "url": "https://gsmglobalnews.com/article/d20261230-sub16410-stocksdec301.html"
     }
    ]
   },
   {
-   "time": "12/29",
-   "tag": "빅테크·보안",
-   "title": "구글 \"제미나이 AI 모델 2종 코드 도난\" — 알파벳 -1.6%, 사이버보안주 오크타 +5%",
-   "body": "구글은 크리스마스 연휴에 해커가 널리 쓰이는 제미나이 AI 모델 2종의 코드 사본을 훔쳐 갔다고 밝혔습니다. 이 소식에 알파벳은 1.59% 내려 다우 지수를 가장 많이 끌어내렸습니다. 코인베이스가 성탄절 해킹으로 약 8,600만달러를 잃었다고 확인한 데 이어 해킹 소식이 잇따르자, 보안 업체로 돈이 몰렸습니다. 오크타가 4.99%, 크라우드스트라이크가 1.48% 올랐고 사이버보안 ETF(BUG)는 2.31% 올라 52주 신고가를 새로 썼습니다. 코인베이스는 BTIG가 목표주가를 240달러에서 170달러로 낮춘 뒤 1.71% 내렸습니다.",
-   "reactions": [
-    {
-     "label": "알파벳",
-     "pct": -1.59,
-     "text": "285.55달러"
-    },
-    {
-     "label": "오크타",
-     "pct": 4.99,
-     "text": "242.50달러"
-    },
-    {
-     "label": "사이버보안 ETF(BUG)",
-     "pct": 2.31,
-     "text": "52주 신고가"
-    },
-    {
-     "label": "코인베이스",
-     "pct": -1.71,
-     "text": "96.40달러"
-    }
-   ],
-   "sources": [
-    {
-     "name": "로이터(LSE 게재)",
-     "url": "https://www.lse.co.uk/news/us-stocks-wall-st-eases-as-ai-worries-rising-yields-spur-caution-sqx8vvqzb91pf4k.html"
-    },
-    {
-     "name": "CNBC 마감 라이브(보안주·코인베이스)",
-     "url": "https://www.cnbc.com/2026/12/28/stock-market-today-live-updates.html"
-    },
-    {
-     "name": "AP(WJBF 게재)",
-     "url": "https://www.wjbf.com/business/ap-business/ap-asian-shares-advance-despite-losses-in-u-s-technology-stocks-after-strikes-on-cuba/"
-    }
-   ]
-  },
-  {
-   "time": "12/28~29",
+   "time": "12/30 뉴욕",
    "tag": "유가·지정학",
-   "title": "호르무즈 해협 유조선 공격에도 WTI -1.4%·브렌트 -1.2% — 쿠바는 미국과 단교",
-   "body": "28일 오만 인근 호르무즈 해협을 지나던 유조선 2척이 공격을 받는 등 중동 해상 공격이 다시 나왔지만, 국제유가는 오히려 내렸습니다. 서부텍사스유(WTI)는 1.39% 내린 78.78달러, 브렌트유는 1% 남짓 내린 87달러 안팎에서 마쳤습니다. 미국의 아바나 공습 뒤 쿠바는 28일 미국과 외교 관계를 끊었지만, 군사 보복이 없고 쿠바의 세계 교역 비중이 작아 사태가 커지지 않을 것이란 안도감이 있었습니다. 다만 크루즈·항공 등 여행주는 이틀째 약했고(노르웨이지안 크루즈 -1.62%), 에너지 업종은 1.3% 올랐습니다. 금은 1.33% 내렸습니다.",
+   "title": "WTI -3.3% 76달러·브렌트 -3% — 미국 원유 재고 증가, 후티의 사우디 공격에도 하락",
+   "body": "미국 원유 재고가 줄 것이란 예상과 달리 약 500만배럴 늘었다는 정부 발표에 국제유가가 3% 넘게 내렸습니다. 서부텍사스유(WTI)는 3.27% 내린 76.35달러, 브렌트유도 3% 가까이 내렸습니다. 예멘 후티 반군이 사우디아라비아 에너지 시설을 공격했다는 보도와 호르무즈 해협 해상 위험도 있었지만 공급 과잉 걱정이 더 컸습니다. 다만 유가는 올해 미국·이스라엘의 이란 공격 여파로 2021년 이후 가장 큰 연간 상승을 앞두고 있습니다. 금은 0.89% 내렸고, 올해 18% 넘게 떨어져 2013년 이후 최악의 해가 될 전망입니다.",
    "reactions": [
     {
      "label": "WTI",
-     "pct": -1.39,
-     "text": "78.78달러"
+     "pct": -3.27,
+     "text": "76.35달러"
     },
     {
      "label": "브렌트유",
-     "pct": -1.17,
-     "text": "86.96달러"
-    },
-    {
-     "label": "에너지 ETF(XLE)",
-     "pct": 1.32,
-     "text": "63.12달러"
+     "pct": null,
+     "text": "약 -3% (월물 교체로 기준 차이)"
     },
     {
      "label": "금",
-     "pct": -1.33,
-     "text": "3,555.2달러"
+     "pct": -0.89,
+     "text": "3,532.4달러"
+    },
+    {
+     "label": "에너지 ETF(XLE)",
+     "pct": -0.7,
+     "text": "62.67달러"
     }
    ],
    "sources": [
     {
      "name": "로이터(LSE 게재)",
-     "url": "https://www.lse.co.uk/news/us-stocks-wall-st-eases-as-ai-worries-rising-yields-spur-caution-sqx8vvqzb91pf4k.html"
+     "url": "https://www.lse.co.uk/news/global-markets-world-shares-stay-down-after-fed-minutes-oil-drops-as-us-inventories-rise-amlrb9t4t4od5ha.html"
     },
     {
-     "name": "AP(WJBF 게재)",
-     "url": "https://www.wjbf.com/business/ap-business/ap-asian-shares-advance-despite-losses-in-u-s-technology-stocks-after-strikes-on-cuba/"
+     "name": "다우존스 헤드라인(모닝스타)",
+     "url": "https://morningstar.com/news/dow-jones/202612303927/dow-jones-top-markets-headlines-at-3-pm-et-fed-officials-worried-this-month-that-inflation-progress-has-stalled-stocks"
     },
     {
-     "name": "야후 파이낸스(CL=F·BZ=F)",
-     "url": "https://finance.yahoo.com/quote/CL%3DF/"
+     "name": "CNBC 마감 라이브(금)",
+     "url": "https://www.cnbc.com/2026/12/29/stock-market-today-live-updates.html"
     }
    ]
   },
   {
-   "time": "12/29 뉴욕장",
-   "tag": "급등락",
-   "title": "아이온큐 +8.5% S&P 미드캡400 편입, 모더나 +6.9% — 넷플릭스 -2.4%",
-   "body": "양자컴퓨터 기업 아이온큐는 1월 4일부터 S&P 미드캡400 지수에 들어간다는 소식에 8.52% 올랐습니다. 모더나는 6.89% 올라 S&P500 종목 가운데 가장 많이 올랐습니다. 반면 넷플릭스는 대형 기술주 약세 속에 2.43% 내렸습니다. S&P500 종목의 약 68%가 내릴 만큼 하락이 넓게 퍼졌고, 뉴욕증권거래소와 나스닥 모두 내린 종목이 오른 종목보다 1.9배 많았습니다.",
+   "time": "12/30 뉴욕장",
+   "tag": "AI·반도체",
+   "title": "엔비디아 -2.5%·코어위브 -4.7%·아이렌 -7.7% — AI 인프라 '네오클라우드' 급락",
+   "body": "AI 투자 수익에 대한 의문과 금리 부담이 겹치며 AI 관련주가 약했습니다. 엔비디아는 2.46%, 메타는 2.34%, 마이크론은 1.98% 내렸고 필라델피아 반도체지수는 1.49% 떨어졌습니다. 특히 엔비디아 칩을 빌려주는 이른바 '네오클라우드' 업체들이 크게 밀려 코어위브가 4.68%, 아이렌이 7.65%, 네비우스가 3.19% 내렸고, 관련 ETF(NCLD)는 5% 넘게 빠졌습니다. 대중국 칩 수출통제법을 둘러싼 미중 기술 갈등도 부담으로 남아 있습니다.",
    "reactions": [
     {
-     "label": "아이온큐",
-     "pct": 8.52,
-     "text": "32.09달러"
+     "label": "엔비디아",
+     "pct": -2.46,
+     "text": "136.67달러"
     },
     {
-     "label": "모더나",
-     "pct": 6.89,
-     "text": "251.00달러"
+     "label": "코어위브",
+     "pct": -4.68,
+     "text": "53.82달러"
     },
     {
-     "label": "넷플릭스",
-     "pct": -2.43,
-     "text": "63.03달러"
+     "label": "아이렌",
+     "pct": -7.65,
+     "text": "13.04달러"
     },
     {
-     "label": "오라클",
-     "pct": -2.08,
-     "text": "115.26달러"
+     "label": "마이크론",
+     "pct": -1.98,
+     "text": "698.22달러"
     }
    ],
    "sources": [
     {
-     "name": "AP(WJBF 게재)",
-     "url": "https://www.wjbf.com/business/ap-business/ap-asian-shares-advance-despite-losses-in-u-s-technology-stocks-after-strikes-on-cuba/"
+     "name": "CNBC 마감 라이브(네오클라우드)",
+     "url": "https://www.cnbc.com/2026/12/29/stock-market-today-live-updates.html"
     },
     {
      "name": "로이터(LSE 게재)",
-     "url": "https://www.lse.co.uk/news/us-stocks-wall-st-eases-as-ai-worries-rising-yields-spur-caution-sqx8vvqzb91pf4k.html"
+     "url": "https://www.lse.co.uk/news/global-markets-world-shares-stay-down-after-fed-minutes-oil-drops-as-us-inventories-rise-amlrb9t4t4od5ha.html"
     },
     {
-     "name": "CNBC 마감 라이브",
-     "url": "https://www.cnbc.com/2026/12/28/stock-market-today-live-updates.html"
+     "name": "야후 파이낸스 종가",
+     "url": "https://finance.yahoo.com/quote/NVDA/"
     }
    ]
   },
   {
-   "time": "12/30 06:00",
+   "time": "12/30 뉴욕장",
+   "tag": "보안",
+   "title": "구글 해킹 여파로 사이버보안주 이틀째 강세 — 클라우드플레어 +4.9%·오크타 +4.8%",
+   "body": "구글이 제미나이 AI 모델 코드를 해커에게 도난당했다고 밝힌 뒤, AI 도구를 이용한 해킹이 늘고 있다는 걱정에 보안 업체로 돈이 몰렸습니다. 클라우드플레어가 4.90%, 오크타가 4.76%, 크라우드스트라이크가 3.41%, 포티넷이 3.27%, 팔로알토가 3.00% 올랐고, 사이버보안 ETF(BUG·HACK·CIBR)는 사상 최고치를 새로 썼습니다. 골드만삭스는 '진짜 위기가 쌓이고 있을 가능성을 생각하지 않을 수 없다'고 했습니다. 해킹을 당한 알파벳은 1.23% 더 내렸습니다.",
+   "reactions": [
+    {
+     "label": "클라우드플레어",
+     "pct": 4.9,
+     "text": "417.02달러"
+    },
+    {
+     "label": "오크타",
+     "pct": 4.76,
+     "text": "254.05달러"
+    },
+    {
+     "label": "크라우드스트라이크",
+     "pct": 3.41,
+     "text": "272.10달러"
+    },
+    {
+     "label": "알파벳",
+     "pct": -1.23,
+     "text": "282.05달러"
+    }
+   ],
+   "sources": [
+    {
+     "name": "CNBC 마감 라이브(보안 ETF)",
+     "url": "https://www.cnbc.com/2026/12/29/stock-market-today-live-updates.html"
+    },
+    {
+     "name": "로이터(LSE 게재)",
+     "url": "https://www.lse.co.uk/news/global-markets-world-shares-stay-down-after-fed-minutes-oil-drops-as-us-inventories-rise-amlrb9t4t4od5ha.html"
+    }
+   ]
+  },
+  {
+   "time": "12/30",
+   "tag": "급등락",
+   "title": "\"스페이스X, 앤트로픽 AI로 그록 훈련\" NYT 보도 — 스페이스X -2.3%, 스냅 +5.7%",
+   "body": "뉴욕타임스는 스페이스X 엔지니어들이 앤트로픽의 AI 모델을 몰래 이용해 일론 머스크의 챗봇 그록을 훈련시킨 사실이 드러나, 스페이스X와 테슬라 직원들의 앤트로픽 모델 사용이 막혔다고 보도했습니다. 이 소식에 스페이스X 주가는 2.27% 내린 151달러로 마쳤고, 테슬라는 0.86% 올랐습니다. 스냅은 청소년 이용 문제로 주 검사장들과 최대 5억달러 합의를 공개한 뒤 5.73% 올랐습니다. 아이온큐는 S&P 미드캡400 편입을 앞두고 5.87% 더 올랐습니다.",
+   "reactions": [
+    {
+     "label": "스페이스X",
+     "pct": -2.27,
+     "text": "151.00달러"
+    },
+    {
+     "label": "스냅",
+     "pct": 5.73,
+     "text": "5.90달러"
+    },
+    {
+     "label": "아이온큐",
+     "pct": 5.87,
+     "text": "33.93달러"
+    },
+    {
+     "label": "메타",
+     "pct": -2.34,
+     "text": "705.19달러"
+    }
+   ],
+   "sources": [
+    {
+     "name": "CNBC 마감 라이브(스페이스X·스냅)",
+     "url": "https://www.cnbc.com/2026/12/29/stock-market-today-live-updates.html"
+    },
+    {
+     "name": "다우존스 헤드라인(모닝스타)",
+     "url": "https://morningstar.com/news/dow-jones/202612303927/dow-jones-top-markets-headlines-at-3-pm-et-fed-officials-worried-this-month-that-inflation-progress-has-stalled-stocks"
+    }
+   ]
+  },
+  {
+   "time": "12/31 06:00",
    "tag": "달러·비트코인",
-   "title": "달러지수 +0.36% 106.79 이틀째 강세 — 비트코인 -1.9% 4만8천달러, 엔·달러 162.7엔",
-   "body": "미국 국채금리가 오르고 쿠바 공습 뒤 안전자산 수요가 이어지면서 달러가 이틀째 강했습니다. 달러지수는 0.36% 오른 106.79, 엔·달러 환율은 162.7엔 근처였습니다. 비트코인은 1.91% 내린 4만8천달러 안팎으로, 코인베이스 해킹 여파와 위험자산 회피 분위기가 겹쳤습니다. 원·달러 환율(역외)은 1,332원 근처에서 거의 변하지 않았습니다.",
+   "title": "달러지수 106.98 — 2025년 3월 이후 최고, 올해 9% 가까이 올라 2015년 이후 최대 상승",
+   "body": "연준이 내년에도 금리를 더 올릴 것이란 전망에 달러가 강세를 이어 갔습니다. 달러지수는 0.16% 오른 106.98로 장중 2025년 3월 이후 가장 높았고, 이달 2% 넘게, 올해 9% 가까이 올라 2015년 이후 가장 큰 연간 상승을 앞두고 있습니다. 엔·달러 환율은 162.4엔으로 소폭 내렸고, 역외 원·달러 환율은 1,335원 근처로 올랐습니다. 비트코인은 0.34% 오른 4만8천달러 안팎이었습니다.",
    "reactions": [
     {
      "label": "달러지수",
-     "pct": 0.36,
-     "text": "106.79"
+     "pct": 0.16,
+     "text": "106.98"
     },
     {
      "label": "엔·달러",
-     "pct": 0.5,
-     "text": "162.72엔"
-    },
-    {
-     "label": "비트코인",
-     "pct": -1.91,
-     "text": "약 48,000달러"
+     "pct": -0.19,
+     "text": "162.38엔"
     },
     {
      "label": "원·달러",
-     "pct": -0.07,
-     "text": "1,332원"
+     "pct": 0.3,
+     "text": "1,335원"
+    },
+    {
+     "label": "비트코인",
+     "pct": 0.34,
+     "text": "약 48,200달러"
     }
    ],
    "sources": [
     {
-     "name": "야후 파이낸스(DX-Y.NYB·BTC-USD)",
-     "url": "https://finance.yahoo.com/quote/DX-Y.NYB/"
-    },
-    {
-     "name": "CNBC 마감 라이브",
-     "url": "https://www.cnbc.com/2026/12/28/stock-market-today-live-updates.html"
+     "name": "CNBC 라이브(달러지수)",
+     "url": "https://www.cnbc.com/2026/12/29/stock-market-today-live-updates.html"
     },
     {
      "name": "로이터(LSE 게재)",
-     "url": "https://www.lse.co.uk/news/us-stocks-wall-st-eases-as-ai-worries-rising-yields-spur-caution-sqx8vvqzb91pf4k.html"
+     "url": "https://www.lse.co.uk/news/global-markets-world-shares-stay-down-after-fed-minutes-oil-drops-as-us-inventories-rise-amlrb9t4t4od5ha.html"
+    },
+    {
+     "name": "야후 파이낸스(DX-Y.NYB)",
+     "url": "https://finance.yahoo.com/quote/DX-Y.NYB/"
     }
    ]
   }
