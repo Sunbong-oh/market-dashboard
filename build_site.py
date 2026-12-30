@@ -1170,110 +1170,15 @@ LIVE_HOME_JS = """<script>
  function pre(){var k=kst();return !!day&&k.wd>0&&k.wd<6&&k.d>day&&(k.hm<'08:10'||(!got&&k.hm<='16:10'))}
  function early(){var k=kst();return !!day&&k.wd>0&&k.wd<6&&k.d>day&&k.hm<'08:10'}  /* 08:10 전: 전 거래일 장마감 자료를 보여 줄 시간 */
  function md(d){var dt=new Date(Date.UTC(+d.slice(0,4),+d.slice(4,6)-1,+d.slice(6,8)));return (+d.slice(4,6))+'/'+(+d.slice(6,8))+'('+WD[dt.getUTCDay()]+')'}
- /* 휴가 고지(2026-12-24 요청, 2026-12-28 보완): 12/28(월)~12/30(수) 회사 PC가 꺼져 KB 수집이 없다.
-    그래도 칸을 전부 닫지 않는다 — 전일 장마감 자료는 날짜를 밝혀 그대로 보여 주고, 네이버 오늘 자료가 있으면
-    네이버 대체 장중 수급을 띄운다(사용자 지시 2026-12-28: 장중수급 자체는 제공 가능하니 전부 닫지 말 것).
-    다음 개장일부터는 안내가 저절로 사라진다(날짜 조건만 있다) */
- var VAC0='20261228',VAC1='20261230',vnote=null;
- function inVac(){var k=kst();return k.d>=VAC0&&k.d<=VAC1&&k.wd>0&&k.wd<6}
- function vacPaint(){var k=kst(),on=k.d<=VAC1&&(k.d<VAC0||inVac());
-  if(!on){if(vnote){vnote.remove();vnote=null}return}
-  if(!vnote){vnote=document.createElement('div');vnote.className='panel';vnote.style.cssText='background:#FBE7B0;color:#3D3A35;border:1px solid #F2A900;padding:12px 14px;line-height:1.7;font-size:14px;margin-bottom:10px';sec.querySelector('.sec-h').insertAdjacentElement('afterend',vnote)}
-  vnote.innerHTML=inVac()?'🏖️ <b>휴가 중 · 회사 PC가 꺼져 있어 KB 실시간 수급(외국인 선물 차트)은 제공하지 않아요.</b><br>대신 네이버 기준 장중 수급(오늘 자료가 있을 때)과 전일 장마감 자료를 아래에 보여 드려요. 12/30(수)까지 쉬고 다음 개장일부터 KB로 다시 보여 드려요.'
-   :'🏖️ <b>안내 · 다음 주 월~수(12/28~12/30)는 휴가로 KB 실시간 수급(외국인 선물 차트)을 제공하지 않아요.</b><br>그 기간에는 네이버 기준 장중 수급과 전일 장마감 자료를 보여 드려요.'}
- /* 네이버 대체 장중 수급: KB 오늘 자료(got)가 없을 때만, 네이버 자료가 오늘 것일 때만 띄운다.
-    자료는 kb-market-report naver-flow(GitHub 서버)가 naver-live/naver.json 에 1분마다 올린다.
-    금융투자·콜/풋옵션 투자자별은 네이버가 안 줘서 빠졌음을 적는다 */
- var NV_SRC=['https://raw.githubusercontent.com/Sunbong-oh/kb-market-report/naver-live/naver.json',
-             'https://api.github.com/repos/Sunbong-oh/kb-market-report/contents/naver.json?ref=naver-live'],
-     nvBox=null,nvTh=null,nvAt=0,nvOk=false,nvHasTh=false;
- function nvGet(i,cb){i=i||0;if(i>=NV_SRC.length)return cb(null);var x=new XMLHttpRequest();
-  x.open('GET',NV_SRC[i]+(i?'':'?t='+Date.now()));if(i)x.setRequestHeader('Accept','application/vnd.github.raw');
-  x.onload=function(){if(x.status!==200)return nvGet(i+1,cb);try{cb(JSON.parse(x.responseText))}catch(e){nvGet(i+1,cb)}};
-  x.onerror=function(){nvGet(i+1,cb)};x.send()}
- function nvRows(o,keys,scale){return keys.filter(function(k){return o&&o[k]!=null}).map(function(k){var v=o[k],w=Math.min(1,Math.abs(v)/scale)*50;
-  return '<div style="display:grid;grid-template-columns:64px 1fr 104px;align-items:center;gap:8px;padding:4px 0;font-size:14px;font-weight:700"><span>'+k+'</span>'+
-   '<div style="position:relative;height:14px;background:#f1f3f6;border-radius:7px"><i style="position:absolute;top:0;bottom:0;border-radius:4px;'+(v>=0?'left:50%;background:#e03131':'right:50%;background:#2f6fdb')+';width:'+w.toFixed(1)+'%"></i></div>'+
-   '<span style="text-align:right;font-size:16px;font-weight:800;color:'+(v>0?'#e03131':v<0?'#2f6fdb':'inherit')+'">'+(v>0?'+':v<0?'-':'')+Math.round(Math.abs(v)).toLocaleString('ko-KR')+'</span></div>'}).join('')}
- function nvEsc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
- function nvCol(v){return v>0?'#e03131':v<0?'#1c7ed6':'#495057'}
- function nvPct(v){return v==null?'-':(v>0?'+':'')+Number(v).toFixed(2)+'%'}
- /* 오늘의 강세 테마(네이버 금융 테마 등락률 상위 + 이슈 테마): kb-market-report naver_flow.py 가 오늘 날짜로 올린
-    themes_date === 오늘 · themes 일 때만 보인다. 어제 테마를 오늘 것처럼 보이지 않도록 날짜를 꼭 맞춘다 */
- function nvThemeHtml(j){var T=j.themes||[],I=j.issues||[],h='';
-  h+='<div style="display:flex;align-items:baseline;gap:8px;flex-wrap:wrap"><b style="font-size:16px">🔥 오늘의 강세 테마</b>'+
-   '<span style="color:var(--muted);font-size:13px">'+nvEsc(j.themes_time||j.time||'')+' 기준 · 네이버 금융 테마 · 등락률 상위</span></div>';
-  I.forEach(function(g){h+='<div style="background:rgba(243,152,0,.12);border-radius:8px;padding:8px 10px;margin-top:8px">'+
-   '<div style="display:flex;justify-content:space-between;gap:8px;align-items:baseline"><b>🔥 '+nvEsc(g.name)+
-   ' <span style="font-size:11px;font-weight:800;color:#fff;background:#F39800;padding:1px 6px;border-radius:6px;vertical-align:1px">이슈</span></b>'+
-   '<span style="font-size:17px;font-weight:800;color:'+nvCol(g.change_pct)+'">'+nvPct(g.change_pct)+'</span></div>'+
-   '<div style="font-size:13px;margin-top:3px">'+(g.stocks||[]).map(function(s){return '<b>'+nvEsc(s.name)+'</b> <span style="color:'+nvCol(s.change_pct)+';font-weight:700">'+nvPct(s.change_pct)+'</span>'}).join(', ')+'</div>'+
-   (g.headline?'<div style="font-size:13px;margin-top:3px">'+(g.url?'<a href="'+nvEsc(g.url)+'" target="_blank" rel="noopener" style="color:var(--muted);text-decoration:underline">'+nvEsc(g.headline)+'</a>':nvEsc(g.headline))+'</div>':'')+'</div>'});
-  T.forEach(function(t,i){var sum=t.total?(t.fall?t.rise+' 상승 · '+t.fall+' 하락':'전 종목 상승')+' (총 '+t.total+'종목)':'';
-   var ld=(t.leaders||[]).map(function(s){return '<b>'+nvEsc(s.name)+'</b> '+nvPct(s.change_pct)}).join(', ');
-   h+='<div style="display:grid;grid-template-columns:24px 1fr auto;align-items:start;gap:8px;padding:8px 0 0;margin-top:8px;border-top:1px solid #eef0f3">'+
-    '<span style="display:inline-block;width:22px;height:22px;line-height:22px;text-align:center;border-radius:11px;background:#f1f3f6;font-size:12px;font-weight:800">'+(i+1)+'</span>'+
-    '<span><b style="font-size:15px">'+nvEsc(t.name)+'</b>'+(t.url?' <a href="'+nvEsc(t.url)+'" target="_blank" rel="noopener" style="color:var(--muted);font-size:12px;text-decoration:none">테마 ›</a>':'')+
-    ((sum||ld)?'<br><span style="font-size:12.5px;color:var(--muted)">'+(sum||'')+(sum&&ld?' · ':'')+(ld?'주도주 '+ld:'')+'</span>':'')+'</span>'+
-    '<span style="font-size:17px;font-weight:800;color:'+nvCol(t.change_pct)+'">'+nvPct(t.change_pct)+'</span></div>'});
-  return h}
- function nvThemePaint(j,k,ok){var on=!!(ok&&j&&j.themes_date===k.d&&(j.themes||[]).length);nvHasTh=on;
-  if(!on){if(nvTh){nvTh.remove();nvTh=null}return}
-  if(!nvBox)return;
-  if(!nvTh){nvTh=document.createElement('div');nvTh.className='panel';nvTh.style.cssText='padding:14px 16px;margin-bottom:10px;line-height:1.6';nvBox.insertAdjacentElement('afterend',nvTh)}
-  else if(nvBox.nextSibling!==nvTh)nvBox.insertAdjacentElement('afterend',nvTh);
-  nvTh.innerHTML=nvThemeHtml(j)}
- function nvPaint(j){var k=kst(),I=j&&j.inv||{},ok=!got&&k.wd>0&&k.wd<6&&k.hm>='08:30'&&k.hm<='17:20'&&j&&j.inv_date===k.d&&Object.keys(I).length&&!(day&&k.d===day);
-  nvOk=!!ok;
-  if(!ok){if(nvBox){nvBox.remove();nvBox=null}if(nvTh){nvTh.remove();nvTh=null}nvHasTh=false;frPaint();return}
-  if(!nvBox){nvBox=document.createElement('div');nvBox.className='panel';nvBox.style.cssText='padding:14px 16px;margin-bottom:10px;line-height:1.6';
-   fr.insertAdjacentElement('beforebegin',nvBox)}
-  var K=['외국인','기관계','개인'],P=j.prog||{},pmax=Math.max(1000,Math.abs(P['합계']||0),Math.abs(P['차익']||0),Math.abs(P['비차익']||0));
-  nvBox.innerHTML='<b style="font-size:16px">🟢 오늘 장중 수급 · 네이버 기준</b> <span style="color:var(--muted);font-size:13px">'+(j.time||'')+' 기준 · 억원 · KB 수집이 없어 네이버 증권 자료로 대신 보여 드려요</span>'+
-   '<div style="font-weight:800;margin-top:10px">코스피 현물</div>'+nvRows(I['코스피'],K,20000)+
-   '<div style="font-weight:800;margin-top:8px">코스닥 현물</div>'+nvRows(I['코스닥'],K,5000)+
-   '<div style="font-weight:800;margin-top:8px">선물 (KOSPI200)</div>'+nvRows(I['선물'],K,30000)+
-   (P['합계']!=null?'<div style="font-weight:800;margin-top:8px">프로그램 매매 (코스피)</div>'+nvRows(P,['차익','비차익','합계'],pmax):'')+
-   '<div style="color:var(--muted);font-size:12.5px;margin-top:8px">※ 금융투자 · 콜/풋옵션 투자자별은 네이버가 제공하지 않아 빠져 있어요. 네이버 값은 몇 분 늦게 바뀔 수 있어요.</div>';
-  nvThemePaint(j,k,ok);
-  frPaint()}
- function nvTick(){var k=kst();if(got||k.wd<1||k.wd>5||k.hm<'08:30'||k.hm>'17:20'){if(nvOk||nvBox)nvPaint(null);return}
-  if(Date.now()-nvAt<55000)return;nvAt=Date.now();nvGet(0,nvPaint)}
- /* 전일 리포트 iframe 안에서 오늘 값과 헷갈리는 부분을 숨기거나 날짜를 붙인다(2026-12-28 지시: iframe 통째로 숨기지 말 것, 2026-12-29 보완).
-    nvOk(오늘 네이버 장중 수급)일 때: 노란 배너(#snapshot-banner), 주황 제목 띠(#report-title: '장중 수급'이든 '장마감 수급'이든),
-    투자자별 매매동향 카드(#investors)를 숨긴다 — 어제 날짜의 수급은 내린다(2026-12-29 요청).
-    오늘의 강세 테마는 위에 네이버 기준으로 올리고(nvHasTh), iframe 안 어제 테마 카드(#themes-card)는 숨긴다.
-    아직 오늘 테마가 없으면 어제 테마 카드 제목을 '전일 12/28(월) 강세 테마'로 바꿔 오늘 것처럼 보이지 않게 한다.
-    시장 지수 카드 제목에도 '전일 12/28(월)'을 붙이고, 거래대금 상위 · 환율·금리 · 일정은 날짜를 밝힌 전일 자료로 그대로 보여 준다.
-    같은 출처(sunbong-oh.github.io)라 contentDocument 로 직접 바꿀 수 있다. 정상 매매일(got)에는 손대지 않는다. */
- var STALE_IDS=['snapshot-banner','report-title','investors'];
- function origTxt(el){if(el.dataset.orig==null)el.dataset.orig=el.textContent;return el.dataset.orig}
- function staleHide(on){try{var d=fr&&fr.contentDocument;if(!d)return;
-  for(var i=0;i<STALE_IDS.length;i++){var el=d.getElementById(STALE_IDS[i]);if(!el)continue;
-   var t=el.closest?el.closest('section'):null;el.style.display=on?'none':'';if(t&&t!==el)t.style.display=on?'none':''}
-  var tc=d.getElementById('themes-card');
-  if(tc){tc.style.display=(on&&nvHasTh)?'none':'';var th2=tc.querySelector('.card-head h2');
-   if(th2){var to=origTxt(th2);th2.textContent=(on&&!nvHasTh)?('전일 '+md(day)+' 강세 테마'):to}}
-  var hs=d.querySelectorAll('.card-head h2');
-  for(var j=0;j<hs.length;j++){var hh=hs[j],ho=origTxt(hh);if(ho.indexOf('시장 지수')===0)hh.textContent=on?('전일 '+md(day)+' '+ho):ho}
- }catch(e){}}
- fr.addEventListener('load',function(){if(nvOk)frPaint()});
- /* 오늘 KB 자료가 없을 때 iframe(전일 리포트)을 어떻게 보일지 정한다.
-    네이버 오늘 장중 수급(nvOk)이면 iframe은 그대로 두고, 아래가 전일 리포트(12/28) 기준임을 밝힌다.
-    네이버 자료가 없거나 시간대 밖이면 전일 장마감 자료를 날짜 밝혀 그대로 보여 준다(PR #538). */
- function frPaint(){if(!fr)return;
-  if(got){if(note){note.remove();note=null}fr.style.display='';staleHide(false);return}
-  var k=kst();
-  if(nvOk&&day&&k.d>day){fr.style.display='';staleHide(true);
-   if(!note){note=document.createElement('div');note.className='panel';note.style.cssText='padding:10px 14px;margin-bottom:10px;line-height:1.6;font-size:13.5px';fr.insertAdjacentElement('beforebegin',note)}
-   note.innerHTML='⬇️ <b>아래는 전일 리포트('+md(day)+') 기준</b> <span style="color:var(--muted)">· 시장 지수 · 거래대금 상위 · 환율·금리 · 일정은 전일 자료예요.'+(nvHasTh?' 전일 수급·강세 테마는 위 오늘 네이버 기준으로 대신해 숨겼어요.':' 전일 수급은 위 오늘 네이버 기준으로 대신해 숨겼어요.')+'</span>';
-   if(h)h.textContent='📊 오늘 장중 수급 · 네이버 기준 + 전일 리포트 '+md(day);return}
-  staleHide(false);
-  if(note){note.remove();note=null}
-  if(day&&k.d>day&&k.wd>0&&k.wd<6){ /* 오늘 KB 자료가 아직 없음(휴가·PC 꺼짐·개장 전): 전일 장마감 자료를 날짜 밝혀 그대로 보여 준다 */
+ function paint(){if(!fr)return;
+  if(early()){  /* 전일 장마감 수급을 그 자리에서 보여 준다. 오해하지 않게 제목에 '전일'과 날짜를 붙인다 */
+   if(note){note.remove();note=null}
    fr.style.display='';if(h)h.textContent='📊 전일 장마감 수급 · '+md(day)}
-  else{fr.style.display='';if(h)h.textContent='📊 장마감 수급'}}
- function paint(){if(!fr)return;vacPaint();nvTick();frPaint()}
+  else if(pre()){var k=kst();
+   if(!note){note=document.createElement('div');note.className='panel';note.style.cssText='text-align:center;padding:22px 14px;line-height:1.7;font-size:15px';fr.insertAdjacentElement('beforebegin',note)}
+   note.innerHTML='<b style="font-size:17px">⏳ '+md(k.d)+' 오늘 수급 준비 중</b><br>선물은 08:45, 정규장은 09:00 에 열려요. 오늘 수집이 시작되면 이 자리가 저절로 오늘 화면으로 바뀌어요(휴장일이면 계속 이 안내예요).'+'<br><span style="color:var(--muted)">어제 '+md(day)+' 장마감 자료는 오른쪽 위 날짜 링크에서 볼 수 있어요.</span>';
+   fr.style.display='none';if(h)h.textContent='📊 '+md(k.d)+' 준비 중'}
+  else if(note){note.remove();note=null;fr.style.display='';if(h)h.textContent='📊 장마감 수급'}}
  addEventListener('message',function(e){var m=e.data;if(!m||!m.liveClose)return;
   if(!got){got=true;paint()}
   if(pre())return;
