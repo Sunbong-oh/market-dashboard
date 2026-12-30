@@ -131,6 +131,7 @@ GitHub Pages 주식 홈페이지(https://sunbong-oh.github.io/market-dashboard/)
   · 한계: PC 가 꺼지거나 절전이면 지킴이도 멈춘다(그때는 GitHub 5분 감시가 텔레그램으로 알리지만 예약이 드물게 돈다). 지킴이는 텔레그램을 보내지 않는다.
   · 수집 작업(`live-snapshot.yml`)은 동시 실행이 하나뿐이라, PC 가 꺼지면 '진행 중'으로 남은 죽은 작업(11/17 13:47 작업이 19시간 남음)이 새 작업을 막는다 → `force=true` 로 띄우면 취소하고 시작한다(워크플로 입력 `force`).
   · 홈 장중 수급 배너: 09:00 전에는 '⏳ 개장 전'(KB 가 어제 종가·수급 0 을 내려 줌)으로 표시한다.
+- 홈 장중 수급 칸은 휴장일(build_site.py `LIVE_HOME_JS` `HOL`, kb-market-report `live_watchdog.py` HOLIDAYS 와 같은 목록)에 어제 수급 대신 '오늘은 휴장일' 안내와 다음 개장일을 보여 준다(사용자 지시 2026-12-31). 휴장일이 생기면 두 곳을 같이 고친다(2026-12-25·12-31, 2027-01-01 들어 있음).
 - 문제가 생기면: GitHub 실행기 화면(Settings → Actions → Runners)에서 Idle/Active 인지, `kb-pc-probe.yml` 을 수동 실행해 KB 연결·`gh`·Python 이 되는지 본다.
 
 ## 실적 속보 카드 (earnings_flash/)
