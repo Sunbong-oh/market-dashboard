@@ -2813,6 +2813,7 @@ ISSUE_JS = r"""<script>
 EARN_CSS = """
 #earn{order:-2}.earn{background:var(--card);border:1px solid var(--line);border-left:5px solid #2f6fdb;border-radius:14px;padding:14px 16px;margin-top:10px}
 .earn h2{margin:0 0 2px;font-size:18px}.earn h2 small{display:inline-block;font-size:14.5px;color:var(--text);opacity:.8;font-weight:700;margin-left:8px}
+#earn-h[hidden]{display:none}  /* .sec-h 의 display:flex 가 hidden 을 이겨 빈 '오늘의 실적속보' 제목이 늘 보이던 것 */
 #earn-h{order:-2;margin-bottom:-4px}#earn-h h2{margin:0;font-size:20px;font-weight:900}#earn-h h2 small{font-size:14px;color:var(--muted);font-weight:700;margin-left:8px}
 .earn.prev{border-left-color:var(--muted)}
 .earn h2 .pvb{display:inline-block;font-size:12px;font-weight:800;color:#fff;background:var(--muted);border-radius:999px;padding:2px 8px;margin-right:6px;vertical-align:2px}
@@ -3001,6 +3002,8 @@ PODCASTS = (
     ("생각정리 · Brian's memo", "새 메모가 올라올 때", "https://raw.githubusercontent.com/Sunbong-oh/market-dashboard/memo-podcast/feed.xml"),
 )
 POD_CSS = """
+.home>#podcast{order:100}  /* 음성 브리핑은 홈 맨 아래(사용자 지시 2026-12-08). 계산기·공부(99) 뒤 */
+.lv{white-space:nowrap}  /* '· 실시간 12/30 16:54' 가 시각만 따로 잘려 내려가지 않게 */
 .pod{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 16px}
 .pod h2{margin:0 0 8px;font-size:17px}.pod h2 small{font-size:12.5px;font-weight:400;color:var(--muted);margin-left:6px}
 .pod-row{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;padding:8px 0;border-top:1px solid var(--line)}
