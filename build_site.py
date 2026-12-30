@@ -3122,10 +3122,13 @@ def _major_cards(data):
                 continue
             cls = "up" if pct > 0 else ("dn" if pct < 0 else "eq")
             w = min(abs(pct) / 2.5 * 50, 50)
+            txt = str(r.get("text", ""))
+            if "%" not in txt:  # 12/29 부터 아침 루틴이 지수 가격만 적어 와서 등락률이 사라졌다(사용자 2026-12-30: 예전처럼 % 표시) → pct 로 앞에 붙인다
+                txt = f"{pct:+.2f}%" + (f" · {txt}" if txt else "")
             rx_parts.append(
                 f'<div class="rb"><span class="lb">{escape(r.get("label", ""))}</span>'
                 f'<span class="tr"><i class="{cls}" style="width:{w:.1f}%"></i></span>'
-                f'<span class="vl {cls}">{escape(r.get("text", ""))}</span></div>')
+                f'<span class="vl {cls}">{escape(txt)}</span></div>')
         rx = f'<div class="rx"><div class="rh">📈 발표 뒤 반응</div>{"".join(rx_parts)}</div>' if rx_parts else ""
         src = " · ".join(
             f'<a href="{escape(s.get("url", ""))}">{escape(s.get("name", ""))}</a>'
