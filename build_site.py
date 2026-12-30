@@ -1195,7 +1195,7 @@ LIVE_HOME_JS = """<script>
   return '<div style="display:grid;grid-template-columns:64px 1fr 104px;align-items:center;gap:8px;padding:4px 0;font-size:14px;font-weight:700"><span>'+k+'</span>'+
    '<div style="position:relative;height:14px;background:#f1f3f6;border-radius:7px"><i style="position:absolute;top:0;bottom:0;border-radius:4px;'+(v>=0?'left:50%;background:#e03131':'right:50%;background:#2f6fdb')+';width:'+w.toFixed(1)+'%"></i></div>'+
    '<span style="text-align:right;font-size:16px;font-weight:800;color:'+(v>0?'#e03131':v<0?'#2f6fdb':'inherit')+'">'+(v>0?'+':v<0?'-':'')+Math.round(Math.abs(v)).toLocaleString('ko-KR')+'</span></div>'}).join('')}
- function nvPaint(j){var k=kst(),I=j&&j.inv||{},ok=!got&&k.wd>0&&k.wd<6&&k.hm>='08:30'&&k.hm<='17:20'&&j&&j.inv_date===k.d&&Object.keys(I).length&&!(day&&k.d===day);
+ function nvPaint(j){var k=kst(),I=j&&j.inv||{},ok=!got&&k.wd>0&&k.wd<6&&k.hm>='08:30'&&k.hm<='17:20'&&j&&j.inv_date===k.d&&Object.keys(I).length;
   nvOk=!!ok;
   if(!ok){if(nvBox){nvBox.remove();nvBox=null}frPaint();return}
   if(!nvBox){nvBox=document.createElement('div');nvBox.className='panel';nvBox.style.cssText='padding:14px 16px;margin-bottom:10px;line-height:1.6';
@@ -1214,25 +1214,22 @@ LIVE_HOME_JS = """<script>
     nvOk(오늘 네이버 장중 수급)일 때: 주황 제목 띠(#report-title: '장중 수급 2026.12.24 · 13:01 기준')와
     투자자별 매매동향 카드(#investors: 현물·선물·옵션 수급 + 외국인 선물 차트)만 숨기고
     거래대금 상위 · 환율·금리 · 일정은 날짜를 밝힌 전일 자료로 그대로 보여 준다.
-    단, iframe 이 장중에 멈춘 스냅샷('장중 수급')일 때만이다 — '장마감 수급'으로 제대로 끝난 전일 리포트는
-    제목 띠·수급 카드까지 그대로 보여 준다(날짜가 박혀 있어 헷갈리지 않는다).
     같은 출처(sunbong-oh.github.io)라 contentDocument 로 직접 바꿀 수 있다. 정상 매매일(got)에는 손대지 않는다. */
  var STALE_IDS=['report-title','investors'];
- function intradayReport(){try{var d=fr&&fr.contentDocument,rt=d&&d.getElementById('report-title');return !!(rt&&rt.textContent.indexOf('장중 수급')>=0)}catch(e){return false}}
- function staleHide(on){try{var d=fr&&fr.contentDocument;if(!d)return;var hide=!!on&&intradayReport();
+ function staleHide(on){try{var d=fr&&fr.contentDocument;if(!d)return;
   for(var i=0;i<STALE_IDS.length;i++){var el=d.getElementById(STALE_IDS[i]);if(!el)continue;
-   var t=el.closest?el.closest('section'):null;el.style.display=hide?'none':'';if(t&&t!==el)t.style.display=hide?'none':''}}catch(e){}}
- fr.addEventListener('load',function(){if(nvOk)frPaint()});
+   var t=el.closest?el.closest('section'):null;el.style.display=on?'none':'';if(t&&t!==el)t.style.display=on?'none':''}}catch(e){}}
+ fr.addEventListener('load',function(){if(nvOk)staleHide(true)});
  /* 오늘 KB 자료가 없을 때 iframe(전일 리포트)을 어떻게 보일지 정한다.
-    네이버 오늘 장중 수급(nvOk)이면 iframe은 그대로 두고, 아래가 전일 리포트(12/28) 기준임을 밝힌다.
+    네이버 오늘 장중 수급(nvOk)이면 iframe은 그대로 두고 수급 부분만 숨긴 뒤, 아래가 전일 리포트(12/24) 기준임을 밝힌다.
     네이버 자료가 없거나 시간대 밖이면 전일 장마감 자료를 날짜 밝혀 그대로 보여 준다(PR #538). */
  function frPaint(){if(!fr)return;
   if(got){if(note){note.remove();note=null}fr.style.display='';staleHide(false);return}
   var k=kst();
-  if(nvOk&&day&&k.d>day){fr.style.display='';staleHide(true);
+  if(nvOk){fr.style.display='';staleHide(true);
    if(!note){note=document.createElement('div');note.className='panel';note.style.cssText='padding:10px 14px;margin-bottom:10px;line-height:1.6;font-size:13.5px';fr.insertAdjacentElement('beforebegin',note)}
-   note.innerHTML='⬇️ <b>아래는 전일 리포트('+md(day)+') 기준</b> <span style="color:var(--muted)">· 거래대금 상위 · 환율·금리 · 일정은 전일 자료예요.'+(intradayReport()?' 전일 장중 수급 부분은 위 오늘 네이버 기준으로 대신해 숨겼어요.':'')+'</span>';
-   if(h)h.textContent='📊 오늘 장중 수급 · 네이버 기준 + 전일 리포트 '+md(day);return}
+   note.innerHTML='⬇️ <b>아래는 전일 리포트('+(day?md(day):'전일')+') 기준</b> <span style="color:var(--muted)">· 거래대금 상위 · 환율·금리 · 일정은 전일 자료예요. 전일 장중 수급 부분은 위 오늘 네이버 기준으로 대신해 숨겼어요.</span>';
+   if(h)h.textContent='📊 오늘 장중 수급 · 네이버 기준 + 전일 리포트'+(day?' '+md(day):'');return}
   staleHide(false);
   if(note){note.remove();note=null}
   if(day&&k.d>day&&k.wd>0&&k.wd<6){ /* 오늘 KB 자료가 아직 없음(휴가·PC 꺼짐·개장 전): 전일 장마감 자료를 날짜 밝혀 그대로 보여 준다 */
