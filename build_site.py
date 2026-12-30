@@ -1186,7 +1186,7 @@ LIVE_HOME_JS = """<script>
     금융투자·콜/풋옵션 투자자별은 네이버가 안 줘서 빠졌음을 적는다 */
  var NV_SRC=['https://raw.githubusercontent.com/Sunbong-oh/kb-market-report/naver-live/naver.json',
              'https://api.github.com/repos/Sunbong-oh/kb-market-report/contents/naver.json?ref=naver-live'],
-     nvBox=null,nvAt=0,nvOk=false;
+     nvBox=null,nvAt=0;
  function nvGet(i,cb){i=i||0;if(i>=NV_SRC.length)return cb(null);var x=new XMLHttpRequest();
   x.open('GET',NV_SRC[i]+(i?'':'?t='+Date.now()));if(i)x.setRequestHeader('Accept','application/vnd.github.raw');
   x.onload=function(){if(x.status!==200)return nvGet(i+1,cb);try{cb(JSON.parse(x.responseText))}catch(e){nvGet(i+1,cb)}};
@@ -1196,8 +1196,7 @@ LIVE_HOME_JS = """<script>
    '<div style="position:relative;height:14px;background:#f1f3f6;border-radius:7px"><i style="position:absolute;top:0;bottom:0;border-radius:4px;'+(v>=0?'left:50%;background:#e03131':'right:50%;background:#2f6fdb')+';width:'+w.toFixed(1)+'%"></i></div>'+
    '<span style="text-align:right;font-size:16px;font-weight:800;color:'+(v>0?'#e03131':v<0?'#2f6fdb':'inherit')+'">'+(v>0?'+':v<0?'-':'')+Math.round(Math.abs(v)).toLocaleString('ko-KR')+'</span></div>'}).join('')}
  function nvPaint(j){var k=kst(),I=j&&j.inv||{},ok=!got&&k.wd>0&&k.wd<6&&k.hm>='08:30'&&k.hm<='17:20'&&j&&j.inv_date===k.d&&Object.keys(I).length;
-  nvOk=!!ok;
-  if(!ok){if(nvBox){nvBox.remove();nvBox=null}frPaint();return}
+  if(!ok){if(nvBox){nvBox.remove();nvBox=null}return}
   if(!nvBox){nvBox=document.createElement('div');nvBox.className='panel';nvBox.style.cssText='padding:14px 16px;margin-bottom:10px;line-height:1.6';
    fr.insertAdjacentElement('beforebegin',nvBox)}
   var K=['외국인','기관계','개인'],P=j.prog||{},pmax=Math.max(1000,Math.abs(P['합계']||0),Math.abs(P['차익']||0),Math.abs(P['비차익']||0));
@@ -1206,22 +1205,16 @@ LIVE_HOME_JS = """<script>
    '<div style="font-weight:800;margin-top:8px">코스닥 현물</div>'+nvRows(I['코스닥'],K,5000)+
    '<div style="font-weight:800;margin-top:8px">선물 (KOSPI200)</div>'+nvRows(I['선물'],K,30000)+
    (P['합계']!=null?'<div style="font-weight:800;margin-top:8px">프로그램 매매 (코스피)</div>'+nvRows(P,['차익','비차익','합계'],pmax):'')+
-   '<div style="color:var(--muted);font-size:12.5px;margin-top:8px">※ 금융투자 · 콜/풋옵션 투자자별은 네이버가 제공하지 않아 빠져 있어요. 네이버 값은 몇 분 늦게 바뀔 수 있어요.</div>';
-  frPaint()}
- function nvTick(){var k=kst();if(got||k.wd<1||k.wd>5||k.hm<'08:30'||k.hm>'17:20'){if(nvOk||nvBox)nvPaint(null);return}
+   '<div style="color:var(--muted);font-size:12.5px;margin-top:8px">※ 금융투자 · 콜/풋옵션 투자자별은 네이버가 제공하지 않아 빠져 있어요. 네이버 값은 몇 분 늦게 바뀔 수 있어요.</div>'}
+ function nvTick(){var k=kst();if(got||k.wd<1||k.wd>5||k.hm<'08:30'||k.hm>'17:20'){nvPaint(null);return}
   if(Date.now()-nvAt<55000)return;nvAt=Date.now();nvGet(0,nvPaint)}
- /* 오늘 KB 자료가 없을 때 iframe(전일 장마감 자료)을 보일지 정한다.
-    네이버 오늘 장중 수급(nvOk)이 떠 있으면 12/24 같은 전일 장중 화면이 섞여 보이지 않게 iframe 을 숨긴다(2026-12-28 지시).
-    네이버 자료가 없거나 시간대 밖이면 전일 장마감 자료를 날짜 밝혀 그대로 보여 준다(PR #538). */
- function frPaint(){if(!fr)return;
+ function paint(){if(!fr)return;vacPaint();nvTick();
   if(got){if(note){note.remove();note=null}fr.style.display='';return}
   var k=kst();
-  if(nvOk){if(note){note.remove();note=null}fr.style.display='none';if(h)h.textContent='📊 오늘 장중 수급 · 네이버 기준';return}
   if(day&&k.d>day&&k.wd>0&&k.wd<6){ /* 오늘 KB 자료가 아직 없음(휴가·PC 꺼짐·개장 전): 전일 장마감 자료를 날짜 밝혀 그대로 보여 준다 */
    if(note){note.remove();note=null}
    fr.style.display='';if(h)h.textContent='📊 전일 장마감 수급 · '+md(day)}
   else if(note){note.remove();note=null;fr.style.display='';if(h)h.textContent='📊 장마감 수급'}}
- function paint(){if(!fr)return;vacPaint();nvTick();frPaint()}
  addEventListener('message',function(e){var m=e.data;if(!m||!m.liveClose)return;
   if(!got){got=true;paint()}
   if(pre())return;
