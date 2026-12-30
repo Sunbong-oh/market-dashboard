@@ -1170,7 +1170,16 @@ LIVE_HOME_JS = """<script>
  function pre(){var k=kst();return !!day&&k.wd>0&&k.wd<6&&k.d>day&&(k.hm<'08:10'||(!got&&k.hm<='16:10'))}
  function early(){var k=kst();return !!day&&k.wd>0&&k.wd<6&&k.d>day&&k.hm<'08:10'}  /* 08:10 전: 전 거래일 장마감 자료를 보여 줄 시간 */
  function md(d){var dt=new Date(Date.UTC(+d.slice(0,4),+d.slice(4,6)-1,+d.slice(6,8)));return (+d.slice(4,6))+'/'+(+d.slice(6,8))+'('+WD[dt.getUTCDay()]+')'}
+ /* 휴장일(사용자 지시 2026-12-31): 어제 수급을 보여 주지 않고 '휴장'이라고 알린다. 목록은 kb-market-report live_watchdog.py HOLIDAYS 와 같게(매년 갱신) */
+ var HOL=['20261225','20261231','20270101'];
+ function hol(){return HOL.indexOf(kst().d)>=0}
+ function nextOpen(d){var t=Date.UTC(+d.slice(0,4),+d.slice(4,6)-1,+d.slice(6,8));
+  for(var i=0;i<14;i++){t+=864e5;var x=new Date(t),s=x.toISOString().slice(0,10).replace(/-/g,'');if(x.getUTCDay()>0&&x.getUTCDay()<6&&HOL.indexOf(s)<0)return s}return ''}
  function paint(){if(!fr)return;
+  if(hol()){var k0=kst(),no=nextOpen(k0.d);
+   if(!note){note=document.createElement('div');note.className='panel';note.style.cssText='text-align:center;padding:22px 14px;line-height:1.7;font-size:15px';fr.insertAdjacentElement('beforebegin',note)}
+   note.innerHTML='<b style="font-size:17px">🎌 오늘('+md(k0.d)+')은 한국 증시 휴장일이에요</b><br>오늘은 수급 자료가 없어요.'+(no?' 다음 개장일은 '+md(no)+' 이에요.':'');
+   fr.style.display='none';if(h)h.textContent='📊 오늘은 휴장일';return}
   if(early()){  /* 전일 장마감 수급을 그 자리에서 보여 준다. 오해하지 않게 제목에 '전일'과 날짜를 붙인다 */
    if(note){note.remove();note=null}
    fr.style.display='';if(h)h.textContent='📊 전일 장마감 수급 · '+md(day)}
@@ -1180,6 +1189,7 @@ LIVE_HOME_JS = """<script>
    fr.style.display='none';if(h)h.textContent='📊 '+md(k.d)+' 준비 중'}
   else if(note){note.remove();note=null;fr.style.display='';if(h)h.textContent='📊 장마감 수급'}}
  addEventListener('message',function(e){var m=e.data;if(!m||!m.liveClose)return;
+  if(hol())return;
   if(!got){got=true;paint()}
   if(pre())return;
   var hm=kst().hm;
