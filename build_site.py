@@ -3179,6 +3179,35 @@ def daily_issues(html):
     return html[:i] + css + html[i:] if i >= 0 else css + html
 
 
+# ---------- 월간 증시 캘린더 ----------
+# monthcal/index.json 항목: month(YYYY-MM), from·until(게시 기간, KST), dir. dir 안에 p1.jpg·p2.jpg·calendar.pdf.
+# 게시 기간인 것만 홈 맨 위에 걸고, 기간이 지나면 다음 빌드에서 빠진다(그 전에도 보는 순간 숨긴다).
+def monthcal_home(now):
+    src = ROOT / "monthcal"
+    try:
+        items = json.loads((src / "index.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return ""
+    today, out = now.strftime("%Y-%m-%d"), []
+    for it in items:
+        if not (it.get("from", "") <= today <= it.get("until", "") and (src / it["dir"]).is_dir()):
+            continue
+        shutil.copytree(src / it["dir"], OUT / "monthcal" / it["dir"], dirs_exist_ok=True)
+        y, m = it["month"].split("-")
+        base = f'monthcal/{it["dir"]}'
+        img = 'style="width:100%;height:auto;display:block;border-radius:10px;background:#fff" loading="lazy"'
+        out.append(
+            f'<section class="sec mcal" data-until="{it["until"]}"><div class="sec-h"><h2>📅 {y}년 {int(m)}월 증시 캘린더</h2>'
+            f'<a href="{base}/calendar.pdf" target="_blank">PDF</a></div>'
+            f'<a href="{base}/p1.jpg" target="_blank"><img src="{base}/p1.jpg" alt="{int(m)}월 핵심 일정 달력" {img}></a>'
+            f'<details><summary style="cursor:pointer;padding:8px 0;font-weight:700">실적 일정 · 이벤트 보기</summary>'
+            f'<a href="{base}/p2.jpg" target="_blank"><img src="{base}/p2.jpg" alt="{int(m)}월 실적 일정과 이벤트" {img}></a></details></section>')
+    if out:
+        out.append("<script>(function(){var t=new Date(Date.now()+324e5).toISOString().slice(0,10);"
+                   "document.querySelectorAll('.mcal').forEach(function(s){if(t>s.dataset.until)s.remove()})})()</script>")
+    return "".join(out)
+
+
 def build_home(now, daily, close, live=None, target=None, us=None, strong=None, kospi_hist=None, risk=None, bottom=None):
     if live:
         s1 = f'<iframe class="embed" scrolling="no" src="{live["embed"]}?v={VER}" title="실시간 시세" loading="eager"></iframe>'
@@ -3193,6 +3222,7 @@ def build_home(now, daily, close, live=None, target=None, us=None, strong=None, 
         s3, more3 = '<section class="panel"><p class="err">장마감 리포트를 불러오지 못했습니다.</p></section>', ""
     body = (f'<style>{HOME_CSS}{ISSUE_CSS}{VCNT_CSS}</style>{CLOSE_FIRST_JS}<div class="home">'
             f'<div id="vcnt" hidden></div>'
+            f'{monthcal_home(now)}'
             f'{"" if daily and daily.get("embed") else major_home(now)}'
             f'{risk_page.home(risk) if risk_page.PUBLIC else ""}'
             f'{bottom_page.home(bottom) if bottom_page.PUBLIC else ""}'
