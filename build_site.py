@@ -3051,7 +3051,7 @@ MAJOR_CSS = """
 .mj .rt{font-size:13px;line-height:1.55;margin:3px 0}
 .mj .src{margin-top:6px;font-size:12px;color:var(--muted)}
 .mj .src a{color:var(--muted)}
-@media (max-width:480px){.mj{padding:10px 12px}.mj table{font-size:12.5px}.mj th,.mj td{padding:5px 6px}.mj .rb .lb{flex-basis:96px}.mj .rb .vl{min-width:96px}}
+@media (max-width:480px){.mj{padding:10px 12px}.mj table{font-size:12.5px}.mj th,.mj td{padding:5px 6px}.mj .rb .lb{flex-basis:112px;white-space:nowrap}.mj .rb .vl{min-width:0}}
 """
 
 
