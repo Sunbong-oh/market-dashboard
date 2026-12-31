@@ -49,7 +49,7 @@ ITEMS = [
     ("SK하이닉스 ADR", "SKHY", "price", "$", "https://finance.yahoo.com/quote/SKHY"),
     ("팔로알토", "PANW", "price", "$", "https://www.investing.com/equities/palo-alto-networks"),
     ("스페이스X", "SPCX", "price", "$", "https://finance.yahoo.com/quote/SPCX"),
-    ("일라이릴리", "LLY", "price", "$", "https://www.investing.com/equities/eli-lilly-and-co"),
+    ("야간선물", NIGHT_SYM, "price", "", NIGHT_URL),  # 일라이릴리 자리(2026-12-31 사용자 지시)
 ]
 
 FINVIZ_MAP_URL = "https://finviz.com/map?t=sec"
@@ -1602,7 +1602,7 @@ def main():
 </div>
 <div data-part="bci"><h2 class="ind-h">주요 지표</h2>
 <div class="grid">{cards}</div></div>
-<footer>출처: Yahoo Finance(시세, 지연 가능), CNN Fear &amp; Greed(Put/Call 비율), Google 뉴스(국내 언론 기사 제목). 카드 제목을 누르면 Investing.com(또는 Yahoo) 상세 페이지로 이동합니다.
+<footer>출처: Yahoo Finance(시세, 지연 가능), 차트로그(야간선물 · 전일 대비는 정규장 종가 기준), CNN Fear &amp; Greed(Put/Call 비율), Google 뉴스(국내 언론 기사 제목). 카드 제목을 누르면 Investing.com(또는 Yahoo) 상세 페이지로 이동합니다.
 SK하이닉스 ADR은 나스닥 SKHY, 스페이스X는 나스닥 SPCX 기준.
 투자 판단의 근거가 아닌 참고용입니다.{"<br>수집 실패: " + ", ".join(failed) if failed else ""}</footer>
 </div><script>{JS}</script>
