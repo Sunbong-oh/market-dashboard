@@ -12,22 +12,22 @@ import urllib.request
 from datetime import datetime, timezone
 
 UA = {"User-Agent": "Mozilla/5.0"}
-YAHOO = "https://query1.finance.yahoo.com/v8/finance/chart/{sym}?range=6mo&interval=1d"
-NAVER = "https://fchart.stock.naver.com/sise.nhn?symbol={code}&timeframe=day&count=130&requestType=0"
+YAHOO = "https://query1.finance.yahoo.com/v8/finance/chart/{sym}?range=1y&interval=1d"
+NAVER = "https://fchart.stock.naver.com/sise.nhn?symbol={code}&timeframe=day&count=260&requestType=0"
 BARS = 62        # 보여 줄 거래일 수(약 3개월)
 MIN_SLOTS = 40   # 갓 상장한 종목도 봉이 너무 굵어지지 않게
-MA = 20
+MAS = ((20, "ma"), (60, "ma60"))  # 이동평균선: 20일 노랑, 60일 글자색(먹색, 어두운 화면에선 흰색)
 W, PH, GAP, VH = 1000, 118, 8, 34  # 그림 안쪽 좌표: 가로, 가격 칸, 간격, 거래량 칸
 H = PH + GAP + VH
 
 CSS = """
 .st .sc{margin:10px 0 8px}
 .st .sc-h{display:flex;flex-wrap:wrap;column-gap:12px;font-size:12px;font-weight:700;color:var(--muted)}
-.st .sc-h i{display:inline-block;width:14px;height:0;border-top:2px solid #F2A900;vertical-align:middle;margin-right:4px}
+.st .sc-h i{display:inline-block;width:14px;height:0;border-top:2px solid #F2A900;vertical-align:middle;margin-right:4px}.st .sc-h i.ma60{border-color:var(--text)}
 .st .sc-b{position:relative;height:170px;margin:4px 52px 18px 0}
 .st .sc-b svg{position:absolute;inset:0;width:100%;height:100%;display:block;overflow:visible}
 .st .sc-b line,.st .sc-b polyline{vector-effect:non-scaling-stroke;fill:none}
-.st .sc-b .g{stroke:var(--line);stroke-width:1}.st .sc-b .ma{stroke:#F2A900;stroke-width:2}
+.st .sc-b .g{stroke:var(--line);stroke-width:1}.st .sc-b .ma{stroke:#F2A900;stroke-width:2}.st .sc-b .ma60{stroke:var(--text);stroke-width:2}
 .st .sc-b .u{stroke:var(--up);stroke-width:1}.st .sc-b .d{stroke:var(--down);stroke-width:1}
 .st .sc-b rect.u{fill:var(--up);stroke:none}.st .sc-b rect.d{fill:var(--down);stroke:none}.st .sc-b .v{opacity:.45}
 .st .sc-b span{position:absolute;font-size:11px;line-height:14px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
@@ -126,9 +126,11 @@ def card(it):
         return ""
     bars, first = allb[-BARS:], max(0, len(allb) - BARS)
     cl = [b[4] for b in allb]
-    ma = [(i - first, sum(cl[i - MA + 1:i + 1]) / MA) for i in range(max(first, MA - 1), len(allb))]
-    lo = min([b[3] for b in bars] + [m for _, m in ma])
-    hi = max([b[2] for b in bars] + [m for _, m in ma])
+    mas = [(n, k, [(i - first, sum(cl[i - n + 1:i + 1]) / n) for i in range(max(first, n - 1), len(allb))]) for n, k in MAS]
+    mas = [m for m in mas if len(m[2]) > 1]  # 갓 상장해 날짜가 모자라면 그 선은 뺀다
+    mv = [v for *_, pts in mas for _, v in pts]
+    lo = min([b[3] for b in bars] + mv)
+    hi = max([b[2] for b in bars] + mv)
     pad = (hi - lo) * .04 or hi * .01
     lo, hi = lo - pad, hi + pad
     vmax = max(b[5] for b in bars) or 1
@@ -149,12 +151,12 @@ def card(it):
                  f'<rect class="v {k}" x="{x(i) - bw / 2:.1f}" y="{H - v / vmax * VH:.1f}" width="{bw:.1f}" height="{v / vmax * VH:.1f}"/>')
         if i and d[:7] != bars[i - 1][0][:7] and 3 <= x(i) / W * 100 <= 97:
             lab.append(f'<span class="x" style="left:{x(i) / W * 100:.1f}%">{int(d[5:7])}월</span>')
-    if len(ma) > 1:
-        g.append('<polyline class="ma" points="' + " ".join(f"{x(i):.1f},{y(m):.1f}" for i, m in ma) + '"/>')
+    for _, k, pts in reversed(mas):
+        g.append(f'<polyline class="{k}" points="' + " ".join(f"{x(i):.1f},{y(m):.1f}" for i, m in pts) + '"/>')
     md = f"{int(bars[-1][0][5:7])}/{int(bars[-1][0][8:])}"
     span = "최근 3개월 일봉" if len(allb) > BARS - 5 else "상장 후 일봉"
     return (f'<div class="sc"><div class="sc-h"><span>{span}·거래량</span>'
-            + (f'<span><i></i>{MA}일선</span>' if len(ma) > 1 else "")
+            + "".join(f'<span><i class="{k}"></i>{n}일선</span>' for n, k, _ in mas)
             + f'<span>{md} 종가까지 · {name}</span></div><div class="sc-b">'
             f'<svg viewBox="0 0 {W} {H}" preserveAspectRatio="none" role="img" aria-label="{md}까지 {span}과 거래량">{"".join(g)}</svg>'
             f'{"".join(lab)}</div></div>')
