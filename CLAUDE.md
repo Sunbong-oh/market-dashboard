@@ -78,6 +78,10 @@ GitHub Pages 주식 홈페이지(https://sunbong-oh.github.io/market-dashboard/)
 ## 출근길 브리핑 검증 (2026-12-17)
 - `briefing_check.py` 가 음성 전에 시세와 반대 방향 문장을 빼고, 화~토 06:31 검증 루틴이 `briefing_fix/<날짜>.json` 으로 더 뺀 뒤 음성을 다시 만든다. 기록은 /podcast/checks/(텔레그램 없음). 자세한 내용 `docs/sessions/01_오전데일리.md`.
 
+## 홈 맨 위 고정 그림 (기간 한정, 사용자 지시 2026-12-31)
+- "이 차트 홈페이지 상단에 걸어줘"라고 하면 build_site.py `HOME_PINS` 에 한 줄 추가하고 JPG 를 `assets/pin/` 에 넣는다(PC 가로 1200px·휴대폰 세로 480px, 각 2배). `until`(KST)이 되면 보는 사람 브라우저가 내린다.
+- "주말 동안"은 월요일 08:00(KST)까지. 첫 항목: 디램 현물가 하락 추세(2027-01-04 08:00 내림).
+
 ## 홈 광고 (PC 왼쪽 날개 · 휴대폰 상단 띠)
 - 지금: 제이풀 2호점(제주 어린이 전문 수영장) → 네이버 플레이스 https://m.place.naver.com/place/1196127004/home. 2026-11-03 제주 만보농장에서 교체.
 - 코드: build_site.py `AD_URL`·`AD_KEY`·`AD_NAME`·`AD_SUB`·`AD_IMG` 와 `ad_home()`(PC)·`ad_strip()`(휴대폰). 이미지는 `assets/ad-<키>.webp`(300×427 비율 세로, 2배 600×854).
