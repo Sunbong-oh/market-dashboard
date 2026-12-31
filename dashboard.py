@@ -31,7 +31,9 @@ KST = timezone(timedelta(hours=9))
 # 서머타임 여부와 관계없이 모두 같은 미국 날짜로 떨어지도록 UTC-4로 고정한다.
 US_DAY_TZ = timezone(timedelta(hours=-4))
 
-# 코스피200 야간선물(KRX 야간장 18:00~06:00): 야후에 없어 차트로그(한국투자증권·KRX 자료 인용) 페이지에서 받는다. 카드 식별용 가짜 티커.
+# 코스피200 야간선물(KRX 야간장 18:00~06:00): 야후에 없어 kb-market-report 의 kis_night.py(한국투자증권 오픈API)가 1분마다 올리는
+# night-live 브랜치에서 받고, 안 되면 차트로그 페이지를 본다(2026-12-22 밤부터 차트로그가 자동 접속을 끊음). 카드 식별용 가짜 티커.
+NIGHT_KIS = "https://raw.githubusercontent.com/Sunbong-oh/kb-market-report/night-live/night.json"
 NIGHT_SYM = "K200NF"
 NIGHT_URL = "https://chartlog.net/stats/market-index/kospi-night-futures/"
 NIGHT_RAW = "https://raw.githubusercontent.com/Sunbong-oh/market-dashboard/us-live/night.json"  # us_live.py 가 1분마다 쌓는 야간장 분 시세
@@ -110,7 +112,37 @@ def parse_night_page(html):
                 sd=sd.strftime("%Y-%m-%d"), rows=[rows[k] for k in sorted(rows)])
 
 
+def parse_night_kis(j, now=None):
+    """night-live 의 night.json → parse_night_page 와 같은 모양 + pts(그 세션의 분 시세)."""
+    now = now or datetime.now(KST)
+    ts = datetime.strptime(j["last"], "%Y-%m-%d %H:%M").replace(tzinfo=KST)
+    end = datetime.strptime(j["date"], "%Y-%m-%d").replace(tzinfo=KST) + timedelta(days=1, hours=6)
+    if (now - timedelta(hours=18)).date() - (end - timedelta(days=1)).date() > timedelta(days=6):
+        return None  # 수집이 며칠 멈춤(긴 연휴도 5일 안쪽)
+    stale = ts < end - timedelta(minutes=30) and now - ts > timedelta(minutes=20)
+    return dict(price=float(j["p"]), change=float(j["chg"]), ts=ts, open=now < end and now - ts <= timedelta(minutes=20), stale=stale,
+                sd=j["date"], rows=[(d, float(c), float(j["chg"]) if d == j["date"] else 0.0) for d, c in j["rows"]],
+                pts=[p for _, p in j["pts"]])
+
+
+def fetch_night_kis():
+    """raw 주소는 최대 5분 옛 값을 주므로(CDN) GitHub API 로 먼저 읽고, 안 되면 raw 로 읽는다."""
+    h = {"Accept": "application/vnd.github.raw"}
+    if os.environ.get("GITHUB_TOKEN"):
+        h["Authorization"] = "Bearer " + os.environ["GITHUB_TOKEN"]
+    try:
+        return fetch_json("https://api.github.com/repos/Sunbong-oh/kb-market-report/contents/night.json?ref=night-live", h)
+    except Exception:
+        return fetch_json(NIGHT_KIS + f"?t={int(datetime.now().timestamp())}")
+
+
 def fetch_night_page():
+    try:
+        pg = parse_night_kis(fetch_night_kis())
+        if pg and not pg["stale"]:
+            return pg
+    except Exception as e:
+        print("야간선물(한국투자증권) 실패:", type(e).__name__, e, file=sys.stderr)
     try:
         req = urllib.request.Request(NIGHT_URL, headers={"User-Agent": UA, "Accept": "text/html"})
         return parse_night_page(urllib.request.urlopen(req, timeout=20).read().decode("utf-8", "replace"))
@@ -124,7 +156,7 @@ def fetch_night(item):
     name, sym, kind, unit, link = item
     pg = fetch_night_page()
     if not pg or len(pg["rows"]) < 8:
-        return dict(name=name, sym=sym, kind=kind, unit=unit, link=link, ok=False, err="차트로그 응답 없음")
+        return dict(name=name, sym=sym, kind=kind, unit=unit, link=link, ok=False, err="야간선물 자료 없음")
     rows = pg["rows"]
     stale = pg["stale"]
     if stale and rows[-1][0] == pg["sd"]:
@@ -134,10 +166,10 @@ def fetch_night(item):
     for d, c, _ in rows:
         weeks[datetime.strptime(d, "%Y-%m-%d").isocalendar()[:2]] = c
     wk = list(weeks.values())[-52:]
-    intra = None
+    intra = pg["pts"] if len(pg.get("pts") or []) >= 5 and not stale else None
     try:  # 같은 세션의 분 시세(us-live 가 쌓은 것). 없으면 일·주 차트만
         j = fetch_json(NIGHT_RAW + f"?t={int(datetime.now().timestamp())}")
-        if not stale and j.get("date") == rows[-1][0] and len(j.get("pts") or []) >= 5:
+        if not intra and not stale and j.get("date") == rows[-1][0] and len(j.get("pts") or []) >= 5:
             intra = [p for _, p in j["pts"]]
     except Exception:
         pass
@@ -1602,7 +1634,7 @@ def main():
 </div>
 <div data-part="bci"><h2 class="ind-h">주요 지표</h2>
 <div class="grid">{cards}</div></div>
-<footer>출처: Yahoo Finance(시세, 지연 가능), 차트로그(야간선물 · 전일 대비는 정규장 종가 기준), CNN Fear &amp; Greed(Put/Call 비율), Google 뉴스(국내 언론 기사 제목). 카드 제목을 누르면 Investing.com(또는 Yahoo) 상세 페이지로 이동합니다.
+<footer>출처: Yahoo Finance(시세, 지연 가능), 한국투자증권 오픈API(야간선물, 전일 대비는 정규장 종가 기준), CNN Fear &amp; Greed(Put/Call 비율), Google 뉴스(국내 언론 기사 제목). 카드 제목을 누르면 Investing.com(또는 Yahoo) 상세 페이지로 이동합니다.
 SK하이닉스 ADR은 나스닥 SKHY, 스페이스X는 나스닥 SPCX 기준.
 투자 판단의 근거가 아닌 참고용입니다.{"<br>수집 실패: " + ", ".join(failed) if failed else ""}</footer>
 </div><script>{JS}</script>

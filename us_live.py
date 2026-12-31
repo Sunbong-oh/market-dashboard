@@ -39,16 +39,14 @@ def in_window(now: datetime) -> bool:
 
 
 def night_quote(now: datetime) -> dict | None:
-    """코스피200 야간선물(차트로그 페이지). 야간장(18:00~06:00) 앞뒤에만 받는다. p=현재(마지막) 야간 시세, pc=어제 정규장 종가.
+    """코스피200 야간선물(한국투자증권 오픈API, 안 되면 차트로그). 야간장(18:00~06:00) 앞뒤와 아침에만 받는다. p=현재(마지막) 야간 시세, pc=어제 정규장 종가.
     _open·_hm·_sd 는 분 시세를 쌓기 위한 임시 값(올리기 전에 뗀다)."""
     hm = now.strftime("%H%M")
-    if "0810" <= hm <= "1000":
-        return kb_night(now)
-    if not (hm >= "1755" or hm <= "0615"):
+    if not (hm >= "1755" or hm <= "1000"):
         return None
     pg = fetch_night_page()
-    if not pg or pg["stale"]:  # 차트로그 시세가 멈췄으면 틀린 값을 올리지 않는다
-        return None
+    if not pg or pg["stale"]:  # 시세가 멈췄으면 틀린 값을 올리지 않는다
+        return kb_night(now) if "0810" <= hm <= "1000" else None
     return {"p": pg["price"], "pc": round(pg["price"] - pg["change"], 2), "t": int(pg["ts"].timestamp()),
             "_open": pg["open"], "_hm": pg["ts"].strftime("%H:%M"), "_sd": pg["sd"]}
 

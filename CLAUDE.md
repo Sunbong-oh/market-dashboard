@@ -71,6 +71,10 @@ GitHub Pages 주식 홈페이지(https://sunbong-oh.github.io/market-dashboard/)
 - 데일리 HTML(`archive/daily/<날짜>/index.html`)에 이 칸을 넣을 때는 `<section class="fg" data-hl="짧은 헤드라인" id="why">` 로 쓴다.
 - `data-hl` = 이 요약의 핵심 재료 2가지로 만든 20~30자 헤드라인(예: "국제유가 급락과 AI칩 반등으로 나스닥 상승", 내린 날은 "…로 나스닥 하락"). 뉴스 기사 제목 대신 이 문구가 위 헤드라인 카드에 쓰인다. 자세한 내용은 `docs/sessions/01_오전데일리.md`.
 
+## 주요 지표 '야간선물' 카드 (사용자 지시 2026-12-31, 일라이릴리 자리)
+- 자료: kb-market-report `kis_night.py`(kis-night.yml, 야간장 18:00~06:00 1분마다, 한국투자증권 오픈API, 그 저장소 Secret `KIS`) → 그 저장소 night-live 브랜치 `night.json`. 읽는 코드 dashboard.py `fetch_night_page()`(예비 차트로그, 2026-12-22 밤부터 자동 접속이 끊김)·us_live.py `night_quote()`.
+- 전일 대비는 직전 정규장(주간) 종가 기준. 시세가 멈추면 값 대신 '야간 시세 수신 지연'.
+
 ## 출근길 브리핑 검증 (2026-12-17)
 - `briefing_check.py` 가 음성 전에 시세와 반대 방향 문장을 빼고, 화~토 06:31 검증 루틴이 `briefing_fix/<날짜>.json` 으로 더 뺀 뒤 음성을 다시 만든다. 기록은 /podcast/checks/(텔레그램 없음). 자세한 내용 `docs/sessions/01_오전데일리.md`.
 
