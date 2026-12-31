@@ -1,0 +1,430 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>왕쑤테크 종목 리포트</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+/* Layout: 세로로 이어지는 A4 리서치 지면, 표지 우측 KEY DATA 패널, 지면마다 상단 노란 띠와 하단 출처·쪽번호 */
+:root {
+  --kb: #F2A900; --kb-soft: #FBE7B0; --ink: #3D3A35; --ink-2: #6B665D;
+  --paper: #FFFFFF; --ground: #FAF8F3; --rule: #E6E0D2; --tint: #F4EFE3;
+  --good: #2F7D4F; --warn: #B7791F; --bad: #B23A3A;
+  --sans: "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  color-scheme: light;
+}
+body { background: var(--ground); color: var(--ink); font-family: var(--sans); font-size: 14px; line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 24px; }
+.page { max-width: 920px; margin: 0 auto 28px; background: var(--paper); box-shadow: 0 1px 3px rgba(61,58,53,.12); display: flex; flex-direction: column; }
+.ph { display: flex; justify-content: space-between; align-items: center; gap: 12px; border-top: 6px solid var(--kb); padding: 12px 32px 10px; border-bottom: 1px solid var(--rule); font-size: 12px; color: var(--ink-2); flex-wrap: wrap; }
+.ph b { color: var(--ink); font-weight: 700; }
+.pb { padding: 24px 32px 28px; display: flex; flex-direction: column; gap: 22px; flex: 1; }
+.pf { display: flex; justify-content: space-between; gap: 16px; padding: 10px 32px 14px; border-top: 1px solid var(--rule); font-size: 11px; color: var(--ink-2); }
+.pf .pn { font-weight: 700; color: var(--ink); white-space: nowrap; }
+h1 { font-size: 30px; line-height: 1.3; font-weight: 900; margin: 0; text-wrap: balance; letter-spacing: -0.5px; }
+h2 { font-size: 19px; margin: 0; font-weight: 700; display: flex; align-items: center; gap: 10px; text-wrap: balance; }
+h2::before { content: ""; width: 5px; height: 20px; background: var(--kb); flex: none; }
+h3 { font-size: 15px; margin: 0 0 6px; font-weight: 700; }
+p { margin: 0; }
+.lead { font-size: 15px; font-weight: 500; }
+.eyebrow { font-size: 12px; letter-spacing: .08em; color: var(--ink-2); font-weight: 700; }
+.sec { display: flex; flex-direction: column; gap: 12px; }
+.cover { display: grid; grid-template-columns: minmax(0,1fr) 300px; gap: 24px; }
+.keydata { background: var(--ink); color: #FAF8F3; padding: 18px 18px 14px; align-self: start; }
+.keydata h3 { color: var(--kb); font-size: 13px; letter-spacing: .12em; margin-bottom: 10px; }
+.keydata dl { margin: 0; display: grid; grid-template-columns: auto auto; row-gap: 7px; column-gap: 10px; font-size: 12.5px; }
+.keydata dt { color: #CFC8B8; }
+.keydata dd { margin: 0; text-align: right; font-weight: 700; font-variant-numeric: tabular-nums; }
+.keydata .krw { display: block; font-size: 11px; font-weight: 500; color: #E9D9A8; }
+.keydata dd.up, .pricebar .up { color: #E0483E; }
+.pricebar { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 12px; background: var(--tint); padding: 8px 12px; font-size: 12.5px; color: var(--ink-2); }
+.pricebar b { font-size: 18px; color: var(--ink); font-variant-numeric: tabular-nums; }
+.pricebar b.up { font-size: 15px; color: #C8372D; }
+.keydata .src { margin-top: 12px; font-size: 10.5px; color: #CFC8B8; line-height: 1.5; }
+.typebox { background: var(--tint); border-left: 5px solid var(--kb); padding: 12px 16px; }
+.typebox b { font-size: 16px; }
+ul.pts { margin: 0; padding-left: 0; list-style: none; display: flex; flex-direction: column; gap: 9px; }
+ul.pts li { padding-left: 18px; position: relative; }
+ul.pts li::before { content: ""; position: absolute; left: 2px; top: .62em; width: 7px; height: 7px; background: var(--kb); }
+.grid2 { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 20px; }
+.grid3 { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 14px; }
+.box { border: 1px solid var(--rule); padding: 14px 16px; }
+.box .big { font-size: 24px; font-weight: 900; font-variant-numeric: tabular-nums; }
+.box .cap { font-size: 12px; color: var(--ink-2); }
+.tw { overflow-x: auto; }
+table.t { border-collapse: collapse; width: 100%; font-size: 12.5px; }
+table.t th, table.t td { padding: 6px 8px; border-bottom: 1px solid var(--rule); text-align: left; vertical-align: top; }
+table.t thead th { background: var(--ink); color: #FAF8F3; font-weight: 500; white-space: nowrap; }
+table.t tbody th { font-weight: 500; white-space: nowrap; background: var(--tint); }
+table.num td { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+table.num thead th { text-align: right; } table.num thead th:first-child { text-align: left; }
+table.sm { font-size: 11.5px; } table.sm th, table.sm td { padding: 5px 6px; }
+td.est, th.est { background: #FFF7E0; } thead th.est { background: #8A6A1E; } th.est span { font-size: 10px; }
+.chart { width: 100%; height: auto; display: block; }
+.chart .ax { font-size: 11px; fill: var(--ink-2); font-family: var(--sans); }
+.chart .xl { font-size: 11.5px; fill: var(--ink); font-family: var(--sans); font-weight: 500; }
+.chart .bv { font-size: 10.5px; fill: var(--ink); font-family: var(--sans); font-weight: 700; }
+.chart .mv { font-size: 10.5px; fill: var(--ink); font-family: var(--sans); }
+.legend { display: flex; gap: 18px; flex-wrap: wrap; font-size: 12px; color: var(--ink-2); }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.sw { width: 14px; height: 10px; display: inline-block; }
+.photos { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+.photos.p3 { grid-template-columns: repeat(3, 1fr); }
+.photos figure { margin: 0; background: #fff; border: 1px solid var(--rule); }
+.photos img { width: 100%; aspect-ratio: 5/4; object-fit: cover; display: block; }
+.photos figcaption { font-size: 11.5px; padding: 6px 8px; line-height: 1.45; color: var(--ink-2); }
+.photos figcaption b { color: var(--ink); display: block; font-size: 12px; }
+@media (max-width: 640px) { .photos, .photos.p3 { grid-template-columns: repeat(2, 1fr); } }
+.figt { font-size: 13px; font-weight: 700; }
+.note { font-size: 11.5px; color: var(--ink-2); }
+.mixrow { display: grid; grid-template-columns: 70px minmax(0,1fr); align-items: center; gap: 10px; }
+.mixlab { font-size: 12px; font-weight: 700; }
+.mixbar { display: flex; height: 24px; }
+.mixbar i { font-style: normal; font-size: 11px; color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 700; }
+.c0 { background: #F2A900; } .c1 { background: #3D3A35; } .c2 { background: #C98B00; } .c3 { background: #8C877C; } .c4 { background: #D9C79A; } .c5 { background: #BDB6A6; }
+.mixbar .c0, .mixbar .c4, .mixbar .c5 { color: var(--ink); }
+.legend i { width: 12px; height: 12px; display: inline-block; }
+.struct { display: grid; grid-template-columns: minmax(0,1.25fr) minmax(0,1fr); gap: 14px; }
+.core { background: var(--ink); color: #FAF8F3; padding: 16px; display: flex; flex-direction: column; gap: 10px; }
+.core h3 { color: var(--kb); }
+.core .kv { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 8px; }
+.core .kv div { background: rgba(250,248,243,.08); padding: 8px; }
+.core .kv b { display: block; font-size: 18px; font-variant-numeric: tabular-nums; }
+.core .kv span { font-size: 11px; color: #CFC8B8; }
+.newb { display: flex; flex-direction: column; gap: 8px; }
+.newb div { border: 1px solid var(--rule); padding: 8px 12px; font-size: 12.5px; }
+.newb b { display: block; font-size: 13px; }
+.newb .end { background: var(--tint); }
+.pill { display: inline-block; padding: 1px 9px; font-size: 11.5px; font-weight: 700; white-space: nowrap; }
+.ok { background: #E3F1E8; color: var(--good); } .chk { background: #FCF0D6; color: var(--warn); } .ng { background: #F6E1E1; color: var(--bad); }
+.disc { font-size: 11.5px; color: var(--ink-2); line-height: 1.7; display: flex; flex-direction: column; gap: 8px; }
+.callout { background: #FFF7E0; border: 1px solid var(--kb-soft); padding: 12px 16px; font-size: 13px; }
+@media (max-width: 720px) {
+  .cover, .grid2, .struct { grid-template-columns: minmax(0,1fr); }
+  .grid3 { grid-template-columns: minmax(0,1fr); }
+  .ph, .pb, .pf { padding-left: 16px; padding-right: 16px; }
+  h1 { font-size: 24px; }
+  .pf { flex-direction: column; gap: 4px; }
+}
+
+.chg-up { color: #C8372D; font-weight: 700; } .chg-dn { color: #2B5FB3; font-weight: 700; }
+.tl { display: flex; flex-direction: column; gap: 0; border-left: 3px solid var(--kb); margin-left: 6px; }
+.tl div { padding: 6px 0 8px 16px; position: relative; font-size: 13px; }
+.tl div::before { content: ""; position: absolute; left: -8px; top: 11px; width: 11px; height: 11px; background: var(--ink); border: 2px solid var(--kb); }
+.tl b { display: block; font-size: 12px; color: var(--ink-2); }
+.photos.p2 { grid-template-columns: repeat(2, 1fr); }
+.pricebar b.dn { font-size: 15px; color: #2B5FB3; }
+</style>
+</head><body>
+
+<!-- 1. 표지 -->
+<section class="page">
+  <div class="ph"><span><b>해외주식 Company Note</b> · 중국(선전 창업판) · CDN·엣지 AI·클라우드 보안</span><span>2027년 1월 1일</span></div>
+  <div class="pb">
+    <div class="cover">
+      <div class="sec">
+        <span class="eyebrow">WANGSU SCIENCE &amp; TECHNOLOGY · 网宿科技 (300017.SZ · 선전 창업판)</span>
+        <h1>왕쑤테크: 2026년 마지막 거래일 상한가 +20.0% — 보안·AI 인프라주 일제 강세 속 2년 종가 최고치, 연초 대비 +128%</h1>
+        <div class="pricebar"><span>작성 시점 주가</span><b>¥23.41</b><b class="up">▲ ¥3.90 (+19.99%)</b><span>12/31 종가(상한가), 전일 ¥19.51 · 거래량 26,753만 주(20일 평균의 2.0배) · 거래대금 58.0억 위안 · 시가총액 약 11.6조 원 · 환율 1위안 199.6원</span></div>
+        <p class="note">기준일 2027-01-01 (KST, 12/31 중국장 종가 기준) · 회계연도 종료월: 12월 · 미국 외 상장사라 SEC 대신 선전증권거래소·巨潮资讯(cninfo) 공시를 재무 출처로 사용 · 중국 회계기준(CAS) · 창업판 가격제한폭 ±20% · 중국 증시는 1/1 휴장</p>
+        <div class="sec" style="gap:8px">
+          <h2>주가 강세 요약</h2>
+          <ul class="pts">
+            <li><b>12/31 상한가(+19.99%)로 ¥23.41.</b> 2월 13일 종가 고점 ¥22.52을 넘어 최근 2년 종가 최고치. 거래량 26,753만 주(20일 평균의 2.0배), 회전율 10.8%, 거래대금 58.0억 위안. 주력 자금 순유입 18억 위안 이상(동방재부).</li>
+            <li><b>보안·AI 인프라주가 한꺼번에 올랐다.</b> 상하이종합 +0.76%, 선전성분 +1.68%, 창업판 +1.45%로 4,700여 종목이 오른 해 마지막 날, 정보보안 업종 지수가 7% 가까이 뛰어 3개월 최고치. 산스왕커·디푸커지·치안신·유커더가 함께 20% 상한가.</li>
+            <li><b>기관이 샀다.</b> 일간 상승률 15% 초과로 거래소 매매 상위 공개(龙虎榜)에 올랐고 기관 4곳 매수·4곳 매도, 기관 순매수 5,879만 위안(선구퉁 순매도 7,008만 위안). 상한가 대기 매수 잔량 약 3.96억 위안.</li>
+            <li><b>본업 숫자도 돌아섰다.</b> 3분기 매출 13.2억 위안(+16.0%), 扣非 순이익 2.04억 위안(+134%). 이익률 74%의 보안 사업이 상반기 매출의 34%(+22.1%)까지 커졌고, 순현금이 시가총액의 약 12%.</li>
+          </ul>
+        </div>
+      </div>
+      <aside class="keydata">
+        <h3>KEY DATA</h3>
+        <dl>
+          <dt>주가 (12/31 종가)</dt><dd>¥23.41</dd>
+          <dt>전일 대비</dt><dd class="up">▲ 3.90 (+19.99%)</dd>
+          <dt>52주 고가 / 저가</dt><dd>24.10 / 10.28</dd>
+          <dt>수익률 1개월 / 3개월</dt><dd>+43.2% / +57.1%</dd>
+          <dt>수익률 연초 / 1년</dt><dd>+128.4% / +128.4%</dd>
+          <dt>20 / 60 / 120일 이평</dt><dd>18.3 / 16.0 / 15.5</dd>
+          <dt>시가총액</dt><dd>¥580억<small class="krw">약 11.6조 원</small></dd>
+          <dt>발행주식수</dt><dd>2,476.9mn<small class="krw">약 24억 7,686만 주</small></dd>
+          <dt>순현금 (26.9말, 산출값)</dt><dd>¥67.9억<small class="krw">약 1.4조 원</small></dd>
+          <dt>EV</dt><dd>¥512억<small class="krw">약 10.2조 원</small></dd>
+          <dt>PER (TTM / 扣非)</dt><dd>76x / 103x</dd>
+          <dt>FCF 수익률 (TTM)</dt><dd>1.00%</dd>
+          <dt>EV/EBITDA (TTM)</dt><dd>58x</dd>
+          <dt>PBR / ROE(TTM)</dt><dd>5.6x / 7.4%</dd>
+          <dt>배당 (최근 1년)</dt><dd>¥0.331 (1.42%)</dd>
+          <dt>9M26 매출 / 扣非 순이익</dt><dd>+4.3% / +27.6%</dd>
+          <dt>3Q26 매출 / 扣非 순이익</dt><dd>+16.0% / +134.2%</dd>
+          <dt>회사 가이던스</dt><dd>제시 안 함</dd>
+        </dl>
+        <p class="src">주가: Yahoo Finance 일봉 300017.SZ 12/31 종가(2026-12-31 KST 조회, KB증권 오픈API 미연결로 대체, 텐센트 시세와 종가·거래량 일치). 주식수: 자사주 소각 공고(2026-12-23) 소각 후 총주식수 2,476,864,277주. TTM = 2025 연간 + 9M26 − 9M25, 지배주주순이익 기준. 순현금 = 현금 1,854 + 교환성 금융자산(은행 理財 등) 5,751 − 차입금·리스 813(백만 위안). 기타 비유동 금융자산 1,479는 뺀 보수적 값. EV = 시가총액 − 순현금. EBITDA(TTM) = 영업이익 711 + 감가상각·상각 165(2025 연간 값, 가정). 배당 = 2025 결산 10주당 2.5위안 + 2026 중간 총 1.9965억 위안(주당 약 0.081위안, 산출값). 원화 환산 1위안 199.6원(Yahoo Finance CNYKRW=X, 2026-12-31 조회), 대략치.</p>
+      </aside>
+    </div>
+    <div class="sec">
+      <p class="figt">그림 1. 왕쑤테크 1년 주가 (일봉 종가, 위안) · 20·60·120일 이동평균</p>
+      <svg class="chart" viewBox="0 0 860 330" role="img" aria-label="왕쑤테크 1년 일봉 종가와 20·60·120일 이동평균"><rect x="636.6" y="18" width="148.4" height="278" fill="#FBE7B0" opacity=".6"/><text class="ax" x="635.6" y="30" text-anchor="end">3분기 보고서 이후</text><line x1="52" x2="782" y1="296.0" y2="296.0" stroke="#E6E0D2"/><text class="ax" x="46" y="300.0" text-anchor="end">8</text><line x1="52" x2="782" y1="265.1" y2="265.1" stroke="#E6E0D2"/><text class="ax" x="46" y="269.1" text-anchor="end">10</text><line x1="52" x2="782" y1="234.2" y2="234.2" stroke="#E6E0D2"/><text class="ax" x="46" y="238.2" text-anchor="end">12</text><line x1="52" x2="782" y1="203.3" y2="203.3" stroke="#E6E0D2"/><text class="ax" x="46" y="207.3" text-anchor="end">14</text><line x1="52" x2="782" y1="172.4" y2="172.4" stroke="#E6E0D2"/><text class="ax" x="46" y="176.4" text-anchor="end">16</text><line x1="52" x2="782" y1="141.6" y2="141.6" stroke="#E6E0D2"/><text class="ax" x="46" y="145.6" text-anchor="end">18</text><line x1="52" x2="782" y1="110.7" y2="110.7" stroke="#E6E0D2"/><text class="ax" x="46" y="114.7" text-anchor="end">20</text><line x1="52" x2="782" y1="79.8" y2="79.8" stroke="#E6E0D2"/><text class="ax" x="46" y="83.8" text-anchor="end">22</text><line x1="52" x2="782" y1="48.9" y2="48.9" stroke="#E6E0D2"/><text class="ax" x="46" y="52.9" text-anchor="end">24</text><line x1="52" x2="782" y1="18.0" y2="18.0" stroke="#E6E0D2"/><text class="ax" x="46" y="22.0" text-anchor="end">26</text><line x1="52" x2="782" y1="47.3" y2="47.3" stroke="#C8372D" stroke-dasharray="4 3"/><text class="mv" x="786" y="51.3" fill="#C8372D">52주 고 24.10</text><line x1="52" x2="782" y1="260.8" y2="260.8" stroke="#2B5FB3" stroke-dasharray="4 3"/><text class="mv" x="786" y="264.8" fill="#2B5FB3">52주 저 10.28</text><polyline fill="none" stroke="#BDB6A6" stroke-width="1.5" stroke-dasharray="6 3" points="52.0,249.0 55.0,249.0 58.1,248.9 61.1,248.9 64.1,248.8 67.1,248.6 70.2,248.5 73.2,248.3 76.2,248.1 79.3,248.0 82.3,247.9 85.3,247.9 88.3,247.8 91.4,247.8 94.4,247.7 97.4,247.3 100.5,247.0 103.5,246.4 106.5,245.7 109.6,245.0 112.6,244.2 115.6,243.2 118.6,242.4 121.7,241.6 124.7,240.7 127.7,239.8 130.8,238.9 133.8,237.9 136.8,236.6 139.8,235.3 142.9,234.1 145.9,233.1 148.9,232.1 152.0,231.1 155.0,230.2 158.0,229.5 161.0,228.7 164.1,228.0 167.1,227.2 170.1,226.1 173.2,224.9 176.2,223.8 179.2,222.8 182.2,222.0 185.3,221.1 188.3,220.4 191.3,219.5 194.4,218.5 197.4,217.7 200.4,217.1 203.5,216.4 206.5,215.5 209.5,214.7 212.5,213.9 215.6,213.1 218.6,212.5 221.6,211.7 224.7,211.0 227.7,210.4 230.7,209.8 233.7,208.9 236.8,208.2 239.8,207.4 242.8,206.6 245.9,205.8 248.9,204.9 251.9,203.8 254.9,202.8 258.0,201.9 261.0,201.0 264.0,199.9 267.1,198.9 270.1,198.1 273.1,197.4 276.1,196.8 279.2,196.2 282.2,195.6 285.2,194.9 288.3,194.1 291.3,193.3 294.3,192.4 297.4,191.6 300.4,190.6 303.4,189.6 306.4,188.6 309.5,187.6 312.5,186.6 315.5,185.6 318.6,184.8 321.6,184.0 324.6,183.2 327.6,182.3 330.7,181.6 333.7,181.0 336.7,180.4 339.8,179.8 342.8,179.2 345.8,178.5 348.8,177.9 351.9,177.2 354.9,176.7 357.9,176.2 361.0,175.7 364.0,175.2 367.0,174.7 370.0,174.1 373.1,173.5 376.1,172.9 379.1,172.2 382.2,171.5 385.2,171.0 388.2,170.4 391.3,169.9 394.3,169.6 397.3,169.3 400.3,168.9 403.4,168.5 406.4,168.2 409.4,167.8 412.5,167.5 415.5,167.3 418.5,166.8 421.5,166.2 424.6,165.7 427.6,165.2 430.6,164.9 433.7,164.6 436.7,164.3 439.7,164.2 442.7,163.8 445.8,163.4 448.8,162.9 451.8,162.5 454.9,162.3 457.9,162.1 460.9,162.2 464.0,162.3 467.0,162.8 470.0,163.2 473.0,163.5 476.1,163.8 479.1,164.3 482.1,164.6 485.2,164.9 488.2,165.3 491.2,165.9 494.2,166.4 497.3,167.1 500.3,167.8 503.3,168.4 506.4,169.0 509.4,169.6 512.4,170.1 515.4,170.7 518.5,171.2 521.5,171.6 524.5,172.0 527.6,172.3 530.6,172.6 533.6,173.1 536.6,173.6 539.7,174.0 542.7,174.5 545.7,174.7 548.8,174.9 551.8,175.1 554.8,175.6 557.9,176.0 560.9,176.4 563.9,176.6 566.9,176.9 570.0,177.3 573.0,177.7 576.0,178.0 579.1,178.3 582.1,178.4 585.1,178.7 588.1,178.9 591.2,179.1 594.2,179.3 597.2,179.7 600.3,180.3 603.3,180.7 606.3,181.2 609.3,181.8 612.4,182.4 615.4,183.2 618.4,184.0 621.5,184.7 624.5,185.3 627.5,186.0 630.5,186.7 633.6,187.0 636.6,187.3 639.6,187.4 642.7,187.5 645.7,187.6 648.7,187.9 651.8,188.2 654.8,188.6 657.8,189.0 660.8,189.1 663.9,189.6 666.9,189.9 669.9,190.3 673.0,190.6 676.0,191.0 679.0,191.4 682.0,191.6 685.1,191.9 688.1,192.2 691.1,192.5 694.2,192.8 697.2,192.9 700.2,193.1 703.2,193.3 706.3,193.5 709.3,193.5 712.3,193.4 715.4,193.2 718.4,192.8 721.4,192.4 724.4,192.0 727.5,191.6 730.5,191.3 733.5,190.9 736.6,190.5 739.6,190.1 742.6,189.9 745.7,189.7 748.7,189.3 751.7,188.9 754.7,188.4 757.8,187.7 760.8,186.8 763.8,186.0 766.9,185.3 769.9,184.5 772.9,183.6 775.9,182.8 779.0,181.8 782.0,180.7"/><polyline fill="none" stroke="#8C877C" stroke-width="1.5" stroke-dasharray="3 3" points="52.0,253.7 55.0,254.1 58.1,254.5 61.1,254.8 64.1,254.9 67.1,254.8 70.2,254.5 73.2,254.3 76.2,254.1 79.3,253.9 82.3,253.8 85.3,253.7 88.3,253.8 91.4,253.9 94.4,253.9 97.4,253.3 100.5,252.8 103.5,251.8 106.5,250.4 109.6,249.1 112.6,247.7 115.6,245.6 118.6,244.2 121.7,242.5 124.7,240.7 127.7,238.7 130.8,236.7 133.8,234.2 136.8,231.3 139.8,228.2 142.9,225.5 145.9,222.8 148.9,220.4 152.0,217.9 155.0,215.6 158.0,213.6 161.0,211.6 164.1,209.7 167.1,207.8 170.1,205.2 173.2,202.6 176.2,200.2 179.2,198.0 182.2,196.0 185.3,194.1 188.3,192.3 191.3,190.2 194.4,187.9 197.4,185.9 200.4,184.2 203.5,182.4 206.5,180.3 209.5,178.4 212.5,176.5 215.6,174.6 218.6,172.8 221.6,170.9 224.7,169.3 227.7,167.6 230.7,166.1 233.7,164.1 236.8,162.3 239.8,160.4 242.8,158.5 245.9,156.6 248.9,155.1 251.9,153.1 254.9,151.4 258.0,149.7 261.0,148.0 264.0,146.0 267.1,144.1 270.1,142.4 273.1,141.0 276.1,139.8 279.2,139.1 282.2,138.4 285.2,138.0 288.3,137.8 291.3,137.5 294.3,137.2 297.4,137.7 300.4,136.9 303.4,136.7 306.4,136.4 309.5,136.5 312.5,136.5 315.5,137.1 318.6,138.4 321.6,139.8 324.6,140.8 327.6,141.8 330.7,142.8 333.7,144.0 336.7,145.2 339.8,146.0 342.8,146.7 345.8,147.3 348.8,148.0 351.9,149.2 354.9,150.8 357.9,152.1 361.0,153.4 364.0,154.4 367.0,155.2 370.0,155.8 373.1,156.8 376.1,157.8 379.1,158.5 382.2,158.9 385.2,159.6 388.2,160.6 391.3,161.5 394.3,162.7 397.3,164.0 400.3,165.0 403.4,166.1 406.4,167.1 409.4,168.1 412.5,168.9 415.5,170.5 418.5,171.4 421.5,172.0 424.6,172.8 427.6,173.8 430.6,174.8 433.7,176.1 436.7,177.3 439.7,178.6 442.7,179.6 445.8,180.7 448.8,181.8 451.8,182.7 454.9,183.7 457.9,184.4 460.9,185.3 464.0,186.2 467.0,187.6 470.0,188.5 473.0,189.6 476.1,190.4 479.1,191.0 482.1,192.3 485.2,193.1 488.2,194.2 491.2,195.2 494.2,196.3 497.3,197.2 500.3,197.1 503.3,197.0 506.4,197.1 509.4,197.3 512.4,197.3 515.4,197.4 518.5,197.3 521.5,197.3 524.5,197.3 527.6,197.3 530.6,197.3 533.6,197.0 536.6,196.5 539.7,196.0 542.7,195.5 545.7,195.1 548.8,194.7 551.8,194.5 554.8,194.3 557.9,194.2 560.9,194.2 563.9,194.3 566.9,194.2 570.0,194.1 573.0,193.8 576.0,193.2 579.1,192.5 582.1,191.8 585.1,191.3 588.1,190.7 591.2,190.2 594.2,189.7 597.2,189.0 600.3,189.2 603.3,189.5 606.3,189.7 609.3,189.9 612.4,190.0 615.4,190.3 618.4,190.7 621.5,190.7 624.5,190.9 627.5,191.3 630.5,191.6 633.6,191.4 636.6,190.8 639.6,190.3 642.7,189.6 645.7,188.9 648.7,188.2 651.8,187.9 654.8,187.7 657.8,187.5 660.8,187.2 663.9,186.9 666.9,186.7 669.9,186.3 673.0,186.0 676.0,185.7 679.0,185.5 682.0,186.1 685.1,186.7 688.1,187.2 691.1,187.6 694.2,188.2 697.2,188.5 700.2,188.8 703.2,189.3 706.3,189.7 709.3,189.6 712.3,189.5 715.4,189.5 718.4,189.2 721.4,188.8 724.4,188.6 727.5,188.2 730.5,187.8 733.5,187.3 736.6,186.6 739.6,186.1 742.6,185.6 745.7,185.1 748.7,184.5 751.7,183.7 754.7,183.0 757.8,182.1 760.8,181.0 763.8,180.3 766.9,179.3 769.9,178.2 772.9,177.0 775.9,175.9 779.0,174.7 782.0,172.2"/><polyline fill="none" stroke="#C98B00" stroke-width="1.6" points="52.0,263.5 55.0,263.1 58.1,262.8 61.1,262.4 64.1,261.4 67.1,259.7 70.2,258.5 73.2,256.8 76.2,255.1 79.3,253.8 82.3,252.6 85.3,251.6 88.3,250.7 91.4,249.7 94.4,248.7 97.4,245.9 100.5,243.3 103.5,239.1 106.5,234.0 109.6,229.2 112.6,224.3 115.6,217.6 118.6,213.0 121.7,207.4 124.7,202.3 127.7,197.1 130.8,191.7 133.8,185.2 136.8,177.4 139.8,168.9 142.9,161.3 145.9,154.3 148.9,147.7 152.0,140.9 155.0,134.7 158.0,131.4 161.0,128.0 164.1,126.2 167.1,125.4 170.1,122.7 173.2,120.0 176.2,119.9 179.2,118.1 182.2,118.3 185.3,118.7 188.3,120.2 191.3,120.4 194.4,121.8 197.4,125.3 200.4,129.8 203.5,133.2 206.5,134.9 209.5,136.7 212.5,138.8 215.6,140.3 218.6,141.2 221.6,141.5 224.7,142.5 227.7,143.5 230.7,146.6 233.7,148.1 236.8,149.2 239.8,150.2 242.8,149.9 245.9,148.9 248.9,147.9 251.9,147.4 254.9,147.1 258.0,146.3 261.0,145.3 264.0,143.6 267.1,143.0 270.1,142.8 273.1,143.2 276.1,144.2 279.2,144.6 282.2,145.9 285.2,145.3 288.3,144.5 291.3,143.1 294.3,143.5 297.4,143.9 300.4,142.4 303.4,142.0 306.4,141.7 309.5,141.5 312.5,141.7 315.5,142.2 318.6,143.6 321.6,144.2 324.6,145.7 327.6,147.5 330.7,149.1 333.7,150.1 336.7,151.0 339.8,152.1 342.8,152.7 345.8,154.2 348.8,155.8 351.9,158.0 354.9,160.8 357.9,163.2 361.0,167.6 364.0,171.2 367.0,174.9 370.0,177.8 373.1,181.2 376.1,184.2 379.1,185.7 382.2,187.1 385.2,189.4 388.2,191.2 391.3,192.7 394.3,194.9 397.3,196.7 400.3,198.4 403.4,199.8 406.4,201.7 409.4,203.8 412.5,205.6 415.5,207.3 418.5,207.0 421.5,206.0 424.6,205.1 427.6,204.8 430.6,205.1 433.7,205.3 436.7,205.3 439.7,206.6 442.7,207.5 445.8,206.9 448.8,206.6 451.8,206.3 454.9,206.1 457.9,205.5 460.9,205.6 464.0,206.2 467.0,206.9 470.0,205.9 473.0,205.0 476.1,203.1 479.1,202.8 482.1,203.3 485.2,203.1 488.2,203.0 491.2,202.6 494.2,202.3 497.3,202.2 500.3,199.0 503.3,196.5 506.4,195.0 509.4,194.3 512.4,193.0 515.4,191.0 518.5,189.6 521.5,187.9 524.5,186.0 527.6,183.3 530.6,182.3 533.6,180.3 536.6,179.0 539.7,178.1 542.7,177.2 545.7,177.1 548.8,176.3 551.8,175.8 554.8,175.4 557.9,175.0 560.9,177.0 563.9,179.1 566.9,180.7 570.0,181.4 573.0,182.3 576.0,182.6 579.1,182.6 582.1,181.9 585.1,181.6 588.1,181.9 591.2,182.3 594.2,183.6 597.2,184.8 600.3,186.6 603.3,187.9 606.3,189.0 609.3,190.3 612.4,191.6 615.4,193.2 618.4,194.9 621.5,196.2 624.5,197.3 627.5,198.1 630.5,199.0 633.6,198.9 636.6,198.9 639.6,198.9 642.7,198.9 645.7,199.0 648.7,199.5 651.8,199.1 654.8,199.1 657.8,198.8 660.8,196.9 663.9,195.5 666.9,194.0 669.9,192.3 673.0,190.5 676.0,188.6 679.0,186.6 682.0,185.0 685.1,183.8 688.1,182.8 691.1,182.3 694.2,183.4 697.2,184.1 700.2,185.1 703.2,187.1 706.3,188.4 709.3,187.5 712.3,186.9 715.4,185.7 718.4,183.9 721.4,183.0 724.4,182.4 727.5,181.4 730.5,180.9 733.5,179.7 736.6,178.1 739.6,176.7 742.6,175.8 745.7,174.4 748.7,172.5 751.7,169.8 754.7,166.6 757.8,163.2 760.8,159.1 763.8,154.8 766.9,150.5 769.9,147.7 772.9,145.1 775.9,142.8 779.0,141.3 782.0,136.8"/><polyline fill="none" stroke="#3D3A35" stroke-width="2.0" points="52.0,256.2 55.0,254.5 58.1,254.6 61.1,252.8 64.1,244.9 67.1,232.1 70.2,239.0 73.2,233.0 76.2,235.5 79.3,240.4 82.3,242.6 85.3,245.7 88.3,246.4 91.4,243.6 94.4,242.3 97.4,206.7 100.5,210.4 103.5,178.8 106.5,160.1 109.6,163.8 112.6,158.9 115.6,121.3 118.6,161.3 121.7,142.0 124.7,142.6 127.7,127.7 130.8,131.1 133.8,103.7 136.8,77.9 139.8,71.7 142.9,90.6 145.9,105.3 148.9,114.5 152.0,107.6 155.0,118.5 158.0,140.3 161.0,141.4 164.1,143.1 167.1,143.9 170.1,110.2 173.2,104.6 176.2,120.2 179.2,124.9 182.2,145.4 185.3,150.7 188.3,158.5 191.3,134.5 194.4,131.8 197.4,148.8 200.4,161.8 203.5,158.2 206.5,139.4 209.5,149.3 212.5,150.4 215.6,149.3 218.6,158.5 221.6,145.7 224.7,164.0 227.7,164.0 230.7,171.7 233.7,135.1 236.8,142.3 239.8,145.1 242.8,139.1 245.9,131.2 248.9,137.5 251.9,123.9 254.9,127.7 258.0,131.4 261.0,141.9 264.0,124.1 267.1,127.7 270.1,144.6 273.1,158.7 276.1,170.1 279.2,165.5 282.2,172.4 285.2,152.4 288.3,148.0 291.3,143.4 294.3,143.6 297.4,149.6 300.4,114.7 303.4,130.7 306.4,126.3 309.5,134.1 312.5,126.6 315.5,138.8 318.6,159.6 321.6,153.4 324.6,154.2 327.6,164.1 330.7,175.8 333.7,177.5 336.7,190.1 339.8,186.3 342.8,185.1 345.8,182.5 348.8,180.5 351.9,187.1 354.9,198.5 357.9,198.4 361.0,203.2 364.0,202.6 367.0,198.5 370.0,193.9 373.1,194.5 376.1,197.5 379.1,189.7 382.2,182.5 385.2,200.6 388.2,198.2 391.3,206.7 394.3,222.2 397.3,226.2 400.3,218.6 403.4,213.4 406.4,221.1 409.4,222.9 412.5,223.6 415.5,230.8 418.5,193.1 421.5,182.8 424.6,185.4 427.6,192.7 430.6,199.2 433.7,197.9 436.7,199.3 439.7,215.2 442.7,199.5 445.8,188.5 448.8,192.5 451.8,200.6 454.9,218.8 457.9,213.7 460.9,220.3 464.0,225.9 467.0,235.1 470.0,202.9 473.0,206.1 476.1,192.1 479.1,188.2 482.1,192.1 485.2,180.8 488.2,191.0 491.2,190.8 494.2,193.4 497.3,196.5 500.3,151.9 503.3,148.2 506.4,159.3 509.4,177.9 512.4,174.6 515.4,179.5 518.5,184.8 521.5,186.3 524.5,188.5 527.6,180.6 530.6,183.1 533.6,166.9 536.6,166.4 539.7,170.1 542.7,173.7 545.7,177.9 548.8,176.0 551.8,180.9 554.8,185.7 557.9,186.8 560.9,192.8 563.9,189.9 566.9,191.3 570.0,192.5 573.0,191.1 576.0,185.6 579.1,185.0 582.1,173.7 585.1,182.9 588.1,185.7 591.2,191.6 594.2,192.7 597.2,189.4 600.3,205.8 603.3,199.8 606.3,200.9 609.3,200.9 612.4,207.2 615.4,217.7 618.4,222.2 621.5,217.9 624.5,211.7 627.5,208.4 630.5,209.8 633.6,190.1 636.6,185.7 639.6,183.3 642.7,174.8 645.7,185.0 648.7,196.4 651.8,182.5 654.8,191.9 657.8,184.8 660.8,166.4 663.9,172.3 666.9,172.0 669.9,166.0 673.0,170.9 676.0,179.2 679.0,183.3 682.0,185.1 685.1,187.9 688.1,189.3 691.1,198.7 694.2,213.1 697.2,200.2 700.2,202.4 703.2,214.5 706.3,210.4 709.3,178.6 712.3,172.0 715.4,167.0 718.4,148.0 721.4,149.0 724.4,159.9 727.5,152.8 730.5,155.8 733.5,147.7 736.6,146.2 739.6,155.6 742.6,166.0 745.7,160.2 748.7,151.0 751.7,145.0 754.7,148.7 757.8,132.8 760.8,120.4 763.8,129.0 766.9,124.4 769.9,122.9 772.9,119.2 775.9,122.2 779.0,118.2 782.0,58.0"/><circle cx="782.0" cy="58.0" r="4.5" fill="#F2A900" stroke="#3D3A35"/><text class="bv" x="729.0" y="80.0">¥23.41</text><text class="ax" x="155.0" y="318" text-anchor="middle">26.3</text><text class="ax" x="285.2" y="318" text-anchor="middle">26.5</text><text class="ax" x="403.4" y="318" text-anchor="middle">26.7</text><text class="ax" x="536.6" y="318" text-anchor="middle">26.9</text><text class="ax" x="651.8" y="318" text-anchor="middle">26.11</text></svg>
+      <div class="legend"><span><i class="sw" style="background:#3D3A35"></i>종가</span><span><i class="sw" style="background:#C98B00"></i>20일</span><span><i class="sw" style="background:#8C877C"></i>60일(점선)</span><span><i class="sw" style="background:#BDB6A6"></i>120일(긴 점선)</span><span><i class="sw" style="background:#C8372D"></i>52주 고·저(장중)</span></div>
+      <p class="note">2026-01-05 ~ 2026-12-31 일봉 종가 242거래일(Yahoo Finance). 장중 고점은 2026-02-13 ¥24.10(종가 기준으로는 12/31이 최고), 저점은 2026-01-05 ¥10.28. 2026년 초 ¥10대에서 2월 AI 응용 테마로 ¥22대까지 오른 뒤 4~11월 ¥15~19에서 쉬었고, 12월 들어 다시 올라 12/31에 박스 위로 올라섰다. 음영은 3분기 보고서(10/27) 이후. 종가는 20·60·120일선 모두 위(정배열).</p>
+    </div>
+  </div>
+  <div class="pf"><span>자료: Yahoo Finance 일봉(300017.SZ, 2026-12-31 선전 종가, 2026-12-31 KST 조회, KB증권 오픈API 미연결로 대체 · 종가·거래량은 텐센트 시세 qt.gtimg.cn 과 대조), 선전증권거래소·巨潮资讯(cninfo) 공시(2026 3분기 보고서 10-27, 자사주 소각 공고 12-23), 동방재부·금융계(金融界) 12/31 마감 기사</span><span class="pn">1</span></div>
+</section>
+
+<!-- 2. 강세 배경 -->
+<section class="page">
+  <div class="ph"><span><b>WANGSU</b> · 12/31 보안·AI 인프라주 강세 배경</span><span>2027년 1월 1일</span></div>
+  <div class="pb">
+    <div class="sec">
+      <h2>한 줄 결론: 해 마지막 날 '정보보안 + AI 인프라'로 돈이 몰렸고, 둘 다 가진 왕쑤테크가 오후에 상한가로 닫혔다</h2>
+      <p>12/31(목) 중국 증시는 주요 지수가 모두 올라 해를 마쳤다(상하이종합 +0.76% 3,610.97 · 선전성분 +1.68% · 창업판 +1.45% · 과창판50 +1.69%). 두 시장 거래대금은 약 1.3조 위안, 상한가 80종목·하한가 28종목. 상한가는 소프트웨어 개발(19)·IT 서비스(11)에 몰렸고, 왕쑤테크는 IT 서비스 쪽 첫 상한가로 분류됐다(금융계). 업종 자금으로는 컴퓨터 업종에 300억 위안 넘게 순유입, 클라우드·사이버보안·빅데이터 개념에도 각각 100억 위안 이상 들어왔다(동방재부). 전날 미국에서도 클라우드플레어 +4.9%, 아카마이 +2.7%로 CDN·엣지 보안주가 올랐다(12/30 종가).</p>
+    </div>
+    <div class="sec">
+      <p class="figt">표 1. 12/31 중국 보안·클라우드·AI 인프라주 종가 등락 (전일 12/30·5거래일 포함)</p>
+      <div class="tw"><table class="t num sm"><thead><tr><th>종목 (코드)</th><th>사업</th><th>12/31 종가</th><th>12/31</th><th>12/30</th><th>5거래일</th></tr></thead><tbody>
+        <tr><th>디푸커지 迪普科技 (300768)</th><td style="text-align:left">네트워크 보안 장비</td><td>¥25.13</td><td class="chg-up">+20.0%</td><td class="chg-up">+1.4%</td><td class="chg-up">+41.1%</td></tr><tr><th>치안신 奇安信 (688561)</th><td style="text-align:left">종합 사이버보안</td><td>¥47.45</td><td class="chg-up">+20.0%</td><td class="chg-up">+5.1%</td><td class="chg-up">+59.2%</td></tr><tr><th>유커더 优刻得 (688158)</th><td style="text-align:left">중립 클라우드·지산</td><td>¥29.59</td><td class="chg-up">+20.0%</td><td class="chg-dn">-1.8%</td><td class="chg-up">+13.9%</td></tr><tr><th>왕쑤테크 网宿科技 (300017)</th><td style="text-align:left">CDN·엣지 AI·웹 보안</td><td>¥23.41</td><td class="chg-up">+20.0%</td><td class="chg-up">+1.4%</td><td class="chg-up">+22.5%</td></tr><tr><th>산스왕커 山石网科 (688030)</th><td style="text-align:left">방화벽·AI 보안</td><td>¥28.34</td><td class="chg-up">+20.0%</td><td class="chg-up">+5.9%</td><td class="chg-up">+36.8%</td></tr><tr><th>안헝정보 安恒信息 (688023)</th><td style="text-align:left">클라우드·데이터 보안</td><td>¥72.60</td><td class="chg-up">+19.0%</td><td class="chg-dn">-3.7%</td><td class="chg-up">+28.5%</td></tr><tr><th>선신푸 深信服 (300454)</th><td style="text-align:left">보안·클라우드 인프라</td><td>¥205.99</td><td class="chg-up">+15.7%</td><td class="chg-up">+0.3%</td><td class="chg-up">+31.8%</td></tr><tr><th>뤼멍커지 绿盟科技 (300369)</th><td style="text-align:left">보안 솔루션</td><td>¥19.75</td><td class="chg-up">+13.9%</td><td class="chg-dn">-2.5%</td><td class="chg-up">+30.9%</td></tr><tr><th>쯔광구펀 紫光股份 (000938)</th><td style="text-align:left">서버·네트워크(신화삼)</td><td>¥27.90</td><td class="chg-up">+10.0%</td><td class="chg-up">+4.5%</td><td class="chg-up">+19.7%</td></tr><tr><th>서우두짜이셴 首都在线 (300846)</th><td style="text-align:left">클라우드·지산</td><td>¥15.64</td><td class="chg-up">+8.5%</td><td class="chg-dn">-2.7%</td><td class="chg-up">+2.8%</td></tr><tr><th>치밍싱천 启明星辰 (002439)</th><td style="text-align:left">보안(차이나모바일 계열)</td><td>¥22.82</td><td class="chg-up">+7.1%</td><td class="chg-up">+10.0%</td><td class="chg-up">+44.2%</td></tr><tr><th>광환신왕 光环新网 (300383)</th><td style="text-align:left">IDC(데이터센터)</td><td>¥9.27</td><td class="chg-up">+5.3%</td><td class="chg-dn">-0.3%</td><td class="chg-up">+3.5%</td></tr>
+      </tbody></table></div>
+      <p class="note">Yahoo Finance 일봉 종가로 계산(2026-12-31 KST 조회, KB API 미연결로 대체). 상승 빨강·하락 파랑. 창업판(300)·과창판(688) ±20%, 메인보드(00) ±10%. 산스왕커·디푸커지 종가는 텐센트 시세와 같다.</p>
+    </div>
+    <div class="grid2">
+      <div class="sec">
+        <h3>강세 재료 타임라인</h3>
+        <div class="tl">
+          <div><b>9/29 · 11/17 · 12/29</b>영상 생성 AI 회사 Sand.ai에 3억 위안 투자(전환사채 → 12월 지분 4.60%로 전환 계약). 'AI 영상 모델' 개념이 붙었다.</div>
+          <div><b>10/27 3분기 보고서</b>3분기 매출 +16.0%(전 분기 대비 +10.1%), 扣非 순이익 +134%, 매출총이익 +23.4%.</div>
+          <div><b>12/15 · 12/22</b>3차 자사주 매입 조기 종료(누적 1,882만 주·3.0억 위안) 뒤 전량 소각 → 총주식수 0.75% 감소.</div>
+          <div><b>12/22 기관 탐방</b>펀드 16곳 대상 설명회: 보안 매출 +22%, LLM WAF·AI 통합 관리 플랫폼(UAG) 등 'AI 보안' 신제품 설명(투자자 관계 기록 12/23 공시).</div>
+          <div><b>12/31(목)</b>정보보안 지수 +7% 가까이, 컴퓨터 업종 자금 유입 속 오후 상한가. 기관 순매수 5,879만 위안.</div>
+        </div>
+      </div>
+      <div class="sec">
+        <h3>왜 왕쑤테크가 올랐나</h3>
+        <ul class="pts">
+          <li><b>'보안주'이자 'AI 인프라주'.</b> 상반기 매출의 34%가 웹·DDoS·제로트러스트 보안이고, 나머지 대부분이 전 세계 2,800개 넘는 엣지 노드 위의 CDN·엣지 컴퓨팅이다. 이날 오른 두 업종(정보보안·클라우드 인프라)에 모두 걸린다.</li>
+          <li><b>시장이 붙인 개념.</b> 금융계 상한가 분석의 개념 꼬리표는 '스마트 연산 공급 체계·영상 생성 모델·엣지 AI 보안·자사주 소각·扣非 순이익 증가'였다.</li>
+          <li><b>숫자가 받친다.</b> 3분기 扣非 순이익이 2배 넘게 늘었고, 9M 기준 환손실(1.90억)·주식보상(1.65억)을 뺀 순이익은 9.33억 위안(+14.6%, 회사 제시).</li>
+          <li><b>12/31 당일 회사 공시는 없다.</b> 가장 가까운 공시는 12/29 Sand.ai 지분 전환 공고(cninfo 12/31 조회). 상승은 업종 자금 흐름이 주도했다.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="pf"><span>자료: Yahoo Finance·텐센트 시세(주가, 2026-12-31 조회), 동방재부 12/31 마감 기사, 금융계 12/31 상한가 분석·龙虎榜, cninfo 공시(9/29·11/18·12/15·12/23·12/29)</span><span class="pn">2</span></div>
+</section>
+
+<!-- 3. 투자 요약·사업구조 -->
+<section class="page">
+  <div class="ph"><span><b>WANGSU</b> · 투자 요약 · 사업구조</span><span>2027년 1월 1일</span></div>
+  <div class="pb">
+    <div class="sec">
+      <h2>한눈에 보는 왕쑤테크</h2>
+      <div class="typebox"><span class="eyebrow">종목 유형</span><br><b>성숙 대형주</b> <span class="note">(1순위 PER · 보조 FCF 수익률) / 보조 유형: 고성장 기술주(시장이 엣지 AI·AI 보안 성장주로 값을 매기는 중)</span>
+        <p style="margin-top:6px">매출이 5년째 45~50억 위안에서 오르내리고(2021~2025), 2022년 이후 흑자가 이어지며, 설비투자는 매출의 3~5%로 작다. 적자 없음·순현금이라 체크리스트상 성숙 대형주에 가깝다. 다만 시가총액은 PER 76배로 '성장'에 값이 붙어 있어 고성장 기술주 잣대(선행 PER·PEG)도 함께 봐야 한다 — 선행 이익 컨센서스는 데이터 없음.</p></div>
+      <ul class="pts">
+        <li><b>무엇을 파나.</b> 기업 웹사이트·동영상·게임·앱의 데이터를 사용자 가까운 서버(엣지 노드)에서 대신 내려주는 CDN, 그 길목에서 해킹·DDoS 공격을 막는 클라우드 보안, 그리고 같은 노드에서 AI 모델을 돌리는 엣지 컴퓨팅. 2000년 상하이 설립, 2009년 창업판 1호 상장사 중 하나.</li>
+        <li><b>사업 재편 3년.</b> 저마진 해외 MSP(클라우드 대행) 사업을 정리하고 Cloudsway 지분을 매각, 데이터센터 자회사(绿色云图) 지분을 57.8% → 29.4%로 낮췄다. 그래서 매출은 줄었지만 이익률 높은 보안 비중이 2024년 23.6% → 2025년 29.6% → 26년 상반기 34.1%로 올랐다.</li>
+        <li><b>AI 쪽 새 그림.</b> 2026년 초 CDN 가격 인상(메모리 등 하드웨어 원가 상승 반영, 회사 회장 인터뷰), 엣지 AI 게이트웨이·통합 AI 관리 플랫폼(UAG) 출시, 창저우 '토큰 공장'(연 60조 토큰 목표) 계약, Sand.ai 지분 투자.</li>
+        <li><b>판단의 핵심.</b> 보안 성장(+20%대)과 3분기 매출 반등이 '박스권 CDN 회사'를 '엣지 AI·보안 회사'로 바꿀 만큼 이어지느냐. TTM PER 76배·FCF 수익률 1.0%는 그 기대를 이미 많이 담고 있다.</li>
+      </ul>
+    </div>
+    <div class="struct">
+      <div class="core">
+        <h3>핵심 사업: CDN·엣지 컴퓨팅 + 클라우드 보안</h3>
+        <p style="font-size:13px">전 세계에 흩어진 노드(서버 묶음)를 빌려 쓰는 '도로망' 사업이다. 데이터가 지나가는 같은 도로 위에서 공격을 거르고(보안), AI 추론을 처리(엣지 AI)하는 식으로 위에 얹는 서비스를 늘리고 있다.</p>
+        <div class="kv">
+          <div><b>¥4,661mn</b><span>2025 매출 (−5.5%, MSP 정리 영향)</span></div>
+          <div><b>¥790mn</b><span>26.1H 보안·부가서비스 매출 (+22.1%)</span></div>
+          <div><b>74.0%</b><span>보안 매출총이익률 (CDN 15.9%)</span></div>
+          <div><b>49.6%</b><span>해외 매출 비중 (2025, 전년 57.7%)</span></div>
+          <div><b>2,800+</b><span>전 세계 엣지 노드 (2025 연차보고서)</span></div>
+          <div><b>¥68억</b><span>순현금(26.9말, 산출값)</span></div>
+        </div>
+      </div>
+      <div class="newb">
+        <div><b>AI 보안</b>LLM WAF(대형언어모델 방화벽), 통합 AI 관리 플랫폼 UAG, 에이전트·MCP 호출 보안 검사. 2025년 테라비트급 DDoS 공격 374회를 막았다(회사 탐방 기록).</div>
+        <div><b>엣지 AI · 투자</b>엣지 AI 게이트웨이(여러 모델 자동 연결), 엣지 추론 플랫폼, 창저우 토큰 공장, 영상 생성 AI Sand.ai 지분 4.6%(3억 위안). 해외 자회사 CDNW로 동남아·중동 공략.</div>
+        <div class="end"><b>정리한 사업</b>해외 MSP(클라우드 재판매) 중단, Cloudsway 매각, 데이터센터 자회사 绿色云图 지분 축소(관계회사로). 25.3Q 순이익엔 이 매각 이익이 들어 있다.</div>
+      </div>
+    </div>
+    <div class="sec">
+      <p class="figt">그림 2. 매출 구성 (%)</p>
+      <div class="mixrow"><span class="mixlab">2025</span><div class="mixbar"><i class="c0" style="width:62.11%">CDN·엣지 62.1</i><i class="c1" style="width:29.61%">보안 29.6</i><i class="c2" style="width:6.06%">IDC 6.1</i><i class="c5" style="width:2.22%"></i></div></div>
+      <div class="mixrow"><span class="mixlab">26.1H</span><div class="mixbar"><i class="c0" style="width:59.03%">CDN·엣지 59.0</i><i class="c1" style="width:34.07%">보안 34.1</i><i class="c2" style="width:5.52%">IDC 5.5</i><i class="c5" style="width:1.39%"></i></div></div>
+      <div class="mixrow"><span class="mixlab">지역 2025</span><div class="mixbar"><i class="c1" style="width:50.38%">중국 50.4</i><i class="c4" style="width:49.62%">해외 49.6</i></div></div>
+      <p class="note">나머지(회색)는 상품 판매 등. 자료: 2025 연차보고서·2026 반기보고서 영업수입 구성 표(分产品·分地区). IDC = 데이터센터·액체냉각. 홈페이지 제품 사진은 wangsu.com 이 자동 수집을 막아(쿠키 확인 화면) 넣지 못했다 → 데이터 없음.</p>
+    </div>
+  </div>
+  <div class="pf"><span>자료: 2025 연차보고서(2026-04-15) 사업 개요·영업수입 구성, 2026 반기보고서, 투자자 관계 기록(2026-12-23), 동화순 8/21 회장 인터뷰, cninfo Sand.ai 공고</span><span class="pn">3</span></div>
+</section>
+
+<!-- 4. 연간 실적 -->
+<section class="page">
+  <div class="ph"><span><b>WANGSU</b> · 10년 영업이익과 이익률</span><span>2027년 1월 1일</span></div>
+  <div class="pb">
+    <div class="sec">
+      <h2>10년 실적: 2019년 가격 전쟁·영업권 손상으로 바닥 → 보안 비중 확대로 이익률 3.8% → 18.5%</h2>
+      <p class="figt">그림 3. 연간 영업이익(백만 위안)과 영업이익률(%) · 2016~2025 + TTM</p>
+      <svg class="chart" viewBox="0 0 860 300" role="img" aria-label="왕쑤테크 연간 영업이익과 영업이익률"><defs><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#FBE7B0"/><line x1="0" y1="0" x2="0" y2="6" stroke="#C98B00" stroke-width="2.5"/></pattern></defs><line x1="56" x2="804" y1="242.0" y2="242.0" stroke="#8C877C"/><text class="ax" x="50" y="246.0" text-anchor="end">0</text><line x1="56" x2="804" y1="211.1" y2="211.1" stroke="#E6E0D2"/><text class="ax" x="50" y="215.1" text-anchor="end">200</text><line x1="56" x2="804" y1="180.3" y2="180.3" stroke="#E6E0D2"/><text class="ax" x="50" y="184.3" text-anchor="end">400</text><line x1="56" x2="804" y1="149.4" y2="149.4" stroke="#E6E0D2"/><text class="ax" x="50" y="153.4" text-anchor="end">600</text><line x1="56" x2="804" y1="118.6" y2="118.6" stroke="#E6E0D2"/><text class="ax" x="50" y="122.6" text-anchor="end">800</text><line x1="56" x2="804" y1="87.7" y2="87.7" stroke="#E6E0D2"/><text class="ax" x="50" y="91.7" text-anchor="end">1000</text><line x1="56" x2="804" y1="56.9" y2="56.9" stroke="#E6E0D2"/><text class="ax" x="50" y="60.9" text-anchor="end">1200</text><line x1="56" x2="804" y1="26.0" y2="26.0" stroke="#E6E0D2"/><text class="ax" x="50" y="30.0" text-anchor="end">1400</text><text class="ax" x="810" y="246.0">0%</text><text class="ax" x="810" y="174.0">10%</text><text class="ax" x="810" y="102.0">20%</text><text class="ax" x="810" y="30.0">30%</text><text class="ax" x="50" y="16" text-anchor="end">백만 위안</text><rect x="69.6" y="50.9" width="40.8" height="191.1" fill="#F2A900"/><text class="bv" x="90.0" y="45.9" text-anchor="middle">1,239</text><text class="xl" x="90.0" y="260" text-anchor="middle" style="font-size:11.5px">16</text><rect x="137.6" y="113.4" width="40.8" height="128.6" fill="#F2A900"/><text class="bv" x="158.0" y="108.4" text-anchor="middle">833</text><text class="xl" x="158.0" y="260" text-anchor="middle" style="font-size:11.5px">17</text><rect x="205.6" y="112.2" width="40.8" height="129.8" fill="#F2A900"/><text class="bv" x="226.0" y="107.2" text-anchor="middle">841</text><text class="xl" x="226.0" y="260" text-anchor="middle" style="font-size:11.5px">18</text><rect x="273.6" y="216.7" width="40.8" height="25.3" fill="#F2A900"/><text class="bv" x="294.0" y="211.7" text-anchor="middle">164</text><text class="xl" x="294.0" y="260" text-anchor="middle" style="font-size:11.5px">19</text><rect x="341.6" y="197.3" width="40.8" height="44.7" fill="#F2A900"/><text class="bv" x="362.0" y="192.3" text-anchor="middle">290</text><text class="xl" x="362.0" y="260" text-anchor="middle" style="font-size:11.5px">20</text><rect x="409.6" y="215.3" width="40.8" height="26.7" fill="#F2A900"/><text class="bv" x="430.0" y="210.3" text-anchor="middle">173</text><text class="xl" x="430.0" y="260" text-anchor="middle" style="font-size:11.5px">21</text><rect x="477.6" y="202.6" width="40.8" height="39.4" fill="#F2A900"/><text class="bv" x="498.0" y="197.6" text-anchor="middle">255</text><text class="xl" x="498.0" y="260" text-anchor="middle" style="font-size:11.5px">22</text><rect x="545.6" y="136.3" width="40.8" height="105.7" fill="#F2A900"/><text class="bv" x="566.0" y="131.3" text-anchor="middle">685</text><text class="xl" x="566.0" y="260" text-anchor="middle" style="font-size:11.5px">23</text><rect x="613.6" y="130.2" width="40.8" height="111.8" fill="#F2A900"/><text class="bv" x="634.0" y="125.2" text-anchor="middle">725</text><text class="xl" x="634.0" y="260" text-anchor="middle" style="font-size:11.5px">24</text><rect x="681.6" y="109.2" width="40.8" height="132.8" fill="#F2A900"/><text class="bv" x="702.0" y="104.2" text-anchor="middle">861</text><text class="xl" x="702.0" y="260" text-anchor="middle" style="font-size:11.5px">25</text><rect x="749.6" y="132.3" width="40.8" height="109.7" fill="url(#hatch)" stroke="#C98B00"/><text class="bv" x="770.0" y="127.3" text-anchor="middle">711</text><text class="xl" x="770.0" y="260" text-anchor="middle" style="font-size:11.5px">TTM</text><polyline fill="none" stroke="#C8372D" stroke-width="2" points="90.0,41.4 158.0,130.3 226.0,146.4 294.0,222.3 362.0,205.3 430.0,214.8 498.0,205.8 566.0,137.1 634.0,136.2 702.0,109.0 770.0,135.6"/><circle cx="90.0" cy="41.4" r="3.2" fill="#fff" stroke="#C8372D" stroke-width="1.6"/><text class="mv" x="90.0" y="33.4" text-anchor="middle" fill="#C8372D">27.9</text><circle cx="158.0" cy="130.3" r="3.2" fill="#fff" stroke="#C8372D" stroke-width="1.6"/><text class="mv" x="158.0" y="122.3" text-anchor="middle" fill="#C8372D">15.5</text><circle cx="226.0" cy="146.4" r="3.2" fill="#fff" stroke="#C8372D" stroke-width="1.6"/><text class="mv" x="226.0" y="138.4" text-anchor="middle" fill="#C8372D">13.3</text><circle cx="294.0" cy="222.3" r="3.2" fill="#fff" stroke="#C8372D" stroke-width="1.6"/><text class="mv" x="294.0" y="214.3" text-anchor="middle" fill="#C8372D">2.7</text><circle cx="362.0" cy="205.3" r="3.2" fill="#fff" stroke="#C8372D" stroke-width="1.6"/><text class="mv" x="362.0" y="197.3" text-anchor="middle" fill="#C8372D">5.1</text><circle cx="430.0" cy="214.8" r="3.2" fill="#fff" stroke="#C8372D" stroke-width="1.6"/><text class="mv" x="430.0" y="206.8" text-anchor="middle" fill="#C8372D">3.8</text><circle cx="498.0" cy="205.8" r="3.2" fill="#fff" stroke="#C8372D" stroke-width="1.6"/><text class="mv" x="498.0" y="197.8" text-anchor="middle" fill="#C8372D">5.0</text><circle cx="566.0" cy="137.1" r="3.2" fill="#fff" stroke="#C8372D" stroke-width="1.6"/><text class="mv" x="566.0" y="129.1" text-anchor="middle" fill="#C8372D">14.6</text><circle cx="634.0" cy="136.2" r="3.2" fill="#fff" stroke="#C8372D" stroke-width="1.6"/><text class="mv" x="634.0" y="128.2" text-anchor="middle" fill="#C8372D">14.7</text><circle cx="702.0" cy="109.0" r="3.2" fill="#fff" stroke="#C8372D" stroke-width="1.6"/><text class="mv" x="702.0" y="101.0" text-anchor="middle" fill="#C8372D">18.5</text><circle cx="770.0" cy="135.6" r="3.2" fill="#fff" stroke="#C8372D" stroke-width="1.6"/><text class="mv" x="770.0" y="127.6" text-anchor="middle" fill="#C8372D">14.8</text><text class="ax" x="56" y="292">막대 = 연결 영업이익(营业利润), 빨간 선 = 영업이익률. TTM(빗금) = 2025 + 9M26 − 9M25 산출값</text></svg>
+    </div>
+    <div class="sec">
+      <p class="figt">표 2. 연간 실적 (백만 위안, CAS 연결)</p>
+      <div class="tw"><table class="t num sm"><thead><tr><th>항목</th><th>2016</th><th>2017</th><th>2018</th><th>2019</th><th>2020</th><th>2021</th><th>2022</th><th>2023</th><th>2024</th><th>2025</th><th>TTM</th></tr></thead><tbody>
+        <tr><th>매출</th><td>4,447</td><td>5,373</td><td>6,337</td><td>6,008</td><td>5,687</td><td>4,575</td><td>5,084</td><td>4,706</td><td>4,932</td><td>4,661</td><td>4,810</td></tr>
+        <tr><th>매출 증가율</th><td>—</td><td class="chg-up">+21%</td><td class="chg-up">+18%</td><td class="chg-dn">-5%</td><td class="chg-dn">-5%</td><td class="chg-dn">-20%</td><td class="chg-up">+11%</td><td class="chg-dn">-7%</td><td class="chg-up">+5%</td><td class="chg-dn">-5%</td><td>—</td></tr>
+        <tr><th>매출총이익률</th><td>42.0%</td><td>35.4%</td><td>33.2%</td><td>25.1%</td><td>25.3%</td><td>25.3%</td><td>26.2%</td><td>32.2%</td><td>31.4%</td><td>35.5%</td><td>—</td></tr>
+        <tr><th>영업이익</th><td>1,239</td><td>833</td><td>841</td><td>164</td><td>290</td><td>173</td><td>255</td><td>685</td><td>725</td><td>861</td><td>711</td></tr>
+        <tr><th>영업이익률</th><td>27.9%</td><td>15.5%</td><td>13.3%</td><td>2.7%</td><td>5.1%</td><td>3.8%</td><td>5.0%</td><td>14.6%</td><td>14.7%</td><td>18.5%</td><td>14.8%</td></tr>
+        <tr><th>지배주주순이익</th><td>1,250</td><td>830</td><td>804</td><td>34</td><td>220</td><td>165</td><td>191</td><td>613</td><td>675</td><td>800</td><td>761</td></tr>
+        <tr><th>扣非 순이익</th><td>1,128</td><td>695</td><td>698</td><td>-592</td><td>137</td><td>-15</td><td>176</td><td>408</td><td>520</td><td>469</td><td>566</td></tr>
+      </tbody></table></div>
+      <p class="note">2017·2019·2021·2023·2025 연차보고서 연결손익계산서·주요 회계 데이터(당기·전기 열). 扣非 = 비경상손익(투자 처분·정부보조금·금융자산 평가 등)을 뺀 순이익. TTM = 2025 + 9M26 − 9M25(산출값).</p>
+    </div>
+    <div class="callout"><b>해석.</b> ①2016년 영업이익 12.4억 위안이 최고였다. 알리바바·텐센트 클라우드가 CDN 값을 내리는 가격 전쟁이 붙으며 2016~2018년 매출은 늘어도 이익률이 27.9% → 13.3%로 떨어졌다. ②2019년 해외 인수 회사 영업권 6.23억 위안을 전액 손상 처리해 扣非 순이익이 −5.9억 위안, 이후 3년 영업이익률 2~5%. ③2023년부터 이익률 높은 보안이 커지고 저마진 해외 사업을 정리하자 매출은 정체인데 영업이익은 2022년 2.6억 → 2025년 8.6억 위안(3.4배), 이익률 18.5%까지 회복했다. ④다만 2026년 9M 영업이익은 환손실 1.90억 위안 탓에 −21%(산출값). 환율 영향을 빼면 이익은 늘었다.</div>
+  </div>
+  <div class="pf"><span>자료: 2017·2019·2021·2023·2025 연차보고서 연결손익계산서·감사보고서(영업권 손상), 2025·2026 3분기 보고서. 성장률·이익률·TTM은 산출값</span><span class="pn">4</span></div>
+</section>
+
+<!-- 5. 분기 실적 -->
+<section class="page">
+  <div class="ph"><span><b>WANGSU</b> · 분기 실적 추이</span><span>2027년 1월 1일</span></div>
+  <div class="pb">
+    <div class="sec">
+      <h2>3분기에 매출이 +16%로 돌아섰다 — MSP 정리 효과가 끝나고 CDN 가격 인상·보안 성장이 보이기 시작</h2>
+      <p class="figt">그림 4. 분기 매출(백만 위안)과 전년 동기 대비 증가율 · 23.1Q~26.3Q</p>
+      <svg class="chart" viewBox="0 0 860 300" role="img" aria-label="왕쑤테크 분기 매출과 전년 동기 대비 증가율"><defs><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#FBE7B0"/><line x1="0" y1="0" x2="0" y2="6" stroke="#C98B00" stroke-width="2.5"/></pattern></defs><line x1="56" x2="804" y1="242.0" y2="242.0" stroke="#8C877C"/><text class="ax" x="50" y="246.0" text-anchor="end">0</text><line x1="56" x2="804" y1="198.8" y2="198.8" stroke="#E6E0D2"/><text class="ax" x="50" y="202.8" text-anchor="end">300</text><line x1="56" x2="804" y1="155.6" y2="155.6" stroke="#E6E0D2"/><text class="ax" x="50" y="159.6" text-anchor="end">600</text><line x1="56" x2="804" y1="112.4" y2="112.4" stroke="#E6E0D2"/><text class="ax" x="50" y="116.4" text-anchor="end">900</text><line x1="56" x2="804" y1="69.2" y2="69.2" stroke="#E6E0D2"/><text class="ax" x="50" y="73.2" text-anchor="end">1200</text><line x1="56" x2="804" y1="26.0" y2="26.0" stroke="#E6E0D2"/><text class="ax" x="50" y="30.0" text-anchor="end">1500</text><text class="ax" x="810" y="246.0">-20%</text><text class="ax" x="810" y="192.0">-10%</text><text class="ax" x="810" y="138.0">0%</text><text class="ax" x="810" y="84.0">10%</text><text class="ax" x="810" y="30.0">20%</text><text class="ax" x="50" y="16" text-anchor="end">백만 위안</text><rect x="66.0" y="73.8" width="29.9" height="168.2" fill="#8C877C"/><text class="bv" x="80.9" y="68.8" text-anchor="middle">1,168</text><text class="xl" x="80.9" y="260" text-anchor="middle" style="font-size:11px">23.1Q</text><rect x="115.8" y="75.2" width="29.9" height="166.8" fill="#8C877C"/><text class="bv" x="130.8" y="70.2" text-anchor="middle">1,158</text><text class="xl" x="130.8" y="260" text-anchor="middle" style="font-size:11px">2Q</text><rect x="165.7" y="70.6" width="29.9" height="171.4" fill="#8C877C"/><text class="bv" x="180.7" y="65.6" text-anchor="middle">1,191</text><text class="xl" x="180.7" y="260" text-anchor="middle" style="font-size:11px">3Q</text><rect x="215.6" y="70.9" width="29.9" height="171.1" fill="#8C877C"/><text class="bv" x="230.5" y="65.9" text-anchor="middle">1,188</text><text class="xl" x="230.5" y="260" text-anchor="middle" style="font-size:11px">4Q</text><rect x="265.4" y="80.7" width="29.9" height="161.3" fill="#3D3A35"/><text class="bv" x="280.4" y="75.7" text-anchor="middle">1,120</text><text class="xl" x="280.4" y="260" text-anchor="middle" style="font-size:11px">24.1Q</text><rect x="315.3" y="72.1" width="29.9" height="169.9" fill="#3D3A35"/><text class="bv" x="330.3" y="67.1" text-anchor="middle">1,180</text><text class="xl" x="330.3" y="260" text-anchor="middle" style="font-size:11px">2Q</text><rect x="365.2" y="53.4" width="29.9" height="188.6" fill="#3D3A35"/><text class="bv" x="380.1" y="48.4" text-anchor="middle">1,310</text><text class="xl" x="380.1" y="260" text-anchor="middle" style="font-size:11px">3Q</text><rect x="415.0" y="51.6" width="29.9" height="190.4" fill="#3D3A35"/><text class="bv" x="430.0" y="46.6" text-anchor="middle">1,322</text><text class="xl" x="430.0" y="260" text-anchor="middle" style="font-size:11px">4Q</text><rect x="464.9" y="64.2" width="29.9" height="177.8" fill="#F2A900"/><text class="bv" x="479.9" y="59.2" text-anchor="middle">1,235</text><text class="xl" x="479.9" y="260" text-anchor="middle" style="font-size:11px">25.1Q</text><rect x="514.8" y="81.4" width="29.9" height="160.6" fill="#F2A900"/><text class="bv" x="529.7" y="76.4" text-anchor="middle">1,116</text><text class="xl" x="529.7" y="260" text-anchor="middle" style="font-size:11px">2Q</text><rect x="564.6" y="77.7" width="29.9" height="164.3" fill="#F2A900"/><text class="bv" x="579.6" y="72.7" text-anchor="middle">1,141</text><text class="xl" x="579.6" y="260" text-anchor="middle" style="font-size:11px">3Q</text><rect x="614.5" y="73.7" width="29.9" height="168.3" fill="#F2A900"/><text class="bv" x="629.5" y="68.7" text-anchor="middle">1,169</text><text class="xl" x="629.5" y="260" text-anchor="middle" style="font-size:11px">4Q</text><rect x="664.4" y="81.3" width="29.9" height="160.7" fill="#C98B00"/><text class="bv" x="679.3" y="76.3" text-anchor="middle">1,116</text><text class="xl" x="679.3" y="260" text-anchor="middle" style="font-size:11px">26.1Q</text><rect x="714.2" y="68.9" width="29.9" height="173.1" fill="#C98B00"/><text class="bv" x="729.2" y="63.9" text-anchor="middle">1,202</text><text class="xl" x="729.2" y="260" text-anchor="middle" style="font-size:11px">2Q</text><rect x="764.1" y="51.4" width="29.9" height="190.6" fill="#C98B00"/><text class="bv" x="779.1" y="46.4" text-anchor="middle">1,323</text><text class="xl" x="779.1" y="260" text-anchor="middle" style="font-size:11px">3Q</text><polyline fill="none" stroke="#C8372D" stroke-width="2" points="280.4,156.3 330.3,123.7 380.1,80.0 430.0,73.2 479.9,78.6 529.7,163.6 579.6,203.4 629.5,196.6 679.3,186.2 729.2,92.0 779.1,47.9"/><circle cx="280.4" cy="156.3" r="3.2" fill="#fff" stroke="#C8372D" stroke-width="1.6"/><text class="mv" x="280.4" y="148.3" text-anchor="middle" fill="#C8372D">-4.1</text><circle cx="330.3" cy="123.7" r="3.2" fill="#fff" stroke="#C8372D" stroke-width="1.6"/><text class="mv" x="330.3" y="115.7" text-anchor="middle" fill="#C8372D">1.9</text><circle cx="380.1" cy="80.0" r="3.2" fill="#fff" stroke="#C8372D" stroke-width="1.6"/><text class="mv" x="380.1" y="72.0" text-anchor="middle" fill="#C8372D">10.0</text><circle cx="430.0" cy="73.2" r="3.2" fill="#fff" stroke="#C8372D" stroke-width="1.6"/><text class="mv" x="430.0" y="65.2" text-anchor="middle" fill="#C8372D">11.3</text><circle cx="479.9" cy="78.6" r="3.2" fill="#fff" stroke="#C8372D" stroke-width="1.6"/><text class="mv" x="479.9" y="70.6" text-anchor="middle" fill="#C8372D">10.3</text><circle cx="529.7" cy="163.6" r="3.2" fill="#fff" stroke="#C8372D" stroke-width="1.6"/><text class="mv" x="529.7" y="155.6" text-anchor="middle" fill="#C8372D">-5.5</text><circle cx="579.6" cy="203.4" r="3.2" fill="#fff" stroke="#C8372D" stroke-width="1.6"/><text class="mv" x="579.6" y="195.4" text-anchor="middle" fill="#C8372D">-12.9</text><circle cx="629.5" cy="196.6" r="3.2" fill="#fff" stroke="#C8372D" stroke-width="1.6"/><text class="mv" x="629.5" y="188.6" text-anchor="middle" fill="#C8372D">-11.6</text><circle cx="679.3" cy="186.2" r="3.2" fill="#fff" stroke="#C8372D" stroke-width="1.6"/><text class="mv" x="679.3" y="178.2" text-anchor="middle" fill="#C8372D">-9.7</text><circle cx="729.2" cy="92.0" r="3.2" fill="#fff" stroke="#C8372D" stroke-width="1.6"/><text class="mv" x="729.2" y="84.0" text-anchor="middle" fill="#C8372D">7.8</text><circle cx="779.1" cy="47.9" r="3.2" fill="#fff" stroke="#C8372D" stroke-width="1.6"/><text class="mv" x="779.1" y="39.9" text-anchor="middle" fill="#C8372D">15.9</text><text class="ax" x="56" y="292">막대 = 분기 매출, 빨간 선 = 전년 동기 대비(24.1Q부터). 25.2Q~26.2Q 감소는 해외 MSP 사업 정리 영향</text></svg>
+    </div>
+    <div class="sec">
+      <p class="figt">그림 5. 분기 영업이익(백만 위안)과 영업이익률(%) · 23.1Q~26.3Q</p>
+      <svg class="chart" viewBox="0 0 860 300" role="img" aria-label="왕쑤테크 분기 영업이익과 영업이익률"><defs><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#FBE7B0"/><line x1="0" y1="0" x2="0" y2="6" stroke="#C98B00" stroke-width="2.5"/></pattern></defs><line x1="56" x2="804" y1="242.0" y2="242.0" stroke="#8C877C"/><text class="ax" x="50" y="246.0" text-anchor="end">0</text><line x1="56" x2="804" y1="211.1" y2="211.1" stroke="#E6E0D2"/><text class="ax" x="50" y="215.1" text-anchor="end">50</text><line x1="56" x2="804" y1="180.3" y2="180.3" stroke="#E6E0D2"/><text class="ax" x="50" y="184.3" text-anchor="end">100</text><line x1="56" x2="804" y1="149.4" y2="149.4" stroke="#E6E0D2"/><text class="ax" x="50" y="153.4" text-anchor="end">150</text><line x1="56" x2="804" y1="118.6" y2="118.6" stroke="#E6E0D2"/><text class="ax" x="50" y="122.6" text-anchor="end">200</text><line x1="56" x2="804" y1="87.7" y2="87.7" stroke="#E6E0D2"/><text class="ax" x="50" y="91.7" text-anchor="end">250</text><line x1="56" x2="804" y1="56.9" y2="56.9" stroke="#E6E0D2"/><text class="ax" x="50" y="60.9" text-anchor="end">300</text><line x1="56" x2="804" y1="26.0" y2="26.0" stroke="#E6E0D2"/><text class="ax" x="50" y="30.0" text-anchor="end">350</text><text class="ax" x="810" y="246.0">0%</text><text class="ax" x="810" y="202.8">5%</text><text class="ax" x="810" y="159.6">10%</text><text class="ax" x="810" y="116.4">15%</text><text class="ax" x="810" y="73.2">20%</text><text class="ax" x="810" y="30.0">25%</text><text class="ax" x="50" y="16" text-anchor="end">백만 위안</text><rect x="66.0" y="181.3" width="29.9" height="60.7" fill="#8C877C"/><text class="bv" x="80.9" y="176.3" text-anchor="middle">98</text><text class="xl" x="80.9" y="260" text-anchor="middle" style="font-size:11px">23.1Q</text><rect x="115.8" y="114.3" width="29.9" height="127.7" fill="#8C877C"/><text class="bv" x="130.8" y="109.3" text-anchor="middle">207</text><text class="xl" x="130.8" y="260" text-anchor="middle" style="font-size:11px">2Q</text><rect x="165.7" y="128.1" width="29.9" height="113.9" fill="#8C877C"/><text class="bv" x="180.7" y="123.1" text-anchor="middle">185</text><text class="xl" x="180.7" y="260" text-anchor="middle" style="font-size:11px">3Q</text><rect x="215.6" y="121.4" width="29.9" height="120.6" fill="#8C877C"/><text class="bv" x="230.5" y="116.4" text-anchor="middle">195</text><text class="xl" x="230.5" y="260" text-anchor="middle" style="font-size:11px">4Q</text><rect x="265.4" y="147.4" width="29.9" height="94.6" fill="#3D3A35"/><text class="bv" x="280.4" y="142.4" text-anchor="middle">153</text><text class="xl" x="280.4" y="260" text-anchor="middle" style="font-size:11px">24.1Q</text><rect x="315.3" y="130.7" width="29.9" height="111.3" fill="#3D3A35"/><text class="bv" x="330.3" y="125.7" text-anchor="middle">180</text><text class="xl" x="330.3" y="260" text-anchor="middle" style="font-size:11px">2Q</text><rect x="365.2" y="149.9" width="29.9" height="92.1" fill="#3D3A35"/><text class="bv" x="380.1" y="144.9" text-anchor="middle">149</text><text class="xl" x="380.1" y="260" text-anchor="middle" style="font-size:11px">3Q</text><rect x="415.0" y="92.6" width="29.9" height="149.4" fill="#3D3A35"/><text class="bv" x="430.0" y="87.6" text-anchor="middle">242</text><text class="xl" x="430.0" y="260" text-anchor="middle" style="font-size:11px">4Q</text><rect x="464.9" y="109.1" width="29.9" height="132.9" fill="#F2A900"/><text class="bv" x="479.9" y="104.1" text-anchor="middle">215</text><text class="xl" x="479.9" y="260" text-anchor="middle" style="font-size:11px">25.1Q</text><rect x="514.8" y="118.7" width="29.9" height="123.3" fill="#F2A900"/><text class="bv" x="529.7" y="113.7" text-anchor="middle">200</text><text class="xl" x="529.7" y="260" text-anchor="middle" style="font-size:11px">2Q</text><rect x="564.6" y="65.8" width="29.9" height="176.2" fill="#F2A900"/><text class="bv" x="579.6" y="60.8" text-anchor="middle">286</text><text class="xl" x="579.6" y="260" text-anchor="middle" style="font-size:11px">3Q</text><rect x="614.5" y="143.0" width="29.9" height="99.0" fill="#F2A900"/><text class="bv" x="629.5" y="138.0" text-anchor="middle">160</text><text class="xl" x="629.5" y="260" text-anchor="middle" style="font-size:11px">4Q</text><rect x="664.4" y="156.5" width="29.9" height="85.5" fill="#C98B00"/><text class="bv" x="679.3" y="151.5" text-anchor="middle">139</text><text class="xl" x="679.3" y="260" text-anchor="middle" style="font-size:11px">26.1Q</text><rect x="714.2" y="122.5" width="29.9" height="119.5" fill="#C98B00"/><text class="bv" x="729.2" y="117.5" text-anchor="middle">194</text><text class="xl" x="729.2" y="260" text-anchor="middle" style="font-size:11px">2Q</text><rect x="764.1" y="107.3" width="29.9" height="134.7" fill="#C98B00"/><text class="bv" x="779.1" y="102.3" text-anchor="middle">218</text><text class="xl" x="779.1" y="260" text-anchor="middle" style="font-size:11px">3Q</text><polyline fill="none" stroke="#C8372D" stroke-width="2" points="80.9,169.2 130.8,87.6 180.7,108.0 230.5,100.0 280.4,123.8 330.3,110.0 380.1,143.5 430.0,83.8 479.9,91.4 529.7,87.3 579.6,25.8 629.5,123.5 679.3,134.7 729.2,102.8 779.1,99.5"/><circle cx="80.9" cy="169.2" r="3.2" fill="#fff" stroke="#C8372D" stroke-width="1.6"/><text class="mv" x="80.9" y="161.2" text-anchor="middle" fill="#C8372D">8.4</text><circle cx="130.8" cy="87.6" r="3.2" fill="#fff" stroke="#C8372D" stroke-width="1.6"/><text class="mv" x="130.8" y="79.6" text-anchor="middle" fill="#C8372D">17.9</text><circle cx="180.7" cy="108.0" r="3.2" fill="#fff" stroke="#C8372D" stroke-width="1.6"/><text class="mv" x="180.7" y="100.0" text-anchor="middle" fill="#C8372D">15.5</text><circle cx="230.5" cy="100.0" r="3.2" fill="#fff" stroke="#C8372D" stroke-width="1.6"/><text class="mv" x="230.5" y="92.0" text-anchor="middle" fill="#C8372D">16.4</text><circle cx="280.4" cy="123.8" r="3.2" fill="#fff" stroke="#C8372D" stroke-width="1.6"/><text class="mv" x="280.4" y="115.8" text-anchor="middle" fill="#C8372D">13.7</text><circle cx="330.3" cy="110.0" r="3.2" fill="#fff" stroke="#C8372D" stroke-width="1.6"/><text class="mv" x="330.3" y="102.0" text-anchor="middle" fill="#C8372D">15.3</text><circle cx="380.1" cy="143.5" r="3.2" fill="#fff" stroke="#C8372D" stroke-width="1.6"/><text class="mv" x="380.1" y="135.5" text-anchor="middle" fill="#C8372D">11.4</text><circle cx="430.0" cy="83.8" r="3.2" fill="#fff" stroke="#C8372D" stroke-width="1.6"/><text class="mv" x="430.0" y="75.8" text-anchor="middle" fill="#C8372D">18.3</text><circle cx="479.9" cy="91.4" r="3.2" fill="#fff" stroke="#C8372D" stroke-width="1.6"/><text class="mv" x="479.9" y="83.4" text-anchor="middle" fill="#C8372D">17.4</text><circle cx="529.7" cy="87.3" r="3.2" fill="#fff" stroke="#C8372D" stroke-width="1.6"/><text class="mv" x="529.7" y="79.3" text-anchor="middle" fill="#C8372D">17.9</text><circle cx="579.6" cy="25.8" r="3.2" fill="#fff" stroke="#C8372D" stroke-width="1.6"/><text class="mv" x="579.6" y="17.8" text-anchor="middle" fill="#C8372D">25.0</text><circle cx="629.5" cy="123.5" r="3.2" fill="#fff" stroke="#C8372D" stroke-width="1.6"/><text class="mv" x="629.5" y="115.5" text-anchor="middle" fill="#C8372D">13.7</text><circle cx="679.3" cy="134.7" r="3.2" fill="#fff" stroke="#C8372D" stroke-width="1.6"/><text class="mv" x="679.3" y="126.7" text-anchor="middle" fill="#C8372D">12.4</text><circle cx="729.2" cy="102.8" r="3.2" fill="#fff" stroke="#C8372D" stroke-width="1.6"/><text class="mv" x="729.2" y="94.8" text-anchor="middle" fill="#C8372D">16.1</text><circle cx="779.1" cy="99.5" r="3.2" fill="#fff" stroke="#C8372D" stroke-width="1.6"/><text class="mv" x="779.1" y="91.5" text-anchor="middle" fill="#C8372D">16.5</text><text class="ax" x="56" y="292">막대 = 분기 영업이익, 빨간 선 = 영업이익률. 2~4분기는 누적(반기·3분기·연간) − 직전 누적 산출값</text></svg>
+    </div>
+    <div class="sec">
+      <p class="figt">표 3. 분기 실적 (백만 위안)</p>
+      <div class="tw"><table class="t num sm"><thead><tr><th>분기</th><th>23.1Q</th><th>2Q</th><th>3Q</th><th>4Q</th><th>24.1Q</th><th>2Q</th><th>3Q</th><th>4Q</th><th>25.1Q</th><th>2Q</th><th>3Q</th><th>4Q</th><th>26.1Q</th><th>2Q</th><th>3Q</th></tr></thead><tbody>
+        <tr><th>매출</th><td>1,168</td><td>1,158</td><td>1,191</td><td>1,188</td><td>1,120</td><td>1,180</td><td>1,310</td><td>1,322</td><td>1,235</td><td>1,116</td><td>1,141</td><td>1,169</td><td>1,116</td><td>1,202</td><td>1,323</td></tr>
+        <tr><th>전년 대비</th><td>—</td><td>—</td><td>—</td><td>—</td><td class="chg-dn">-4%</td><td class="chg-up">+2%</td><td class="chg-up">+10%</td><td class="chg-up">+11%</td><td class="chg-up">+10%</td><td class="chg-dn">-5%</td><td class="chg-dn">-13%</td><td class="chg-dn">-12%</td><td class="chg-dn">-10%</td><td class="chg-up">+8%</td><td class="chg-up">+16%</td></tr>
+        <tr><th>매출총이익률</th><td>28.9%</td><td>30.7%</td><td>32.4%</td><td>36.6%</td><td>33.3%</td><td>30.2%</td><td>28.2%</td><td>33.9%</td><td>31.0%</td><td>36.2%</td><td>36.7%</td><td>38.6%</td><td>37.1%</td><td>34.8%</td><td>39.1%</td></tr>
+        <tr><th>영업이익</th><td>98</td><td>207</td><td>185</td><td>195</td><td>153</td><td>180</td><td>149</td><td>242</td><td>215</td><td>200</td><td>286</td><td>160</td><td>139</td><td>194</td><td>218</td></tr>
+        <tr><th>영업이익률</th><td>8.4%</td><td>17.9%</td><td>15.5%</td><td>16.4%</td><td>13.7%</td><td>15.3%</td><td>11.4%</td><td>18.3%</td><td>17.4%</td><td>17.9%</td><td>25.0%</td><td>13.7%</td><td>12.4%</td><td>16.1%</td><td>16.5%</td></tr>
+        <tr><th>지배주주순이익</th><td>95</td><td>163</td><td>168</td><td>187</td><td>138</td><td>159</td><td>132</td><td>245</td><td>192</td><td>181</td><td>244</td><td>183</td><td>121</td><td>227</td><td>229</td></tr>
+        <tr><th>扣非 순이익</th><td>35</td><td>151</td><td>108</td><td>114</td><td>98</td><td>115</td><td>90</td><td>216</td><td>150</td><td>111</td><td>87</td><td>121</td><td>80</td><td>160</td><td>204</td></tr>
+      </tbody></table></div>
+      <p class="note">1분기는 1분기 보고서, 2분기 = 반기 − 1분기, 3분기 = 9M − 반기, 4분기 = 연간 − 9M(모두 산출값). 25.3Q 순이익(243.6)은 데이터센터 자회사 지분 매각 이익이 들어 있어 扣非(87.0)와 차이가 크다.</p>
+    </div>
+    <div class="grid2">
+      <div class="box"><h3>3분기(26.3Q) 숫자</h3><ul class="pts"><li>매출 1,323.3mn(+16.0%, 전 분기 대비 +10.1%), 매출총이익 517.3mn(+23.4%), 매출총이익률 39.1%.</li><li>지배주주순이익 229.3mn(−5.9%, 전년 매각 이익 기저), 扣非 203.6mn(+134.2%).</li><li>9M 매출 3,641.4mn(+4.3%), 扣非 444.5mn(+27.6%), 영업현금흐름 636.7mn(−20.0%).</li></ul></div>
+      <div class="box"><h3>회사가 짚은 이익 변수</h3><ul class="pts"><li>9M 환손실 190.1mn(전년보다 150.7mn 증가) — 재무비용 173.5mn(전년 −56.3mn). 해외 매출 비중이 절반이라 위안화 강세가 손실로 잡힌다.</li><li>주식보상비 9M 165.2mn(2025년 연간 243.8mn).</li><li>둘을 뺀 9M 순이익 932.5mn(+14.6%, 회사 제시).</li></ul></div>
+    </div>
+  </div>
+  <div class="pf"><span>자료: 2023~2026 1분기·반기·3분기 보고서, 2023~2025 연차보고서. 분기 차감값·이익률은 산출값</span><span class="pn">5</span></div>
+</section>
+
+<!-- 6. 밸류에이션 -->
+<section class="page">
+  <div class="ph"><span><b>WANGSU</b> · 밸류에이션</span><span>2027년 1월 1일</span></div>
+  <div class="pb">
+    <div class="sec">
+      <h2>① 유형: 성숙 대형주(보조 고성장 기술주) → ② 1순위 지표 PER, 보조 FCF 수익률</h2>
+      <div class="grid3">
+        <div class="box"><span class="cap">PER (TTM)</span><div class="big">76x</div><span class="cap">시가총액 ¥580억 ÷ TTM 지배주주순이익 761mn. 扣非 기준 103배, 환손실·주식보상 제외 이익(9M 연환산 가정 약 1,243mn) 기준 약 47배</span></div>
+        <div class="box"><span class="cap">FCF 수익률 (TTM)</span><div class="big">1.00%</div><span class="cap">FCF 578mn = 영업현금흐름 826 − 설비투자 248. 2025 연간 FCF 821mn 기준 1.42%</span></div>
+        <div class="box"><span class="cap">순현금 차감 PER</span><div class="big">67x</div><span class="cap">(시가총액 − 순현금 ¥68억) ÷ TTM 순이익. 현금이 많아 실제 사업 가치 대비 PER은 조금 낮다(이자수익 포함 이익이라 단순 참고)</span></div>
+      </div>
+    </div>
+    <div class="sec">
+      <p class="figt">표 4. 최근 8개 분기 순이익 안정성 (백만 위안, EPS는 위안)</p>
+      <div class="tw"><table class="t num sm"><thead><tr><th>분기</th><th>24.4Q</th><th>25.1Q</th><th>2Q</th><th>3Q</th><th>4Q</th><th>26.1Q</th><th>2Q</th><th>3Q</th></tr></thead><tbody>
+        <tr><th>지배주주순이익</th><td>245</td><td>192</td><td>181</td><td>244</td><td>183</td><td>121</td><td>227</td><td>229</td></tr>
+        <tr><th>扣非 순이익</th><td>216</td><td>150</td><td>111</td><td>87</td><td>121</td><td>80</td><td>160</td><td>204</td></tr>
+        <tr><th>EPS(약식)</th><td>0.099</td><td>0.078</td><td>0.073</td><td>0.099</td><td>0.074</td><td>0.049</td><td>0.092</td><td>0.093</td></tr>
+      </tbody></table></div>
+      <p class="note">EPS(약식) = 분기 순이익 ÷ 24.7억 주(산출값, 회사 공시 기본 EPS: 26.3Q 0.0932·9M26 0.2347위안). 3개년 순이익 613 → 675 → 800mn(2023~2025), EPS 0.25 → 0.28 → 0.33위안대로 3년 연속 증가. 扣非는 408 → 520 → 469mn으로 2025년에 한 번 꺾였다(주식보상비 1.77억 증가).</p>
+    </div>
+    <div class="sec">
+      <p class="figt">그림 6. 연간 FCF(백만 위안)와 매출 대비 비율 · 2016~2025 + TTM</p>
+      <svg class="chart" viewBox="0 0 860 300" role="img" aria-label="왕쑤테크 연간 FCF와 매출 대비 비율"><defs><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#FBE7B0"/><line x1="0" y1="0" x2="0" y2="6" stroke="#C98B00" stroke-width="2.5"/></pattern></defs><line x1="56" x2="804" y1="242.0" y2="242.0" stroke="#E6E0D2"/><text class="ax" x="50" y="246.0" text-anchor="end">-800</text><line x1="56" x2="804" y1="198.8" y2="198.8" stroke="#E6E0D2"/><text class="ax" x="50" y="202.8" text-anchor="end">-400</text><line x1="56" x2="804" y1="155.6" y2="155.6" stroke="#8C877C"/><text class="ax" x="50" y="159.6" text-anchor="end">0</text><line x1="56" x2="804" y1="112.4" y2="112.4" stroke="#E6E0D2"/><text class="ax" x="50" y="116.4" text-anchor="end">400</text><line x1="56" x2="804" y1="69.2" y2="69.2" stroke="#E6E0D2"/><text class="ax" x="50" y="73.2" text-anchor="end">800</text><line x1="56" x2="804" y1="26.0" y2="26.0" stroke="#E6E0D2"/><text class="ax" x="50" y="30.0" text-anchor="end">1200</text><text class="ax" x="810" y="246.0">-15%</text><text class="ax" x="810" y="174.0">0%</text><text class="ax" x="810" y="102.0">15%</text><text class="ax" x="810" y="30.0">30%</text><text class="ax" x="50" y="16" text-anchor="end">백만 위안</text><rect x="69.6" y="151.1" width="40.8" height="4.5" fill="#3D3A35"/><text class="bv" x="90.0" y="146.1" text-anchor="middle">42</text><text class="xl" x="90.0" y="260" text-anchor="middle" style="font-size:11.5px">16</text><rect x="137.6" y="155.6" width="40.8" height="37.6" fill="#3D3A35"/><text class="bv" x="158.0" y="206.2" text-anchor="middle">-348</text><text class="xl" x="158.0" y="260" text-anchor="middle" style="font-size:11.5px">17</text><rect x="205.6" y="155.6" width="40.8" height="75.8" fill="#3D3A35"/><text class="bv" x="226.0" y="244.4" text-anchor="middle">-702</text><text class="xl" x="226.0" y="260" text-anchor="middle" style="font-size:11.5px">18</text><rect x="273.6" y="155.6" width="40.8" height="20.8" fill="#3D3A35"/><text class="bv" x="294.0" y="189.4" text-anchor="middle">-193</text><text class="xl" x="294.0" y="260" text-anchor="middle" style="font-size:11.5px">19</text><rect x="341.6" y="114.3" width="40.8" height="41.3" fill="#3D3A35"/><text class="bv" x="362.0" y="109.3" text-anchor="middle">383</text><text class="xl" x="362.0" y="260" text-anchor="middle" style="font-size:11.5px">20</text><rect x="409.6" y="92.9" width="40.8" height="62.7" fill="#3D3A35"/><text class="bv" x="430.0" y="87.9" text-anchor="middle">581</text><text class="xl" x="430.0" y="260" text-anchor="middle" style="font-size:11.5px">21</text><rect x="477.6" y="75.4" width="40.8" height="80.2" fill="#3D3A35"/><text class="bv" x="498.0" y="70.4" text-anchor="middle">743</text><text class="xl" x="498.0" y="260" text-anchor="middle" style="font-size:11.5px">22</text><rect x="545.6" y="79.5" width="40.8" height="76.1" fill="#3D3A35"/><text class="bv" x="566.0" y="74.5" text-anchor="middle">705</text><text class="xl" x="566.0" y="260" text-anchor="middle" style="font-size:11.5px">23</text><rect x="613.6" y="76.6" width="40.8" height="79.0" fill="#3D3A35"/><text class="bv" x="634.0" y="71.6" text-anchor="middle">731</text><text class="xl" x="634.0" y="260" text-anchor="middle" style="font-size:11.5px">24</text><rect x="681.6" y="66.9" width="40.8" height="88.7" fill="#3D3A35"/><text class="bv" x="702.0" y="61.9" text-anchor="middle">821</text><text class="xl" x="702.0" y="260" text-anchor="middle" style="font-size:11.5px">25</text><rect x="749.6" y="93.2" width="40.8" height="62.4" fill="url(#hatch)" stroke="#C98B00"/><text class="bv" x="770.0" y="88.2" text-anchor="middle">578</text><text class="xl" x="770.0" y="260" text-anchor="middle" style="font-size:11.5px">TTM</text><polyline fill="none" stroke="#C8372D" stroke-width="2" points="90.0,165.5 158.0,201.1 226.0,223.2 294.0,185.4 362.0,137.7 430.0,109.1 498.0,99.9 566.0,98.1 634.0,98.8 702.0,85.4 770.0,112.3"/><circle cx="90.0" cy="165.5" r="3.2" fill="#fff" stroke="#C8372D" stroke-width="1.6"/><text class="mv" x="90.0" y="157.5" text-anchor="middle" fill="#C8372D">0.9</text><circle cx="158.0" cy="201.1" r="3.2" fill="#fff" stroke="#C8372D" stroke-width="1.6"/><text class="mv" x="158.0" y="193.1" text-anchor="middle" fill="#C8372D">-6.5</text><circle cx="226.0" cy="223.2" r="3.2" fill="#fff" stroke="#C8372D" stroke-width="1.6"/><text class="mv" x="226.0" y="215.2" text-anchor="middle" fill="#C8372D">-11.1</text><circle cx="294.0" cy="185.4" r="3.2" fill="#fff" stroke="#C8372D" stroke-width="1.6"/><text class="mv" x="294.0" y="177.4" text-anchor="middle" fill="#C8372D">-3.2</text><circle cx="362.0" cy="137.7" r="3.2" fill="#fff" stroke="#C8372D" stroke-width="1.6"/><text class="mv" x="362.0" y="129.7" text-anchor="middle" fill="#C8372D">6.7</text><circle cx="430.0" cy="109.1" r="3.2" fill="#fff" stroke="#C8372D" stroke-width="1.6"/><text class="mv" x="430.0" y="101.1" text-anchor="middle" fill="#C8372D">12.7</text><circle cx="498.0" cy="99.9" r="3.2" fill="#fff" stroke="#C8372D" stroke-width="1.6"/><text class="mv" x="498.0" y="91.9" text-anchor="middle" fill="#C8372D">14.6</text><circle cx="566.0" cy="98.1" r="3.2" fill="#fff" stroke="#C8372D" stroke-width="1.6"/><text class="mv" x="566.0" y="90.1" text-anchor="middle" fill="#C8372D">15.0</text><circle cx="634.0" cy="98.8" r="3.2" fill="#fff" stroke="#C8372D" stroke-width="1.6"/><text class="mv" x="634.0" y="90.8" text-anchor="middle" fill="#C8372D">14.8</text><circle cx="702.0" cy="85.4" r="3.2" fill="#fff" stroke="#C8372D" stroke-width="1.6"/><text class="mv" x="702.0" y="77.4" text-anchor="middle" fill="#C8372D">17.6</text><circle cx="770.0" cy="112.3" r="3.2" fill="#fff" stroke="#C8372D" stroke-width="1.6"/><text class="mv" x="770.0" y="104.3" text-anchor="middle" fill="#C8372D">12.0</text><text class="ax" x="56" y="292">막대 = FCF(영업현금흐름 − 설비투자), 빨간 선 = FCF ÷ 매출. 2016~2019는 CDN 노드 대규모 투자기</text></svg>
+    </div>
+    <div class="sec">
+      <h3>함정 체크</h3>
+      <ul class="pts">
+        <li><b>PER이 높은 건 이익보다 기대 때문.</b> TTM 순이익 증가율은 -11.7%(전년 지분 매각 이익 기저), 扣非 기준 +0.2%인데 주가는 연초 대비 +128%. 1년 전 PER은 약 29배(2025-12-31 종가 ÷ 9M25 기준 TTM 순이익, 산출값)였으니 상승분 대부분이 멀티플 확대다. 이익 전망이 받쳐 주지 않으면 '더 비싸 보일' 수 있다.</li>
+        <li><b>환손실은 양쪽으로 움직인다.</b> 9M 환손실 1.90억 위안이 TTM 이익을 누르고 있어, 환율이 되돌면 이익이 커 보이고 반대면 더 줄어든다. 판단은 扣非·환율 제외 이익을 함께 볼 것.</li>
+        <li><b>현금이 많아도 쓰임새를 볼 것.</b> 순현금 ¥68억은 대부분 은행 理財 상품(교환성 금융자산 57.5억). 배당성향 76.9%(2025)·자사주 소각으로 돌려주고 있지만, 최근 Sand.ai(3억)·산업 펀드 등 외부 투자도 늘었다. 12MF ROE·선행 PER·PEG는 데이터 없음 → 후행 기준.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="pf"><span>자료: 2023~2026 분기·연차보고서, 2026 3분기 보고서 재무상태표·현금흐름표, Yahoo Finance(주가). PER·FCF 수익률·EPS(약식)는 산출값</span><span class="pn">6</span></div>
+</section>
+
+<!-- 7. 실적 기대치·품질·가격 -->
+<section class="page">
+  <div class="ph"><span><b>WANGSU</b> · 실적 기대치 · 실적 품질 · 가격 위치</span><span>2027년 1월 1일</span></div>
+  <div class="pb">
+    <div class="sec">
+      <h2>④ 실적 기대치</h2>
+      <p>다음 발표는 2026 연차보고서(2025년은 4/15 발표). 발표 2주 전 구간이 아니고, Earnings Whispers·공식 컨센서스는 A주를 다루지 않아 위스퍼 EPS·컨센서스 EPS·Grade·Score는 데이터 없음. 회사는 실적 가이던스를 내지 않는다. 창업판 규정상 연간 순이익이 50% 넘게 변하거나 적자면 1월 말까지 '실적 예고'를 내야 하는데, 9M 순이익 −6.3%로는 해당하지 않을 가능성이 크다(가정).</p>
+    </div>
+    <div class="sec">
+      <p class="figt">표 5. ⑤ 실적 품질 판정 (최근 분기 26.3Q·9M26)</p>
+      <div class="tw"><table class="t sm"><thead><tr><th>항목</th><th>판정</th><th>근거</th><th>출처</th></tr></thead><tbody>
+        <tr><th>1. 이익 기준</th><td><span class="pill chk">확인 필요</span></td><td>9M 순이익 577.2mn vs 扣非 444.5mn: 비경상 132.7mn(23%) — 금융자산 평가·理財 수익·정부보조금. 다만 3분기만 보면 扣非(203.6) 비중이 89%로 이익의 질이 좋아졌다</td><td>3분기 보고서 비경상손익 표</td></tr>
+        <tr><th>2. 이익 vs 현금</th><td><span class="pill chk">확인 필요</span></td><td>9M 영업현금흐름 636.7mn(−20.0%)으로 순이익보다 많지만 줄었다. 매출채권 1,169 → 1,471mn(+26%) 증가가 원인. 설비투자 216.4mn(전년 132.3)으로 FCF는 420mn</td><td>3분기 보고서 현금흐름표·재무상태표</td></tr>
+        <tr><th>3. 회계 추정 변경</th><td><span class="pill ok">이상 없음</span></td><td>3분기 보고서에 회계정책·추정 변경, 과거 수치 재작성 없음('追溯调整 否')</td><td>3분기 보고서 주요 재무지표</td></tr>
+        <tr><th>4. 일회성</th><td><span class="pill chk">확인 필요</span></td><td>25.3Q 데이터센터 자회사 지분 매각 이익(전년 기저) · 26년 9M 환손실 190.1mn · 주식보상 165.2mn. 순이익 증감률은 이 세 항목 때문에 실제 사업 흐름과 반대로 보인다</td><td>3분기 보고서 경영 현황</td></tr>
+        <tr><th>5. 주석의 약정</th><td><span class="pill ok">이상 없음</span></td><td>부채비율 16%(부채 1,952 ÷ 자산 12,230mn). 단기차입금 379 → 785mn 증가는 현금 대비 작다. 자회사 보증(12/24 공고)·Sand.ai 투자 외 대형 우발부채 공고 없음</td><td>3분기 보고서 재무상태표, 12월 공고</td></tr>
+      </tbody></table></div>
+    </div>
+    <div class="sec">
+      <h2>⑥ 가격과 섹터 위치</h2>
+      <ul class="pts">
+        <li><b>가격.</b> 종가 ¥23.41은 최근 2년 종가 최고치, 52주 범위(¥10.3~24.1)의 맨 위. 20일선(18.3)보다 28%, 60일선(16.0)보다 46%, 120일선(15.5)보다 51% 위의 정배열. 다음 가격 기준점은 2/13 장중 고점 ¥24.10. 10년 월봉(2017~, 수정주가)으로도 이 ¥24.10이 최고가라 12/31 종가는 10년 고점에 3% 못 미치는 자리다.</li>
+        <li><b>섹터.</b> 체크리스트의 섹터 판단 표는 미국 섹터 기준이고, 가장 가까운 IT 섹터 판단은 '저평가였다가 최근 주가 상승으로 현재는 적정 수준'이다. 중국 IT 서비스·보안 섹터의 12MF ROE·P/B는 데이터 없음이라 후행값으로 보면 왕쑤테크 ROE 7.4%·PBR 5.6배 — ROE에 비해 PBR이 높아 '적정 이상' 쪽이다(체크리스트 IT 판단과 방향은 같고 정도는 더 비쌈). 같은 일을 하는 미국 아카마이(성숙형 CDN·보안), 클라우드플레어(고성장형) 사이에서 시장은 왕쑤테크를 '아카마이의 사업에 클라우드플레어식 기대'로 보고 있다.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="pf"><span>자료: 2026 3분기 보고서, 2025 연차보고서, 12월 cninfo 공고, Yahoo Finance(주가 12/31, AKAM·NET 12/30). 판정은 공시 숫자로 본 작성자 판단</span><span class="pn">7</span></div>
+</section>
+
+<!-- 8. 투자 포인트·리스크·이벤트 -->
+<section class="page">
+  <div class="ph"><span><b>WANGSU</b> · 투자 포인트 · 리스크 · 다음 이벤트</span><span>2027년 1월 1일</span></div>
+  <div class="pb">
+    <div class="grid2">
+      <div class="box"><h3>투자 포인트 3</h3><ul class="pts">
+        <li><b>보안이 이익을 끌고 간다.</b> 매출총이익률 74%의 보안 매출이 +22%로 자라며 비중 34%. 보안이 1%p 늘 때마다 회사 전체 매출총이익률이 오른다(3Q 매출총이익 +23% vs 매출 +16%).</li>
+        <li><b>매출 반등의 첫 분기.</b> MSP 정리 효과가 끝난 3분기에 매출 +16%. 2026년 초 CDN 가격 인상과 AI 트래픽·엣지 추론 수요가 이어지면 4분기에도 확인될 수 있다.</li>
+        <li><b>현금과 주주환원.</b> 순현금 약 ¥68억(시가총액의 12%), 2025 배당성향 76.9%, 3차 자사주 매입 3억 위안 전량 소각. 경영진 6개월 자진 매도 금지 약속(11/25 공고).</li>
+      </ul></div>
+      <div class="box"><h3>리스크 3</h3><ul class="pts">
+        <li><b>1년 만에 2배 넘게 오른 멀티플.</b> 이익은 아직 제자리(TTM 扣非 +0%, 순이익 -12%)인데 PER 76배. 해 마지막 날 업종 쏠림으로 오른 상한가라 새해 자금 흐름이 바뀌면 되돌림이 클 수 있다.</li>
+        <li><b>CDN 본업은 경쟁이 세다.</b> 상반기 CDN·엣지 매출 −9.5%, 매출총이익률 15.9%. 알리바바·텐센트·화웨이 클라우드와의 가격 경쟁은 언제든 다시 붙을 수 있다.</li>
+        <li><b>환율과 해외 비중.</b> 매출 절반이 해외라 위안화 강세가 이어지면 환손실이 이익을 누른다(9M 1.90억 위안). 매출채권 증가(+26%)로 현금 전환도 느려졌다.</li>
+      </ul></div>
+    </div>
+    <div class="sec">
+      <p class="figt">표 6. 다음 이벤트</p>
+      <div class="tw"><table class="t sm"><thead><tr><th>시기</th><th>이벤트</th><th>볼 것</th></tr></thead><tbody>
+        <tr><th>2027-01-04</th><td>새해 첫 거래일(중국 1/1~1/3 휴장, 가정: 거래소 휴장 일정 기준)</td><td>보안·AI 인프라 업종 자금이 이어지는지</td></tr>
+        <tr><th>2027-01 말</th><td>2026 실적 예고(해당 시)</td><td>연간 순이익 증감</td></tr>
+        <tr><th>2027-04 중순</th><td>2026 연차보고서 · 2027 1분기 보고서</td><td>4분기 매출 증가율, 보안 매출 증가율, 환손실, 배당 규모</td></tr>
+        <tr><th>수시</th><td>엣지 AI·토큰 공장 계약, Sand.ai 후속 투자, 자사주 매입 공시</td><td>AI 관련 매출이 숫자로 공개되는지</td></tr>
+      </tbody></table></div>
+    </div>
+    <div class="sec">
+      <h2>판단 근거 요약</h2>
+      <ul class="pts">
+        <li>12/31 상한가는 회사 공시 없이 해 마지막 날 정보보안·AI 인프라 업종으로 자금이 몰린 데서 나왔고, 기관 순매수와 2년 종가 최고치 돌파가 함께 확인됐다.</li>
+        <li>본업은 보안 비중 확대로 이익 구조가 좋아졌고 3분기 매출·扣非 이익이 뚜렷이 돌아섰다. 다만 환손실·주식보상 때문에 표면 순이익은 아직 줄어든 상태다.</li>
+        <li>밸류에이션(PER 76배, FCF 수익률 1.0%, PBR 5.6배)은 성숙 대형주로서는 높고, 엣지 AI·보안 성장 기대가 상당 부분 들어 있다. 다음 확인 지점은 2026년 4분기 매출 증가율과 보안 매출 증가율이다.</li>
+      </ul>
+    </div>
+    <div class="sec">
+      <h2>고지사항</h2>
+      <div class="disc">
+        <p>본 자료는 투자 판단의 참고용으로 작성된 분석 자료이며, 특정 종목의 매수·매도를 권유하지 않습니다. 투자 결정과 그 결과에 대한 책임은 투자자 본인에게 있습니다.</p>
+        <p>왕쑤테크(网宿科技股份有限公司, Wangsu Science &amp; Technology)는 미국이 아닌 선전증권거래소 창업판 상장사로, SEC 공시가 없어 재무 수치는 회사가 선전증권거래소·巨潮资讯(cninfo)에 공시한 2026 3분기 보고서(2026-10-27)·반기보고서·1분기 보고서, 2017~2025 연차보고서와 12월 공고를 기준으로 했습니다. TTM·분기 차감값·PER·EV·EBITDA 등은 공시 수치로 계산한 산출값이고, 추정이 들어간 부분은 '가정'으로 표시했습니다.</p>
+        <p>주가는 KB증권 오픈API에 연결되지 않아 Yahoo Finance 일봉 시세(300017.SZ, 2026-12-31 종가)를 대체 출처로 썼고 텐센트 시세와 대조했습니다. 다른 종목 등락과 환율도 Yahoo Finance, 지수는 텐센트 시세 마감값입니다. 강세 배경·자금 흐름·龙虎榜 수치는 동방재부·금융계 등 언론 보도를 인용한 것으로 회사가 확인한 내용이 아닙니다. Earnings Whispers·컨센서스·12MF 지표는 데이터 없음입니다.</p>
+      </div>
+    </div>
+  </div>
+  <div class="pf"><span>자료: cninfo 공시, 언론 보도(2026-12-31), Yahoo Finance·텐센트 시세(주가)</span><span class="pn">8</span></div>
+</section>
+</body></html>
