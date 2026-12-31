@@ -3220,6 +3220,32 @@ def monthcal_home(now):
     return "".join(out)
 
 
+# ---------- 홈 맨 위 고정 그림(기간 한정) ----------
+# HOME_PINS 항목: title, img(PC)·img_m(휴대폰, 세로) = assets/pin/ 안 JPG, alt, until(내리는 시각, KST ISO).
+# 자리: order:-8 = 휴대폰 광고 띠(-9) 바로 아래, 나머지 칸보다 위.
+# until 이 지나면 다음 빌드에서 빠지고, 그 전에도 보는 사람 브라우저가 숨긴다. 끝난 항목과 그림은 지워도 된다.
+HOME_PINS = [
+    {"title": "📉 디램 현물가 하락 추세", "img": "dram-20261231.jpg", "img_m": "dram-20261231-m.jpg",
+     "alt": "디램 현물가 차트: DDR5 16Gb 10월 말 61.50달러에서 12월 31일 47.73달러로 22.4% 하락",
+     "until": "2027-01-04T08:00:00+09:00"},   # 2027-01-01~03 주말 동안(사용자 지시 2026-12-31), 월요일 08:00 내림
+]
+
+
+def pin_home(now):
+    out = []
+    for it in HOME_PINS:
+        if now >= datetime.fromisoformat(it["until"]):
+            continue
+        a, m = f'assets/pin/{it["img"]}', f'assets/pin/{it["img_m"]}'
+        out.append(f'<section class="sec hpin" style="order:-8;margin:0 0 18px" data-until="{it["until"]}"><div class="sec-h"><h2>{escape(it["title"])}</h2></div>'
+                   f'<a href="{a}" target="_blank"><picture><source media="(max-width:640px)" srcset="{m}">'
+                   f'<img src="{a}" alt="{escape(it["alt"])}" style="width:100%;height:auto;display:block;border-radius:10px"></picture></a></section>')
+    if out:
+        out.append("<script>(function(){function go(){document.querySelectorAll('.hpin').forEach(function(s){"
+                   "if(Date.now()>=Date.parse(s.dataset.until))s.remove()})}go();setInterval(go,60000)})()</script>")
+    return "".join(out)
+
+
 def build_home(now, daily, close, live=None, target=None, us=None, strong=None, kospi_hist=None, risk=None, bottom=None):
     if live:
         s1 = f'<iframe class="embed" scrolling="no" src="{live["embed"]}?v={VER}" title="실시간 시세" loading="eager"></iframe>'
@@ -3234,7 +3260,7 @@ def build_home(now, daily, close, live=None, target=None, us=None, strong=None, 
         s3, more3 = '<section class="panel"><p class="err">장마감 리포트를 불러오지 못했습니다.</p></section>', ""
     body = (f'<style>{HOME_CSS}{ISSUE_CSS}{VCNT_CSS}</style>{CLOSE_FIRST_JS}<div class="home">'
             f'<div id="vcnt" hidden></div>'
-            f'{monthcal_home(now)}'
+            f'{pin_home(now)}{monthcal_home(now)}'
             f'{"" if daily and daily.get("embed") else major_home(now)}'
             f'{risk_page.home(risk) if risk_page.PUBLIC else ""}'
             f'{bottom_page.home(bottom) if bottom_page.PUBLIC else ""}'
