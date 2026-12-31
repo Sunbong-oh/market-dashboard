@@ -12,8 +12,8 @@ jobs:
           python - <<'P'
           import dashboard as d, datetime as t
           U = lambda x: x and t.datetime.fromtimestamp(x, d.KST).strftime("%m/%d %H:%M")
-          L = [("CL=F", x) for x in ("range=1d&interval=1m&includePrePost=true", "range=5d&interval=30m", "range=5d&interval=60m", "range=5d&interval=1d")]
-          L += [(s, "range=1d&interval=5m") for s in ("CLG27.NYM", "CLH27.NYM", "GCG27.CMX", "GCJ27.CMX", "GCF27.CMX", "BZ=F", "SI=F", "NQ=F", "MCL=F", "MGC=F")]
+          L = [(s, q) for s in ("CL=F", "GC=F", "ZQ=F") for q in ("range=6mo&interval=1d", "range=1mo&interval=1d", "range=1y&interval=1wk")]
+          L += [(s, "range=1d&interval=5m") for s in ("USO", "GLD", "BZ=F")]
           for s, q in L:
               try:
                   r = d.fetch_json(f"https://query1.finance.yahoo.com/v8/finance/chart/{s}?{q}")["chart"]["result"][0]
