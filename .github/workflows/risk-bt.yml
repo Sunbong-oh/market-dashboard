@@ -12,13 +12,13 @@ jobs:
           python - <<'P'
           import dashboard as d, datetime as t
           U = lambda x: x and t.datetime.fromtimestamp(x, d.KST).strftime("%m/%d %H:%M")
-          for s in ("CL=F", "GC=F", "DX-Y.NYB"):
-              for q in ("range=1d&interval=5m", "range=2d&interval=5m", "range=5d&interval=5m", "range=5d&interval=15m"):
-                  try:
-                      r = d.fetch_json(f"https://query1.finance.yahoo.com/v8/finance/chart/{s}?{q}")["chart"]["result"][0]
-                      ts = r.get("timestamp") or []; c = (r["indicators"]["quote"][0].get("close") or [])
-                      ok = [x for x, v in zip(ts, c) if v is not None]
-                      p = (r["meta"].get("currentTradingPeriod") or {}).get("regular") or {}
-                      print("T", s, q, len(ts), len(ok), U(ok[0]) if ok else None, U(ok[-1]) if ok else None, "세션", U(p.get("start")), U(p.get("end")), flush=True)
-                  except Exception as e: print("T", s, q, type(e).__name__, e, flush=True)
+          L = [("CL=F", x) for x in ("range=1d&interval=1m&includePrePost=true", "range=5d&interval=30m", "range=5d&interval=60m", "range=5d&interval=1d")]
+          L += [(s, "range=1d&interval=5m") for s in ("CLG27.NYM", "CLH27.NYM", "GCG27.CMX", "GCJ27.CMX", "GCF27.CMX", "BZ=F", "SI=F", "NQ=F", "MCL=F", "MGC=F")]
+          for s, q in L:
+              try:
+                  r = d.fetch_json(f"https://query1.finance.yahoo.com/v8/finance/chart/{s}?{q}")["chart"]["result"][0]
+                  ts = r.get("timestamp") or []; c = (r["indicators"]["quote"][0].get("close") or [])
+                  ok = [(x, v) for x, v in zip(ts, c) if v is not None]; m = r["meta"]
+                  print("T", s, q, len(ok), ok and (U(ok[0][0]), U(ok[-1][0]), round(ok[-1][1], 2)), "meta", m.get("regularMarketPrice"), U(m.get("regularMarketTime")), m.get("chartPreviousClose"), m.get("shortName"), flush=True)
+              except Exception as e: print("T", s, q, type(e).__name__, e, flush=True)
           P
