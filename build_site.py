@@ -36,6 +36,7 @@ import risk_page
 import bottom_page
 import chart_page
 import leader_page
+import strong_chart
 import naver_live
 from company_ko import KR_COMPANY, describe, sector_ko
 
@@ -1692,7 +1693,7 @@ def strong_items():
     return sorted(items, key=lambda x: (x["date"], bool(x.get("pin")), x.get("changePct") or 0), reverse=True)
 
 
-def strong_card(it, href):
+def strong_card(it, href, chart=""):
     chg = it.get("changePct")
     pct = f'<span class="{"up" if chg > 0 else "down"}">{chg:+.2f}%</span>' if chg is not None else ""
     cur = escape(it.get("currency", "$"))  # 미국 외 종목은 index.json 에 currency(예: "¥") 를 적는다
@@ -1706,7 +1707,7 @@ def strong_card(it, href):
             f'<small>{escape(it["ticker"])} · {escape(it.get("exchange", ""))} · {escape(it.get("sector", ""))}</small>'
             # 리포트 버튼은 종목명 줄 바로 옆 (좁으면 다음 줄로)
             '<span class="go"><b>📑 실시간 작성된 리포트</b><i>&lt;-- 터치!!</i></span></div>'
-            f'<div class="hl">{escape(it.get("headline", ""))}</div>'
+            f'{chart}<div class="hl">{escape(it.get("headline", ""))}</div>'
             + (f'<div class="pn">{escape(it["priceNote"])}</div>' if it.get("priceNote") else "")
             + (f'<div class="tg">{tags}</div>' if tags else "")
             + '</a>')
@@ -1912,7 +1913,7 @@ def strong_home(items):
     kr = [it for it in today if "한국" in (it.get("region") or "")]
     rest = [it for it in today if it not in kr]
     tag = lambda html, u: html.replace("<a ", f'<a data-gone="{u}" ', 1)
-    cards = "".join(tag(strong_card(it, "strong/" + it["file"]), gone[id(it)]) for it in today)
+    cards = "".join(tag(strong_card(it, "strong/" + it["file"], strong_chart.card(it)), gone[id(it)]) for it in today)
     span = lambda its: (f'<span data-gone="{max(gone[id(it)] for it in its)}">{strong_market(its)}</span>' if its and strong_market(its) else "")
     mk = span(rest) + span(kr)
     # 미국 종목은 등록일 17:00(KST)까지 홈 맨 위, 그 뒤 해외주식 리포트 아래(#strong-low)로. 한국 종목이 남아 있으면 그때까지 맨 위에.
@@ -1920,7 +1921,7 @@ def strong_home(items):
     until = max([f"{day}T17:00:00+09:00"] + [gone[id(it)] for it in kr] + [it["until"] for it in today if it.get("until")]
                 + [gone[id(it)] for it in today if gone[id(it)][11:19] == "08:00:00"])
     return (f'<section class="sec" id="strong" data-until="{until}"'
-            + (f' data-title-us="{_strong_title(rest)}" data-title-kr="{_strong_title(kr)}"' if kr and rest else "") + f'><style>{STRONG_CSS}</style>'
+            + (f' data-title-us="{_strong_title(rest)}" data-title-kr="{_strong_title(kr)}"' if kr and rest else "") + f'><style>{STRONG_CSS}{strong_chart.CSS}</style>'
             f'<div class="sec-h st-h"><h2>{_strong_title(today)}</h2>{mk}'
             f'<a href="strong/">{escape(day[5:].replace("-", "/"))} · 전체</a></div>{cards}'
             + ('<div class="st-note" style="margin-top:6px">지수: 전일 종가 기준 등락(Yahoo Finance)</div>'
