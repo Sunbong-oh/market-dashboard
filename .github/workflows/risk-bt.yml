@@ -10,9 +10,13 @@ jobs:
       - uses: actions/checkout@v4
       - run: |
           python - <<'P'
-          import base64, dashboard as d
-          q = d.fetch_quote(d.ITEMS[-1])
-          print("Q", q["ok"], q.get("err"), q.get("stale"), len(q.get("pts") or []), q.get("pc"), (q.get("pts") or [0])[-1], bool(q.get("intra")))
-          print("CARD", base64.b64encode(d.card(q).encode()).decode())
-          print("SUM", d.build_summary([q], None, d.datetime.now(d.KST)).splitlines()[-1])
+          import urllib.request, re, dashboard as d
+          req = urllib.request.Request(d.NIGHT_URL, headers={"User-Agent": d.UA, "Accept": "text/html"})
+          h = urllib.request.urlopen(req, timeout=20).read().decode("utf-8", "replace").replace('\\"', '"')
+          print("LEN", len(h))
+          for k in ("initialData", "isMarketOpen", "close_price", "change_value", "775"):
+              ms = [m.start() for m in re.finditer(k, h)]
+              print("K", k, len(ms), [h[max(0, i - 80):i + 330] for i in ms[:2]])
+          pg = d.parse_night_page(h)
+          print("PG", pg and len(pg["rows"]), pg and pg["rows"][-3:])
           P
