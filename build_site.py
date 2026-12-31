@@ -3208,10 +3208,11 @@ def monthcal_home(now):
         img = 'style="width:100%;height:auto;display:block;border-radius:10px;background:#fff" loading="lazy"'
         out.append(
             f'<section class="sec mcal" data-until="{it["until"]}"><div class="sec-h"><h2>📅 {y}년 {int(m)}월 증시 캘린더</h2>'
-            f'<a href="{base}/calendar.pdf" target="_blank">PDF</a></div>'
+            f'<a href="{base}/calendar.pdf" target="_blank" style="flex:none;font-size:15px;font-weight:800;color:#fff;'
+            f'background:#c2560a;padding:7px 14px;border-radius:8px;text-decoration:none">📄 PDF 보기</a></div>'
             f'<a href="{base}/p1.jpg" target="_blank"><img src="{base}/p1.jpg" alt="{int(m)}월 핵심 일정 달력" {img}></a>'
-            f'<details><summary style="cursor:pointer;padding:8px 0;font-weight:700">실적 일정 · 이벤트 보기</summary>'
-            f'<a href="{base}/p2.jpg" target="_blank"><img src="{base}/p2.jpg" alt="{int(m)}월 실적 일정과 이벤트" {img}></a></details></section>')
+            f'<a href="{base}/p2.jpg" target="_blank"><img src="{base}/p2.jpg" alt="{int(m)}월 실적 일정과 이벤트" '
+            f'style="width:100%;height:auto;display:block;border-radius:10px;background:#fff;margin-top:10px" loading="lazy"></a></section>')
     if out:
         out.append("<script>(function(){var t=new Date(Date.now()+324e5).toISOString().slice(0,10);"
                    "document.querySelectorAll('.mcal').forEach(function(s){if(t>s.dataset.until)s.remove()})})()</script>")
