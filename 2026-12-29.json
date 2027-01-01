@@ -1,0 +1,263 @@
+{
+ "day": "2026-12-29",
+ "since": "2026-12-28",
+ "made": "2027-01-01 21:00",
+ "price_note": "현재가·목표주가: Yahoo Finance (목표주가 = 애널리스트 평균 컨센서스)",
+ "n": 11,
+ "n_stocks": 1,
+ "items": [
+  {
+   "date": "2026-12-29",
+   "time": "10:55",
+   "broker": "LS증권",
+   "writer": "최광혁",
+   "company": "",
+   "exchange": "",
+   "ticker": "",
+   "title": "[LS Edge] 미국의 쿠바 침공, 미국 안보전략 변화와 예견된 사태",
+   "headline": "미국의 쿠바 침공, 미국 안보전략 변화와 예견된 사태",
+   "summary": [
+    "미국의 쿠바 아바나 공습, 중동 이탈과 서반구 영향력 강화라는 안보전략 변화의 일환",
+    "2025년 NSS의 먼로 독트린·트럼프 코롤러리 명시, 중국·러시아 영향력 제거 목표",
+    "남미 분쟁 추가 가능성은 높으나 이란 사태식 장기전 가능성은 낮다는 전망"
+   ],
+   "opinion": "",
+   "opinion_change": "",
+   "kind": "",
+   "pages": 3,
+   "pdf": "https://rreport.einfomax.co.kr/report/eqmlzcmieeqcxexgcgqcece.pdf",
+   "id": "179850931170616"
+  },
+  {
+   "date": "2026-12-29",
+   "time": "08:33",
+   "broker": "DB증권",
+   "writer": "이정호",
+   "company": "",
+   "exchange": "",
+   "ticker": "",
+   "title": "DB Morning Express",
+   "headline": "DB Morning Express",
+   "summary": [
+    "미국 증시는 미국의 쿠바 공습에 따른 지정학적 불안과 대중국 반도체 수출규제 법안 영향에 하락 출발했으나 반발 매수세에 소폭 하락 마감",
+    "유럽 증시는 미국의 쿠바 공습으로 지정학적 불확실성이 커졌지만 방어주와 에너지주 강세에 상승 마감",
+    "WTI 유가는 쿠바 공습에도 확전 신호가 없자 전일대비 배럴당 $1.04(-1.29%) 하락한 $79.89에 마감"
+   ],
+   "opinion": "",
+   "opinion_change": "",
+   "kind": "",
+   "pages": 1,
+   "pdf": "https://rreport.einfomax.co.kr/report/eqmlzccqmigkxilgcgqcece.pdf",
+   "id": "179850079324638"
+  },
+  {
+   "date": "2026-12-29",
+   "time": "07:59",
+   "broker": "신한투자증권",
+   "writer": "김성환",
+   "company": "",
+   "exchange": "",
+   "ticker": "",
+   "title": "글로벌 주식전략; 지금 시황에서 소비 관련 기술주와 플랫폼의 가치",
+   "headline": "지금 시황에서 소비 관련 기술주와 플랫폼의 가치",
+   "summary": [
+    "AI Capex는 과매도, 민감주 변동성 확대, 방어주 과매수로 업종 포지션 극단화, 연초는 지수보다 업종·테마 접근 유리",
+    "소비 관련 업종은 투자자 쏠림과 극단적 주가 위치가 없고 유가 하락 수혜, AI 논쟁에서도 자유로운 구도",
+    "전통 소비재는 매력이 낮아 SHOP·ABNB·META·APP 등 소비 관련 기술주·플랫폼에서 소비 플레이 구현 제시"
+   ],
+   "opinion": "",
+   "opinion_change": "",
+   "kind": "",
+   "pages": 4,
+   "pdf": "https://rreport.einfomax.co.kr/report/eqmlkmlqlziikkzgcgqcece.pdf",
+   "id": "179849878533445"
+  },
+  {
+   "date": "2026-12-29",
+   "time": "07:59",
+   "broker": "키움증권",
+   "writer": "리테일파생팀",
+   "company": "",
+   "exchange": "",
+   "ticker": "",
+   "title": "Global Market Insight",
+   "headline": "Global Market Insight",
+   "summary": [
+    "뉴욕증시는 미국의 쿠바 공습에 따른 지정학적 불확실성과 중국의 AI 반도체 접근 제한 법안 발효 소식에 3대 지수 하락 마감",
+    "애플(AAPL, -0.55%), 배런스는 동사가 2027년에 신제품과 스마트 안경을 포함한 로봇 등 다양한 신제품 출시를 준비하고 있다고 보도",
+    "알파벳A(GOOGL, -0.94%), 시킹알파는 동사가 제미나이 AI 모델이 기존 암호체계 해독을 지원하지 못하도록 제한하기 시작했다고 보도"
+   ],
+   "opinion": "",
+   "opinion_change": "",
+   "kind": "",
+   "pages": 2,
+   "pdf": "https://rreport.einfomax.co.kr/report/eqmlkmlqqgziglzgcgqcece.pdf",
+   "id": "179849877253285"
+  },
+  {
+   "date": "2026-12-29",
+   "time": "07:38",
+   "broker": "DS투자증권",
+   "writer": "이규원",
+   "company": "",
+   "exchange": "",
+   "ticker": "",
+   "title": "[DS 글로벌 주식] 스카이다이브가 보여준 실시간 멀티모달의 가능성",
+   "headline": "스카이다이브가 보여준 실시간 멀티모달의 가능성",
+   "summary": [
+    "12월 14일 OpenAI 공개 Skydive, 화면 실시간 확인과 즉각 지시 반영으로 사용자·에이전트 실시간 협업 구현",
+    "GUI Grounding 향상과 영상·음성 처리의 추론 교차(Interleaving)로 로봇·자율주행 등 실시간 멀티모달 경제적 가치 확대 전망",
+    "에이전트 시대 차세대 인터페이스 스마트글래스 가치 상승, 저지연 추론용 ASIC 수요 확대 견인 전망"
+   ],
+   "opinion": "",
+   "opinion_change": "",
+   "kind": "",
+   "pages": 14,
+   "pdf": "https://rreport.einfomax.co.kr/report/eqmlkmqzggxxmqmgcgqcece.pdf",
+   "id": "179849752266979"
+  },
+  {
+   "date": "2026-12-28",
+   "time": "17:43",
+   "broker": "하나증권",
+   "writer": "강재구",
+   "company": "",
+   "exchange": "",
+   "ticker": "",
+   "title": "[HANA US Weekly] 크리스마스 이브 발표한 트럼프의 일자리 보호 정책: 기업용 AI의 성장 기회",
+   "headline": "크리스마스 이브 발표한 트럼프의 일자리 보호 정책: 기업용 AI의 성장 기회",
+   "summary": [
+    "트럼프 사무직 일자리 해외 이전 대응 행정각서 서명, 해외 인력 활용 제약 시 기업의 AI 도입·생산성 투자 확대 전망",
+    "고임금 산업일수록 AI 도입 경제성 높아 임금과 AI 도입률 상관계수 0.77, 도입률 낮은 건설업 주목",
+    "기업용 AI 확산에 클라우드·업무 자동화 SW 수요 기대, 알파벳·아마존·아틀라시안·프로코어 긍정 관점 유지"
+   ],
+   "opinion": "",
+   "opinion_change": "",
+   "kind": "",
+   "pages": 13,
+   "pdf": "https://rreport.einfomax.co.kr/report/eqmlixecellkixggcgqcece.pdf",
+   "id": "179836101884362"
+  },
+  {
+   "date": "2026-12-28",
+   "time": "08:25",
+   "broker": "DB증권",
+   "writer": "정준우",
+   "company": "",
+   "exchange": "",
+   "ticker": "",
+   "title": "DB Morning Express",
+   "headline": "DB Morning Express",
+   "summary": [
+    "미국 증시는 미·중 무역휴전 6개월 연장 낙관론과 연말 AI·기술주 저가 매수세에 상승 마감",
+    "유럽 증시는 미국과 중국의 무역 휴전 내년 7월 10일까지 6개월 연장 합의에 상승 마감",
+    "WTI 유가는 트럼프 대통령의 이란 즉각 군사행동 배제 발언에 전일대비 배럴당 $0.36(-0.44%) 하락한 $80.93에 마감"
+   ],
+   "opinion": "",
+   "opinion_change": "",
+   "kind": "",
+   "pages": 1,
+   "pdf": "https://rreport.einfomax.co.kr/report/eqmlkeimgmmeeiggcgqcece.pdf",
+   "id": "179841392991132"
+  },
+  {
+   "date": "2026-12-28",
+   "time": "08:20",
+   "broker": "국민은행",
+   "writer": "문정희, 이민혁",
+   "company": "",
+   "exchange": "",
+   "ticker": "",
+   "title": "Issue Report : 미국의 쿠바 공습, 연말 배당 역송금에 더해진 환율 상승 압력",
+   "headline": "미국의 쿠바 공습, 연말 배당 역송금에 더해진 환율 상승 압력",
+   "summary": [
+    "12월 28일 미국이 쿠바 수도 아바나를 공습했다. 미군은 동부시간 오전 2시경 F-35 전투기로 쿠바 영공 밖에서 아바나항의 드론 보관 창고 4곳을 타격했다",
+    "트럼프 대통령이 밝힌 이번 공습의 표면적인 목적은 미국 본토를 위협할 수 있는 쿠바의 공격용 드론과 미사일 개발을 저지하는 데 있다.",
+    "글로벌 경제 영향은 제한적, 교전 격화 시 플로리다 해협의 일시적 통행 차질 우려가 있음"
+   ],
+   "opinion": "",
+   "opinion_change": "",
+   "kind": "",
+   "pages": 2,
+   "pdf": "https://rreport.einfomax.co.kr/report/eqmlzccckcklkmegcgqcece.pdf",
+   "id": "179850004048491"
+  },
+  {
+   "date": "2026-12-28",
+   "time": "08:16",
+   "broker": "키움증권",
+   "writer": "리테일파생팀",
+   "company": "",
+   "exchange": "",
+   "ticker": "",
+   "title": "Global Market Insight",
+   "headline": "Global Market Insight",
+   "summary": [
+    "뉴욕증시는 연말 산타랠리 기간이 시작된 가운데 미국과 중국의 무역휴전 6개월 연장에 투심이 살아나며 주요 지수 일제 상승 마감",
+    "알파벳(GOOG, +1.30%), 시킹알파는 동사의 웨이모가 미성년자 탑승제한 관련 캘리포니아 규제 당국의 제재를 받을 가능성이 커졌다고 보도",
+    "스페이스X(SPCX, +0.12%), CNBC는 동사의 스타링크가 우크라이나에서 승인되지 않은 드론 운용에 광범위하게 사용된 사실을 확인했다고 보도"
+   ],
+   "opinion": "",
+   "opinion_change": "",
+   "kind": "",
+   "pages": 2,
+   "pdf": "https://rreport.einfomax.co.kr/report/eqmlezkellczmimgcgqcece.pdf",
+   "id": "179815418805939"
+  },
+  {
+   "date": "2026-12-28",
+   "time": "07:25",
+   "broker": "키움증권",
+   "writer": "이한결",
+   "company": "캐터필러",
+   "exchange": "NYS",
+   "ticker": "CAT",
+   "title": "[캐터필러 (NYS:CAT)] 프로젝트 일정 지연 우려에 대한 해소가 필요",
+   "headline": "프로젝트 일정 지연 우려에 대한 해소가 필요",
+   "summary": [
+    "굴삭기 등 건설기계와 발전/에너지 설비를 생산하는 미국 기계 업체",
+    "FY2026 매출 +13.4%, 영업이익 +38.5%, 조정 EPS +42.4% 성장 전망",
+    "건설장비 시장 성장과 발전용 터빈&엔진 수요 확대에 기반한 성장세 지속 기대"
+   ],
+   "opinion": "",
+   "opinion_change": "",
+   "kind": "",
+   "pages": 5,
+   "pdf": "https://rreport.einfomax.co.kr/report/eqmlkeciczlixzegcgqcece.pdf",
+   "id": "179841030583651",
+   "quote": {
+    "price": 567.74,
+    "chg_pct": -1.11,
+    "target": 774.76,
+    "upside": 36.5,
+    "analysts": 26,
+    "currency": "USD",
+    "sector": "Industrials",
+    "industry": "Farm & Heavy Construction Machinery"
+   }
+  },
+  {
+   "date": "2026-12-28",
+   "time": "06:22",
+   "broker": "키움증권",
+   "writer": "김승혁",
+   "company": "",
+   "exchange": "",
+   "ticker": "",
+   "title": "큠틴 아메리카 (미국주식 Weekly)",
+   "headline": "큠틴 아메리카 (미국주식 Weekly)",
+   "summary": [
+    "12월 4주차 S&P500 +1.8%, 나스닥 +1.2%, SOX -4.4%로 AI 칩 수출통제 법안에 반도체 급락했으나 11개 업종 모두 상승",
+    "금주 증시는 30일 FOMC 의사록 소화 가능하나 1월 1일 수출통제법 확정과 중국 대응 우려로 상승폭 제한 전망",
+    "지수는 비중 유지, 반도체는 연휴 이후 중국의 대응을 확인한 뒤 접근 필요"
+   ],
+   "opinion": "",
+   "opinion_change": "",
+   "kind": "",
+   "pages": 9,
+   "pdf": "https://rreport.einfomax.co.kr/report/eqmlkmgmkgxgzxcgcgqcece.pdf",
+   "id": "179849294262560"
+  }
+ ],
+ "source": "연합인포맥스 글로벌모니터 (국내 증권사 미국주식 리포트)"
+}

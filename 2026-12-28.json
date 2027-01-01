@@ -1,0 +1,153 @@
+{
+ "day": "2026-12-28",
+ "since": "2026-12-25",
+ "made": "2027-01-01 21:00",
+ "price_note": "현재가·목표주가: Yahoo Finance (목표주가 = 애널리스트 평균 컨센서스)",
+ "n": 6,
+ "n_stocks": 1,
+ "items": [
+  {
+   "date": "2026-12-28",
+   "time": "17:43",
+   "broker": "하나증권",
+   "writer": "강재구",
+   "company": "",
+   "exchange": "",
+   "ticker": "",
+   "title": "[HANA US Weekly] 크리스마스 이브 발표한 트럼프의 일자리 보호 정책: 기업용 AI의 성장 기회",
+   "headline": "크리스마스 이브 발표한 트럼프의 일자리 보호 정책: 기업용 AI의 성장 기회",
+   "summary": [
+    "트럼프 사무직 일자리 해외 이전 대응 행정각서 서명, 해외 인력 활용 제약 시 기업의 AI 도입·생산성 투자 확대 전망",
+    "고임금 산업일수록 AI 도입 경제성 높아 임금과 AI 도입률 상관계수 0.77, 도입률 낮은 건설업 주목",
+    "기업용 AI 확산에 클라우드·업무 자동화 SW 수요 기대, 알파벳·아마존·아틀라시안·프로코어 긍정 관점 유지"
+   ],
+   "opinion": "",
+   "opinion_change": "",
+   "kind": "",
+   "pages": 13,
+   "pdf": "https://rreport.einfomax.co.kr/report/eqmlixecellkixggcgqcece.pdf",
+   "id": "179836101884362"
+  },
+  {
+   "date": "2026-12-28",
+   "time": "08:25",
+   "broker": "DB증권",
+   "writer": "정준우",
+   "company": "",
+   "exchange": "",
+   "ticker": "",
+   "title": "DB Morning Express",
+   "headline": "DB Morning Express",
+   "summary": [
+    "미국 증시는 미·중 무역휴전 6개월 연장 낙관론과 연말 AI·기술주 저가 매수세에 상승 마감",
+    "유럽 증시는 미국과 중국의 무역 휴전 내년 7월 10일까지 6개월 연장 합의에 상승 마감",
+    "WTI 유가는 트럼프 대통령의 이란 즉각 군사행동 배제 발언에 전일대비 배럴당 $0.36(-0.44%) 하락한 $80.93에 마감"
+   ],
+   "opinion": "",
+   "opinion_change": "",
+   "kind": "",
+   "pages": 1,
+   "pdf": "https://rreport.einfomax.co.kr/report/eqmlkeimgmmeeiggcgqcece.pdf",
+   "id": "179841392991132"
+  },
+  {
+   "date": "2026-12-28",
+   "time": "08:20",
+   "broker": "국민은행",
+   "writer": "문정희, 이민혁",
+   "company": "",
+   "exchange": "",
+   "ticker": "",
+   "title": "Issue Report : 미국의 쿠바 공습, 연말 배당 역송금에 더해진 환율 상승 압력",
+   "headline": "미국의 쿠바 공습, 연말 배당 역송금에 더해진 환율 상승 압력",
+   "summary": [
+    "12월 28일 미국이 쿠바 수도 아바나를 공습했다. 미군은 동부시간 오전 2시경 F-35 전투기로 쿠바 영공 밖에서 아바나항의 드론 보관 창고 4곳을 타격했다",
+    "트럼프 대통령이 밝힌 이번 공습의 표면적인 목적은 미국 본토를 위협할 수 있는 쿠바의 공격용 드론과 미사일 개발을 저지하는 데 있다.",
+    "글로벌 경제 영향은 제한적, 교전 격화 시 플로리다 해협의 일시적 통행 차질 우려가 있음"
+   ],
+   "opinion": "",
+   "opinion_change": "",
+   "kind": "",
+   "pages": 2,
+   "pdf": "https://rreport.einfomax.co.kr/report/eqmlzccckcklkmegcgqcece.pdf",
+   "id": "179850004048491"
+  },
+  {
+   "date": "2026-12-28",
+   "time": "08:16",
+   "broker": "키움증권",
+   "writer": "리테일파생팀",
+   "company": "",
+   "exchange": "",
+   "ticker": "",
+   "title": "Global Market Insight",
+   "headline": "Global Market Insight",
+   "summary": [
+    "뉴욕증시는 연말 산타랠리 기간이 시작된 가운데 미국과 중국의 무역휴전 6개월 연장에 투심이 살아나며 주요 지수 일제 상승 마감",
+    "알파벳(GOOG, +1.30%), 시킹알파는 동사의 웨이모가 미성년자 탑승제한 관련 캘리포니아 규제 당국의 제재를 받을 가능성이 커졌다고 보도",
+    "스페이스X(SPCX, +0.12%), CNBC는 동사의 스타링크가 우크라이나에서 승인되지 않은 드론 운용에 광범위하게 사용된 사실을 확인했다고 보도"
+   ],
+   "opinion": "",
+   "opinion_change": "",
+   "kind": "",
+   "pages": 2,
+   "pdf": "https://rreport.einfomax.co.kr/report/eqmlezkellczmimgcgqcece.pdf",
+   "id": "179815418805939"
+  },
+  {
+   "date": "2026-12-28",
+   "time": "07:25",
+   "broker": "키움증권",
+   "writer": "이한결",
+   "company": "캐터필러",
+   "exchange": "NYS",
+   "ticker": "CAT",
+   "title": "[캐터필러 (NYS:CAT)] 프로젝트 일정 지연 우려에 대한 해소가 필요",
+   "headline": "프로젝트 일정 지연 우려에 대한 해소가 필요",
+   "summary": [
+    "굴삭기 등 건설기계와 발전/에너지 설비를 생산하는 미국 기계 업체",
+    "FY2026 매출 +13.4%, 영업이익 +38.5%, 조정 EPS +42.4% 성장 전망",
+    "건설장비 시장 성장과 발전용 터빈&엔진 수요 확대에 기반한 성장세 지속 기대"
+   ],
+   "opinion": "",
+   "opinion_change": "",
+   "kind": "",
+   "pages": 5,
+   "pdf": "https://rreport.einfomax.co.kr/report/eqmlkeciczlixzegcgqcece.pdf",
+   "id": "179841030583651",
+   "quote": {
+    "price": 567.74,
+    "chg_pct": -1.11,
+    "target": 774.76,
+    "upside": 36.5,
+    "analysts": 26,
+    "currency": "USD",
+    "sector": "Industrials",
+    "industry": "Farm & Heavy Construction Machinery"
+   }
+  },
+  {
+   "date": "2026-12-28",
+   "time": "06:22",
+   "broker": "키움증권",
+   "writer": "김승혁",
+   "company": "",
+   "exchange": "",
+   "ticker": "",
+   "title": "큠틴 아메리카 (미국주식 Weekly)",
+   "headline": "큠틴 아메리카 (미국주식 Weekly)",
+   "summary": [
+    "12월 4주차 S&P500 +1.8%, 나스닥 +1.2%, SOX -4.4%로 AI 칩 수출통제 법안에 반도체 급락했으나 11개 업종 모두 상승",
+    "금주 증시는 30일 FOMC 의사록 소화 가능하나 1월 1일 수출통제법 확정과 중국 대응 우려로 상승폭 제한 전망",
+    "지수는 비중 유지, 반도체는 연휴 이후 중국의 대응을 확인한 뒤 접근 필요"
+   ],
+   "opinion": "",
+   "opinion_change": "",
+   "kind": "",
+   "pages": 9,
+   "pdf": "https://rreport.einfomax.co.kr/report/eqmlkmgmkgxgzxcgcgqcece.pdf",
+   "id": "179849294262560"
+  }
+ ],
+ "source": "연합인포맥스 글로벌모니터 (국내 증권사 미국주식 리포트)"
+}

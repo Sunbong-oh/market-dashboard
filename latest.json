@@ -1,0 +1,109 @@
+{
+ "day": "2027-01-01",
+ "since": "2026-12-31",
+ "made": "2027-01-01 21:00",
+ "price_note": "현재가·목표주가: Yahoo Finance (목표주가 = 애널리스트 평균 컨센서스)",
+ "n": 4,
+ "n_stocks": 1,
+ "items": [
+  {
+   "date": "2026-12-31",
+   "time": "10:59",
+   "broker": "대신증권",
+   "writer": "공동락",
+   "company": "",
+   "exchange": "",
+   "ticker": "",
+   "title": "<채권일간 - 261231> [Fixed Income] 미국 기준금리 2027년 추가 2회 인상 전망",
+   "headline": "미국 기준금리 2027년 추가 2회 인상 전망",
+   "summary": [
+    "美 기준금리 27년 추가 2회 인상 전망, 기존 1회에서 상향 조정, 최종금리 4.75%(상한)",
+    "12월 FOMC 의사록상 거의 모든 위원이 물가 상방 위험과 추가 인상 필요성 판단",
+    "인상 시기는 2027년 1분기 중 2회, 워시 의장과 위원들 간 금융여건 인식 차이 확인"
+   ],
+   "opinion": "",
+   "opinion_change": "",
+   "kind": "",
+   "pages": 3,
+   "pdf": "https://rreport.einfomax.co.kr/report/eqmlxlgizemkxlegcgqcece.pdf",
+   "id": "179868235194681"
+  },
+  {
+   "date": "2026-12-31",
+   "time": "09:52",
+   "broker": "키움증권",
+   "writer": "박유악",
+   "company": "마이크론 테크놀로지",
+   "exchange": "NAS",
+   "ticker": "MU",
+   "title": "[마이크론 테크놀로지 (NAS:MU)] 주장하는 Micron과 의심하는 투자자들",
+   "headline": "주장하는 Micron과 의심하는 투자자들",
+   "summary": [
+    "4Q26CY 실적 시장 컨센서스 소폭 상회, 1Q27CY 가이던스는 컨센서스 부합",
+    "Micron은 2028년까지 DRAM·NAND 수급이 tight할 것이라고 주장",
+    "투자자들은 수요·공급 상황에 우려, 당사는 2027년 가격 하락 전환 전망"
+   ],
+   "opinion": "",
+   "opinion_change": "",
+   "kind": "",
+   "pages": 5,
+   "pdf": "https://rreport.einfomax.co.kr/report/eqmlxqlizqickxxgcgqcece.pdf",
+   "id": "179867835730466",
+   "quote": {
+    "price": 680.03,
+    "chg_pct": -2.61,
+    "target": 1249.31,
+    "upside": 83.7,
+    "analysts": 45,
+    "currency": "USD",
+    "sector": "Technology",
+    "industry": "Semiconductors"
+   }
+  },
+  {
+   "date": "2026-12-31",
+   "time": "08:11",
+   "broker": "DB증권",
+   "writer": "이정호",
+   "company": "",
+   "exchange": "",
+   "ticker": "",
+   "title": "DB Morning Express",
+   "headline": "DB Morning Express",
+   "summary": [
+    "미국 증시는 스페이스X의 앤트로픽 AI 모델 무단 활용 의혹이 보도되자 AI 기업 간 경쟁 심화와 대규모 컴퓨팅 공급계약의 불확실성이 부각되며 하락 마감",
+    "유럽 증시는 FOMC 의사록 공개를 앞두고도 위험자산 선호 심리가 유지되며 9거래일 연속 상승 마감",
+    "WTI 유가는 중동지역 지정학적 긴장에도 미국의 지난주 원유 재고가 전주 대비 496만배럴 증가하자 전일대비 배럴당 $2.57(-3.26%) 하락한 $76.36에 마감"
+   ],
+   "opinion": "",
+   "opinion_change": "",
+   "kind": "",
+   "pages": 1,
+   "pdf": "https://rreport.einfomax.co.kr/report/eqmlxqgiccizlzigcgqcece.pdf",
+   "id": "179867230035853"
+  },
+  {
+   "date": "2026-12-31",
+   "time": "07:45",
+   "broker": "키움증권",
+   "writer": "리테일파생팀",
+   "company": "",
+   "exchange": "",
+   "ticker": "",
+   "title": "Global Market Insight",
+   "headline": "Global Market Insight",
+   "summary": [
+    "뉴욕증시는 미국의 AI 반도체 수출규제 강화 우려와 미 연준의 추가 금리 인상 가능성에 3대 지수 일제히 하락",
+    "애플(AAPL, -1.00%), 인베스팅닷컴은 동사가 삼성전자와 모바일 기기용 DRAM 가격 30% 인상에 합의한 것으로 보도",
+    "메타 플랫폼스(META, -2.34%), 인베스팅닷컴은 동사의 인공지능 책임자가 AI가 사회에 부정적 영향을 끼칠 수 있다고 발언했다고 보도"
+   ],
+   "opinion": "",
+   "opinion_change": "",
+   "kind": "",
+   "pages": 2,
+   "pdf": "https://rreport.einfomax.co.kr/report/eqmlxqcqkqcelizgcgqcece.pdf",
+   "id": "179867074701835"
+  }
+ ],
+ "source": "연합인포맥스 글로벌모니터 (국내 증권사 미국주식 리포트)"
+}
