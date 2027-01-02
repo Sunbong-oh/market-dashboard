@@ -305,21 +305,23 @@ def daily_grid3(html):
     return html[:i] + GRID3 + DAILY_THEME + html[i:] if i >= 0 else html + GRID3 + DAILY_THEME
 
 
-# 비트코인은 24시간 거래라 주말에도 움직인다. 홈 임베드를 열 때마다(그리고 1분마다) 바이낸스 일봉으로 카드를 덮어쓴다.
+# 비트코인은 24시간 거래라 주말에도 움직인다. 홈 임베드를 열 때마다(그리고 1분마다) 바이낸스 시세로 카드를 덮어쓴다.
+# 등락은 '24시간 전 대비'(바이낸스 ticker/24hr, 증권사 앱과 같은 기준). 예전 일봉 기준(한국 09:00)은 새벽에 급락하면
+# 9시 이후 -0.5%로만 보여 급락을 못 알아챘다(2027-01-02 사용자: 앱 -4.2% vs 홈 -0.5%, "이란 침공 급락을 감지해야").
 # 실패하면 아침에 찍어 둔 값이 그대로 남는다. 지난 날짜 리포트에는 붙이지 않는다.
 BTC_LIVE = """<script>(function(){
 var SRC=['https://data-api.binance.vision','https://api.binance.com'];
 function fmt(v){return v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})}
 function card(){var s=document.querySelectorAll('article.card .sym');
 for(var i=0;i<s.length;i++)if(s[i].textContent.indexOf('BTC-USD')===0)return s[i].closest('article.card');return null}
-function apply(k){var c=card();if(!c||!k||k.length<2)return;
-var prev=parseFloat(k[k.length-2][4]),last=parseFloat(k[k.length-1][4]);if(!(prev>0&&last>0))return;
-var d=last-prev,p=(last/prev-1)*100,cl=d>0?'up':d<0?'down':'flat';
+function apply(t){var c=card();if(!c||!t)return;
+var last=parseFloat(t.lastPrice),d=parseFloat(t.priceChange),p=parseFloat(t.priceChangePercent);if(!(last>0)||isNaN(d)||isNaN(p))return;
+var cl=d>0?'up':d<0?'down':'flat';
 c.querySelector('.price').firstElementChild.nextSibling.nodeValue=fmt(last);
 var dl=c.querySelector('.delta');
-dl.innerHTML='<span class="'+cl+'">'+(d>0?'\u25B2':d<0?'\u25BC':'\u2013')+' '+fmt(Math.abs(d))+' ('+(p>0?'+':'')+p.toFixed(2)+'%)</span> <small>\u00B7 \uc2e4\uc2dc\uac04</small>'}
+dl.innerHTML='<span class="'+cl+'">'+(d>0?'\u25B2':d<0?'\u25BC':'\u2013')+' '+fmt(Math.abs(d))+' ('+(p>0?'+':'')+p.toFixed(2)+'%)</span> <small>\u00B7 24\uc2dc\uac04 \ub300\ube44 \u00B7 \uc2e4\uc2dc\uac04</small>'}
 function load(i){if(i>=SRC.length)return;
-fetch(SRC[i]+'/api/v3/klines?symbol=BTCUSDT&interval=1d&limit=2').then(function(r){if(!r.ok)throw 0;return r.json()})
+fetch(SRC[i]+'/api/v3/ticker/24hr?symbol=BTCUSDT').then(function(r){if(!r.ok)throw 0;return r.json()})
 .then(apply).catch(function(){load(i+1)})}
 load(0);setInterval(function(){load(0)},60000)})()</script>"""
 
