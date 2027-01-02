@@ -335,6 +335,8 @@ function apply(j){if(!j||!j.data||!(j.time>=SINCE))return;var hm=j.time.slice(5,
  document.querySelectorAll('article.card').forEach(function(card){var s=card.querySelector('.sym');if(!s)return;
   var sym=s.textContent.split('\u00B7')[0].trim(),q=j.data[sym];if(!q)return;
   var y=sym==='^TNX',p=q.p,d=p-q.pc,pc=(p/q.pc-1)*100,pr=card.querySelector('.price'),b=pr.querySelector('.badge'),u=pr.querySelector('small');
+  /* 휴장일에 야후 전일 종가가 직전 종가 그 자체가 되면 0.00(0.00%%)이 데일리의 실제 등락을 덮는다(2027-01-01 VIX·달러 인덱스). 가격이 그대로면 데일리 값을 둔다 */
+  var sp=parseFloat((pr.textContent||'').replace(/[^0-9.]/g,''));if(q.x==null&&Math.abs(d)<=q.pc*3e-4&&sp&&Math.abs(sp-p)<=p*3e-4)return;
   if(b&&sym==='^VIX')b.textContent=p<15?'\uc548\uc815':p<20?'\ubcf4\ud1b5':p<30?'\ubd88\uc548':'\uacf5\ud3ec';
   pr.innerHTML=(y?f(p,3)+'<small>%%</small>':'<small>'+(u?u.textContent:'')+'</small>'+f(p,2))+(b?' '+b.outerHTML:'');
   card.querySelector('.delta').innerHTML='<span class="'+c(d)+'">'+(y?(d>0?'+':'')+(d*100).toFixed(1)+'bp ':(d>0?'\u25B2':d<0?'\u25BC':'\u2013')+' '+f(Math.abs(d),2)+' ')+
