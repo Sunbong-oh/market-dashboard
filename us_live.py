@@ -94,6 +94,21 @@ def night_add(night: dict, nq: dict) -> None:
         night["pts"].append([hm, nq["p"]])
 
 
+def holiday_prev_close(sym: str, pc: float) -> float:
+    """휴장일(2027-01-01 신정)에 야후 1일 차트가 새 거래일로 넘어가면 chartPreviousClose 가 '직전 거래일 종가 그 자체'가 된다
+    (VIX 17.69 → 전일 종가도 17.69, 달러 인덱스는 휴장일 틱 107.447 vs 107.44). 그러면 홈 카드가 0.00(0.00%)로 보여
+    데일리의 실제 등락(VIX +0.87, +5.17%)을 덮었다. 전일 종가가 마지막 일봉 종가와 같으면 그 앞 일봉 종가를 쓴다."""
+    try:
+        url = f"https://query1.finance.yahoo.com/v8/finance/chart/{urllib.parse.quote(sym)}?range=10d&interval=1d"
+        r = json.loads(urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=15).read())["chart"]["result"][0]
+        cs = [c for c in (r["indicators"]["quote"][0].get("close") or []) if c is not None]
+        if len(cs) >= 2 and abs(cs[-1] - pc) <= pc * 1e-5:
+            return cs[-2]
+    except Exception as e:
+        print("  휴장일 전일 종가 실패:", sym, type(e).__name__, e, flush=True)
+    return pc
+
+
 def quote(sym: str) -> dict | None:
     """정규장 가격(p)·전일 종가(pc). 개별 종목은 장전·시간외 거래가 있으면 x(가격)·xs(세션)·xt(시각)도."""
     if sym == NIGHT_SYM:  # 야간선물은 night_quote()
@@ -105,6 +120,8 @@ def quote(sym: str) -> dict | None:
         p, pc = m.get("regularMarketPrice"), m.get("chartPreviousClose") or m.get("previousClose")
         if p is None or not pc:
             return None
+        if abs(p - pc) <= pc * 0.0003:
+            pc = holiday_prev_close(sym, pc)
         out = {"p": p, "pc": pc, "t": m.get("regularMarketTime")}
         if not sym.startswith("^") and "=" not in sym:  # 지수·선물은 장전·시간외가 따로 없다
             pts = [(t, c) for t, c in zip(r.get("timestamp") or [], (r["indicators"]["quote"][0].get("close") or [])) if c is not None]
